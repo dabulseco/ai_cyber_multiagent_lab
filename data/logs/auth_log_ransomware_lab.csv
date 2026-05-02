@@ -1,0 +1,7 @@
+timestamp,user,src_ip,event,service,geo
+2026-03-04T08:11:02Z,jlee,10.5.20.14,SUCCESS,vpn,US-HI
+2026-03-04T08:12:16Z,jlee,185.199.111.42,SUCCESS,vpn,RO
+2026-03-04T08:14:02Z,jlee,185.199.111.42,FAILED,sshd,RO
+2026-03-04T08:16:41Z,finance.svc,10.5.10.22,SUCCESS,fileshare,US-HI
+2026-03-04T08:19:33Z,finance.svc,185.199.111.42,SUCCESS,fileshare,RO
+2026-03-04T08:22:54Z,backup,10.5.10.7,SUCCESS,cron,US-HI
