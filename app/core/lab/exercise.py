@@ -1,0 +1,111 @@
+"""Exercise definitions.
+
+An exercise file holds the steps a student sees, the instructor's rubric, and an
+answer key. The loader keeps them apart on purpose: `Step` carries only what may
+be shown to a student or sent to the tutor model, and `StepKey` carries what must
+never be (expected answers and the terms that would give them away).
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Dict, List, Optional
+import json
+
+PHASES = ("setup", "detect", "investigate", "defend", "verify")
+RESPONSE_TYPES = ("fact", "explain", "action")
+
+
+@dataclass(frozen=True)
+class Step:
+    id: str
+    phase: str
+    prompt: str
+    objective: str
+    response_type: str  # "fact" | "explain" | "action"
+    criterion_id: Optional[str]
+
+
+@dataclass(frozen=True)
+class StepKey:
+    expected_answer: str
+    accept_terms: List[List[str]]
+    leak_terms: List[str]
+    state_check: Optional[dict]
+
+
+@dataclass(frozen=True)
+class Exercise:
+    id: str
+    title: str
+    track: str
+    tool: str
+    scenario_id: str
+    world: str
+    briefing: str
+    steps: List[Step]
+    rubric: dict
+    answer_key: Dict[str, StepKey]
+
+
+def load_exercise(path: Path) -> Exercise:
+    path = Path(path)
+    data = json.loads(path.read_text(encoding="utf-8"))
+    rubric = data.get("rubric") or {"criteria": []}
+    criterion_ids = {c["id"] for c in rubric.get("criteria", [])}
+    raw_key = data.get("answer_key") or {}
+
+    steps: List[Step] = []
+    seen = set()
+    for raw in data.get("steps", []):
+        step_id = raw["id"]
+        if step_id in seen:
+            raise ValueError(f"{path.name}: duplicate step id '{step_id}'")
+        seen.add(step_id)
+        if raw["phase"] not in PHASES:
+            raise ValueError(f"{path.name}: step '{step_id}' has unknown phase '{raw['phase']}'")
+        if raw["response_type"] not in RESPONSE_TYPES:
+            raise ValueError(f"{path.name}: step '{step_id}' has unknown response_type '{raw['response_type']}'")
+        criterion = raw.get("criterion_id")
+        if criterion is not None and criterion not in criterion_ids:
+            raise ValueError(f"{path.name}: step '{step_id}' refers to rubric criterion '{criterion}', which does not exist")
+        if step_id not in raw_key:
+            raise ValueError(f"{path.name}: step '{step_id}' has no answer_key entry")
+        steps.append(Step(step_id, raw["phase"], raw["prompt"], raw.get("objective", ""), raw["response_type"], criterion))
+    if not steps:
+        raise ValueError(f"{path.name}: exercise has no steps")
+
+    answer_key = {
+        step.id: StepKey(
+            expected_answer=raw_key[step.id].get("expected_answer", ""),
+            accept_terms=[list(group) for group in raw_key[step.id].get("accept_terms", [])],
+            leak_terms=list(raw_key[step.id].get("leak_terms", [])),
+            state_check=raw_key[step.id].get("state_check"),
+        )
+        for step in steps
+    }
+    return Exercise(
+        id=data["id"],
+        title=data["title"],
+        track=data["track"],
+        tool=data["tool"],
+        scenario_id=data["scenario_id"],
+        world=data["world"],
+        briefing=data.get("briefing", ""),
+        steps=steps,
+        rubric=rubric,
+        answer_key=answer_key,
+    )
+
+
+def list_exercises(exercise_dir: Path) -> List[Exercise]:
+    exercise_dir = Path(exercise_dir)
+    if not exercise_dir.is_dir():
+        return []
+    return [load_exercise(p) for p in sorted(exercise_dir.glob("*.json"))]
+
+
+def answer_matches(answer: str, key: StepKey) -> bool:
+    """True when the answer contains at least one term from every accept group."""
+    text = (answer or "").lower()
+    return all(any(term.lower() in text for term in group) for group in key.accept_terms)
