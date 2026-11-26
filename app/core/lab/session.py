@@ -1,0 +1,188 @@
+"""LabSession: one student working one exercise.
+
+Ties the exercise, the world, the simulated tools, the tutor and the session log
+together. Everything posed to the student and everything the student does goes
+into the log. Official scores are never produced here: an instructor enters those
+by hand later, so the score fields are logged empty.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Callable, Dict, List
+import time
+
+from core.lab.exercise import Exercise, Step, StepKey, answer_matches
+from core.lab.session_log import SessionLog
+from core.lab.siem import QueryResult, run_query
+from core.lab.world import ActionResult, World
+from core.tutor.agent import TutorAgent, TutorContext, TutorReply
+from core.tutor.ladder import PRESETS, LadderConfig, StepProgress
+
+RESPONSE_PHASES = ("defend", "verify")
+LOGGED_OUTPUT_ROWS = 20
+MIN_EXPLANATION_CHARS = 40
+
+MSG_LOCKED = "Error: the response console is locked until the Defend phase."
+MSG_ENDED = "Error: this session has ended."
+MSG_NOT_YET = "Not yet. Your answer does not match the evidence. Check your query results, or ask the tutor."
+MSG_SAY_MORE = "Say more. Explain your reasoning and cite the events you are relying on."
+MSG_RECORDED = "Recorded."
+
+
+@dataclass
+class SubmitResult:
+    accepted: bool
+    message: str
+    evidence: Dict[str, bool] = field(default_factory=dict)
+
+
+class LabSession:
+    def __init__(self, exercise: Exercise, world: World, tutor: TutorAgent, log: SessionLog,
+                 ladder: LadderConfig, clock: Callable[[], float]):
+        self.exercise = exercise
+        self.world = world
+        self.log = log
+        self.step_index = 0
+        self.finished = False
+        self.progress = StepProgress()
+        self.tutor_history: List[dict] = []
+        self.command_history: List[dict] = []
+        self._tutor = tutor
+        self._ladder = ladder
+        self._clock = clock
+        self._step_started = clock()
+
+    @classmethod
+    def start(cls, exercise: Exercise, world: World, tutor: TutorAgent, log: SessionLog, student_id: str,
+              audience: str, main_model: str, clock: Callable[[], float] = time.monotonic) -> "LabSession":
+        ladder = PRESETS.get(audience, PRESETS["college"])
+        session = cls(exercise, world, tutor, log, ladder, clock)
+        log.append(
+            "session_start",
+            student_id=student_id,
+            exercise_id=exercise.id,
+            track=exercise.track,
+            audience=ladder.name,
+            main_model=main_model,
+            judge_model=None,
+            package_hash=None,
+        )
+        session._pose_current_step()
+        return session
+
+    # ---- current step -------------------------------------------------------
+
+    @property
+    def step(self) -> Step:
+        return self.exercise.steps[self.step_index]
+
+    @property
+    def _key(self) -> StepKey:
+        return self.exercise.answer_key[self.step.id]
+
+    @property
+    def response_console_open(self) -> bool:
+        return self.step.phase in RESPONSE_PHASES
+
+    def _pose_current_step(self) -> None:
+        step = self.step
+        self.log.append("prompt_posed", step_id=step.id, phase=step.phase, prompt=step.prompt, objective=step.objective)
+
+    def _touch_clock(self) -> None:
+        self.progress.seconds_on_step = self._clock() - self._step_started
+
+    # ---- simulated tools ----------------------------------------------------
+
+    def run_query(self, text: str) -> QueryResult:
+        if self.finished:
+            return QueryResult(error=MSG_ENDED)
+        result = run_query(text, self.world.events)
+        self.command_history.append({"tool": "siem", "step_id": self.step.id, "command": text, "error": result.error})
+        self.log.append(
+            "tool_command", tool="siem", step_id=self.step.id, command=text, error=result.error,
+            total=result.total, output_rows=result.rows[:LOGGED_OUTPUT_ROWS],
+        )
+        return result
+
+    def run_action(self, text: str) -> ActionResult:
+        if self.finished:
+            return ActionResult(False, MSG_ENDED)
+        if self.response_console_open:
+            result = self.world.run_action(text)
+        else:
+            result = ActionResult(False, MSG_LOCKED)
+        self.command_history.append(
+            {"tool": "response", "step_id": self.step.id, "command": text, "error": None if result.ok else result.message}
+        )
+        self.log.append(
+            "tool_command", tool="response", step_id=self.step.id, command=text, ok=result.ok,
+            message=result.message, delta=result.delta,
+        )
+        return result
+
+    # ---- tutor --------------------------------------------------------------
+
+    def ask_tutor(self, question: str) -> TutorReply:
+        self._touch_clock()
+        ctx = TutorContext(
+            step=self.step,
+            key=self._key,
+            progress=self.progress,
+            ladder=self._ladder,
+            history=list(self.tutor_history),
+            recent_commands=[c["command"] for c in self.command_history],
+        )
+        reply = self._tutor.respond(question, ctx)
+        self.progress.help_requests += 1
+        self.progress.highest_level_given = max(self.progress.highest_level_given, reply.level)
+        self.tutor_history.append({"role": "user", "content": question})
+        self.tutor_history.append({"role": "assistant", "content": reply.text})
+        self.log.append(
+            "tutor_turn", step_id=self.step.id, question=question, reply=reply.text, level=reply.level,
+            level_name=reply.level_name, source=reply.source, kb_sources=reply.kb_sources,
+            leak_retries=reply.leak_retries, bloom=None, dok=None,
+        )
+        return reply
+
+    # ---- answers ------------------------------------------------------------
+
+    def submit(self, answer: str) -> SubmitResult:
+        if self.finished:
+            return SubmitResult(False, MSG_ENDED)
+        self._touch_clock()
+        step, key = self.step, self._key
+        evidence: Dict[str, bool] = {}
+
+        if step.response_type == "fact":
+            accepted = answer_matches(answer, key)
+            message = MSG_RECORDED if accepted else MSG_NOT_YET
+        elif step.response_type == "explain":
+            accepted = len((answer or "").strip()) >= MIN_EXPLANATION_CHARS
+            message = MSG_RECORDED if accepted else MSG_SAY_MORE
+        else:  # "action": the student decides when they are done; the world state is the evidence
+            accepted = True
+            message = MSG_RECORDED
+            evidence = self.world.check_state(key.state_check)
+
+        if not accepted:
+            self.progress.failed_attempts += 1
+        self.log.append(
+            "submission", step_id=step.id, answer=answer, accepted=accepted, evidence=evidence,
+            criterion_id=step.criterion_id, official_score=None, judge_score=None,
+            world_snapshot=self.world.snapshot(),
+        )
+        if accepted:
+            self._advance()
+        return SubmitResult(accepted, message, evidence)
+
+    def _advance(self) -> None:
+        if self.step_index + 1 >= len(self.exercise.steps):
+            self.finished = True
+            self.log.append("session_end", steps_completed=len(self.exercise.steps))
+            return
+        self.step_index += 1
+        self.progress = StepProgress()
+        self._step_started = self._clock()
+        if self.step.phase == "verify":
+            self.world.reveal_followups()
+        self._pose_current_step()
