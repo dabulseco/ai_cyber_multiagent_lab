@@ -38,8 +38,10 @@ class SubmitResult:
 
 class LabSession:
     def __init__(self, exercise: Exercise, world: World, tutor: TutorAgent, log: SessionLog,
-                 ladder: LadderConfig, clock: Callable[[], float]):
+                 ladder: LadderConfig, clock: Callable[[], float], main_model: str = ""):
         self.exercise = exercise
+        self.main_model = main_model
+        self._accepted_answers: List[str] = []
         self.world = world
         self.log = log
         self.step_index = 0
@@ -56,7 +58,7 @@ class LabSession:
     def start(cls, exercise: Exercise, world: World, tutor: TutorAgent, log: SessionLog, student_id: str,
               audience: str, main_model: str, clock: Callable[[], float] = time.monotonic) -> "LabSession":
         ladder = PRESETS.get(audience, PRESETS["college"])
-        session = cls(exercise, world, tutor, log, ladder, clock)
+        session = cls(exercise, world, tutor, log, ladder, clock, main_model)
         log.append(
             "session_start",
             student_id=student_id,
@@ -131,12 +133,18 @@ class LabSession:
             ladder=self._ladder,
             history=list(self.tutor_history),
             recent_commands=[c["command"] for c in self.command_history],
+            known_to_student="\n".join(self._accepted_answers),
         )
         reply = self._tutor.respond(question, ctx)
-        self.progress.help_requests += 1
-        self.progress.highest_level_given = max(self.progress.highest_level_given, reply.level)
-        self.tutor_history.append({"role": "user", "content": question})
-        self.tutor_history.append({"role": "assistant", "content": reply.text})
+        # Only a turn where the tutor actually helped moves the student up the ladder.
+        # An outage or a canned fallback must not bring a reveal any closer.
+        if reply.source not in ("error", "fallback"):
+            self.progress.help_requests += 1
+            self.progress.highest_level_given = max(self.progress.highest_level_given, reply.level)
+        # The model's view of the conversation never includes a revealed answer or an outage notice.
+        if reply.source not in ("error", "reveal"):
+            self.tutor_history.append({"role": "user", "content": question})
+            self.tutor_history.append({"role": "assistant", "content": reply.text})
         self.log.append(
             "tutor_turn", step_id=self.step.id, question=question, reply=reply.text, level=reply.level,
             level_name=reply.level_name, source=reply.source, kb_sources=reply.kb_sources,
@@ -172,6 +180,8 @@ class LabSession:
             world_snapshot=self.world.snapshot(),
         )
         if accepted:
+            if step.response_type != "action":
+                self._accepted_answers.append(answer or "")
             self._advance()
         return SubmitResult(accepted, message, evidence)
 

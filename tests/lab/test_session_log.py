@@ -40,3 +40,16 @@ def test_bundle_of_partial_session_verifies_and_detects_tampering(tmp_path):
         dst.writestr("manifest.json", src.read("manifest.json"))
         dst.writestr("session.jsonl", src.read("session.jsonl") + b'{"seq":99}\n')
     assert verify_bundle(tampered) is False
+
+
+def test_find_sessions_lists_only_that_students_files_newest_first(tmp_path):
+    import os
+    from core.lab.session_log import find_sessions
+    a = SessionLog.create(tmp_path, "s-101", clock=FIXED)
+    b = SessionLog.create(tmp_path, "s-101", clock=FIXED)
+    other = SessionLog.create(tmp_path, "s-1010", clock=FIXED)
+    os.utime(a.path, (1000, 1000))
+    os.utime(b.path, (2000, 2000))
+    assert find_sessions(tmp_path, "s-101") == [b.path, a.path]
+    assert other.path not in find_sessions(tmp_path, "s-101")
+    assert find_sessions(tmp_path, "") == [] and find_sessions(tmp_path / "missing", "s-101") == []

@@ -14,7 +14,7 @@ import streamlit as st
 
 from core.lab.exercise import PHASES, list_exercises
 from core.lab.session import LabSession
-from core.lab.session_log import SessionLog, export_bundle
+from core.lab.session_log import SessionLog, export_bundle, find_sessions
 from core.lab.world import World
 from core.ollama_client import chat
 from core.tutor.agent import TutorAgent
@@ -46,12 +46,37 @@ def _reset_state() -> None:
         st.session_state.pop(key, None)
 
 
+def _recover_earlier_sessions(log_dir: Path, export_dir: Path) -> None:
+    """After a refresh or restart the on-screen session is gone, but its file is not."""
+    with st.expander("Lost your place? Download an earlier session file"):
+        st.caption(
+            "If the page was refreshed or the app restarted, the work you did is still saved. "
+            "Enter your student ID to download it and turn it in."
+        )
+        student_id = st.text_input("Student ID", key="lab_recover_id")
+        if not student_id.strip():
+            return
+        found = find_sessions(log_dir, student_id)
+        if not found:
+            st.caption("No earlier session files were found for this ID on this computer.")
+            return
+        st.caption(f"{len(found)} earlier session file(s) found for this ID, newest first.")
+        for path in found:
+            bundle = export_bundle(path, export_dir)
+            st.download_button(
+                f"Download {bundle.name}", data=bundle.read_bytes(), file_name=bundle.name,
+                mime="application/zip", key=f"lab_recover_{path.stem}",
+            )
+
+
 def _start_form(project_root: Path, db_dir: str, model: str, log_dir: Path) -> None:
     exercises = list_exercises(project_root / "data" / "exercises")
     if not exercises:
         st.warning("No exercises are installed. Ask your instructor for the exercise files.")
         return
     st.info(PRIVACY_NOTE)
+    if _is_cloud_model(model):
+        st.warning(CLOUD_WARNING)
     by_title = {ex.title: ex for ex in exercises}
 
     def start() -> None:
@@ -171,10 +196,11 @@ def _answer_box(session: LabSession) -> None:
         st.form_submit_button("Submit answer", type="primary", on_click=submit_answer)
 
 
-def _tutor_panel(session: LabSession, model: str) -> None:
+def _tutor_panel(session: LabSession) -> None:
     st.markdown("#### Tutor")
     st.caption("The tutor asks questions and gives pointers. It will not hand you the answer.")
-    if _is_cloud_model(model):
+    # Warn from the model this session was started with, not whatever the sidebar shows now.
+    if _is_cloud_model(session.main_model):
         st.warning(CLOUD_WARNING)
     for turn in st.session_state.get("lab_chat", []):
         with st.chat_message(turn["role"]):
@@ -204,10 +230,16 @@ def _turn_in(session: LabSession, export_dir: Path, label: str) -> None:
     )
 
 
-def hands_on_lab_page(project_root: Path, db_dir: str, model: str, log_dir: Optional[Path] = None) -> None:
+def hands_on_lab_page(
+    project_root: Path,
+    db_dir: str,
+    model: str,
+    log_dir: Optional[Path] = None,
+    export_dir: Optional[Path] = None,
+) -> None:
     project_root = Path(project_root)
     log_dir = Path(log_dir) if log_dir else project_root / "logs" / "sessions"
-    export_dir = project_root / "exports" / "turnin"
+    export_dir = Path(export_dir) if export_dir else project_root / "exports" / "turnin"
 
     st.subheader("Hands-On Lab")
     session: Optional[LabSession] = st.session_state.get("lab_session")
@@ -217,6 +249,7 @@ def hands_on_lab_page(project_root: Path, db_dir: str, model: str, log_dir: Opti
             "and a tutor coaches you with questions along the way."
         )
         _start_form(project_root, db_dir, model, log_dir)
+        _recover_earlier_sessions(log_dir, export_dir)
         return
 
     st.markdown(f"**{session.exercise.title}**")
@@ -226,7 +259,7 @@ def hands_on_lab_page(project_root: Path, db_dir: str, model: str, log_dir: Opti
         st.success("Exercise complete. Download your turn-in file and submit it to your instructor.")
         _turn_in(session, export_dir, "Download turn-in file")
         with st.expander("Your conversation with the tutor"):
-            _tutor_panel(session, model)
+            _tutor_panel(session)
         st.button("Start a new session", on_click=_reset_state)
         return
 
@@ -248,4 +281,4 @@ def hands_on_lab_page(project_root: Path, db_dir: str, model: str, log_dir: Opti
             st.caption("A copy of your session so far. You can still keep working after downloading it.")
             _turn_in(session, export_dir, "Download progress file")
     with tutor:
-        _tutor_panel(session, model)
+        _tutor_panel(session)

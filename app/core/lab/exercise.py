@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Union
 import json
 
 PHASES = ("setup", "detect", "investigate", "defend", "verify")
@@ -30,7 +30,7 @@ class Step:
 class StepKey:
     expected_answer: str
     accept_terms: List[List[str]]
-    leak_terms: List[str]
+    leak_terms: List[Union[str, List[str]]]  # a string, or a list of words that must all appear
     state_check: Optional[dict]
 
 

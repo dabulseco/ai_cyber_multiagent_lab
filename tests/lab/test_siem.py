@@ -62,3 +62,33 @@ def test_where_compares_timestamps_and_the_input_events_are_not_modified():
     assert r.total == 3 and [row["status"] for row in r.rows] == ["success", "success", "failure"]
     assert r.rows[0]["index"] == "fileshare"
     assert EVENTS == before
+
+
+@pytest.mark.parametrize("q,fragment", [
+    ("search index=fileshare | where bytes > 40000000 AND user=jlee", "Error in 'where' command: one comparison at a time"),
+    ("search index=web | where bytes > 1,000", "Error in 'where' command: 'bytes' holds numbers"),
+    ("search * | where bytes == 5120", "Error in 'where' command"),
+    ("search * | where bytes => 5120", "Error in 'where' command"),
+    ("search index=vpn OR index=auth", "Error in 'search' command: OR and NOT are not supported"),
+    ("search NOT jlee", "Error in 'search' command: OR and NOT are not supported"),
+    ("search bytes>40000000", "Error in 'search' command: comparisons like"),
+    ("search index = vpn", "Error in 'search' command: write field=value with no spaces"),
+])
+def test_queries_that_used_to_return_wrong_rows_now_explain_the_mistake(q, fragment):
+    r = run_query(q, EVENTS)
+    assert r.error is not None and r.error.startswith(fragment), r.error
+    assert r.rows == []
+
+
+def test_where_still_compares_quoted_text_with_spaces_and_numbers():
+    assert run_query('search index=web | where user_agent = "Mozilla/5.0 (Macintosh)" | head 1', EVENTS).total == 1
+    assert run_query("search index=fileshare | where bytes > 40000000", EVENTS).total == 1
+    assert run_query("search index=vpn AND user=jlee", EVENTS).total == run_query("search index=vpn user=jlee", EVENTS).total
+
+
+def test_many_wildcards_do_not_hang_the_console():
+    import time
+    start = time.perf_counter()
+    r = run_query("search *********x*y*z*********q", EVENTS)
+    assert r.error is None and time.perf_counter() - start < 2.0
+    assert run_query("search uri=*export*q1*", EVENTS).total == 1

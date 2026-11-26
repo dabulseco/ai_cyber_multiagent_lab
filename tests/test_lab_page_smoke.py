@@ -11,7 +11,7 @@ import sys
 ROOT = Path(r'{ROOT}')
 sys.path.insert(0, str(ROOT / 'app'))
 from lab_page import hands_on_lab_page
-hands_on_lab_page(ROOT, str(Path(r'{log_dir}') / 'chroma'), 'llama3.1:8b', log_dir=Path(r'{log_dir}'))
+hands_on_lab_page(ROOT, str(Path(r'{log_dir}') / 'chroma'), 'llama3.1:8b', log_dir=Path(r'{log_dir}'), export_dir=Path(r'{log_dir}') / 'turnin')
 """
 
 
@@ -53,3 +53,25 @@ def test_student_can_start_run_a_query_and_see_a_wrong_answer_rejected(tmp_path)
     # The answer key must never be rendered on the page.
     page_text = " ".join(str(getattr(el, "value", "")) for el in at.main)
     assert "stats count by index" not in page_text
+
+
+def test_start_page_offers_earlier_session_files_for_a_student_id(tmp_path):
+    at = AppTest.from_string(_src(tmp_path)).run(timeout=30)
+    at.text_input(key="lab_student_id").set_value("test-01")
+    _button(at, "Start session").click().run(timeout=30)
+    fresh = AppTest.from_string(_src(tmp_path)).run(timeout=30)      # like a browser refresh: state is gone
+    fresh.text_input(key="lab_recover_id").set_value("test-01").run(timeout=30)
+    assert not fresh.exception and "lab_session" not in fresh.session_state
+    assert any("1 earlier session file" in c.value for c in fresh.caption)
+
+
+def test_cloud_warning_follows_the_model_the_session_was_started_with(tmp_path):
+    src = _src(tmp_path).replace("'llama3.1:8b'", "st.session_state.get('m', 'big-model:cloud')").replace(
+        "import sys", "import sys, streamlit as st")
+    at = AppTest.from_string(src).run(timeout=30)
+    assert any("leave this computer" in w.value for w in at.warning)          # warned before starting
+    at.text_input(key="lab_student_id").set_value("test-01")
+    _button(at, "Start session").click().run(timeout=30)
+    at.session_state["m"] = "llama3.1:8b"                                      # sidebar switched afterwards
+    at.run(timeout=30)
+    assert not at.exception and any("leave this computer" in w.value for w in at.warning)

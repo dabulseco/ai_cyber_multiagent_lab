@@ -89,3 +89,19 @@ def test_messages_carry_level_rule_hint_style_recent_history_and_commands():
     assert [m["content"] for m in msgs[1:-1]] == [f"q{i}" for i in range(4, 10)]
     last = msgs[-1]["content"]
     assert msgs[-1]["role"] == "user" and "now what?" in last and "search n=7" in last and "search n=2" not in last
+
+
+def test_tutor_may_repeat_a_value_the_student_already_got_right_on_an_earlier_step():
+    c = ctx()
+    c.known_to_student = "185.199.111.42"
+    r = TutorAgent(lambda m: "You found 185.199.111.42. What happened just before it?", NO_KB).respond("timeline help", c)
+    assert r.source == "model" and r.leak_retries == 0
+
+
+def test_fallback_question_fits_an_action_step():
+    from core.tutor.agent import FALLBACK_ACTION_QUESTION
+    step = Step("s5_contain", "defend", "Contain the incident.", "Choose containment", "action", "c_contain")
+    key = StepKey("Block it.", [], ["block ip"], None)
+    c = TutorContext(step, key, StepProgress(), PRESETS["college"], [], [])
+    r = TutorAgent(lambda m: "Type block ip 1.2.3.4", NO_KB).respond("what do I type", c)
+    assert r.text == FALLBACK_ACTION_QUESTION and "query" not in r.text

@@ -45,3 +45,23 @@ def test_llm_check_prompt_contains_only_the_draft_and_public_prompt():
     llm_leak_check("DRAFT-TEXT", "PUBLIC-PROMPT", lambda m: seen.append(m) or "no")
     blob = str(seen)
     assert "DRAFT-TEXT" in blob and "PUBLIC-PROMPT" in blob
+
+
+def test_other_separators_and_markdown_do_not_hide_a_value():
+    for draft in ("185-199-111-42", "185 dot 199 dot 111 dot 42", "**185**.199.111.42", "185_199_111_42"):
+        assert check_leak(draft, KEY).leaked, draft
+
+
+def test_word_group_terms_catch_a_paraphrased_answer():
+    key = StepKey("Block the address, disable the account, kill the sessions.", [],
+                  ["block ip", ["disable", "account"], ["terminate", "session"], ["block", "address"]], None)
+    assert check_leak("Block the attacker's address, disable jlee's account, and terminate jlee's sessions.", key).leaked
+    assert check_leak("You could disable that account.", key).leaked
+    assert check_leak("What does the attacker still have that lets them back in?", key).leaked is False
+    assert check_leak("Which accounts look involved, and what is each one able to do?", key).leaked is False
+
+
+def test_values_the_student_already_had_accepted_are_not_treated_as_leaks():
+    draft = "You found 185.199.111.42. What else belongs in a timeline?"
+    assert check_leak(draft, KEY).leaked is True
+    assert check_leak(draft, KEY, known_text="my answer was 185.199.111.42").leaked is False

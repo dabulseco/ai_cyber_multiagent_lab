@@ -74,15 +74,43 @@ def _as_number(value) -> Optional[float]:
 
 
 def _wildcard_match(pattern: str, value: str) -> bool:
-    regex = ".*".join(re.escape(part) for part in pattern.split("*"))
-    return re.fullmatch(regex, value, flags=re.IGNORECASE | re.DOTALL) is not None
+    """Case-insensitive match where '*' stands for any text. Linear time, whatever the pattern."""
+    pattern, value = pattern.lower(), value.lower()
+    parts = pattern.split("*")
+    if len(parts) == 1:
+        return pattern == value
+    first, last = parts[0], parts[-1]
+    if not value.startswith(first):
+        return False
+    pos = len(first)
+    for part in parts[1:-1]:
+        found = value.find(part, pos)
+        if found < 0:
+            return False
+        pos = found + len(part)
+    return len(value) - pos >= len(last) and value.endswith(last)
 
 
 _TERM_RE = re.compile(r"^([A-Za-z_]\w*)(!=|=)(.*)$", re.DOTALL)
+_SEARCH_COMPARISON_RE = re.compile(r"^[A-Za-z_]\w*(>=|<=|>|<)")
 
 
 def _search(rows: Rows, columns: List[str], arg_text: str) -> Tuple[Rows, List[str]]:
     for token in _tokens("search", arg_text):
+        if token == "AND":  # terms are already combined with AND
+            continue
+        if token in ("OR", "NOT"):
+            raise _cmd_error(
+                "search",
+                "OR and NOT are not supported. Terms are combined with AND; use field!=value to exclude.",
+            )
+        if token in ("=", "!="):
+            raise _cmd_error("search", "write field=value with no spaces around '='. Example: search index=vpn")
+        if _SEARCH_COMPARISON_RE.match(token):
+            raise _cmd_error(
+                "search",
+                f"comparisons like '{token}' belong in a where command. Example: search index=web | where bytes > 1000",
+            )
         match = _TERM_RE.match(token)
         if match:
             col = _resolve_field("search", match.group(1), columns)
@@ -114,9 +142,27 @@ def _where(rows: Rows, columns: List[str], arg_text: str) -> Tuple[Rows, List[st
     if not match:
         raise _cmd_error("where", "expected: where <field> <operator> <value>, with an operator from = != > < >= <=")
     col = _resolve_field("where", match.group(1), columns)
-    op = _OPS[match.group(2)]
-    target = match.group(3).strip().strip('"').strip("'")
+    op_text = match.group(2)
+    op = _OPS[op_text]
+    raw = match.group(3).strip()
+    if raw[:1] in "=<>":
+        raise _cmd_error("where", f"unknown operator '{op_text}{raw[:1]}'. Use one of = != > < >= <=")
+    quoted = len(raw) >= 2 and raw[0] == raw[-1] and raw[0] in "\"'"
+    if quoted:
+        target = raw[1:-1]
+    elif len(raw.split()) > 1:
+        raise _cmd_error(
+            "where",
+            "one comparison at a time. Put a value that contains spaces in quotes, "
+            "and add another '| where' for a second condition",
+        )
+    else:
+        target = raw
     target_num = _as_number(target)
+    values = [r.get(col, "") for r in rows if str(r.get(col, "")) != ""]
+    numeric_column = bool(values) and all(_as_number(v) is not None for v in values)
+    if numeric_column and op_text in (">", "<", ">=", "<=") and target_num is None:
+        raise _cmd_error("where", f"'{col}' holds numbers, but '{target}' is not a number")
 
     def keep(row: dict) -> bool:
         value = row.get(col, "")

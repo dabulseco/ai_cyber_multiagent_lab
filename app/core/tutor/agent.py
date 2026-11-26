@@ -20,6 +20,10 @@ FALLBACK_QUESTION = (
     "Look again at the output you already have. What in it differs from normal activity, "
     "and how would you test that idea with one more query?"
 )
+FALLBACK_ACTION_QUESTION = (
+    "Think about what the attacker still has that would let them back in. "
+    "What would take each of those things away?"
+)
 UNAVAILABLE_MESSAGE = (
     "The tutor is unavailable right now. Keep working with the tool, and try asking again in a moment."
 )
@@ -34,6 +38,7 @@ class TutorContext:
     ladder: LadderConfig
     history: List[dict]
     recent_commands: List[str]
+    known_to_student: str = ""  # answers already accepted on earlier steps
 
 
 @dataclass
@@ -60,12 +65,13 @@ class TutorAgent:
         self._use_llm_leak_check = use_llm_leak_check
 
     def _leaks(self, draft: str, ctx: TutorContext) -> bool:
-        if check_leak(draft, ctx.key).leaked:
+        if check_leak(draft, ctx.key, ctx.known_to_student).leaked:
             return True
         return self._use_llm_leak_check and llm_leak_check(draft, ctx.step.prompt, self._chat)
 
     def respond(self, question: str, ctx: TutorContext) -> TutorReply:
         level = allowed_level(ctx.progress, ctx.ladder)
+        fallback = FALLBACK_ACTION_QUESTION if ctx.step.response_type == "action" else FALLBACK_QUESTION
 
         # A full reveal is written by the instructor and shown by code. The model is not involved.
         if level == 5:
@@ -86,10 +92,10 @@ class TutorAgent:
             except Exception:
                 return TutorReply(UNAVAILABLE_MESSAGE, level, LEVEL_NAMES[level], "error", kb_sources, leak_retries)
             if not draft:
-                return TutorReply(FALLBACK_QUESTION, 0, LEVEL_NAMES[0], "fallback", kb_sources, leak_retries)
+                return TutorReply(fallback, 0, LEVEL_NAMES[0], "fallback", kb_sources, leak_retries)
             if not self._leaks(draft, ctx):
                 return TutorReply(draft, level, LEVEL_NAMES[level], source, kb_sources, leak_retries)
             leak_retries += 1
             if leak_retries >= MAX_LEAKS:
-                return TutorReply(FALLBACK_QUESTION, 0, LEVEL_NAMES[0], "fallback", kb_sources, leak_retries)
+                return TutorReply(fallback, 0, LEVEL_NAMES[0], "fallback", kb_sources, leak_retries)
             level = max(0, level - 1)

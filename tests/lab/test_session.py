@@ -105,3 +105,46 @@ def test_high_school_audience_uses_the_faster_ladder(tmp_path):
     t[0] = 35.0
     s.ask_tutor("stuck")
     assert s.ask_tutor("still stuck").level == 1
+
+
+def test_tutor_outage_does_not_climb_the_ladder_toward_a_reveal(tmp_path):
+    def down(m):
+        raise ConnectionError("ollama unreachable")
+    s, t = make(tmp_path, chat=down)
+    s.submit("web, vpn, auth, fileshare")
+    t[0] = 700.0
+    replies = [s.ask_tutor("help") for _ in range(5)]
+    s.submit("junk")
+    last = s.ask_tutor("help")
+    assert {r.source for r in replies} == {"error"} and last.source == "error"
+    assert s.progress.help_requests == 0 and s.progress.highest_level_given == 0
+    assert "185.199" not in last.text
+
+
+def test_a_revealed_answer_is_never_sent_to_the_model_on_later_steps(tmp_path):
+    seen = []
+    s, t = make(tmp_path, chat=lambda m: seen.append(m) or "What have you tried so far?")
+    s.submit("web, vpn, auth, fileshare")
+    for secs in (60, 180, 300, 480, 600):
+        t[0] = secs
+        s.ask_tutor("help")
+    s.submit("junk")
+    assert s.ask_tutor("help").source == "reveal"
+    s.submit("185.199.111.42")
+    seen.clear()
+    s.ask_tutor("what next?")
+    assert "failed three times" not in str(seen) and "scripted client" not in str(seen)
+
+
+def test_session_remembers_the_model_it_was_started_with(tmp_path):
+    s, _ = make(tmp_path)
+    assert s.main_model == "llama3.1:8b"
+
+
+def test_tutor_can_echo_an_earlier_accepted_answer_on_the_timeline_step(tmp_path):
+    s, _ = make(tmp_path, chat=lambda m: "You have 185.199.111.42 and export_q1.csv. What order did they happen in?")
+    s.submit("web, vpn, auth, fileshare")
+    s.submit("185.199.111.42")
+    s.submit("export_q1.csv")
+    assert s.step.id == "s4_timeline"
+    assert s.ask_tutor("what belongs in a timeline?").source == "model"

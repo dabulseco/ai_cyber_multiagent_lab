@@ -48,3 +48,12 @@ def test_invalid_exercise_is_rejected_with_a_named_problem(tmp_path, mutate, fra
     p.write_text(json.dumps(data), encoding="utf-8")
     with pytest.raises(ValueError, match=fragment):
         load_exercise(p)
+
+
+def test_exercise_leak_terms_cover_paraphrased_answers():
+    from core.tutor.guard import check_leak
+    key = load_exercise(EX).answer_key
+    assert check_leak("Block the attacker's address, disable jlee's account, and terminate jlee's sessions.", key["s5_contain"]).leaked
+    assert check_leak("Try grouping: stats count by the index field.", key["s1_orient"]).leaked
+    assert check_leak("Look for the login from the 45.83 address. Recommend MFA.", key["s6_verify"]).leaked
+    assert check_leak("What does the attacker still have that lets them back in?", key["s5_contain"]).leaked is False

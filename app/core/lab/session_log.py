@@ -68,6 +68,16 @@ class SessionLog:
         return record
 
 
+def find_sessions(log_dir: Path, student_id: str) -> List[Path]:
+    """Session files already on this computer for a student ID, newest first."""
+    log_dir = Path(log_dir)
+    if not (student_id or "").strip() or not log_dir.is_dir():
+        return []
+    pattern = re.compile(re.escape(safe_student_id(student_id)) + r"_[0-9a-f]{8}\.jsonl")
+    matches = [p for p in log_dir.glob("*.jsonl") if pattern.fullmatch(p.name)]
+    return sorted(matches, key=lambda p: p.stat().st_mtime, reverse=True)
+
+
 def read_session(path: Path) -> List[Dict[str, Any]]:
     """Read a session file, skipping any line that is not valid JSON."""
     events: List[Dict[str, Any]] = []
