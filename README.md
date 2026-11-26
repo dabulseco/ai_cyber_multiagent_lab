@@ -18,32 +18,37 @@ It lets students and instructors run a local, scenario-based cybersecurity exerc
 - Security Reviewer / Explainer
 
 The app can:
-1. Load a simulated cybersecurity scenario
+1. Load a simulated cybersecurity scenario (12 scenarios spanning phishing/credential theft, insider threats, ransomware, cloud misconfiguration, BEC, supply chain, availability, mobile, OT/ICS, leaked secrets, and AI-specific incidents)
 2. Present supporting artifacts (logs, emails, configs, notes)
 3. Retrieve grounding context from a local knowledge base using RAG
-4. Run a CrewAI workflow over the scenario
-5. Produce a final incident report and teaching notes
-6. Export run artifacts for grading or reflection
+4. Run a CrewAI workflow over the scenario, revealing each agent's findings live as they complete rather than only at the end (**Crew Run** page — fast, good for live demos)
+5. Or, run a **Guided Walkthrough** — a granular (~11-15 step) breakdown of the entire pipeline (RAG embedding, similarity search, injection-flag checking, context assembly, each agent's prompt construction and LLM call, final synthesis), pausing after every step with a "what / how / why" teaching card and a real technical-detail readout, before the student advances to the next step
+6. Let students ask follow-up questions at any point — grounded in the evidence, RAG-indexed content (including uploaded files), and whatever the crew/walkthrough has found so far — via a chat panel
+7. Produce a final incident report and teaching notes
+8. Export run artifacts for grading, or download the Guided Walkthrough as a standalone markdown workflow document
+9. Log every stage/step completion and every student question/answer to `logs/interactions.jsonl`, viewable in the Instructor Dashboard, so instructors can see what students ask about most — a proxy for where the material is weak
 
 ## Core design choices
 
 This project is intentionally **local-first**. It is designed for instructional use and prototype experimentation, not for production SOC operations.
 
-- If `crewai` is available, the app will use a real CrewAI-based orchestration path.
-- If CrewAI is not installed or fails, the app will fall back to a built-in sequential orchestrator so the classroom experience still works.
-- Ollama must be installed and running locally.
+- If `crewai` is available, the app will use a real CrewAI-based orchestration path, running entirely against your local Ollama server (never OpenAI). If CrewAI is not installed or fails mid-run, the app falls back to a built-in sequential orchestrator so the classroom experience still works — a visible warning appears in the UI when this happens.
+- Ollama must be installed and running locally. The model picker lists local models first; Ollama Cloud (`:cloud`) models are also shown if your account has access to them, but are not required.
+- CrewAI's telemetry is disabled by default (`CREWAI_TRACING_ENABLED=false` in `.env`, not committed) — no run data leaves the machine.
+- Uploaded RAG documents are scanned for language resembling a prompt-injection attempt and flagged in the UI and in retrieved context; this is a teaching signal, not a security guarantee.
 
 ## Recommended setup
 
 1. Install Ollama
-2. Pull at least one local model, for example:
+2. Pull at least one local chat model, for example:
    - `ollama pull llama3.1:8b`
    - `ollama pull qwen2.5:7b`
-3. Create a Python environment and install dependencies:
+3. Pull the embedding model used for RAG: `ollama pull mxbai-embed-large` (required — RAG indexing/retrieval calls this directly via Ollama's `/api/embed`, no separate ML library or model download involved)
+4. Create a Python environment and install dependencies:
    ```bash
    pip install -r requirements.txt
    ```
-4. Run the app:
+5. Run the app:
    ```bash
    streamlit run app/main.py
    ```
@@ -61,16 +66,46 @@ This project is intentionally **local-first**. It is designed for instructional 
    - where hallucinations or overclaiming appeared
 6. Students export and submit the incident report
 
+## Hands-On Lab
+
+The **Hands-On Lab** page is where students do the work themselves. The AI does not analyze the incident for them.
+
+- **What students do.** They enter a student ID, pick an exercise and a class level, and work an incident in six steps across five phases: Set up, Detect, Investigate, Defend, Verify.
+- **SIEM console.** A simulated search console over the scenario's events. Queries look like `search index=vpn user=jlee | stats count by src_ip | sort -count`. Supported commands: `search`, `where`, `stats`, `table`, `sort`, `head`. Mistakes return real-style error lines.
+- **Response console.** Opens in the Defend phase: `block ip`, `disable user`, `kill sessions`, `show ...`, `help`. In Verify, new events arrive and show whether the containment held.
+- **Tutor.** A Socratic tutor is available at every step. It starts with a question only and unlocks more help with effort and time on the step (question → pointer to evidence → concept hint → worked example → narrowed choices → full answer, which needs at least one real attempt first). The High school level unlocks sooner and words hints more fully. The tutor answers from the **Tutor knowledge base** first (load it on the RAG Control page) and falls back to the model only when that has no close match. The model never receives the answer key, and every reply is checked for answer leaks before it is shown.
+- **Simulated, deterministic tools.** Tool output comes from code, never from a model, so every student gets the same result for the same command. Nothing touches a real network.
+- **Turn-in file.** Every prompt, command, tutor conversation and answer is saved to `logs/sessions/`. Students download a zip (`session.jsonl` plus a manifest with a hash) and submit it. Score fields are present but empty: official scores are entered by the instructor.
+
+Exercises live in `data/exercises/` and their simulated environments in `data/worlds/`. The first exercise is `credential_theft_vpn_siem`.
+
+### Tests
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest tests -v
+```
+
 ## Project layout
 
+- `app/lab_page.py` — Hands-On Lab page
+- `app/core/lab/` — simulated tools and session: `siem.py` (query console), `world.py` (world state and response actions), `exercise.py` (exercise loader), `session.py` (step flow), `session_log.py` (session log and turn-in bundle)
+- `app/core/tutor/` — the tutor agent: `policy.py` (rules), `ladder.py` (assistance levels), `retrieval.py` (knowledge base first), `guard.py` (answer-leak check), `agent.py` (control loop)
+
 - `app/main.py` — Streamlit interface
-- `app/core/crew_orchestrator.py` — CrewAI + fallback orchestration
-- `app/core/rag.py` — local retrieval pipeline
+- `app/core/crew_orchestrator.py` — CrewAI + fallback orchestration, live stage callbacks, Q&A
+- `app/core/rag.py` — local retrieval pipeline, upload sanitization, injection flagging
 - `app/core/simulation.py` — scenario and artifact loading
-- `data/incidents/` — scenario definitions
-- `data/logs/`, `data/phishing/`, `data/configs/` — supporting datasets
+- `app/core/interaction_log.py` — append-only local log of stage completions and student Q&A (`logs/interactions.jsonl`, gitignored)
+- `data/incidents/` — 12 scenario definitions
+- `data/logs/`, `data/phishing/`, `data/configs/`, `data/evidence/` — supporting datasets
 - `kb/` — knowledge-base documents for local RAG
 - `labs/` — lab handouts aligned to the simulation environment
+
+## Setup notes
+
+- Tested against a conda env with `requirements.txt` installed (Python 3.11).
+- `.env` (not committed) should contain `CREWAI_TRACING_ENABLED=false`; `OLLAMA_URL`/`OLLAMA_TIMEOUT_S` are also read from environment if you need to point at a non-default Ollama host.
 
 ## Notes on current libraries
 

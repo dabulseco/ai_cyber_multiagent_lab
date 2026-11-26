@@ -1,0 +1,251 @@
+"""Hands-On Lab page: a student works one exercise with simulated tools and a Socratic tutor.
+
+This page only draws the screen. The rules live in core/lab (tools, session, log)
+and core/tutor (the tutor). Nothing from the answer key, the rubric or the
+instructor's evidence checks is ever shown here.
+"""
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Optional
+
+import pandas as pd
+import streamlit as st
+
+from core.lab.exercise import PHASES, list_exercises
+from core.lab.session import LabSession
+from core.lab.session_log import SessionLog, export_bundle
+from core.lab.world import World
+from core.ollama_client import chat
+from core.tutor.agent import TutorAgent
+from core.tutor.retrieval import make_search_fn
+
+AUDIENCES = {"College": "college", "High school": "high_school"}
+PHASE_LABELS = {"setup": "Set up", "detect": "Detect", "investigate": "Investigate", "defend": "Defend", "verify": "Verify"}
+SOURCE_LABELS = {
+    "instructor_kb": "from instructor material",
+    "model": "from the model",
+    "reveal": "full answer",
+    "fallback": "standard prompt",
+    "error": "tutor unavailable",
+}
+PRIVACY_NOTE = (
+    "This session is saved to a file on this computer. You turn that file in. "
+    "Nothing is sent anywhere except to the model server your instructor configured."
+)
+CLOUD_WARNING = "This model runs off this device. Your questions to the tutor will leave this computer."
+STATE_KEYS = ("lab_session", "lab_chat", "lab_last_query", "lab_last_action", "lab_feedback")
+
+
+def _is_cloud_model(model: str) -> bool:
+    return "cloud" in (model or "").lower()
+
+
+def _reset_state() -> None:
+    for key in STATE_KEYS:
+        st.session_state.pop(key, None)
+
+
+def _start_form(project_root: Path, db_dir: str, model: str, log_dir: Path) -> None:
+    exercises = list_exercises(project_root / "data" / "exercises")
+    if not exercises:
+        st.warning("No exercises are installed. Ask your instructor for the exercise files.")
+        return
+    st.info(PRIVACY_NOTE)
+    by_title = {ex.title: ex for ex in exercises}
+
+    def start() -> None:
+        student_id = (st.session_state.get("lab_student_id") or "").strip()
+        if not student_id:
+            st.session_state["lab_start_error"] = "Enter your student ID to start."
+            return
+        exercise = by_title[st.session_state["lab_exercise_title"]]
+        world = World.load(project_root / "data" / "worlds" / exercise.world)
+        tutor = TutorAgent(
+            chat_fn=lambda messages: chat(model, messages, temperature=0.3),
+            search_fn=make_search_fn(db_dir),
+        )
+        log = SessionLog.create(log_dir, student_id)
+        _reset_state()
+        st.session_state["lab_session"] = LabSession.start(
+            exercise, world, tutor, log, student_id, AUDIENCES[st.session_state["lab_audience"]], model
+        )
+        st.session_state["lab_chat"] = []
+
+    with st.form("lab_start_form"):
+        st.text_input("Student ID (the one your instructor gave you)", key="lab_student_id")
+        st.selectbox("Exercise", list(by_title), key="lab_exercise_title")
+        st.selectbox("Class level", list(AUDIENCES), key="lab_audience")
+        st.form_submit_button("Start session", type="primary", on_click=start)
+    error = st.session_state.pop("lab_start_error", None)
+    if error:
+        st.error(error)
+
+
+def _phase_strip(session: LabSession) -> None:
+    current = PHASES.index(session.step.phase)
+    for col, (i, phase) in zip(st.columns(len(PHASES)), enumerate(PHASES)):
+        label = PHASE_LABELS[phase]
+        if session.finished or i < current:
+            col.markdown(f"✅ {label}")
+        elif i == current:
+            col.markdown(f"**▶ {label}**")
+        else:
+            col.markdown(f":gray[{label}]")
+
+
+def _siem_console(session: LabSession) -> None:
+    st.markdown("#### SIEM console")
+    st.caption(
+        "Commands: `search`, `where`, `stats`, `table`, `sort`, `head`, joined with `|`. "
+        "Example: `search index=web status=200 | stats count by host`"
+    )
+    with st.form("lab_siem_form"):
+        query = st.text_input("siem>", key="lab_siem_query")
+        run = st.form_submit_button("Run search")
+    if run:
+        st.session_state["lab_last_query"] = (query, session.run_query(query))
+    last = st.session_state.get("lab_last_query")
+    if not last:
+        return
+    query, result = last
+    st.caption(f"Last search: `{query}`")
+    if result.error:
+        st.code(result.error, language=None)
+    elif not result.rows:
+        st.caption("No events matched.")
+    else:
+        st.dataframe(pd.DataFrame(result.rows, columns=result.columns), hide_index=True, use_container_width=True)
+        if result.truncated:
+            st.caption(f"Showing {len(result.rows)} of {result.total} events. Narrow your search to see the rest.")
+        else:
+            st.caption(f"{result.total} result(s).")
+
+
+def _response_console(session: LabSession) -> None:
+    st.markdown("#### Response console")
+    st.caption("Type `help` to list the available commands.")
+    with st.form("lab_response_form"):
+        command = st.text_input("response>", key="lab_response_command")
+        run = st.form_submit_button("Run command")
+    if run:
+        st.session_state["lab_last_action"] = (command, session.run_action(command))
+    last = st.session_state.get("lab_last_action")
+    if last:
+        command, result = last
+        st.caption(f"Last command: `{command}`")
+        st.code(result.message, language=None)
+
+
+def _command_history(session: LabSession) -> None:
+    if not session.command_history:
+        return
+    with st.expander(f"Command history ({len(session.command_history)})"):
+        for item in session.command_history:
+            mark = "✗" if item.get("error") else "✓"
+            st.text(f"{mark} [{item['tool']}] {item['command']}")
+
+
+def _answer_box(session: LabSession) -> None:
+    step = session.step
+    feedback = st.session_state.pop("lab_feedback", None)
+    if feedback:
+        st.warning(feedback)
+
+    def submit_answer() -> None:
+        result = session.submit(st.session_state.get("lab_answer", ""))
+        if result.accepted:
+            st.session_state["lab_answer"] = ""
+        else:
+            st.session_state["lab_feedback"] = result.message
+
+    def done_containing() -> None:
+        session.submit("done")
+        st.session_state.pop("lab_last_action", None)
+
+    if step.response_type == "action":
+        st.button("I'm done containing", type="primary", key=f"lab_done_{step.id}", on_click=done_containing)
+        return
+    with st.form("lab_answer_form"):
+        st.text_area("Your answer", key="lab_answer")
+        st.form_submit_button("Submit answer", type="primary", on_click=submit_answer)
+
+
+def _tutor_panel(session: LabSession, model: str) -> None:
+    st.markdown("#### Tutor")
+    st.caption("The tutor asks questions and gives pointers. It will not hand you the answer.")
+    if _is_cloud_model(model):
+        st.warning(CLOUD_WARNING)
+    for turn in st.session_state.get("lab_chat", []):
+        with st.chat_message(turn["role"]):
+            st.markdown(turn["text"])
+            if turn.get("caption"):
+                st.caption(turn["caption"])
+    if session.finished:
+        return
+
+    def ask() -> None:
+        question = (st.session_state.get("lab_tutor_input") or "").strip()
+        if not question:
+            return
+        reply = session.ask_tutor(question)
+        caption = f"{reply.level_name.replace('_', ' ')} · {SOURCE_LABELS.get(reply.source, reply.source)}"
+        chat_log = st.session_state.setdefault("lab_chat", [])
+        chat_log.append({"role": "user", "text": question})
+        chat_log.append({"role": "assistant", "text": reply.text, "caption": caption})
+
+    st.chat_input("Ask the tutor about this step", key="lab_tutor_input", on_submit=ask)
+
+
+def _turn_in(session: LabSession, export_dir: Path, label: str) -> None:
+    bundle = export_bundle(session.log.path, export_dir)
+    st.download_button(
+        label, data=bundle.read_bytes(), file_name=bundle.name, mime="application/zip", key=f"lab_dl_{label}"
+    )
+
+
+def hands_on_lab_page(project_root: Path, db_dir: str, model: str, log_dir: Optional[Path] = None) -> None:
+    project_root = Path(project_root)
+    log_dir = Path(log_dir) if log_dir else project_root / "logs" / "sessions"
+    export_dir = project_root / "exports" / "turnin"
+
+    st.subheader("Hands-On Lab")
+    session: Optional[LabSession] = st.session_state.get("lab_session")
+    if session is None:
+        st.markdown(
+            "Work an incident yourself with simulated tools. You run the searches, you decide what to do, "
+            "and a tutor coaches you with questions along the way."
+        )
+        _start_form(project_root, db_dir, model, log_dir)
+        return
+
+    st.markdown(f"**{session.exercise.title}**")
+    _phase_strip(session)
+
+    if session.finished:
+        st.success("Exercise complete. Download your turn-in file and submit it to your instructor.")
+        _turn_in(session, export_dir, "Download turn-in file")
+        with st.expander("Your conversation with the tutor"):
+            _tutor_panel(session, model)
+        st.button("Start a new session", on_click=_reset_state)
+        return
+
+    work, tutor = st.columns([2, 1], gap="large")
+    with work:
+        with st.container(border=True):
+            st.caption(
+                f"Step {session.step_index + 1} of {len(session.exercise.steps)} · {PHASE_LABELS[session.step.phase]}"
+            )
+            if session.step_index == 0:
+                st.markdown(session.exercise.briefing)
+            st.markdown(f"**{session.step.prompt}**")
+        _siem_console(session)
+        if session.response_console_open:
+            _response_console(session)
+        _command_history(session)
+        _answer_box(session)
+        with st.expander("Save progress file"):
+            st.caption("A copy of your session so far. You can still keep working after downloading it.")
+            _turn_in(session, export_dir, "Download progress file")
+    with tutor:
+        _tutor_panel(session, model)
