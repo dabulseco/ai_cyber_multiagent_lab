@@ -1,0 +1,115 @@
+"""Append-only per-session log and the turn-in bundle a student submits.
+
+Every event is written and flushed as its own JSON line, so an interrupted
+session keeps everything recorded up to the interruption.
+"""
+from __future__ import annotations
+
+from datetime import datetime
+from pathlib import Path
+from typing import Any, Callable, Dict, List
+import hashlib
+import json
+import re
+import uuid
+import zipfile
+
+EVENT_TYPES = {
+    "session_start",
+    "prompt_posed",
+    "tool_command",
+    "tutor_turn",
+    "submission",
+    "judge_review",
+    "session_end",
+}
+
+_UNSAFE_ID_RE = re.compile(r"[^A-Za-z0-9_-]")
+
+
+def safe_student_id(raw: str) -> str:
+    """Make a student-typed ID safe to use in a file name."""
+    cleaned = _UNSAFE_ID_RE.sub("_", (raw or "").strip())[:40]
+    return cleaned or "student"
+
+
+class SessionLog:
+    def __init__(self, path: Path, session_id: str, clock: Callable[[], datetime]):
+        self.path = path
+        self.session_id = session_id
+        self._clock = clock
+        self._seq = 0
+
+    @classmethod
+    def create(
+        cls, log_dir: Path, student_id: str, clock: Callable[[], datetime] = datetime.now
+    ) -> "SessionLog":
+        log_dir = Path(log_dir)
+        log_dir.mkdir(parents=True, exist_ok=True)
+        session_id = uuid.uuid4().hex
+        path = log_dir / f"{safe_student_id(student_id)}_{session_id[:8]}.jsonl"
+        path.touch()
+        return cls(path, session_id, clock)
+
+    def append(self, event_type: str, **fields: Any) -> Dict[str, Any]:
+        if event_type not in EVENT_TYPES:
+            raise ValueError(f"unknown session event type: {event_type!r}")
+        self._seq += 1
+        record = {
+            "seq": self._seq,
+            "ts": self._clock().isoformat(timespec="seconds"),
+            "session_id": self.session_id,
+            "type": event_type,
+            **fields,
+        }
+        with self.path.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(record, ensure_ascii=False, default=str) + "\n")
+            f.flush()
+        return record
+
+
+def read_session(path: Path) -> List[Dict[str, Any]]:
+    """Read a session file, skipping any line that is not valid JSON."""
+    events: List[Dict[str, Any]] = []
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        try:
+            record = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(record, dict):
+            events.append(record)
+    return events
+
+
+def export_bundle(session_path: Path, out_dir: Path) -> Path:
+    """Write the turn-in zip: the session file plus a manifest holding its hash."""
+    session_path = Path(session_path)
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    raw = session_path.read_bytes()
+    events = read_session(session_path)
+    start = next((e for e in events if e.get("type") == "session_start"), {})
+    manifest = {
+        "session_id": events[0].get("session_id") if events else None,
+        "student_id": start.get("student_id") or session_path.stem,
+        "event_count": len(events),
+        "sha256": hashlib.sha256(raw).hexdigest(),
+    }
+    bundle = out_dir / f"{session_path.stem}_turnin.zip"
+    with zipfile.ZipFile(bundle, "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("session.jsonl", raw)
+        zf.writestr("manifest.json", json.dumps(manifest, indent=2))
+    return bundle
+
+
+def verify_bundle(bundle_path: Path) -> bool:
+    """True when the session file inside the bundle still matches its manifest hash."""
+    try:
+        with zipfile.ZipFile(bundle_path) as zf:
+            raw = zf.read("session.jsonl")
+            manifest = json.loads(zf.read("manifest.json"))
+    except (KeyError, OSError, zipfile.BadZipFile, json.JSONDecodeError):
+        return False
+    return isinstance(manifest, dict) and manifest.get("sha256") == hashlib.sha256(raw).hexdigest()
