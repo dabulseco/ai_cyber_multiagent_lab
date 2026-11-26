@@ -1,0 +1,249 @@
+timestamp,index,src_ip,user,host,uri,action,status,bytes,user_agent
+2026-03-04T06:00:43Z,web,203.0.113.77,-,www.campus.local,/news,get,200,59848,Mozilla/5.0 (Macintosh)
+2026-03-04T06:01:46Z,auth,10.5.40.7,tnguyen,mail.campus.local,/owa/login,login,failure,0,Mozilla/5.0
+2026-03-04T06:03:08Z,web,192.0.2.61,-,www.campus.local,/library/hours,get,200,15814,Mozilla/5.0 (Macintosh)
+2026-03-04T06:03:51Z,web,198.51.100.23,-,www.campus.local,/library/hours,get,200,70810,Mozilla/5.0
+2026-03-04T06:04:11Z,vpn,10.5.8.14,helpdesk1,vpn.campus.local,/auth,login,success,0,Mozilla/5.0
+2026-03-04T06:05:20Z,web,192.0.2.61,-,www.campus.local,/athletics,get,200,76256,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T06:05:59Z,web,10.5.40.7,tnguyen,mail.campus.local,/owa/calendar,get,200,72353,Mozilla/5.0
+2026-03-04T06:06:49Z,vpn,10.5.33.8,jlee,vpn.campus.local,/auth,login,success,0,Mozilla/5.0
+2026-03-04T06:07:03Z,web,10.5.40.7,tnguyen,mail.campus.local,/owa/login,get,200,60411,Mozilla/5.0 (Macintosh)
+2026-03-04T06:08:28Z,web,10.5.33.8,jlee,mail.campus.local,/owa/inbox,get,200,52661,Mozilla/5.0
+2026-03-04T06:08:54Z,web,10.5.40.7,tnguyen,mail.campus.local,/owa/inbox,get,200,75924,Mozilla/5.0 (Macintosh)
+2026-03-04T06:10:26Z,web,10.5.40.7,tnguyen,mail.campus.local,/owa/login,get,200,156787,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T06:13:42Z,web,10.5.8.14,helpdesk1,mail.campus.local,/owa/inbox,get,200,240909,Mozilla/5.0
+2026-03-04T06:14:38Z,web,192.0.2.61,-,www.campus.local,/admissions,get,200,20355,Mozilla/5.0 (Macintosh)
+2026-03-04T06:15:58Z,auth,10.5.12.21,mgarcia,mail.campus.local,/owa/login,login,success,0,Mozilla/5.0 (Macintosh)
+2026-03-04T06:16:00Z,auth,10.5.8.14,helpdesk1,mail.campus.local,/owa/login,login,success,0,Mozilla/5.0
+2026-03-04T06:16:33Z,vpn,10.5.33.8,jlee,vpn.campus.local,/auth,login,success,0,Mozilla/5.0
+2026-03-04T06:18:41Z,fileshare,10.5.33.8,jlee,files.campus.local,/finance/budget_notes.docx,write,success,5743159,smbclient/4.19
+2026-03-04T06:18:49Z,web,198.51.100.23,-,www.campus.local,/calendar,get,200,85674,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T06:18:53Z,vpn,10.5.8.14,helpdesk1,vpn.campus.local,/auth,login,success,0,Mozilla/5.0
+2026-03-04T06:18:57Z,web,198.51.100.23,-,www.campus.local,/athletics,get,200,37385,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T06:18:59Z,web,203.0.113.77,-,www.campus.local,/,get,200,87473,Mozilla/5.0
+2026-03-04T06:19:26Z,auth,10.5.8.14,helpdesk1,mail.campus.local,/owa/login,login,success,0,Mozilla/5.0 (Macintosh)
+2026-03-04T06:19:29Z,web,198.51.100.23,-,www.campus.local,/calendar,get,200,84027,Mozilla/5.0
+2026-03-04T06:20:00Z,vpn,10.5.33.8,jlee,vpn.campus.local,/auth,login,success,0,Mozilla/5.0
+2026-03-04T06:21:31Z,web,203.0.113.14,-,www.campus.local,/calendar,get,200,39227,Mozilla/5.0 (Macintosh)
+2026-03-04T06:21:57Z,web,198.51.100.140,-,www.campus.local,/calendar,get,200,6024,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T06:22:55Z,web,10.5.33.8,jlee,mail.campus.local,/owa/calendar,get,200,35972,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T06:24:40Z,fileshare,10.5.12.21,mgarcia,files.campus.local,/it/runbooks/vpn.md,read,success,5318262,smbclient/4.19
+2026-03-04T06:25:12Z,fileshare,10.5.33.8,jlee,files.campus.local,/shared/templates/letterhead.dotx,read,success,2322961,smbclient/4.19
+2026-03-04T06:25:19Z,vpn,10.5.12.21,mgarcia,vpn.campus.local,/auth,login,failure,0,Mozilla/5.0
+2026-03-04T06:25:28Z,vpn,10.5.33.8,jlee,vpn.campus.local,/auth,login,success,0,Mozilla/5.0
+2026-03-04T06:25:30Z,vpn,10.5.40.7,tnguyen,vpn.campus.local,/auth,login,success,0,Mozilla/5.0
+2026-03-04T06:25:35Z,auth,10.5.12.21,mgarcia,mail.campus.local,/owa/login,login,failure,0,Mozilla/5.0
+2026-03-04T06:26:31Z,web,10.5.12.21,mgarcia,mail.campus.local,/owa/login,get,200,81384,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T06:27:27Z,web,10.5.40.7,tnguyen,mail.campus.local,/owa/inbox,get,200,78059,Mozilla/5.0
+2026-03-04T06:27:49Z,web,10.5.12.21,mgarcia,mail.campus.local,/owa/attachment?id=7714,get,200,223299,Mozilla/5.0 (Macintosh)
+2026-03-04T06:27:59Z,vpn,10.5.33.8,jlee,vpn.campus.local,/auth,login,success,0,Mozilla/5.0
+2026-03-04T06:29:06Z,web,10.5.33.8,jlee,mail.campus.local,/owa/calendar,get,200,57767,Mozilla/5.0
+2026-03-04T06:29:50Z,web,198.51.100.23,-,www.campus.local,/admissions,get,200,25912,Mozilla/5.0
+2026-03-04T06:30:24Z,vpn,10.5.33.8,jlee,vpn.campus.local,/auth,login,success,0,Mozilla/5.0
+2026-03-04T06:30:32Z,web,203.0.113.14,-,www.campus.local,/,get,200,20336,Mozilla/5.0 (Macintosh)
+2026-03-04T06:31:39Z,web,198.51.100.23,-,www.campus.local,/athletics,get,200,53776,Mozilla/5.0 (Macintosh)
+2026-03-04T06:34:20Z,fileshare,10.5.8.14,helpdesk1,files.campus.local,/finance/budget_notes.docx,write,success,3988957,smbclient/4.19
+2026-03-04T06:34:28Z,web,10.5.12.21,mgarcia,mail.campus.local,/owa/calendar,get,200,175894,Mozilla/5.0
+2026-03-04T06:34:48Z,web,198.51.100.140,-,www.campus.local,/,get,200,41204,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T06:35:43Z,vpn,10.5.40.7,tnguyen,vpn.campus.local,/auth,login,success,0,Mozilla/5.0
+2026-03-04T06:35:53Z,vpn,10.5.40.7,tnguyen,vpn.campus.local,/auth,login,success,0,Mozilla/5.0
+2026-03-04T06:36:07Z,web,192.0.2.61,-,www.campus.local,/library/hours,get,200,75647,Mozilla/5.0 (Macintosh)
+2026-03-04T06:38:06Z,vpn,10.5.33.8,jlee,vpn.campus.local,/auth,login,success,0,Mozilla/5.0
+2026-03-04T06:38:50Z,web,10.5.40.7,tnguyen,mail.campus.local,/owa/login,get,200,16033,Mozilla/5.0
+2026-03-04T06:39:00Z,web,192.0.2.61,-,www.campus.local,/admissions/apply,get,200,19101,Mozilla/5.0
+2026-03-04T06:39:45Z,web,198.51.100.140,-,www.campus.local,/admissions,get,200,70421,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T06:40:34Z,web,10.5.8.14,helpdesk1,mail.campus.local,/owa/calendar,get,200,141585,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T06:41:32Z,web,192.0.2.199,-,www.campus.local,/news,get,200,5652,Mozilla/5.0
+2026-03-04T06:41:44Z,web,192.0.2.199,-,www.campus.local,/library/hours,get,200,21769,Mozilla/5.0 (Macintosh)
+2026-03-04T06:42:09Z,web,10.5.8.14,helpdesk1,mail.campus.local,/owa/login,get,200,123474,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T06:42:27Z,vpn,10.5.40.7,tnguyen,vpn.campus.local,/auth,login,failure,0,Mozilla/5.0
+2026-03-04T06:42:59Z,web,192.0.2.61,-,www.campus.local,/,get,200,67362,Mozilla/5.0
+2026-03-04T06:43:14Z,vpn,10.5.12.21,mgarcia,vpn.campus.local,/auth,login,success,0,Mozilla/5.0
+2026-03-04T06:44:07Z,web,10.5.40.7,tnguyen,mail.campus.local,/owa/calendar,get,200,145019,Mozilla/5.0 (Macintosh)
+2026-03-04T06:44:22Z,auth,10.5.12.21,mgarcia,mail.campus.local,/owa/login,login,success,0,Mozilla/5.0
+2026-03-04T06:44:43Z,auth,10.5.33.8,jlee,mail.campus.local,/owa/login,login,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T06:45:24Z,fileshare,10.5.12.21,mgarcia,files.campus.local,/it/runbooks/vpn.md,read,success,4039927,smbclient/4.19
+2026-03-04T06:46:20Z,auth,10.5.8.14,helpdesk1,mail.campus.local,/owa/login,login,success,0,Mozilla/5.0 (Macintosh)
+2026-03-04T06:46:25Z,web,10.5.12.21,mgarcia,mail.campus.local,/owa/inbox,get,200,21101,Mozilla/5.0 (Macintosh)
+2026-03-04T06:47:27Z,vpn,10.5.12.21,mgarcia,vpn.campus.local,/auth,login,success,0,Mozilla/5.0
+2026-03-04T06:47:31Z,web,198.51.100.140,-,www.campus.local,/calendar,get,200,75393,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T06:48:05Z,web,10.5.8.14,helpdesk1,mail.campus.local,/owa/attachment?id=7714,get,200,161857,Mozilla/5.0 (Macintosh)
+2026-03-04T06:48:45Z,vpn,10.5.40.7,tnguyen,vpn.campus.local,/auth,login,success,0,Mozilla/5.0
+2026-03-04T06:48:58Z,fileshare,10.5.33.8,jlee,files.campus.local,/shared/templates/letterhead.dotx,read,success,3455700,smbclient/4.19
+2026-03-04T06:51:54Z,web,192.0.2.61,-,www.campus.local,/admissions/apply,get,200,6617,Mozilla/5.0 (Macintosh)
+2026-03-04T06:52:02Z,web,198.51.100.140,-,www.campus.local,/calendar,get,200,67416,Mozilla/5.0 (Macintosh)
+2026-03-04T06:54:23Z,auth,10.5.40.7,tnguyen,mail.campus.local,/owa/login,login,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T06:54:49Z,web,10.5.12.21,mgarcia,mail.campus.local,/owa/inbox,get,200,206579,Mozilla/5.0 (Macintosh)
+2026-03-04T06:54:55Z,fileshare,10.5.8.14,helpdesk1,files.campus.local,/shared/templates/letterhead.dotx,read,success,3348989,smbclient/4.19
+2026-03-04T06:55:35Z,web,203.0.113.14,-,www.campus.local,/admissions/apply,get,200,72787,Mozilla/5.0
+2026-03-04T06:56:44Z,web,10.5.33.8,jlee,mail.campus.local,/owa/inbox,get,200,69775,Mozilla/5.0 (Macintosh)
+2026-03-04T06:57:12Z,web,198.51.100.23,-,www.campus.local,/library/hours,get,200,35793,Mozilla/5.0 (Macintosh)
+2026-03-04T06:57:30Z,auth,10.5.40.7,tnguyen,mail.campus.local,/owa/login,login,success,0,Mozilla/5.0 (Macintosh)
+2026-03-04T06:58:25Z,web,203.0.113.77,-,www.campus.local,/,get,200,55177,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T06:59:48Z,web,10.5.40.7,tnguyen,mail.campus.local,/owa/inbox,get,200,163162,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T07:00:52Z,fileshare,10.5.12.21,mgarcia,files.campus.local,/hr/handbook.pdf,write,success,1622090,smbclient/4.19
+2026-03-04T07:00:57Z,vpn,10.5.33.8,jlee,vpn.campus.local,/auth,login,success,0,Mozilla/5.0
+2026-03-04T07:02:30Z,web,10.5.33.8,jlee,mail.campus.local,/owa/login,get,200,237750,Mozilla/5.0
+2026-03-04T07:02:32Z,web,198.51.100.140,-,www.campus.local,/athletics,get,200,5007,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T07:03:08Z,vpn,10.5.12.21,mgarcia,vpn.campus.local,/auth,login,success,0,Mozilla/5.0
+2026-03-04T07:04:46Z,fileshare,10.5.33.8,jlee,files.campus.local,/it/runbooks/vpn.md,write,success,3013167,smbclient/4.19
+2026-03-04T07:05:10Z,auth,10.5.40.7,tnguyen,mail.campus.local,/owa/login,login,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T07:05:45Z,fileshare,10.5.8.14,helpdesk1,files.campus.local,/it/runbooks/vpn.md,write,success,1202558,smbclient/4.19
+2026-03-04T07:05:54Z,fileshare,10.5.33.8,jlee,files.campus.local,/shared/templates/letterhead.dotx,read,success,4100488,smbclient/4.19
+2026-03-04T07:06:52Z,vpn,10.5.33.8,jlee,vpn.campus.local,/auth,login,success,0,Mozilla/5.0
+2026-03-04T07:07:13Z,web,192.0.2.61,-,www.campus.local,/calendar,get,200,78724,Mozilla/5.0
+2026-03-04T07:07:46Z,fileshare,10.5.33.8,jlee,files.campus.local,/hr/handbook.pdf,write,success,3493120,smbclient/4.19
+2026-03-04T07:08:38Z,web,198.51.100.23,-,www.campus.local,/admissions,get,200,16614,Mozilla/5.0 (Macintosh)
+2026-03-04T07:08:53Z,auth,10.5.8.14,helpdesk1,mail.campus.local,/owa/login,login,success,0,Mozilla/5.0
+2026-03-04T07:11:55Z,auth,10.5.33.8,jlee,mail.campus.local,/owa/login,login,success,0,Mozilla/5.0 (Macintosh)
+2026-03-04T07:12:05Z,web,192.0.2.199,-,www.campus.local,/calendar,get,200,64832,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T07:12:13Z,vpn,10.5.12.21,mgarcia,vpn.campus.local,/auth,login,success,0,Mozilla/5.0
+2026-03-04T07:12:22Z,fileshare,10.5.12.21,mgarcia,files.campus.local,/shared/meeting_minutes.docx,write,success,3551538,smbclient/4.19
+2026-03-04T07:12:25Z,web,198.51.100.140,-,www.campus.local,/athletics,get,200,60438,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T07:12:25Z,web,192.0.2.61,-,www.campus.local,/admissions,get,200,46545,Mozilla/5.0
+2026-03-04T07:12:51Z,web,10.5.12.21,mgarcia,mail.campus.local,/owa/inbox,get,200,206805,Mozilla/5.0 (Macintosh)
+2026-03-04T07:12:57Z,fileshare,10.5.8.14,helpdesk1,files.campus.local,/it/inventory.xlsx,read,success,2374625,smbclient/4.19
+2026-03-04T07:14:20Z,auth,10.5.8.14,helpdesk1,mail.campus.local,/owa/login,login,success,0,Mozilla/5.0 (Macintosh)
+2026-03-04T07:15:06Z,vpn,10.5.33.8,jlee,vpn.campus.local,/auth,login,success,0,Mozilla/5.0
+2026-03-04T07:15:26Z,web,192.0.2.61,-,www.campus.local,/calendar,get,200,2130,Mozilla/5.0 (Macintosh)
+2026-03-04T07:15:26Z,fileshare,10.5.33.8,jlee,files.campus.local,/it/inventory.xlsx,read,success,2853080,smbclient/4.19
+2026-03-04T07:15:43Z,web,203.0.113.77,-,www.campus.local,/athletics,get,200,69127,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T07:16:09Z,fileshare,10.5.33.8,jlee,files.campus.local,/it/runbooks/vpn.md,read,success,3900257,smbclient/4.19
+2026-03-04T07:17:49Z,fileshare,10.5.40.7,tnguyen,files.campus.local,/finance/budget_notes.docx,read,success,4558842,smbclient/4.19
+2026-03-04T07:18:32Z,web,10.5.8.14,helpdesk1,mail.campus.local,/owa/inbox,get,200,19762,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T07:19:01Z,web,203.0.113.77,-,www.campus.local,/,get,200,31312,Mozilla/5.0
+2026-03-04T07:20:20Z,web,10.5.33.8,jlee,mail.campus.local,/owa/inbox,get,200,106411,Mozilla/5.0 (Macintosh)
+2026-03-04T07:20:35Z,auth,10.5.8.14,helpdesk1,mail.campus.local,/owa/login,login,success,0,Mozilla/5.0 (Macintosh)
+2026-03-04T07:20:44Z,web,192.0.2.199,-,www.campus.local,/calendar,get,200,17483,Mozilla/5.0
+2026-03-04T07:21:29Z,web,10.5.33.8,jlee,mail.campus.local,/owa/inbox,get,200,40465,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T07:21:32Z,web,198.51.100.23,-,www.campus.local,/athletics,get,200,51916,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T07:21:41Z,fileshare,10.5.8.14,helpdesk1,files.campus.local,/shared/templates/letterhead.dotx,read,success,5792769,smbclient/4.19
+2026-03-04T07:21:55Z,web,192.0.2.199,-,www.campus.local,/news,get,200,42241,Mozilla/5.0
+2026-03-04T07:22:58Z,web,203.0.113.14,-,www.campus.local,/admissions/apply,get,200,28349,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T07:23:23Z,auth,10.5.8.14,helpdesk1,mail.campus.local,/owa/login,login,success,0,Mozilla/5.0 (Macintosh)
+2026-03-04T07:23:58Z,vpn,10.5.40.7,tnguyen,vpn.campus.local,/auth,login,success,0,Mozilla/5.0
+2026-03-04T07:24:45Z,fileshare,10.5.12.21,mgarcia,files.campus.local,/finance/budget_notes.docx,read,success,1238094,smbclient/4.19
+2026-03-04T07:25:11Z,vpn,10.5.33.8,jlee,vpn.campus.local,/auth,login,success,0,Mozilla/5.0
+2026-03-04T07:25:38Z,web,10.5.33.8,jlee,mail.campus.local,/owa/login,get,200,13544,Mozilla/5.0 (Macintosh)
+2026-03-04T07:27:18Z,auth,10.5.40.7,tnguyen,mail.campus.local,/owa/login,login,success,0,Mozilla/5.0 (Macintosh)
+2026-03-04T07:28:34Z,fileshare,10.5.33.8,jlee,files.campus.local,/it/inventory.xlsx,read,success,2462947,smbclient/4.19
+2026-03-04T07:29:12Z,vpn,10.5.40.7,tnguyen,vpn.campus.local,/auth,login,success,0,Mozilla/5.0
+2026-03-04T07:30:09Z,web,203.0.113.14,-,www.campus.local,/calendar,get,200,41945,Mozilla/5.0 (Macintosh)
+2026-03-04T07:30:39Z,web,192.0.2.61,-,www.campus.local,/athletics,get,200,13954,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T07:31:00Z,web,198.51.100.140,-,www.campus.local,/admissions/apply,get,200,88635,Mozilla/5.0
+2026-03-04T07:31:51Z,web,10.5.8.14,helpdesk1,mail.campus.local,/owa/login,get,200,129979,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T07:31:54Z,vpn,10.5.12.21,mgarcia,vpn.campus.local,/auth,login,failure,0,Mozilla/5.0
+2026-03-04T07:32:09Z,auth,10.5.40.7,tnguyen,mail.campus.local,/owa/login,login,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T07:32:19Z,auth,10.5.33.8,jlee,mail.campus.local,/owa/login,login,success,0,Mozilla/5.0
+2026-03-04T07:32:53Z,fileshare,10.5.40.7,tnguyen,files.campus.local,/hr/handbook.pdf,read,success,3649075,smbclient/4.19
+2026-03-04T07:32:54Z,vpn,10.5.40.7,tnguyen,vpn.campus.local,/auth,login,failure,0,Mozilla/5.0
+2026-03-04T07:35:28Z,auth,10.5.8.14,helpdesk1,mail.campus.local,/owa/login,login,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T07:36:53Z,auth,10.5.12.21,mgarcia,mail.campus.local,/owa/login,login,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T07:37:42Z,fileshare,10.5.33.8,jlee,files.campus.local,/finance/budget_notes.docx,write,success,2095207,smbclient/4.19
+2026-03-04T07:38:45Z,web,203.0.113.77,-,www.campus.local,/calendar,get,200,26003,Mozilla/5.0 (Macintosh)
+2026-03-04T07:38:50Z,web,192.0.2.199,-,www.campus.local,/admissions,get,200,18931,Mozilla/5.0 (Macintosh)
+2026-03-04T07:39:37Z,web,198.51.100.23,-,www.campus.local,/admissions,get,200,49320,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T07:43:31Z,auth,10.5.40.7,tnguyen,mail.campus.local,/owa/login,login,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T07:43:44Z,web,203.0.113.14,-,www.campus.local,/,get,200,47852,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T07:43:46Z,fileshare,10.5.8.14,helpdesk1,files.campus.local,/finance/vendor_list.xlsx,write,success,4095200,smbclient/4.19
+2026-03-04T07:43:47Z,web,203.0.113.77,-,www.campus.local,/admissions/apply,get,200,60229,Mozilla/5.0 (Macintosh)
+2026-03-04T07:44:06Z,vpn,10.5.8.14,helpdesk1,vpn.campus.local,/auth,login,success,0,Mozilla/5.0
+2026-03-04T07:45:04Z,web,203.0.113.14,-,www.campus.local,/news,get,200,78904,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T07:48:18Z,web,10.5.8.14,helpdesk1,mail.campus.local,/owa/inbox,get,200,20322,Mozilla/5.0 (Macintosh)
+2026-03-04T07:48:32Z,web,192.0.2.199,-,www.campus.local,/library/hours,get,200,11327,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T07:49:32Z,web,198.51.100.140,-,www.campus.local,/admissions/apply,get,200,9475,Mozilla/5.0
+2026-03-04T07:50:24Z,web,192.0.2.199,-,www.campus.local,/library/hours,get,200,22432,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T07:51:09Z,web,198.51.100.140,-,www.campus.local,/admissions,get,200,13163,Mozilla/5.0
+2026-03-04T07:52:24Z,fileshare,10.5.40.7,tnguyen,files.campus.local,/shared/templates/letterhead.dotx,read,success,2419746,smbclient/4.19
+2026-03-04T07:53:32Z,web,198.51.100.140,-,www.campus.local,/,get,200,27910,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T07:55:12Z,auth,10.5.8.14,helpdesk1,mail.campus.local,/owa/login,login,failure,0,Mozilla/5.0
+2026-03-04T07:55:12Z,web,203.0.113.77,-,www.campus.local,/admissions,get,200,37309,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T07:55:39Z,web,10.5.40.7,tnguyen,mail.campus.local,/owa/calendar,get,200,122827,Mozilla/5.0 (Macintosh)
+2026-03-04T07:56:05Z,web,10.5.12.21,mgarcia,mail.campus.local,/owa/login,get,200,143153,Mozilla/5.0
+2026-03-04T07:58:56Z,web,10.5.8.14,helpdesk1,mail.campus.local,/owa/attachment?id=7714,get,200,84890,Mozilla/5.0
+2026-03-04T07:59:00Z,web,198.51.100.23,-,www.campus.local,/news,get,200,4604,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T07:59:09Z,web,198.51.100.23,-,www.campus.local,/calendar,get,200,67833,Mozilla/5.0
+2026-03-04T07:59:37Z,fileshare,10.5.40.7,tnguyen,files.campus.local,/shared/meeting_minutes.docx,read,success,1017056,smbclient/4.19
+2026-03-04T07:59:55Z,web,10.5.40.7,tnguyen,mail.campus.local,/owa/login,get,200,123266,Mozilla/5.0 (Macintosh)
+2026-03-04T08:00:06Z,web,10.5.40.7,tnguyen,mail.campus.local,/owa/login,get,200,187451,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T08:01:00Z,auth,10.5.33.8,jlee,mail.campus.local,/owa/login,login,success,0,Mozilla/5.0 (Macintosh)
+2026-03-04T08:01:09Z,web,10.5.33.8,jlee,mail.campus.local,/owa/inbox,get,200,182328,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T08:01:45Z,fileshare,10.5.8.14,helpdesk1,files.campus.local,/finance/budget_notes.docx,write,success,3983857,smbclient/4.19
+2026-03-04T08:02:11Z,web,10.5.33.8,jlee,campus-mail-reset.example,/reset?id=8821,get,200,5120,Mozilla/5.0
+2026-03-04T08:02:39Z,auth,10.5.12.21,mgarcia,mail.campus.local,/owa/login,login,failure,0,Mozilla/5.0 (Macintosh)
+2026-03-04T08:02:39Z,web,10.5.33.8,jlee,campus-mail-reset.example,/reset/submit,post,200,310,Mozilla/5.0
+2026-03-04T08:04:21Z,web,10.5.33.8,jlee,mail.campus.local,/owa/calendar,get,200,232695,Mozilla/5.0 (Macintosh)
+2026-03-04T08:05:27Z,web,203.0.113.14,-,www.campus.local,/calendar,get,200,17161,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T08:05:29Z,auth,10.5.40.7,tnguyen,mail.campus.local,/owa/login,login,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T08:05:32Z,vpn,10.5.40.7,tnguyen,vpn.campus.local,/auth,login,success,0,Mozilla/5.0
+2026-03-04T08:06:00Z,vpn,10.5.33.8,jlee,vpn.campus.local,/auth,login,success,0,Mozilla/5.0
+2026-03-04T08:06:13Z,web,198.51.100.140,-,www.campus.local,/news,get,200,36182,Mozilla/5.0 (Macintosh)
+2026-03-04T08:06:58Z,web,10.5.40.7,tnguyen,mail.campus.local,/owa/calendar,get,200,116309,Mozilla/5.0 (Macintosh)
+2026-03-04T08:06:59Z,web,10.5.12.21,mgarcia,mail.campus.local,/owa/attachment?id=7714,get,200,201437,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T08:08:28Z,web,10.5.12.21,mgarcia,mail.campus.local,/owa/calendar,get,200,240542,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T08:08:31Z,vpn,10.5.33.8,jlee,vpn.campus.local,/auth,login,success,0,Mozilla/5.0
+2026-03-04T08:09:13Z,auth,10.5.40.7,tnguyen,mail.campus.local,/owa/login,login,success,0,Mozilla/5.0 (Macintosh)
+2026-03-04T08:09:44Z,vpn,10.5.12.21,mgarcia,vpn.campus.local,/auth,login,success,0,Mozilla/5.0
+2026-03-04T08:10:00Z,web,203.0.113.77,-,www.campus.local,/library/hours,get,200,65132,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T08:10:27Z,fileshare,10.5.40.7,tnguyen,files.campus.local,/hr/handbook.pdf,read,success,3363377,smbclient/4.19
+2026-03-04T08:10:43Z,web,10.5.8.14,helpdesk1,mail.campus.local,/owa/calendar,get,200,89714,Mozilla/5.0
+2026-03-04T08:11:20Z,vpn,185.199.111.42,jlee,vpn.campus.local,/auth,login,failure,0,python-requests/2.32
+2026-03-04T08:11:45Z,web,10.5.8.14,helpdesk1,mail.campus.local,/owa/calendar,get,200,64292,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T08:12:02Z,vpn,185.199.111.42,jlee,vpn.campus.local,/auth,login,failure,0,python-requests/2.32
+2026-03-04T08:12:13Z,auth,10.5.12.21,mgarcia,mail.campus.local,/owa/login,login,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T08:12:21Z,fileshare,10.5.2.50,svc_backup,files.campus.local,/backup/nightly.idx,read,success,5074383,backup-agent/4.1
+2026-03-04T08:12:47Z,vpn,185.199.111.42,jlee,vpn.campus.local,/auth,login,failure,0,python-requests/2.32
+2026-03-04T08:13:51Z,vpn,10.5.8.14,helpdesk1,vpn.campus.local,/auth,login,success,0,Mozilla/5.0
+2026-03-04T08:13:51Z,vpn,185.199.111.42,jlee,vpn.campus.local,/auth,login,success,0,python-requests/2.32
+2026-03-04T08:14:02Z,web,10.5.12.21,mgarcia,mail.campus.local,/owa/login,get,200,229178,Mozilla/5.0
+2026-03-04T08:14:16Z,auth,10.5.8.14,helpdesk1,mail.campus.local,/owa/login,login,success,0,Mozilla/5.0
+2026-03-04T08:14:45Z,web,192.0.2.199,-,www.campus.local,/,get,200,6975,Mozilla/5.0
+2026-03-04T08:14:59Z,web,10.5.8.14,helpdesk1,mail.campus.local,/owa/calendar,get,200,64359,Mozilla/5.0
+2026-03-04T08:15:38Z,web,10.5.33.8,jlee,mail.campus.local,/owa/attachment?id=7714,get,200,203755,Mozilla/5.0
+2026-03-04T08:16:05Z,fileshare,10.5.12.21,mgarcia,files.campus.local,/shared/templates/letterhead.dotx,read,success,4270727,smbclient/4.19
+2026-03-04T08:16:07Z,auth,10.5.40.7,tnguyen,mail.campus.local,/owa/login,login,success,0,Mozilla/5.0 (Macintosh)
+2026-03-04T08:16:19Z,web,192.0.2.61,-,www.campus.local,/news,get,200,85059,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T08:17:50Z,fileshare,10.5.2.50,svc_backup,files.campus.local,/backup/nightly.idx,read,success,15319043,backup-agent/4.1
+2026-03-04T08:17:59Z,auth,10.5.12.21,mgarcia,mail.campus.local,/owa/login,login,failure,0,Mozilla/5.0 (Macintosh)
+2026-03-04T08:18:28Z,fileshare,10.5.40.7,tnguyen,files.campus.local,/finance/vendor_list.xlsx,write,success,3427848,smbclient/4.19
+2026-03-04T08:19:45Z,fileshare,185.199.111.42,jlee,files.campus.local,/finance/export_q1.csv,read,success,48211904,curl/8.5
+2026-03-04T08:20:23Z,fileshare,10.5.33.8,jlee,files.campus.local,/finance/budget_notes.docx,read,success,5613792,smbclient/4.19
+2026-03-04T08:21:10Z,auth,10.5.33.8,jlee,mail.campus.local,/owa/login,login,failure,0,Mozilla/5.0
+2026-03-04T08:22:41Z,web,10.5.12.21,mgarcia,mail.campus.local,/owa/calendar,get,200,118499,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T08:24:57Z,fileshare,10.5.40.7,tnguyen,files.campus.local,/shared/meeting_minutes.docx,read,success,1382298,smbclient/4.19
+2026-03-04T08:25:02Z,web,198.51.100.140,-,www.campus.local,/calendar,get,200,78847,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T08:25:51Z,web,198.51.100.23,-,www.campus.local,/library/hours,get,200,32887,Mozilla/5.0
+2026-03-04T08:25:51Z,fileshare,10.5.8.14,helpdesk1,files.campus.local,/hr/handbook.pdf,read,success,4967156,smbclient/4.19
+2026-03-04T08:26:19Z,auth,10.5.33.8,jlee,mail.campus.local,/owa/login,login,success,0,Mozilla/5.0 (Macintosh)
+2026-03-04T08:26:25Z,web,10.5.8.14,helpdesk1,mail.campus.local,/owa/attachment?id=7714,get,200,246615,Mozilla/5.0
+2026-03-04T08:27:01Z,web,192.0.2.61,-,www.campus.local,/library/hours,get,200,88700,Mozilla/5.0
+2026-03-04T08:27:17Z,web,192.0.2.199,-,www.campus.local,/,get,200,46670,Mozilla/5.0
+2026-03-04T08:28:09Z,fileshare,10.5.33.8,jlee,files.campus.local,/it/runbooks/vpn.md,read,success,456696,smbclient/4.19
+2026-03-04T08:28:23Z,web,192.0.2.61,-,www.campus.local,/news,get,200,60482,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T08:28:48Z,auth,10.5.8.14,helpdesk1,mail.campus.local,/owa/login,login,failure,0,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T08:28:55Z,auth,10.5.8.14,helpdesk1,mail.campus.local,/owa/login,login,failure,0,Mozilla/5.0
+2026-03-04T08:29:07Z,web,192.0.2.199,-,www.campus.local,/athletics,get,200,79869,Mozilla/5.0
+2026-03-04T08:30:12Z,web,10.5.8.14,helpdesk1,mail.campus.local,/owa/login,get,200,119629,Mozilla/5.0
+2026-03-04T08:30:17Z,web,198.51.100.140,-,www.campus.local,/admissions/apply,get,200,46912,Mozilla/5.0 (Macintosh)
+2026-03-04T08:30:48Z,auth,10.5.33.8,jlee,mail.campus.local,/owa/login,login,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T08:31:04Z,vpn,10.5.33.8,jlee,vpn.campus.local,/auth,login,success,0,Mozilla/5.0
+2026-03-04T08:31:06Z,auth,10.5.33.8,jlee,mail.campus.local,/owa/login,login,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T08:31:26Z,web,10.5.33.8,jlee,mail.campus.local,/owa/attachment?id=7714,get,200,244654,Mozilla/5.0 (Macintosh)
+2026-03-04T08:31:45Z,web,192.0.2.199,-,www.campus.local,/library/hours,get,200,64588,Mozilla/5.0
+2026-03-04T08:32:05Z,web,198.51.100.140,-,www.campus.local,/admissions,get,200,43304,Mozilla/5.0
+2026-03-04T08:32:53Z,web,10.5.40.7,tnguyen,mail.campus.local,/owa/calendar,get,200,163102,Mozilla/5.0 (Macintosh)
+2026-03-04T08:33:15Z,auth,10.5.12.21,mgarcia,mail.campus.local,/owa/login,login,failure,0,Mozilla/5.0
+2026-03-04T08:33:17Z,web,192.0.2.61,-,www.campus.local,/calendar,get,200,35238,Mozilla/5.0 (Macintosh)
+2026-03-04T08:34:32Z,web,10.5.33.8,jlee,mail.campus.local,/owa/login,get,200,91417,Mozilla/5.0 (Macintosh)
+2026-03-04T08:34:52Z,web,192.0.2.61,-,www.campus.local,/library/hours,get,200,42045,Mozilla/5.0
+2026-03-04T08:34:55Z,auth,10.5.12.21,mgarcia,mail.campus.local,/owa/login,login,success,0,Mozilla/5.0
+2026-03-04T08:36:08Z,fileshare,10.5.12.21,mgarcia,files.campus.local,/it/runbooks/vpn.md,read,success,3447831,smbclient/4.19
+2026-03-04T08:39:03Z,vpn,10.5.40.7,tnguyen,vpn.campus.local,/auth,login,success,0,Mozilla/5.0
+2026-03-04T08:39:22Z,web,10.5.8.14,helpdesk1,mail.campus.local,/owa/attachment?id=7714,get,200,245427,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T08:39:37Z,web,192.0.2.199,-,www.campus.local,/news,get,200,77284,Mozilla/5.0 (Windows NT 10.0)
+2026-03-04T08:40:19Z,fileshare,10.5.8.14,helpdesk1,files.campus.local,/hr/handbook.pdf,write,success,2262822,smbclient/4.19
+2026-03-04T08:40:41Z,web,10.5.12.21,mgarcia,mail.campus.local,/owa/inbox,get,200,2285,Mozilla/5.0
+2026-03-04T08:41:03Z,auth,10.5.40.7,tnguyen,mail.campus.local,/owa/login,login,success,0,Mozilla/5.0 (Macintosh)
+2026-03-04T08:42:29Z,fileshare,10.5.33.8,jlee,files.campus.local,/hr/handbook.pdf,write,success,1975033,smbclient/4.19
+2026-03-04T08:43:33Z,web,10.5.33.8,jlee,mail.campus.local,/owa/attachment?id=7714,get,200,128485,Mozilla/5.0
+2026-03-04T08:44:51Z,web,203.0.113.14,-,www.campus.local,/admissions/apply,get,200,6495,Mozilla/5.0 (Macintosh)

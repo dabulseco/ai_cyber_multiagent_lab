@@ -1,0 +1,168 @@
+"""World state for a simulated exercise.
+
+Holds the events the simulated tools read, plus the things a student can change
+(blocked IPs, account status, active sessions). Everything here is deterministic:
+the same actions always produce the same result, so sessions can be compared fairly.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Dict, List, Set
+import csv
+import ipaddress
+import json
+
+EVENT_COLUMNS = ["timestamp", "index", "src_ip", "user", "host", "uri", "action", "status", "bytes", "user_agent"]
+
+HELP_TEXT = (
+    "Available commands:\n"
+    "  block ip <address>      unblock ip <address>\n"
+    "  disable user <name>     enable user <name>\n"
+    "  kill sessions <name>\n"
+    "  show blocked            show user <name>        show sessions\n"
+    "  help"
+)
+UNKNOWN_COMMAND = "Error: unknown command. Type 'help' for available commands."
+
+
+@dataclass
+class ActionResult:
+    ok: bool
+    message: str
+    delta: Dict[str, Any] = field(default_factory=dict)
+
+
+def _is_ipv4(text: str) -> bool:
+    try:
+        ipaddress.IPv4Address(text)
+        return True
+    except ValueError:
+        return False
+
+
+class World:
+    def __init__(self, events, accounts, sessions, blocked_ips, followups):
+        self.events: List[Dict[str, str]] = events
+        self.accounts: Dict[str, Dict[str, bool]] = accounts
+        self.sessions: List[Dict[str, Any]] = sessions
+        self.blocked_ips: Set[str] = set(blocked_ips)
+        self.followups_revealed: bool = False
+        self._followups: List[Dict[str, str]] = followups
+
+    @classmethod
+    def load(cls, world_dir: Path) -> "World":
+        world_dir = Path(world_dir)
+        spec = json.loads((world_dir / "world.json").read_text(encoding="utf-8"))
+        with (world_dir / spec["events_file"]).open(newline="", encoding="utf-8") as f:
+            events = [{col: str(row.get(col, "") or "") for col in EVENT_COLUMNS} for row in csv.DictReader(f)]
+        events.sort(key=lambda e: e["timestamp"])
+        return cls(
+            events=events,
+            accounts={name: dict(info) for name, info in spec.get("accounts", {}).items()},
+            sessions=[dict(s) for s in spec.get("sessions", [])],
+            blocked_ips=spec.get("blocked_ips", []),
+            followups=[dict(e) for e in spec.get("followups", [])],
+        )
+
+    # ---- response actions -------------------------------------------------
+
+    def run_action(self, command: str) -> ActionResult:
+        parts = (command or "").strip().split()
+        words = [p.lower() for p in parts]
+        if not words:
+            return ActionResult(False, UNKNOWN_COMMAND)
+        if words == ["help"]:
+            return ActionResult(True, HELP_TEXT)
+        if words == ["show", "blocked"]:
+            listing = ", ".join(sorted(self.blocked_ips)) or "(none)"
+            return ActionResult(True, f"Blocked addresses: {listing}")
+        if words == ["show", "sessions"]:
+            active = [f"{s['user']} from {s['src_ip']}" for s in self.sessions if s.get("active")]
+            return ActionResult(True, "Active sessions: " + (", ".join(active) or "(none)"))
+        if len(parts) != 3:
+            return ActionResult(False, UNKNOWN_COMMAND)
+
+        verb, noun, target = words[0], words[1], parts[2]
+        if (verb, noun) == ("block", "ip"):
+            if not _is_ipv4(target):
+                return ActionResult(False, f"Error: '{target}' is not a valid IPv4 address")
+            self.blocked_ips.add(target)
+            return ActionResult(True, f"Blocked {target} at the perimeter.", {"blocked_ip": target})
+        if (verb, noun) == ("unblock", "ip"):
+            if target not in self.blocked_ips:
+                return ActionResult(False, f"Error: {target} is not blocked")
+            self.blocked_ips.discard(target)
+            return ActionResult(True, f"Unblocked {target}.", {"unblocked_ip": target})
+
+        user_commands = {("disable", "user"), ("enable", "user"), ("kill", "sessions"), ("show", "user")}
+        if (verb, noun) not in user_commands:
+            return ActionResult(False, UNKNOWN_COMMAND)
+        user = target.lower()
+        if user not in self.accounts:
+            return ActionResult(False, f"Error: no such user '{target}'")
+        if (verb, noun) == ("disable", "user"):
+            self.accounts[user]["enabled"] = False
+            return ActionResult(True, f"Account {user} disabled.", {"disabled_user": user})
+        if (verb, noun) == ("enable", "user"):
+            self.accounts[user]["enabled"] = True
+            return ActionResult(True, f"Account {user} enabled.", {"enabled_user": user})
+        if (verb, noun) == ("kill", "sessions"):
+            killed = 0
+            for s in self.sessions:
+                if s["user"] == user and s.get("active"):
+                    s["active"] = False
+                    killed += 1
+            return ActionResult(True, f"Terminated {killed} active session(s) for {user}.", {"killed_sessions": user, "count": killed})
+        info = self.accounts[user]
+        active = sum(1 for s in self.sessions if s["user"] == user and s.get("active"))
+        return ActionResult(
+            True,
+            f"User {user}: {'enabled' if info.get('enabled') else 'disabled'}, "
+            f"MFA {'on' if info.get('mfa') else 'off'}, {active} active session(s)",
+        )
+
+    # ---- what happens after the student's containment ----------------------
+
+    def reveal_followups(self) -> int:
+        """Append the attacker's next moves once. Their outcome depends on the current state."""
+        if self.followups_revealed:
+            return 0
+        self.followups_revealed = True
+        for template in self._followups:
+            event = {col: str(template.get(col, "")) for col in EVENT_COLUMNS}
+            if event["src_ip"] in self.blocked_ips:
+                event["status"] = "blocked"
+            elif not self.accounts.get(event["user"], {}).get("enabled", True):
+                event["status"] = "denied"
+            else:
+                event["status"] = "success"
+            self.events.append(event)
+        return len(self._followups)
+
+    # ---- evidence for the instructor ---------------------------------------
+
+    def _has_active_session(self, user: str) -> bool:
+        return any(s["user"] == user and s.get("active") for s in self.sessions)
+
+    def check_state(self, check: Dict[str, List[str]] | None) -> Dict[str, bool]:
+        check = check or {}
+        result: Dict[str, bool] = {}
+        if "blocked_ips_include" in check:
+            result["blocked_ips_include"] = all(ip in self.blocked_ips for ip in check["blocked_ips_include"])
+        if "accounts_disabled" in check:
+            result["accounts_disabled"] = all(
+                not self.accounts.get(u, {}).get("enabled", True) for u in check["accounts_disabled"]
+            )
+        if "sessions_killed" in check:
+            result["sessions_killed"] = all(not self._has_active_session(u) for u in check["sessions_killed"])
+        return result
+
+    def snapshot(self) -> Dict[str, Any]:
+        return {
+            "blocked_ips": sorted(self.blocked_ips),
+            "disabled_accounts": sorted(u for u, info in self.accounts.items() if not info.get("enabled", True)),
+            "active_sessions": [
+                {"user": s["user"], "src_ip": s["src_ip"]} for s in self.sessions if s.get("active")
+            ],
+        }

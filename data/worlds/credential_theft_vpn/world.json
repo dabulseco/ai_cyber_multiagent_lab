@@ -1,0 +1,20 @@
+{
+  "id": "credential_theft_vpn",
+  "events_file": "events.csv",
+  "accounts": {
+    "jlee": {"enabled": true, "mfa": false},
+    "mgarcia": {"enabled": true, "mfa": true},
+    "tnguyen": {"enabled": true, "mfa": true},
+    "svc_backup": {"enabled": true, "mfa": false},
+    "helpdesk1": {"enabled": true, "mfa": true}
+  },
+  "sessions": [
+    {"user": "jlee", "src_ip": "185.199.111.42", "active": true}
+  ],
+  "blocked_ips": [],
+  "followups": [
+    {"timestamp": "2026-03-04T09:05:12Z", "index": "vpn", "src_ip": "185.199.111.42", "user": "jlee", "host": "vpn.campus.local", "uri": "/auth", "action": "login", "bytes": "0", "user_agent": "python-requests/2.32"},
+    {"timestamp": "2026-03-04T09:06:40Z", "index": "fileshare", "src_ip": "185.199.111.42", "user": "jlee", "host": "files.campus.local", "uri": "/finance/payroll_2026.xlsx", "action": "read", "bytes": "0", "user_agent": "curl/8.5"},
+    {"timestamp": "2026-03-04T09:09:03Z", "index": "vpn", "src_ip": "45.83.64.19", "user": "jlee", "host": "vpn.campus.local", "uri": "/auth", "action": "login", "bytes": "0", "user_agent": "python-requests/2.32"}
+  ]
+}
