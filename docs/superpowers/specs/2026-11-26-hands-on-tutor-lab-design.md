@@ -1,6 +1,7 @@
 # Hands-On Simulated-Tool Lab with a Socratic Tutor Agent — Design
 
-Status: DRAFT for instructor review. Nothing in this document has been built.
+Status: APPROVED by the instructor. Build step 1 (section 11) is built on `feature/hands-on-lab-foundation`.
+Section 7a (guided practice) was added afterwards at the instructor's request and is not built yet.
 Items marked **[my call]** are assumptions made by the author, not decisions made by the instructor.
 
 ## 1. Intent and why
@@ -34,6 +35,8 @@ produced a session file the instructor can evaluate for understanding, not just 
 8. **Testing support.** A separate LLM-judge, using a different model from the main app, cross-checks answers and
    results. Both models are chosen from a drop-down of local and cloud models available via Ollama.
 9. **Local-first.** Runs on a student laptop.
+10. **Learn before doing.** Every simulated tool ships with a guided practice walk-through (section 7a), so a
+    student learns how to operate the tool and what a sound response looks like before taking on a graded lab.
 
 ## 3. Non-goals and anti-goals
 
@@ -116,6 +119,32 @@ Candidate starting set **[my call on ordering, based on the coverage checklist]*
 Existing scenarios and evidence files become the data that these tools read; most of the 12 scenarios need a
 world-state file added, not a rewrite.
 
+## 7a. Guided practice walk-throughs (instructor decision, added after step 1 was built)
+
+The instructor wants students to learn what should be done **before** they take on a graded lab or scenario.
+Every simulated tool therefore ships with a practice walk-through. No simulator is complete without one.
+
+- **Structure: "I do, we do, you do".** Early steps explain one technique and show the exact command; the
+  student types it into the real simulator and reads real output. Middle steps give part of the command and a
+  goal. Late steps ask a question the student must answer with their own queries.
+- **Different data from the graded lab.** Each walk-through runs on its own small practice world with its own
+  incident. It teaches the same techniques with different values, so it cannot hand over a graded answer and
+  the graded lab keeps its friction.
+- **Instruction, not assessment.** Feedback is immediate and authored by the instructor: a wrong answer gets a
+  coaching line at once, and the answer after two wrong attempts. A containment step tells the student what is
+  still open. A model answer is shown after each accepted answer. None of this applies to graded labs.
+- **Same simulators and same tutor.** Practice uses the same engines, so nothing is simplified. The tutor stays
+  available under the usual ladder for questions the authored text does not cover.
+- **Logged, never scored.** A practice session writes the same session file, marked `mode = practice`, so the
+  instructor can see who did it, how long it took and where they stumbled. It carries no rubric and gets no
+  official or judge score.
+- **Prerequisite.** A graded exercise can name its practice walk-through. The start page recommends it. The
+  instructor can make it required, in which case the graded lab will not start until this student ID has a
+  finished practice session on this computer. **[my call]** Shipped default is recommended, not required; the
+  check is local and is a nudge, not a security control.
+- **Scenario examples.** The existing Guided Walkthrough page (the four-agent crew working an incident) stays
+  as the "watch an expert reason about it" view. It is a companion to practice, not a substitute.
+
 ## 8. Session log and instructor view
 
 One JSONL file per session, exportable as a single turn-in bundle with an integrity hash. Event types:
@@ -144,12 +173,16 @@ Bloom/DOK tag reasonable. Judge output is advisory and shown to the instructor n
 ## 11. Suggested build order
 
 1. Session log + world-state engine + **one** simulator (SIEM console on `credential_theft_vpn`) end to end,
-   with the tutor ladder and a rubric. This proves the whole loop.
+   with the tutor ladder and a rubric. This proves the whole loop. **Built.**
+   - 1b. Guided practice mode and the SIEM practice walk-through (section 7a).
 2. Judge model + second model selector + Bloom/DOK classifier.
 3. Instructor authoring (track, rubric, KB, presets) and the instructor review view.
 4. Expand Cyber tools, one per scenario.
 5. IT track tools and the no-defend exercises.
 6. Hardening for high school use (privacy, presets, content review).
+
+Steps 4 and 5 deliver a practice walk-through with every simulator they add. Step 3 gives the instructor a
+switch for "practice required".
 
 ## 11a. Calls made after the builder check (all **[my call]**)
 
@@ -190,6 +223,8 @@ Bloom/DOK tag reasonable. Judge output is advisory and shown to the instructor n
 3. **Audience difficulty.** High school and college students get the **same simulators, with no simplified
    tools.** The audience preset changes only hint behavior: lower thresholds so the ladder escalates sooner,
    and more elaborate hint wording for high school. This replaces the open question about per-audience tools.
+4. **Guided practice.** Students get a guided walk-through for each hands-on tool before the graded lab, so
+   they learn what should be done first. Details are in section 7a.
 
 ## 12. Left to the builder
 
