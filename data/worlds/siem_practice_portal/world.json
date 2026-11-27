@@ -1,0 +1,20 @@
+{
+  "id": "siem_practice_portal",
+  "events_file": "events.csv",
+  "accounts": {
+    "akim": {"enabled": true, "mfa": true},
+    "bsingh": {"enabled": true, "mfa": true},
+    "cdiaz": {"enabled": true, "mfa": true},
+    "dpatel": {"enabled": true, "mfa": false},
+    "svc_print": {"enabled": true, "mfa": false}
+  },
+  "sessions": [
+    {"user": "dpatel", "src_ip": "198.18.44.7", "active": true}
+  ],
+  "blocked_ips": [],
+  "followups": [
+    {"timestamp": "2026-02-10T14:30:12Z", "index": "auth", "src_ip": "198.18.44.7", "user": "dpatel", "host": "portal.campus.local", "uri": "/portal/login", "action": "login", "bytes": "0", "user_agent": "python-requests/2.32"},
+    {"timestamp": "2026-02-10T14:31:40Z", "index": "fileshare", "src_ip": "198.18.44.7", "user": "dpatel", "host": "files.campus.local", "uri": "/hr/reviews_2025.docx", "action": "read", "bytes": "0", "user_agent": "curl/8.5"},
+    {"timestamp": "2026-02-10T14:34:03Z", "index": "auth", "src_ip": "198.19.201.33", "user": "dpatel", "host": "portal.campus.local", "uri": "/portal/login", "action": "login", "bytes": "0", "user_agent": "python-requests/2.32"}
+  ]
+}

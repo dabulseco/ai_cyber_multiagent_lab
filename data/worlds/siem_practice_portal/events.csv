@@ -1,0 +1,91 @@
+timestamp,index,src_ip,user,host,uri,action,status,bytes,user_agent
+2026-02-10T12:02:55Z,auth,10.8.3.24,bsingh,portal.campus.local,/portal/login,login,success,0,Mozilla/5.0
+2026-02-10T12:03:28Z,fileshare,10.8.1.60,svc_print,files.campus.local,/it/print_queue.idx,read,success,5608,print-agent/2.3
+2026-02-10T12:03:48Z,web,203.0.113.9,-,www.campus.local,/courses/schedule,get,200,31748,Mozilla/5.0 (Windows NT 10.0)
+2026-02-10T12:03:49Z,fileshare,10.8.3.24,bsingh,files.campus.local,/it/printer_setup.md,read,success,309197,smbclient/4.19
+2026-02-10T12:05:07Z,auth,10.8.5.40,dpatel,portal.campus.local,/portal/login,login,success,0,Mozilla/5.0
+2026-02-10T12:05:45Z,web,192.0.2.18,-,www.campus.local,/,get,200,34073,Mozilla/5.0 (Windows NT 10.0)
+2026-02-10T12:06:35Z,auth,10.8.3.24,bsingh,portal.campus.local,/portal/login,login,failure,0,Mozilla/5.0
+2026-02-10T12:08:02Z,web,10.8.5.40,dpatel,portal.campus.local,/portal/grades,get,200,38074,Mozilla/5.0
+2026-02-10T12:08:04Z,auth,10.8.5.40,dpatel,portal.campus.local,/portal/login,login,success,0,Mozilla/5.0 (Macintosh)
+2026-02-10T12:08:29Z,web,192.0.2.230,-,www.campus.local,/courses,get,200,5213,Mozilla/5.0
+2026-02-10T12:09:32Z,auth,10.8.5.40,dpatel,portal.campus.local,/portal/login,login,success,0,Mozilla/5.0
+2026-02-10T12:09:59Z,web,10.8.5.40,dpatel,portal.campus.local,/portal/grades,get,200,88149,Mozilla/5.0 (Windows NT 10.0)
+2026-02-10T12:10:59Z,fileshare,10.8.5.9,cdiaz,files.campus.local,/hr/holiday_calendar.pdf,read,success,239865,smbclient/4.19
+2026-02-10T12:11:19Z,fileshare,10.8.3.24,bsingh,files.campus.local,/hr/holiday_calendar.pdf,read,success,245224,smbclient/4.19
+2026-02-10T12:11:50Z,web,192.0.2.18,-,www.campus.local,/contact,get,200,26741,Mozilla/5.0 (Windows NT 10.0)
+2026-02-10T12:12:51Z,auth,10.8.5.9,cdiaz,portal.campus.local,/portal/login,login,failure,0,Mozilla/5.0 (Windows NT 10.0)
+2026-02-10T12:14:04Z,web,10.8.3.24,bsingh,portal.campus.local,/portal/grades,get,200,49210,Mozilla/5.0
+2026-02-10T12:17:08Z,web,10.8.5.9,cdiaz,portal.campus.local,/portal/home,get,200,60253,Mozilla/5.0 (Macintosh)
+2026-02-10T12:18:41Z,web,192.0.2.18,-,www.campus.local,/events,get,200,57422,Mozilla/5.0 (Macintosh)
+2026-02-10T12:19:40Z,web,203.0.113.9,-,www.campus.local,/,get,200,49930,Mozilla/5.0 (Windows NT 10.0)
+2026-02-10T12:20:00Z,auth,10.8.5.9,cdiaz,portal.campus.local,/portal/login,login,success,0,Mozilla/5.0 (Macintosh)
+2026-02-10T12:20:45Z,web,192.0.2.18,-,www.campus.local,/events,get,200,28436,Mozilla/5.0
+2026-02-10T12:22:02Z,auth,10.8.3.24,bsingh,portal.campus.local,/portal/login,login,success,0,Mozilla/5.0 (Macintosh)
+2026-02-10T12:23:31Z,auth,10.8.3.24,bsingh,portal.campus.local,/portal/login,login,success,0,Mozilla/5.0
+2026-02-10T12:27:54Z,web,192.0.2.18,-,www.campus.local,/events,get,200,41698,Mozilla/5.0 (Macintosh)
+2026-02-10T12:29:58Z,fileshare,10.8.5.40,dpatel,files.campus.local,/shared/syllabus_template.docx,read,success,512929,smbclient/4.19
+2026-02-10T12:35:24Z,web,10.8.5.9,cdiaz,portal.campus.local,/portal/messages,get,200,17580,Mozilla/5.0
+2026-02-10T12:38:51Z,web,10.8.5.40,dpatel,portal.campus.local,/portal/messages,get,200,88041,Mozilla/5.0 (Windows NT 10.0)
+2026-02-10T12:39:18Z,fileshare,10.8.5.40,dpatel,files.campus.local,/shared/syllabus_template.docx,read,success,538800,smbclient/4.19
+2026-02-10T12:39:32Z,auth,10.8.3.24,bsingh,portal.campus.local,/portal/login,login,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-02-10T12:40:55Z,fileshare,10.8.5.9,cdiaz,files.campus.local,/hr/holiday_calendar.pdf,read,success,734948,smbclient/4.19
+2026-02-10T12:43:08Z,auth,10.8.5.40,dpatel,portal.campus.local,/portal/login,login,success,0,Mozilla/5.0
+2026-02-10T12:44:12Z,auth,10.8.3.11,akim,portal.campus.local,/portal/login,login,failure,0,Mozilla/5.0
+2026-02-10T12:46:18Z,web,192.0.2.230,-,www.campus.local,/events,get,200,13628,Mozilla/5.0 (Windows NT 10.0)
+2026-02-10T12:46:25Z,web,203.0.113.9,-,www.campus.local,/library,get,200,4245,Mozilla/5.0
+2026-02-10T12:48:31Z,auth,10.8.5.40,dpatel,portal.campus.local,/portal/login,login,success,0,Mozilla/5.0
+2026-02-10T12:48:59Z,web,192.0.2.230,-,www.campus.local,/contact,get,200,58746,Mozilla/5.0 (Windows NT 10.0)
+2026-02-10T12:51:22Z,fileshare,10.8.1.60,svc_print,files.campus.local,/it/print_queue.idx,read,success,10735,print-agent/2.3
+2026-02-10T12:53:02Z,fileshare,10.8.3.11,akim,files.campus.local,/hr/holiday_calendar.pdf,read,success,189193,smbclient/4.19
+2026-02-10T12:53:22Z,web,10.8.5.40,dpatel,portal.campus.local,/portal/messages,get,200,10961,Mozilla/5.0
+2026-02-10T12:53:54Z,auth,10.8.3.11,akim,portal.campus.local,/portal/login,login,failure,0,Mozilla/5.0 (Macintosh)
+2026-02-10T12:54:20Z,fileshare,10.8.5.40,dpatel,files.campus.local,/shared/room_bookings.xlsx,read,success,110566,smbclient/4.19
+2026-02-10T12:59:12Z,auth,10.8.5.40,dpatel,portal.campus.local,/portal/login,login,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-02-10T13:00:31Z,web,10.8.3.11,akim,portal.campus.local,/portal/schedule,get,200,80685,Mozilla/5.0 (Macintosh)
+2026-02-10T13:01:03Z,auth,10.8.5.9,cdiaz,portal.campus.local,/portal/login,login,success,0,Mozilla/5.0 (Macintosh)
+2026-02-10T13:02:33Z,fileshare,10.8.5.9,cdiaz,files.campus.local,/shared/room_bookings.xlsx,write,success,139115,smbclient/4.19
+2026-02-10T13:03:37Z,auth,10.8.5.40,dpatel,portal.campus.local,/portal/login,login,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-02-10T13:06:12Z,web,10.8.3.11,akim,portal.campus.local,/portal/grades,get,200,34838,Mozilla/5.0 (Windows NT 10.0)
+2026-02-10T13:09:16Z,auth,10.8.5.40,dpatel,portal.campus.local,/portal/login,login,success,0,Mozilla/5.0
+2026-02-10T13:09:19Z,web,10.8.5.40,dpatel,portal.campus.local,/portal/grades,get,200,68978,Mozilla/5.0 (Windows NT 10.0)
+2026-02-10T13:10:46Z,web,10.8.5.9,cdiaz,portal.campus.local,/portal/schedule,get,200,22294,Mozilla/5.0 (Windows NT 10.0)
+2026-02-10T13:11:53Z,fileshare,10.8.3.11,akim,files.campus.local,/hr/holiday_calendar.pdf,read,success,206268,smbclient/4.19
+2026-02-10T13:12:59Z,auth,10.8.5.40,dpatel,portal.campus.local,/portal/login,login,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-02-10T13:13:15Z,auth,10.8.3.24,bsingh,portal.campus.local,/portal/login,login,success,0,Mozilla/5.0
+2026-02-10T13:15:58Z,web,203.0.113.9,-,www.campus.local,/,get,200,22163,Mozilla/5.0 (Macintosh)
+2026-02-10T13:17:03Z,web,10.8.3.11,akim,portal.campus.local,/portal/home,get,200,81534,Mozilla/5.0
+2026-02-10T13:17:56Z,auth,10.8.3.11,akim,portal.campus.local,/portal/login,login,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-02-10T13:18:25Z,web,10.8.3.11,akim,portal.campus.local,/portal/schedule,get,200,69238,Mozilla/5.0 (Windows NT 10.0)
+2026-02-10T13:18:47Z,web,10.8.3.11,akim,portal.campus.local,/portal/messages,get,200,6899,Mozilla/5.0
+2026-02-10T13:19:10Z,web,192.0.2.230,-,www.campus.local,/events,get,200,5306,Mozilla/5.0
+2026-02-10T13:19:34Z,auth,10.8.5.40,dpatel,portal.campus.local,/portal/login,login,failure,0,Mozilla/5.0
+2026-02-10T13:22:13Z,web,10.8.5.9,cdiaz,portal.campus.local,/portal/schedule,get,200,62547,Mozilla/5.0
+2026-02-10T13:26:06Z,auth,10.8.3.24,bsingh,portal.campus.local,/portal/login,login,success,0,Mozilla/5.0 (Macintosh)
+2026-02-10T13:26:53Z,web,10.8.5.9,cdiaz,portal.campus.local,/portal/grades,get,200,80777,Mozilla/5.0
+2026-02-10T13:29:09Z,fileshare,10.8.5.40,dpatel,files.campus.local,/it/printer_setup.md,write,success,90896,smbclient/4.19
+2026-02-10T13:29:44Z,auth,10.8.5.40,dpatel,portal.campus.local,/portal/login,login,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-02-10T13:34:34Z,web,10.8.3.24,bsingh,portal.campus.local,/portal/schedule,get,200,59689,Mozilla/5.0 (Macintosh)
+2026-02-10T13:35:10Z,fileshare,10.8.5.40,dpatel,files.campus.local,/shared/syllabus_template.docx,read,success,768676,smbclient/4.19
+2026-02-10T13:37:46Z,web,10.8.3.24,bsingh,portal.campus.local,/portal/schedule,get,200,19140,Mozilla/5.0 (Windows NT 10.0)
+2026-02-10T13:38:57Z,web,203.0.113.9,-,www.campus.local,/courses,get,200,11941,Mozilla/5.0
+2026-02-10T13:40:05Z,auth,198.18.44.7,akim,portal.campus.local,/portal/login,login,failure,0,python-requests/2.32
+2026-02-10T13:40:41Z,auth,198.18.44.7,bsingh,portal.campus.local,/portal/login,login,failure,0,python-requests/2.32
+2026-02-10T13:41:01Z,fileshare,10.8.5.40,dpatel,files.campus.local,/hr/holiday_calendar.pdf,read,success,544783,smbclient/4.19
+2026-02-10T13:41:17Z,auth,198.18.44.7,cdiaz,portal.campus.local,/portal/login,login,failure,0,python-requests/2.32
+2026-02-10T13:41:52Z,auth,198.18.44.7,dpatel,portal.campus.local,/portal/login,login,failure,0,python-requests/2.32
+2026-02-10T13:42:30Z,auth,198.18.44.7,akim,portal.campus.local,/portal/login,login,failure,0,python-requests/2.32
+2026-02-10T13:43:04Z,auth,198.18.44.7,bsingh,portal.campus.local,/portal/login,login,failure,0,python-requests/2.32
+2026-02-10T13:43:30Z,web,10.8.3.11,akim,portal.campus.local,/portal/schedule,get,200,84668,Mozilla/5.0
+2026-02-10T13:43:40Z,auth,198.18.44.7,cdiaz,portal.campus.local,/portal/login,login,failure,0,python-requests/2.32
+2026-02-10T13:44:15Z,auth,198.18.44.7,dpatel,portal.campus.local,/portal/login,login,failure,0,python-requests/2.32
+2026-02-10T13:44:23Z,fileshare,10.8.3.11,akim,files.campus.local,/it/printer_setup.md,read,success,731070,smbclient/4.19
+2026-02-10T13:45:30Z,auth,198.18.44.7,dpatel,portal.campus.local,/portal/login,login,success,0,python-requests/2.32
+2026-02-10T13:46:07Z,web,192.0.2.230,-,www.campus.local,/courses/schedule,get,200,31313,Mozilla/5.0 (Macintosh)
+2026-02-10T13:47:04Z,web,10.8.5.40,dpatel,portal.campus.local,/portal/home,get,200,73839,Mozilla/5.0
+2026-02-10T13:50:06Z,auth,10.8.5.40,dpatel,portal.campus.local,/portal/login,login,success,0,Mozilla/5.0 (Macintosh)
+2026-02-10T13:52:07Z,auth,10.8.5.9,cdiaz,portal.campus.local,/portal/login,login,failure,0,Mozilla/5.0 (Macintosh)
+2026-02-10T13:52:10Z,fileshare,198.18.44.7,dpatel,files.campus.local,/hr/staff_directory.xlsx,read,success,912384,curl/8.5
+2026-02-10T13:53:09Z,web,10.8.5.40,dpatel,portal.campus.local,/portal/grades,get,200,68076,Mozilla/5.0
+2026-02-10T13:54:41Z,fileshare,10.8.3.24,bsingh,files.campus.local,/shared/room_bookings.xlsx,read,success,438875,smbclient/4.19
+2026-02-10T13:59:10Z,web,10.8.3.11,akim,portal.campus.local,/portal/messages,get,200,24400,Mozilla/5.0 (Macintosh)
