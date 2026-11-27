@@ -23,13 +23,16 @@ def available_artifact_tables(project_root: Path, scenario: dict):
 
 def preview_artifact(path: Path, max_chars: int = 4000) -> str:
     suffix = path.suffix.lower()
-    if suffix in {".md", ".txt", ".log", ".conf", ".json"}:
-        text = path.read_text(encoding="utf-8", errors="ignore")
-        return f"```\n{text[:max_chars]}\n```"
-    if suffix == ".csv":
-        df = pd.read_csv(path)
-        return df.head(20).to_markdown(index=False)
-    return f"Preview not implemented for {path.name}"
+    try:
+        if suffix in {".md", ".txt", ".log", ".conf", ".json"}:
+            text = path.read_text(encoding="utf-8", errors="ignore")
+            return f"```\n{text[:max_chars]}\n```"
+        if suffix == ".csv":
+            df = pd.read_csv(path)
+            return df.head(20).to_markdown(index=False)
+        return f"Preview not implemented for {path.name}"
+    except Exception as exc:
+        return f"Could not preview {path.name}: {exc}"
 
 def scenario_brief_markdown(scenario: dict) -> str:
     lines = [
