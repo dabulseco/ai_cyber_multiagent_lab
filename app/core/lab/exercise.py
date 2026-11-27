@@ -7,13 +7,14 @@ never be (expected answers and the terms that would give them away).
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional, Union
 import json
 
 PHASES = ("setup", "detect", "investigate", "defend", "verify")
-RESPONSE_TYPES = ("fact", "explain", "action")
+RESPONSE_TYPES = ("fact", "explain", "action", "run")
+MODES = ("graded", "practice")
 
 
 @dataclass(frozen=True)
@@ -22,8 +23,10 @@ class Step:
     phase: str
     prompt: str
     objective: str
-    response_type: str  # "fact" | "explain" | "action"
+    response_type: str  # "fact" | "explain" | "action" | "run" (practice only: run a command to continue)
     criterion_id: Optional[str]
+    teach: str = ""  # practice: the explanation shown above the prompt
+    example_command: str = ""  # practice: a command the student types themselves
 
 
 @dataclass(frozen=True)
@@ -32,6 +35,8 @@ class StepKey:
     accept_terms: List[List[str]]
     leak_terms: List[Union[str, List[str]]]  # a string, or a list of words that must all appear
     state_check: Optional[dict]
+    run_terms: List[List[str]] = field(default_factory=list)  # a run step needs a command with one term from every group
+    feedback: str = ""  # practice: coaching line shown at once after a wrong answer
 
 
 @dataclass(frozen=True)
@@ -46,6 +51,9 @@ class Exercise:
     steps: List[Step]
     rubric: dict
     answer_key: Dict[str, StepKey]
+    mode: str = "graded"  # "graded" | "practice"
+    prerequisite: Optional[str] = None  # id of the practice exercise to do first
+    prerequisite_required: bool = False
 
 
 def load_exercise(path: Path) -> Exercise:
@@ -54,6 +62,9 @@ def load_exercise(path: Path) -> Exercise:
     rubric = data.get("rubric") or {"criteria": []}
     criterion_ids = {c["id"] for c in rubric.get("criteria", [])}
     raw_key = data.get("answer_key") or {}
+    mode = data.get("mode", "graded")
+    if mode not in MODES:
+        raise ValueError(f"{path.name}: unknown mode '{mode}'")
 
     steps: List[Step] = []
     seen = set()
@@ -71,7 +82,15 @@ def load_exercise(path: Path) -> Exercise:
             raise ValueError(f"{path.name}: step '{step_id}' refers to rubric criterion '{criterion}', which does not exist")
         if step_id not in raw_key:
             raise ValueError(f"{path.name}: step '{step_id}' has no answer_key entry")
-        steps.append(Step(step_id, raw["phase"], raw["prompt"], raw.get("objective", ""), raw["response_type"], criterion))
+        if raw["response_type"] == "run":
+            if mode != "practice":
+                raise ValueError(f"{path.name}: step '{step_id}' is a run step, which is only allowed in a practice exercise")
+            if not raw_key[step_id].get("run_terms"):
+                raise ValueError(f"{path.name}: run step '{step_id}' needs run_terms")
+        steps.append(Step(
+            step_id, raw["phase"], raw["prompt"], raw.get("objective", ""), raw["response_type"], criterion,
+            teach=raw.get("teach", ""), example_command=raw.get("example_command", ""),
+        ))
     if not steps:
         raise ValueError(f"{path.name}: exercise has no steps")
 
@@ -81,6 +100,8 @@ def load_exercise(path: Path) -> Exercise:
             accept_terms=[list(group) for group in raw_key[step.id].get("accept_terms", [])],
             leak_terms=list(raw_key[step.id].get("leak_terms", [])),
             state_check=raw_key[step.id].get("state_check"),
+            run_terms=[list(group) for group in raw_key[step.id].get("run_terms", [])],
+            feedback=raw_key[step.id].get("feedback", ""),
         )
         for step in steps
     }
@@ -95,6 +116,9 @@ def load_exercise(path: Path) -> Exercise:
         steps=steps,
         rubric=rubric,
         answer_key=answer_key,
+        mode=mode,
+        prerequisite=data.get("prerequisite") or None,
+        prerequisite_required=bool(data.get("prerequisite_required", False)),
     )
 
 
@@ -109,3 +133,11 @@ def answer_matches(answer: str, key: StepKey) -> bool:
     """True when the answer contains at least one term from every accept group."""
     text = (answer or "").lower()
     return all(any(term.lower() in text for term in group) for group in key.accept_terms)
+
+
+def command_matches(command: str, key: StepKey) -> bool:
+    """True when the command contains at least one term from every run_terms group."""
+    if not key.run_terms:
+        return False
+    text = (command or "").lower()
+    return all(any(term.lower() in text for term in group) for group in key.run_terms)

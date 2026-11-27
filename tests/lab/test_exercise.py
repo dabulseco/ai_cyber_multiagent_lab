@@ -57,3 +57,54 @@ def test_exercise_leak_terms_cover_paraphrased_answers():
     assert check_leak("Try grouping: stats count by the index field.", key["s1_orient"]).leaked
     assert check_leak("Look for the login from the 45.83 address. Recommend MFA.", key["s6_verify"]).leaked
     assert check_leak("What does the attacker still have that lets them back in?", key["s5_contain"]).leaked is False
+
+
+# ---- practice mode -----------------------------------------------------------
+
+from core.lab.exercise import StepKey, command_matches
+
+
+def _write(tmp_path, **over):
+    data = {"id": "x", "title": "X", "track": "cyber", "tool": "siem", "scenario_id": "s", "world": "w",
+            "steps": [{"id": "a", "phase": "setup", "prompt": "p", "response_type": "run",
+                       "teach": "Every query starts with search.", "example_command": "search index=* | head 5"}],
+            "answer_key": {"a": {"expected_answer": "search index=* | head 5", "run_terms": [["search"], ["head"]],
+                                 "feedback": "Try again."}}, "mode": "practice"}
+    data.update(over)
+    path = tmp_path / "x.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    return path
+
+
+def test_practice_fields_load(tmp_path):
+    ex = load_exercise(_write(tmp_path, prerequisite="other", prerequisite_required=True))
+    assert ex.mode == "practice" and ex.prerequisite == "other" and ex.prerequisite_required is True
+    assert ex.steps[0].teach.startswith("Every query") and ex.steps[0].example_command == "search index=* | head 5"
+    assert ex.answer_key["a"].run_terms == [["search"], ["head"]] and ex.answer_key["a"].feedback == "Try again."
+
+
+def test_file_without_mode_is_graded():
+    ex = load_exercise(EX)
+    assert ex.mode == "graded" and ex.prerequisite_required is False and ex.steps[0].teach == ""
+
+
+def test_unknown_mode_is_rejected(tmp_path):
+    with pytest.raises(ValueError, match="unknown mode"):
+        load_exercise(_write(tmp_path, mode="exam"))
+
+
+def test_run_step_is_rejected_in_a_graded_exercise(tmp_path):
+    with pytest.raises(ValueError, match="only allowed in a practice exercise"):
+        load_exercise(_write(tmp_path, mode="graded"))
+
+
+def test_run_step_without_run_terms_is_rejected(tmp_path):
+    with pytest.raises(ValueError, match="needs run_terms"):
+        load_exercise(_write(tmp_path, answer_key={"a": {"expected_answer": "x"}}))
+
+
+def test_command_matches_needs_one_term_from_every_group_ignoring_case():
+    key = StepKey("", [], [], None, run_terms=[["stats"], ["src_ip", "source"]])
+    assert command_matches("search index=auth | STATS count by src_ip", key)
+    assert not command_matches("search index=auth | stats count by user", key)
+    assert not command_matches("anything", StepKey("", [], [], None))      # no run_terms: never matches
