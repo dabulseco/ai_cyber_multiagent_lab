@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from core.lab.exercise import load_exercise
-from core.lab.session import MSG_NOT_YET, MSG_RUN_FIRST, LabSession
+from core.lab.session import MSG_NOT_YET, MSG_RUN_DIFFERENT, MSG_RUN_FIRST, LabSession
 from core.lab.session_log import SessionLog, read_session
 from core.lab.world import World
 from core.tutor.agent import TutorAgent
@@ -74,7 +74,7 @@ def test_wrong_fact_answer_gets_feedback_at_once_and_the_answer_after_two_tries(
     first, second = s.submit("five"), s.submit("seven")
     assert first.message == key.feedback and first.accepted is False
     assert second.message == f"{key.feedback}\n\nAnswer: {key.expected_answer}" and s.step.id == "p03_indexes"
-    ok = s.submit("three")
+    ok = s.submit("web, auth and fileshare")
     assert ok.accepted and ok.model_answer == key.expected_answer
     logged = [e for e in read_session(s.log.path) if e["type"] == "submission" and e["step_id"] == "p03_indexes"]
     assert logged[0]["message"] == key.feedback
@@ -110,3 +110,64 @@ def test_graded_sessions_get_no_practice_help(tmp_path):
     s.run_action("block ip 185.199.111.42")                   # partial containment
     done = s.submit("done")
     assert done.accepted and done.model_answer == "" and done.message == "Recorded."
+
+
+def test_a_search_that_returns_nothing_does_not_complete_a_run_step(tmp_path):
+    s = make(tmp_path)
+    advance_to(s, "p04_filter")
+    typo = s.run_query("search index=auth status=failures | stats count by src_ip | sort -count")
+    assert typo.error is None and typo.total == 0
+    r = s.submit("")
+    assert r.accepted is False and r.message == MSG_RUN_DIFFERENT and s.step.id == "p04_filter"
+
+
+def test_wrong_command_on_the_adapt_it_yourself_step_gets_its_coaching_line(tmp_path):
+    s = make(tmp_path)
+    advance_to(s, "p06_spray")
+    s.run_query("search index=auth status=failure | stats count by src_ip")
+    r = s.submit("")
+    assert r.accepted is False and r.message == s.exercise.answer_key["p06_spray"].feedback
+
+
+def test_clicking_next_on_a_run_step_does_not_count_as_a_failed_attempt(tmp_path):
+    s = make(tmp_path)
+    for _ in range(5):
+        s.submit("")
+    assert s.progress.failed_attempts == 0
+
+
+def _tutor_session(tmp_path, name, reply):
+    seen = []
+
+    def chat(messages):
+        seen.append(messages)
+        return reply
+
+    ex = load_exercise(ROOT / f"data/exercises/{name}.json")
+    s = LabSession.start(ex, World.load(ROOT / "data/worlds" / ex.world), TutorAgent(chat, lambda q: []),
+                         SessionLog.create(tmp_path, "s-101"), "s-101", "college", "llama3.1:8b", clock=lambda: 0.0)
+    return s, seen
+
+
+def test_practice_tutor_is_told_what_the_student_was_taught_and_shown(tmp_path):
+    s, seen = _tutor_session(tmp_path, "siem_basics_practice", "What do you think the last part does?")
+    s.ask_tutor("what does head 5 mean?")
+    sent = " ".join(m["content"] for m in seen[0])
+    assert "search index=* | head 5" in sent and "Every query starts with" in sent
+    for secret in ("run_terms", "|head"):
+        assert secret not in sent
+
+
+def test_practice_tutor_may_quote_the_command_already_on_screen(tmp_path):
+    s, _ = _tutor_session(tmp_path, "siem_basics_practice",
+                          "In `search index=* | head 5`, the last part limits the output. What do the columns show?")
+    reply = s.ask_tutor("what does head 5 mean?")
+    assert reply.source == "model" and "head 5" in reply.text
+
+
+def test_graded_tutor_prompt_is_unchanged(tmp_path):
+    s, seen = _tutor_session(tmp_path, "credential_theft_vpn_siem", "What have you tried?")
+    s.ask_tutor("help")
+    sent = " ".join(m["content"] for m in seen[0])
+    assert f"Current step (setup phase): {s.step.prompt}\nWhat this step teaches" in sent
+    assert "already see" not in sent

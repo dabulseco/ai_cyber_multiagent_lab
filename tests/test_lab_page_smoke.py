@@ -122,7 +122,7 @@ def test_model_answer_is_shown_after_a_practice_answer_and_never_in_a_graded_lab
         s.run_query(cmd)
         s.submit("")
     at.run(timeout=30)
-    at.text_area(key="lab_answer").set_value("three")
+    at.text_area(key="lab_answer").set_value("web, auth and fileshare")
     _button(at, "Submit answer").click().run(timeout=30)
     assert any("Model answer" in x.value and "fileshare" in x.value for x in at.success)
 
@@ -166,3 +166,19 @@ def test_prerequisite_that_is_not_installed_is_ignored(tmp_path):
     (root / "data/exercises/siem_basics_practice.json").unlink()
     at = _start(AppTest.from_string(_src(tmp_path / "logs", root)).run(timeout=30), GRADED)
     assert not at.exception and "lab_session" in at.session_state
+
+
+def test_revealed_practice_answer_stays_on_screen_while_the_student_checks_it(tmp_path):
+    at = _start(AppTest.from_string(_src(tmp_path)).run(timeout=30))
+    s = at.session_state["lab_session"]
+    for cmd in ("search index=* | head 5", "search index=* | stats count by index"):
+        s.run_query(cmd)
+        s.submit("")
+    at.run(timeout=30)
+    for wrong in ("five", "seven"):
+        at.text_area(key="lab_answer").set_value(wrong)
+        _button(at, "Submit answer").click().run(timeout=30)
+    assert any("Answer:" in w.value for w in at.warning)
+    at.text_input(key="lab_siem_query").set_value("search index=* | stats count by index")
+    _button(at, "Run search").click().run(timeout=30)
+    assert not at.exception and any("Answer:" in w.value for w in at.warning)

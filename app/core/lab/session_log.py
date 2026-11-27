@@ -73,7 +73,8 @@ def find_sessions(log_dir: Path, student_id: str) -> List[Path]:
     log_dir = Path(log_dir)
     if not (student_id or "").strip() or not log_dir.is_dir():
         return []
-    pattern = re.compile(re.escape(safe_student_id(student_id)) + r"_[0-9a-f]{8}\.jsonl")
+    # Students retype their ID each time, so "Stu-1" and "stu-1" are the same student.
+    pattern = re.compile(re.escape(safe_student_id(student_id)) + r"_[0-9a-f]{8}\.jsonl", re.IGNORECASE)
     matches = [p for p in log_dir.glob("*.jsonl") if pattern.fullmatch(p.name)]
     return sorted(matches, key=lambda p: p.stat().st_mtime, reverse=True)
 

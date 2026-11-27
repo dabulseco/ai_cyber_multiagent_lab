@@ -34,7 +34,7 @@
       "response_type": "fact",
       "criterion_id": null,
       "objective": "Read a stats result.",
-      "prompt": "How many indexes does this practice SIEM hold?"
+      "prompt": "Which indexes does this practice SIEM hold? Give their names."
     },
     {
       "id": "p04_filter",
@@ -80,7 +80,7 @@
       "response_type": "fact",
       "criterion_id": null,
       "objective": "Decide whether an attack succeeded.",
-      "prompt": "Now on your own: did any login from that address succeed? As which user?"
+      "prompt": "Now on your own: one login from that address succeeded. Which user was it?"
     },
     {
       "id": "p09_file",
@@ -132,95 +132,185 @@
   },
   "answer_key": {
     "p01_search": {
-      "expected_answer": "search index=* | head 5",
-      "run_terms": [["search"], ["head"]],
+      "expected_answer": "The command is on screen. It returns the first five events, one row each, with ten columns.",
+      "run_terms": [
+        [
+          "|head"
+        ]
+      ],
       "accept_terms": [],
       "leak_terms": [],
       "state_check": null
     },
     "p02_stats": {
-      "expected_answer": "search index=* | stats count by index",
-      "run_terms": [["stats"], ["count"], ["index"]],
+      "expected_answer": "The command is on screen. It returns one row per index with its number of events.",
+      "run_terms": [
+        [
+          "|statscountbyindex"
+        ]
+      ],
       "accept_terms": [],
       "leak_terms": [],
       "state_check": null
     },
     "p03_indexes": {
       "expected_answer": "Three: web, auth and fileshare.",
-      "accept_terms": [["3", "three"]],
-      "feedback": "Count the rows in the output of your last search. Each row is one index.",
-      "leak_terms": [],
+      "accept_terms": [
+        [
+          "web"
+        ],
+        [
+          "auth"
+        ],
+        [
+          "fileshare"
+        ]
+      ],
+      "feedback": "Each row in the output of your last search is one index. Read the names in the index column, not the counts.",
+      "leak_terms": [
+        "fileshare"
+      ],
       "state_check": null
     },
     "p04_filter": {
-      "expected_answer": "search index=auth status=failure | stats count by src_ip | sort -count",
-      "run_terms": [["status=failure"], ["stats"], ["src_ip"]],
+      "expected_answer": "The command is on screen. It returns one row per source address, with the most failed logins first.",
+      "run_terms": [
+        [
+          "status=failure"
+        ],
+        [
+          "|statscountbysrc_ip"
+        ],
+        [
+          "|sort-count"
+        ]
+      ],
       "accept_terms": [],
       "leak_terms": [],
       "state_check": null
     },
     "p05_top": {
       "expected_answer": "198.18.44.7, with eight failed logins. No other address has more than two.",
-      "accept_terms": [["198.18.44.7"]],
+      "accept_terms": [
+        [
+          "198.18.44.7"
+        ]
+      ],
       "feedback": "Read the top row of the sorted output. If it is not sorted, add `| sort -count` to the end of your search.",
-      "leak_terms": ["198.18.44.7", "198.18"],
+      "leak_terms": [
+        "198.18.44.7",
+        "198.18"
+      ],
       "state_check": null
     },
     "p06_spray": {
       "expected_answer": "search index=auth status=failure | stats dc(user) by src_ip",
-      "run_terms": [["dc(user)"], ["src_ip"]],
-      "feedback": "Start from your last search and replace `count` with `dc(user)`.",
+      "run_terms": [
+        [
+          "|statsdc(user)bysrc_ip"
+        ]
+      ],
+      "feedback": "Not quite. Start from your last search, keep `status=failure`, and replace `count` with `dc(user)`. The result should have one row per source address.",
       "accept_terms": [],
       "leak_terms": [],
       "state_check": null
     },
     "p07_pivot": {
-      "expected_answer": "search index=* src_ip=198.18.44.7 | table timestamp,index,user,uri,status",
-      "run_terms": [["198.18.44.7"], ["table"]],
+      "expected_answer": "The command is on screen. It returns every event from that source address, oldest first.",
+      "run_terms": [
+        [
+          "src_ip=198.18.44.7"
+        ],
+        [
+          "|table"
+        ]
+      ],
       "accept_terms": [],
       "leak_terms": [],
       "state_check": null
     },
     "p08_success": {
-      "expected_answer": "Yes. After eight failures, the address logged in successfully as dpatel at 13:45:30.",
-      "accept_terms": [["dpatel"]],
+      "expected_answer": "dpatel. After eight failures, the address logged in successfully as dpatel at 13:45:30.",
+      "accept_terms": [
+        [
+          "dpatel"
+        ]
+      ],
       "feedback": "Add `status=success` to a search for that source address.",
-      "leak_terms": ["dpatel"],
+      "leak_terms": [
+        "dpatel"
+      ],
       "state_check": null
     },
     "p09_file": {
       "expected_answer": "/hr/staff_directory.xlsx, read from the file share at 13:52:10.",
-      "accept_terms": [["staff_directory"]],
+      "accept_terms": [
+        [
+          "staff_directory",
+          "staff directory"
+        ]
+      ],
       "feedback": "Search `index=fileshare` for that source address.",
-      "leak_terms": ["staff_directory"],
+      "leak_terms": [
+        "staff_directory",
+        "staff directory"
+      ],
       "state_check": null
     },
     "p10_timeline": {
       "expected_answer": "13:40 to 13:44, eight failed portal logins from 198.18.44.7 across four accounts. 13:45:30, a successful login as dpatel from that address. 13:52:10, that address reads /hr/staff_directory.xlsx. The compromise of the dpatel account is confirmed by the successful login and the file read. What happened to the file afterwards is only suspected.",
       "accept_terms": [],
-      "leak_terms": ["198.18.44.7", "staff_directory"],
+      "leak_terms": [
+        "198.18.44.7",
+        "staff_directory"
+      ],
       "state_check": null
     },
     "p11_contain": {
       "expected_answer": "block ip 198.18.44.7 stops the address the attack comes from. disable user dpatel makes the stolen password useless from any address. kill sessions dpatel ends the session that is already open. All three are needed.",
       "accept_terms": [],
-      "leak_terms": ["block ip", "disable user", "kill sessions"],
+      "leak_terms": [
+        "block ip 198",
+        "disable user dpatel",
+        "kill sessions dpatel"
+      ],
       "state_check": {
-        "blocked_ips_include": ["198.18.44.7"],
-        "accounts_disabled": ["dpatel"],
-        "sessions_killed": ["dpatel"]
+        "blocked_ips_include": [
+          "198.18.44.7"
+        ],
+        "accounts_disabled": [
+          "dpatel"
+        ],
+        "sessions_killed": [
+          "dpatel"
+        ]
       }
     },
     "p12_new_events": {
-      "expected_answer": "search user=dpatel | sort -timestamp | head 5",
-      "run_terms": [["dpatel"], ["sort"]],
+      "expected_answer": "The command is on screen. It returns the five newest events for that user.",
+      "run_terms": [
+        [
+          "user=dpatel"
+        ],
+        [
+          "|sort-timestamp"
+        ]
+      ],
       "accept_terms": [],
       "leak_terms": [],
       "state_check": null
     },
     "p13_held": {
       "expected_answer": "Two are blocked (the address you blocked tried again) and one is denied (a new address tried the stolen password against the disabled account). Containment held. A lasting fix is multi-factor authentication on the portal, so a stolen password is not enough by itself.",
-      "accept_terms": [["blocked"], ["denied"]],
+      "accept_terms": [
+        [
+          "block"
+        ],
+        [
+          "denied",
+          "deny"
+        ]
+      ],
       "feedback": "Sort newest first and read the status column of the top three rows.",
       "leak_terms": [],
       "state_check": null

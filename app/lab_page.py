@@ -189,13 +189,16 @@ def _command_history(session: LabSession) -> None:
 
 def _answer_box(session: LabSession) -> None:
     step = session.step
-    feedback = st.session_state.pop("lab_feedback", None)
-    if feedback:
+    # Feedback belongs to a step and stays visible while the student works on it.
+    feedback_step, feedback = st.session_state.get("lab_feedback") or (None, None)
+    if feedback_step == step.id:
         st.warning(feedback)
+    else:
+        st.session_state.pop("lab_feedback", None)
 
     def record(result) -> bool:
         if not result.accepted:
-            st.session_state["lab_feedback"] = result.message
+            st.session_state["lab_feedback"] = (step.id, result.message)
         elif result.model_answer:
             st.session_state["lab_model_answer"] = result.model_answer
         return result.accepted

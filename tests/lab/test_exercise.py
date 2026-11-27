@@ -109,3 +109,14 @@ def test_command_matches_needs_one_term_from_every_group_ignoring_case():
     assert command_matches("search index=auth | STATS count by src_ip", key)
     assert not command_matches("search index=auth | stats count by user", key)
     assert not command_matches("anything", StepKey("", [], [], None))      # no run_terms: never matches
+
+
+def test_command_matching_ignores_spacing_so_a_term_can_name_a_whole_pipe_stage():
+    key = StepKey("", [], [], None, run_terms=[["|statsdc(user)bysrc_ip"]])
+    assert command_matches("search index=auth  |  stats dc( user ) by src_ip", key)
+    assert not command_matches('search "dc(user)" src_ip', key)            # bare words, no stats stage
+
+
+def test_prerequisite_required_must_be_true_or_false(tmp_path):
+    with pytest.raises(ValueError, match="prerequisite_required must be true or false"):
+        load_exercise(_write(tmp_path, prerequisite_required="false"))

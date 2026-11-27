@@ -7,7 +7,7 @@ by hand later, so the score fields are logged empty.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Callable, Dict, List
 import time
 
@@ -28,6 +28,10 @@ MSG_NOT_YET = "Not yet. Your answer does not match the evidence. Check your quer
 MSG_SAY_MORE = "Say more. Explain your reasoning and cite the events you are relying on."
 MSG_RECORDED = "Recorded."
 MSG_RUN_FIRST = "Run the command for this step in the console first. It has to finish without an error."
+MSG_RUN_DIFFERENT = (
+    "That search is not the one this step teaches, or it returned nothing. "
+    "Check it against the step, including each `|` part, then run it again."
+)
 
 # Practice walk-throughs only: how many wrong answers before the answer is shown, and
 # the plain-words reason for each containment check that is not met yet.
@@ -118,7 +122,9 @@ class LabSession:
         if self.finished:
             return QueryResult(error=MSG_ENDED)
         result = run_query(text, self.world.events)
-        self.command_history.append({"tool": "siem", "step_id": self.step.id, "command": text, "error": result.error})
+        self.command_history.append(
+            {"tool": "siem", "step_id": self.step.id, "command": text, "error": result.error, "rows": result.total}
+        )
         self.log.append(
             "tool_command", tool="siem", step_id=self.step.id, command=text, error=result.error,
             total=result.total, output_rows=result.rows[:LOGGED_OUTPUT_ROWS],
@@ -146,7 +152,7 @@ class LabSession:
     def ask_tutor(self, question: str) -> TutorReply:
         self._touch_clock()
         ctx = TutorContext(
-            step=self.step,
+            step=self._step_for_tutor(),
             key=self._key,
             progress=self.progress,
             ladder=self._ladder,
@@ -171,6 +177,26 @@ class LabSession:
         )
         return reply
 
+    def _step_for_tutor(self) -> Step:
+        """What the tutor is told about the current step.
+
+        In a practice walk-through the student has been taught something and may have a
+        command on screen, so the tutor is told both and can explain them. Nothing from
+        the answer key is added. Graded steps are passed through unchanged.
+        """
+        step = self.step
+        if not self.is_practice or not (step.teach or step.example_command):
+            return step
+        parts = [step.prompt]
+        if step.teach:
+            parts.append(f"What the student was just taught: {step.teach}")
+        if step.example_command:
+            parts.append(
+                f"Command shown to the student on screen: {step.example_command} "
+                "The student can already see this command, so you may explain what each part of it does."
+            )
+        return replace(step, prompt=" ".join(parts))
+
     # ---- answers ------------------------------------------------------------
 
     def submit(self, answer: str) -> SubmitResult:
@@ -182,7 +208,7 @@ class LabSession:
 
         if step.response_type == "run":
             accepted = self._ran_step_command(step, key)
-            message = MSG_RECORDED if accepted else MSG_RUN_FIRST
+            message = MSG_RECORDED if accepted else self._run_refusal_message(step, key)
         elif step.response_type == "fact":
             accepted = answer_matches(answer, key)
             message = MSG_RECORDED if accepted else self._wrong_fact_message(key)
@@ -201,7 +227,8 @@ class LabSession:
                 accepted = True
                 message = MSG_RECORDED
 
-        if not accepted:
+        # Clicking "next" on a run step is not an attempt at an answer, so it earns no extra help.
+        if not accepted and step.response_type != "run":
             self.progress.failed_attempts += 1
         model_answer = key.expected_answer if accepted and self.is_practice and step.response_type != "run" else ""
         self.log.append(
@@ -216,11 +243,19 @@ class LabSession:
         return SubmitResult(accepted, message, evidence, model_answer)
 
     def _ran_step_command(self, step: Step, key: StepKey) -> bool:
-        """A run step is done once a matching command has finished without an error on this step."""
+        """A run step is done once a matching command has returned results on this step."""
         return any(
-            c["step_id"] == step.id and c.get("error") is None and command_matches(c["command"], key)
-            for c in self.command_history
+            c.get("error") is None and c.get("rows", 0) > 0 and command_matches(c["command"], key)
+            for c in self._commands_on(step)
         )
+
+    def _commands_on(self, step: Step) -> List[dict]:
+        return [c for c in self.command_history if c["step_id"] == step.id]
+
+    def _run_refusal_message(self, step: Step, key: StepKey) -> str:
+        if not self._commands_on(step):
+            return MSG_RUN_FIRST
+        return key.feedback or MSG_RUN_DIFFERENT
 
     def _wrong_fact_message(self, key: StepKey) -> str:
         if not self.is_practice:

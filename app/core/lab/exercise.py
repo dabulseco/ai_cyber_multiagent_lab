@@ -94,6 +94,10 @@ def load_exercise(path: Path) -> Exercise:
     if not steps:
         raise ValueError(f"{path.name}: exercise has no steps")
 
+    required = data.get("prerequisite_required", False)
+    if not isinstance(required, bool):
+        raise ValueError(f"{path.name}: prerequisite_required must be true or false")
+
     answer_key = {
         step.id: StepKey(
             expected_answer=raw_key[step.id].get("expected_answer", ""),
@@ -118,7 +122,7 @@ def load_exercise(path: Path) -> Exercise:
         answer_key=answer_key,
         mode=mode,
         prerequisite=data.get("prerequisite") or None,
-        prerequisite_required=bool(data.get("prerequisite_required", False)),
+        prerequisite_required=required,
     )
 
 
@@ -136,8 +140,16 @@ def answer_matches(answer: str, key: StepKey) -> bool:
 
 
 def command_matches(command: str, key: StepKey) -> bool:
-    """True when the command contains at least one term from every run_terms group."""
+    """True when the command contains at least one term from every run_terms group.
+
+    Spacing and case are ignored on both sides, so a term can name a whole pipe
+    stage ("|statscountbyindex") and still match however the student spaced it.
+    """
     if not key.run_terms:
         return False
-    text = (command or "").lower()
-    return all(any(term.lower() in text for term in group) for group in key.run_terms)
+    text = _squash(command)
+    return all(any(_squash(term) in text for term in group) for group in key.run_terms)
+
+
+def _squash(text: str) -> str:
+    return "".join((text or "").lower().split())

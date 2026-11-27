@@ -81,3 +81,8 @@ def test_damaged_file_and_missing_folder_do_not_break_the_check(tmp_path):
     (tmp_path / "s1_0000abcd.jsonl").write_text("not json at all\n", encoding="utf-8")
     assert completed_exercise_ids(tmp_path, "s1") == {"practice_a"}
     assert completed_exercise_ids(tmp_path / "nope", "s1") == set() and completed_exercise_ids(tmp_path, "  ") == set()
+
+
+def test_student_id_case_does_not_matter_when_finding_finished_work(tmp_path):
+    _session(tmp_path, "Stu 1", "practice_a", finish=True)
+    assert completed_exercise_ids(tmp_path, "stu 1") == {"practice_a"}
