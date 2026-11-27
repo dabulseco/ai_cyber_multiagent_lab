@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from typing import Callable, Dict, List
 import time
 
-from core.lab.exercise import Exercise, Step, StepKey, answer_matches
+from core.lab.exercise import Exercise, Step, StepKey, answer_matches, command_matches
 from core.lab.session_log import SessionLog
 from core.lab.siem import QueryResult, run_query
 from core.lab.world import ActionResult, World
@@ -27,6 +27,16 @@ MSG_ENDED = "Error: this session has ended."
 MSG_NOT_YET = "Not yet. Your answer does not match the evidence. Check your query results, or ask the tutor."
 MSG_SAY_MORE = "Say more. Explain your reasoning and cite the events you are relying on."
 MSG_RECORDED = "Recorded."
+MSG_RUN_FIRST = "Run the command for this step in the console first. It has to finish without an error."
+
+# Practice walk-throughs only: how many wrong answers before the answer is shown, and
+# the plain-words reason for each containment check that is not met yet.
+PRACTICE_REVEAL_AFTER = 2
+STATE_CHECK_LABELS = {
+    "blocked_ips_include": "the attacking address is not blocked",
+    "accounts_disabled": "the compromised account is still enabled",
+    "sessions_killed": "a session is still open",
+}
 
 
 @dataclass
@@ -34,6 +44,7 @@ class SubmitResult:
     accepted: bool
     message: str
     evidence: Dict[str, bool] = field(default_factory=dict)
+    model_answer: str = ""  # practice only: shown after an accepted answer
 
 
 class LabSession:
@@ -65,6 +76,7 @@ class LabSession:
             exercise_id=exercise.id,
             track=exercise.track,
             audience=ladder.name,
+            mode=exercise.mode,
             main_model=main_model,
             judge_model=None,
             package_hash=None,
@@ -83,12 +95,19 @@ class LabSession:
         return self.exercise.answer_key[self.step.id]
 
     @property
+    def is_practice(self) -> bool:
+        return self.exercise.mode == "practice"
+
+    @property
     def response_console_open(self) -> bool:
         return self.step.phase in RESPONSE_PHASES
 
     def _pose_current_step(self) -> None:
         step = self.step
-        self.log.append("prompt_posed", step_id=step.id, phase=step.phase, prompt=step.prompt, objective=step.objective)
+        self.log.append(
+            "prompt_posed", step_id=step.id, phase=step.phase, prompt=step.prompt, objective=step.objective,
+            teach=step.teach, example_command=step.example_command,
+        )
 
     def _touch_clock(self) -> None:
         self.progress.seconds_on_step = self._clock() - self._step_started
@@ -161,29 +180,56 @@ class LabSession:
         step, key = self.step, self._key
         evidence: Dict[str, bool] = {}
 
-        if step.response_type == "fact":
+        if step.response_type == "run":
+            accepted = self._ran_step_command(step, key)
+            message = MSG_RECORDED if accepted else MSG_RUN_FIRST
+        elif step.response_type == "fact":
             accepted = answer_matches(answer, key)
-            message = MSG_RECORDED if accepted else MSG_NOT_YET
+            message = MSG_RECORDED if accepted else self._wrong_fact_message(key)
         elif step.response_type == "explain":
             accepted = len((answer or "").strip()) >= MIN_EXPLANATION_CHARS
             message = MSG_RECORDED if accepted else MSG_SAY_MORE
-        else:  # "action": the student decides when they are done; the world state is the evidence
-            accepted = True
-            message = MSG_RECORDED
+        else:  # "action": the world state is the evidence
             evidence = self.world.check_state(key.state_check)
+            missing = [STATE_CHECK_LABELS.get(name, name) for name, met in evidence.items() if not met]
+            if self.is_practice and missing:
+                # A walk-through says what is still open. A graded lab never does:
+                # there the student decides when they are done, and Verify shows the result.
+                accepted = False
+                message = "Not finished: " + "; ".join(missing) + "."
+            else:
+                accepted = True
+                message = MSG_RECORDED
 
         if not accepted:
             self.progress.failed_attempts += 1
+        model_answer = key.expected_answer if accepted and self.is_practice and step.response_type != "run" else ""
         self.log.append(
-            "submission", step_id=step.id, answer=answer, accepted=accepted, evidence=evidence,
+            "submission", step_id=step.id, answer=answer, accepted=accepted, message=message, evidence=evidence,
             criterion_id=step.criterion_id, official_score=None, judge_score=None,
             world_snapshot=self.world.snapshot(),
         )
         if accepted:
-            if step.response_type != "action":
+            if step.response_type in ("fact", "explain"):
                 self._accepted_answers.append(answer or "")
             self._advance()
-        return SubmitResult(accepted, message, evidence)
+        return SubmitResult(accepted, message, evidence, model_answer)
+
+    def _ran_step_command(self, step: Step, key: StepKey) -> bool:
+        """A run step is done once a matching command has finished without an error on this step."""
+        return any(
+            c["step_id"] == step.id and c.get("error") is None and command_matches(c["command"], key)
+            for c in self.command_history
+        )
+
+    def _wrong_fact_message(self, key: StepKey) -> str:
+        if not self.is_practice:
+            return MSG_NOT_YET
+        feedback = key.feedback or MSG_NOT_YET
+        # failed_attempts has not been raised for this attempt yet
+        if self.progress.failed_attempts + 1 >= PRACTICE_REVEAL_AFTER:
+            return f"{feedback}\n\nAnswer: {key.expected_answer}"
+        return feedback
 
     def _advance(self) -> None:
         if self.step_index + 1 >= len(self.exercise.steps):
