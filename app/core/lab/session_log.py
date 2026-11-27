@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Callable, Dict, List
+from typing import Any, Callable, Dict, List, Set
 import hashlib
 import json
 import re
@@ -91,6 +91,22 @@ def read_session(path: Path) -> List[Dict[str, Any]]:
         if isinstance(record, dict):
             events.append(record)
     return events
+
+
+def completed_exercise_ids(log_dir: Path, student_id: str) -> Set[str]:
+    """Exercises this student has finished on this computer (a session file with a session_end event)."""
+    done: Set[str] = set()
+    for path in find_sessions(log_dir, student_id):
+        try:
+            events = read_session(path)
+        except (OSError, UnicodeDecodeError):
+            continue
+        if not any(e.get("type") == "session_end" for e in events):
+            continue
+        start = next((e for e in events if e.get("type") == "session_start"), {})
+        if start.get("exercise_id"):
+            done.add(str(start["exercise_id"]))
+    return done
 
 
 def export_bundle(session_path: Path, out_dir: Path) -> Path:

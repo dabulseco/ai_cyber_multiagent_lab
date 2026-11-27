@@ -53,3 +53,31 @@ def test_find_sessions_lists_only_that_students_files_newest_first(tmp_path):
     assert find_sessions(tmp_path, "s-101") == [b.path, a.path]
     assert other.path not in find_sessions(tmp_path, "s-101")
     assert find_sessions(tmp_path, "") == [] and find_sessions(tmp_path / "missing", "s-101") == []
+
+
+# ---- which exercises has this student finished? -------------------------------
+
+from core.lab.session_log import completed_exercise_ids
+
+
+def _session(tmp_path, student, exercise_id, finish):
+    log = SessionLog.create(tmp_path, student)
+    log.append("session_start", student_id=student, exercise_id=exercise_id)
+    if finish:
+        log.append("session_end", steps_completed=1)
+    return log
+
+
+def test_only_finished_sessions_count_as_completed(tmp_path):
+    _session(tmp_path, "S 101", "practice_a", finish=True)
+    _session(tmp_path, "S 101", "practice_b", finish=False)
+    _session(tmp_path, "other", "practice_c", finish=True)
+    assert completed_exercise_ids(tmp_path, "S_101") == {"practice_a"}      # 'S 101' and 'S_101' are one student
+
+
+def test_damaged_file_and_missing_folder_do_not_break_the_check(tmp_path):
+    log = _session(tmp_path, "s1", "practice_a", finish=True)
+    log.path.write_text(log.path.read_text(encoding="utf-8") + '{"seq": 9, "ty', encoding="utf-8")
+    (tmp_path / "s1_0000abcd.jsonl").write_text("not json at all\n", encoding="utf-8")
+    assert completed_exercise_ids(tmp_path, "s1") == {"practice_a"}
+    assert completed_exercise_ids(tmp_path / "nope", "s1") == set() and completed_exercise_ids(tmp_path, "  ") == set()

@@ -79,9 +79,24 @@ The **Hands-On Lab** page is where students do the work themselves. The AI does 
 
 Exercises live in `data/exercises/` and their simulated environments in `data/worlds/`. The first exercise is `credential_theft_vpn_siem`.
 
+### Practice first
+
+Each simulated tool has a **practice walk-through** that students do before the graded lab. For the SIEM it is `siem_basics_practice` ("Practice: SIEM and Response Console Basics"), listed first on the Hands-On Lab page.
+
+- **How it teaches.** Thirteen short steps on a separate practice incident (a password spray against the student portal). Early steps explain one technique and show the command; the student must run it in the real console to continue. Later steps give only part of the command, then only a question.
+- **Immediate feedback.** A wrong answer gets a coaching line at once and the answer after two tries. The containment step says what is still open. A model answer follows each accepted answer. Graded labs give none of this.
+- **Different data.** The practice incident shares no address, user or file with a graded lab, so it cannot give a graded answer away.
+- **Not graded, but logged.** The session file is marked `"mode": "practice"`, so the instructor can see who did it and where they stumbled.
+- **Making it required.** A graded exercise names its practice in `"prerequisite"`. Set `"prerequisite_required": true` in the graded exercise file and the lab will not start until that student ID has a finished practice session on that computer. The default is recommended, not required. The check is local and is a nudge, not a security control.
+
+To add a walk-through for a new tool, write an exercise file with `"mode": "practice"`. Steps may carry `teach` and `example_command`, and may use the response type `run` with `run_terms` in the answer key.
+
 ### Tests
 
+Run these in the Python environment the app uses (here, the `cyber` conda environment):
+
 ```bash
+conda activate cyber
 pip install -r requirements-dev.txt
 python -m pytest tests -v
 ```

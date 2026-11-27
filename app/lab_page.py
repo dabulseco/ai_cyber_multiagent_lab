@@ -14,7 +14,7 @@ import streamlit as st
 
 from core.lab.exercise import PHASES, list_exercises
 from core.lab.session import LabSession
-from core.lab.session_log import SessionLog, export_bundle, find_sessions
+from core.lab.session_log import SessionLog, completed_exercise_ids, export_bundle, find_sessions
 from core.lab.world import World
 from core.ollama_client import chat
 from core.tutor.agent import TutorAgent
@@ -34,7 +34,8 @@ PRIVACY_NOTE = (
     "Nothing is sent anywhere except to the model server your instructor configured."
 )
 CLOUD_WARNING = "This model runs off this device. Your questions to the tutor will leave this computer."
-STATE_KEYS = ("lab_session", "lab_chat", "lab_last_query", "lab_last_action", "lab_feedback")
+PRACTICE_NOTE = "Practice walk-through. Not graded. Your instructor can see that you completed it."
+STATE_KEYS = ("lab_session", "lab_chat", "lab_last_query", "lab_last_action", "lab_feedback", "lab_model_answer")
 
 
 def _is_cloud_model(model: str) -> bool:
@@ -77,7 +78,10 @@ def _start_form(project_root: Path, db_dir: str, model: str, log_dir: Path) -> N
     st.info(PRIVACY_NOTE)
     if _is_cloud_model(model):
         st.warning(CLOUD_WARNING)
+    # Practice walk-throughs come first: they teach the commands the graded labs use.
+    exercises = sorted(exercises, key=lambda ex: (ex.mode != "practice", ex.title))
     by_title = {ex.title: ex for ex in exercises}
+    by_id = {ex.id: ex for ex in exercises}
 
     def start() -> None:
         student_id = (st.session_state.get("lab_student_id") or "").strip()
@@ -85,6 +89,13 @@ def _start_form(project_root: Path, db_dir: str, model: str, log_dir: Path) -> N
             st.session_state["lab_start_error"] = "Enter your student ID to start."
             return
         exercise = by_title[st.session_state["lab_exercise_title"]]
+        # A prerequisite that is not installed on this computer is ignored.
+        practice = by_id.get(exercise.prerequisite) if exercise.prerequisite_required else None
+        if practice and practice.id not in completed_exercise_ids(log_dir, student_id):
+            st.session_state["lab_start_error"] = (
+                f'Finish "{practice.title}" first. It teaches the commands this lab uses.'
+            )
+            return
         world = World.load(project_root / "data" / "worlds" / exercise.world)
         tutor = TutorAgent(
             chat_fn=lambda messages: chat(model, messages, temperature=0.3),
@@ -105,6 +116,11 @@ def _start_form(project_root: Path, db_dir: str, model: str, log_dir: Path) -> N
     error = st.session_state.pop("lab_start_error", None)
     if error:
         st.error(error)
+    for ex in exercises:
+        practice = by_id.get(ex.prerequisite)
+        if practice:
+            required = " Required." if ex.prerequisite_required else ""
+            st.caption(f'Before "{ex.title}", do "{practice.title}".{required}')
 
 
 def _phase_strip(session: LabSession) -> None:
@@ -177,23 +193,40 @@ def _answer_box(session: LabSession) -> None:
     if feedback:
         st.warning(feedback)
 
-    def submit_answer() -> None:
-        result = session.submit(st.session_state.get("lab_answer", ""))
-        if result.accepted:
-            st.session_state["lab_answer"] = ""
-        else:
+    def record(result) -> bool:
+        if not result.accepted:
             st.session_state["lab_feedback"] = result.message
+        elif result.model_answer:
+            st.session_state["lab_model_answer"] = result.model_answer
+        return result.accepted
+
+    def submit_answer() -> None:
+        if record(session.submit(st.session_state.get("lab_answer", ""))):
+            st.session_state["lab_answer"] = ""
 
     def done_containing() -> None:
-        session.submit("done")
-        st.session_state.pop("lab_last_action", None)
+        if record(session.submit("done")):
+            st.session_state.pop("lab_last_action", None)
 
+    def next_step() -> None:
+        record(session.submit(""))
+
+    if step.response_type == "run":
+        st.button("I ran it. Next step", type="primary", key=f"lab_next_{step.id}", on_click=next_step)
+        return
     if step.response_type == "action":
         st.button("I'm done containing", type="primary", key=f"lab_done_{step.id}", on_click=done_containing)
         return
     with st.form("lab_answer_form"):
         st.text_area("Your answer", key="lab_answer")
         st.form_submit_button("Submit answer", type="primary", on_click=submit_answer)
+
+
+def _model_answer() -> None:
+    """Practice only: after an accepted answer, show the instructor's model answer once."""
+    text = st.session_state.pop("lab_model_answer", None)
+    if text:
+        st.success(f"**Model answer for the step you just finished:** {text}")
 
 
 def _tutor_panel(session: LabSession) -> None:
@@ -255,8 +288,15 @@ def hands_on_lab_page(
     st.markdown(f"**{session.exercise.title}**")
     _phase_strip(session)
 
+    if session.is_practice:
+        st.info(PRACTICE_NOTE)
+
     if session.finished:
-        st.success("Exercise complete. Download your turn-in file and submit it to your instructor.")
+        _model_answer()
+        if session.is_practice:
+            st.success("Practice complete. You are ready for the graded lab.")
+        else:
+            st.success("Exercise complete. Download your turn-in file and submit it to your instructor.")
         _turn_in(session, export_dir, "Download turn-in file")
         with st.expander("Your conversation with the tutor"):
             _tutor_panel(session)
@@ -265,13 +305,18 @@ def hands_on_lab_page(
 
     work, tutor = st.columns([2, 1], gap="large")
     with work:
+        _model_answer()
         with st.container(border=True):
             st.caption(
                 f"Step {session.step_index + 1} of {len(session.exercise.steps)} · {PHASE_LABELS[session.step.phase]}"
             )
             if session.step_index == 0:
                 st.markdown(session.exercise.briefing)
+            if session.step.teach:
+                st.markdown(session.step.teach)
             st.markdown(f"**{session.step.prompt}**")
+            if session.step.example_command:
+                st.code(session.step.example_command, language=None)
         _siem_console(session)
         if session.response_console_open:
             _response_console(session)
