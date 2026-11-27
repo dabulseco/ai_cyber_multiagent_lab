@@ -1,0 +1,229 @@
+{
+  "id": "siem_basics_practice",
+  "title": "Practice: SIEM and Response Console Basics",
+  "mode": "practice",
+  "track": "cyber",
+  "tool": "siem",
+  "scenario_id": "siem_practice_portal",
+  "world": "siem_practice_portal",
+  "briefing": "This is a practice walk-through. It is not graded. You will learn the SIEM search commands and the response console on a small practice incident, one step at a time. Type every command yourself: reading it is not the same as running it.",
+  "steps": [
+    {
+      "id": "p01_search",
+      "phase": "setup",
+      "response_type": "run",
+      "criterion_id": null,
+      "objective": "Run a first search and see what an event looks like.",
+      "teach": "A SIEM gathers log events from many systems into one place, so an analyst can search them all at once. Every query starts with `search`. `index=*` means every data set, and `| head 5` keeps only the first five events so the screen stays readable.",
+      "example_command": "search index=* | head 5",
+      "prompt": "Type the command below into the SIEM console and run it. Look at the column names: these are the fields you can filter on."
+    },
+    {
+      "id": "p02_stats",
+      "phase": "setup",
+      "response_type": "run",
+      "criterion_id": null,
+      "objective": "Summarise events with stats before reading them one by one.",
+      "teach": "`stats count by <field>` groups events by a field and counts each group. Analysts start an investigation this way because you cannot hunt in data you do not know you have. The `|` passes the results of one command to the next.",
+      "example_command": "search index=* | stats count by index",
+      "prompt": "Run the command below. Each row of the output is one data set, with the number of events it holds."
+    },
+    {
+      "id": "p03_indexes",
+      "phase": "setup",
+      "response_type": "fact",
+      "criterion_id": null,
+      "objective": "Read a stats result.",
+      "prompt": "How many indexes does this practice SIEM hold?"
+    },
+    {
+      "id": "p04_filter",
+      "phase": "detect",
+      "response_type": "run",
+      "criterion_id": null,
+      "objective": "Filter on field values and rank the results.",
+      "teach": "`field=value` keeps only matching events, and `field!=value` leaves them out. Failed logins happen all day because people mistype passwords, so one failure means little. The useful question is who fails unusually often. `sort -count` puts the biggest number first.",
+      "example_command": "search index=auth status=failure | stats count by src_ip | sort -count",
+      "prompt": "Run the command below and read the top row. Compare it with the rows beneath it."
+    },
+    {
+      "id": "p05_top",
+      "phase": "detect",
+      "response_type": "fact",
+      "criterion_id": null,
+      "objective": "Spot the value that stands out from the normal pattern.",
+      "prompt": "Which source address has the most failed logins?"
+    },
+    {
+      "id": "p06_spray",
+      "phase": "detect",
+      "response_type": "run",
+      "criterion_id": null,
+      "objective": "Adapt a search to test an idea.",
+      "teach": "Now you adapt a command yourself. Many failures against one account could be a forgetful user. One address failing against many different accounts is an attack called password spraying. `dc(field)` counts how many different values a field has.",
+      "example_command": "",
+      "prompt": "Write and run a search that shows, for each source address, how many different users it failed to log in as. Use `stats dc(user) by src_ip` in place of the count."
+    },
+    {
+      "id": "p07_pivot",
+      "phase": "investigate",
+      "response_type": "run",
+      "criterion_id": null,
+      "objective": "Pivot on one suspicious value across every data set.",
+      "teach": "Once one value looks suspicious, pivot on it: search every index for that value to see everything it touched. This is how an analyst learns the scope of an incident. `table` picks the columns worth reading.",
+      "example_command": "search index=* src_ip=198.18.44.7 | table timestamp,index,user,uri,status",
+      "prompt": "Run the command below. Read the events in time order, from top to bottom."
+    },
+    {
+      "id": "p08_success",
+      "phase": "investigate",
+      "response_type": "fact",
+      "criterion_id": null,
+      "objective": "Decide whether an attack succeeded.",
+      "prompt": "Now on your own: did any login from that address succeed? As which user?"
+    },
+    {
+      "id": "p09_file",
+      "phase": "investigate",
+      "response_type": "fact",
+      "criterion_id": null,
+      "objective": "Find what was accessed.",
+      "prompt": "What file did that address read?"
+    },
+    {
+      "id": "p10_timeline",
+      "phase": "investigate",
+      "response_type": "explain",
+      "criterion_id": null,
+      "objective": "Order the evidence in time and separate confirmed from suspected.",
+      "teach": "Before acting, an analyst writes down what happened in time order and separates what the evidence confirms from what is only suspected. A confirmed claim points at a specific event.",
+      "prompt": "In two or three sentences, put the events in time order and say what is confirmed."
+    },
+    {
+      "id": "p11_contain",
+      "phase": "defend",
+      "response_type": "action",
+      "criterion_id": null,
+      "objective": "Remove every way back in.",
+      "teach": "Containment removes every way back in. Here there are three: the address the attack comes from, the password the attacker now knows, and the session that is already open. Blocking the address alone fails, because the stolen password still works from any other address. Type `help` in the response console to see the commands.",
+      "prompt": "Contain the incident with the response console, then say you are done."
+    },
+    {
+      "id": "p12_new_events",
+      "phase": "verify",
+      "response_type": "run",
+      "criterion_id": null,
+      "objective": "Check a defense with evidence.",
+      "teach": "A defense is proven by evidence, not by having typed the command. New events have arrived since your containment. `sort -timestamp` puts the newest first.",
+      "example_command": "search user=dpatel | sort -timestamp | head 5",
+      "prompt": "Run the command below and read the status column of the newest events."
+    },
+    {
+      "id": "p13_held",
+      "phase": "verify",
+      "response_type": "fact",
+      "criterion_id": null,
+      "objective": "Judge whether containment held.",
+      "prompt": "What statuses do the three newest events for dpatel show?"
+    }
+  ],
+  "rubric": {
+    "criteria": []
+  },
+  "answer_key": {
+    "p01_search": {
+      "expected_answer": "search index=* | head 5",
+      "run_terms": [["search"], ["head"]],
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null
+    },
+    "p02_stats": {
+      "expected_answer": "search index=* | stats count by index",
+      "run_terms": [["stats"], ["count"], ["index"]],
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null
+    },
+    "p03_indexes": {
+      "expected_answer": "Three: web, auth and fileshare.",
+      "accept_terms": [["3", "three"]],
+      "feedback": "Count the rows in the output of your last search. Each row is one index.",
+      "leak_terms": [],
+      "state_check": null
+    },
+    "p04_filter": {
+      "expected_answer": "search index=auth status=failure | stats count by src_ip | sort -count",
+      "run_terms": [["status=failure"], ["stats"], ["src_ip"]],
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null
+    },
+    "p05_top": {
+      "expected_answer": "198.18.44.7, with eight failed logins. No other address has more than two.",
+      "accept_terms": [["198.18.44.7"]],
+      "feedback": "Read the top row of the sorted output. If it is not sorted, add `| sort -count` to the end of your search.",
+      "leak_terms": ["198.18.44.7", "198.18"],
+      "state_check": null
+    },
+    "p06_spray": {
+      "expected_answer": "search index=auth status=failure | stats dc(user) by src_ip",
+      "run_terms": [["dc(user)"], ["src_ip"]],
+      "feedback": "Start from your last search and replace `count` with `dc(user)`.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null
+    },
+    "p07_pivot": {
+      "expected_answer": "search index=* src_ip=198.18.44.7 | table timestamp,index,user,uri,status",
+      "run_terms": [["198.18.44.7"], ["table"]],
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null
+    },
+    "p08_success": {
+      "expected_answer": "Yes. After eight failures, the address logged in successfully as dpatel at 13:45:30.",
+      "accept_terms": [["dpatel"]],
+      "feedback": "Add `status=success` to a search for that source address.",
+      "leak_terms": ["dpatel"],
+      "state_check": null
+    },
+    "p09_file": {
+      "expected_answer": "/hr/staff_directory.xlsx, read from the file share at 13:52:10.",
+      "accept_terms": [["staff_directory"]],
+      "feedback": "Search `index=fileshare` for that source address.",
+      "leak_terms": ["staff_directory"],
+      "state_check": null
+    },
+    "p10_timeline": {
+      "expected_answer": "13:40 to 13:44, eight failed portal logins from 198.18.44.7 across four accounts. 13:45:30, a successful login as dpatel from that address. 13:52:10, that address reads /hr/staff_directory.xlsx. The compromise of the dpatel account is confirmed by the successful login and the file read. What happened to the file afterwards is only suspected.",
+      "accept_terms": [],
+      "leak_terms": ["198.18.44.7", "staff_directory"],
+      "state_check": null
+    },
+    "p11_contain": {
+      "expected_answer": "block ip 198.18.44.7 stops the address the attack comes from. disable user dpatel makes the stolen password useless from any address. kill sessions dpatel ends the session that is already open. All three are needed.",
+      "accept_terms": [],
+      "leak_terms": ["block ip", "disable user", "kill sessions"],
+      "state_check": {
+        "blocked_ips_include": ["198.18.44.7"],
+        "accounts_disabled": ["dpatel"],
+        "sessions_killed": ["dpatel"]
+      }
+    },
+    "p12_new_events": {
+      "expected_answer": "search user=dpatel | sort -timestamp | head 5",
+      "run_terms": [["dpatel"], ["sort"]],
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null
+    },
+    "p13_held": {
+      "expected_answer": "Two are blocked (the address you blocked tried again) and one is denied (a new address tried the stolen password against the disabled account). Containment held. A lasting fix is multi-factor authentication on the portal, so a stolen password is not enough by itself.",
+      "accept_terms": [["blocked"], ["denied"]],
+      "feedback": "Sort newest first and read the status column of the top three rows.",
+      "leak_terms": [],
+      "state_check": null
+    }
+  }
+}

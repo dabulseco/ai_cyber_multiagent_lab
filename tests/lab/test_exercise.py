@@ -86,6 +86,7 @@ def test_practice_fields_load(tmp_path):
 def test_file_without_mode_is_graded():
     ex = load_exercise(EX)
     assert ex.mode == "graded" and ex.prerequisite_required is False and ex.steps[0].teach == ""
+    assert ex.prerequisite == "siem_basics_practice"
 
 
 def test_unknown_mode_is_rejected(tmp_path):
