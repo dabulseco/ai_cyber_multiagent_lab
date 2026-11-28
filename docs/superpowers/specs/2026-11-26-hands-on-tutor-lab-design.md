@@ -1,7 +1,7 @@
 # Hands-On Simulated-Tool Lab with a Socratic Tutor Agent — Design
 
-Status: APPROVED by the instructor. Build step 1 (section 11) is built on `feature/hands-on-lab-foundation`.
-Section 7a (guided practice) was added afterwards at the instructor's request and is not built yet.
+Status: APPROVED by the instructor. Build steps 1 and 1b (section 11) are built and on `main`.
+Step 2 is planned in `docs/superpowers/plans/2026-11-28-judge-and-classifier.md`.
 Items marked **[my call]** are assumptions made by the author, not decisions made by the instructor.
 
 ## 1. Intent and why
@@ -174,7 +174,7 @@ Bloom/DOK tag reasonable. Judge output is advisory and shown to the instructor n
 
 1. Session log + world-state engine + **one** simulator (SIEM console on `credential_theft_vpn`) end to end,
    with the tutor ladder and a rubric. This proves the whole loop. **Built.**
-   - 1b. Guided practice mode and the SIEM practice walk-through (section 7a).
+   - 1b. Guided practice mode and the SIEM practice walk-through (section 7a). **Built.**
 2. Judge model + second model selector + Bloom/DOK classifier.
 3. Instructor authoring (track, rubric, KB, presets) and the instructor review view.
 4. Expand Cyber tools, one per scenario.
