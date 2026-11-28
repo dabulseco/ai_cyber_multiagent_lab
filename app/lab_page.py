@@ -17,6 +17,7 @@ from core.lab.session import LabSession
 from core.lab.session_log import SessionLog, completed_exercise_ids, export_bundle, find_sessions
 from core.lab.world import World
 from core.model_choice import is_cloud_model
+from core.package.settings import ladder_for, load_settings, visible_exercises
 from core.ollama_client import chat
 from core.tutor.agent import TutorAgent
 from core.tutor.retrieval import make_search_fn
@@ -35,6 +36,8 @@ PRIVACY_NOTE = (
     "Nothing is sent anywhere except to the model server your instructor configured."
 )
 CLOUD_WARNING = "This model runs off this device. Your questions to the tutor will leave this computer."
+CLOUD_BLOCKED = "Your instructor has turned off models that run off this device. Choose a different model in the sidebar."
+AUDIENCE_LABELS = {"college": "College", "high_school": "High school"}
 PRACTICE_NOTE = "Practice walk-through. Not graded. Your instructor can see that you completed it."
 STATE_KEYS = ("lab_session", "lab_chat", "lab_last_query", "lab_last_action", "lab_feedback", "lab_model_answer")
 
@@ -68,13 +71,22 @@ def _recover_earlier_sessions(log_dir: Path, export_dir: Path) -> None:
 
 
 def _start_form(project_root: Path, db_dir: str, model: str, log_dir: Path) -> None:
-    exercises = list_exercises(project_root / "data" / "exercises")
+    settings, settings_warning = load_settings(project_root / "data")
+    if settings_warning:
+        st.warning(settings_warning)
+    exercises = visible_exercises(list_exercises(project_root / "data" / "exercises"), settings)
     if not exercises:
-        st.warning("No exercises are installed. Ask your instructor for the exercise files.")
+        st.warning("No exercises are installed for this class. Ask your instructor for the class package.")
         return
+    if settings.package_hash:
+        st.caption(f"Class package: {settings.title or 'untitled'} ({settings.package_hash[:12]})")
     st.info(PRIVACY_NOTE)
-    if is_cloud_model(model):
+    cloud_blocked = is_cloud_model(model) and not settings.allow_cloud_models
+    if cloud_blocked:
+        st.error(CLOUD_BLOCKED)
+    elif is_cloud_model(model):
         st.warning(CLOUD_WARNING)
+    audience_fixed = settings.audience != "student_chooses"
     # Practice walk-throughs come first: they teach the commands the graded labs use.
     exercises = sorted(exercises, key=lambda ex: (ex.mode != "practice", ex.title))
     by_title = {ex.title: ex for ex in exercises}
@@ -85,9 +97,13 @@ def _start_form(project_root: Path, db_dir: str, model: str, log_dir: Path) -> N
         if not student_id:
             st.session_state["lab_start_error"] = "Enter your student ID to start."
             return
+        if cloud_blocked:
+            st.session_state["lab_start_error"] = CLOUD_BLOCKED
+            return
         exercise = by_title[st.session_state["lab_exercise_title"]]
         # A prerequisite that is not installed on this computer is ignored.
-        practice = by_id.get(exercise.prerequisite) if exercise.prerequisite_required else None
+        required = exercise.prerequisite_required or settings.require_practice
+        practice = by_id.get(exercise.prerequisite) if required else None
         if practice and practice.id not in completed_exercise_ids(log_dir, student_id):
             st.session_state["lab_start_error"] = (
                 f'Finish "{practice.title}" first. It teaches the commands this lab uses.'
@@ -100,15 +116,18 @@ def _start_form(project_root: Path, db_dir: str, model: str, log_dir: Path) -> N
         )
         log = SessionLog.create(log_dir, student_id)
         _reset_state()
+        audience = settings.audience if audience_fixed else AUDIENCES[st.session_state["lab_audience"]]
         st.session_state["lab_session"] = LabSession.start(
-            exercise, world, tutor, log, student_id, AUDIENCES[st.session_state["lab_audience"]], model
+            exercise, world, tutor, log, student_id, audience, model,
+            ladder=ladder_for(settings, audience), package_hash=settings.package_hash,
         )
         st.session_state["lab_chat"] = []
 
     with st.form("lab_start_form"):
         st.text_input("Student ID (the one your instructor gave you)", key="lab_student_id")
         st.selectbox("Exercise", list(by_title), key="lab_exercise_title")
-        st.selectbox("Class level", list(AUDIENCES), key="lab_audience")
+        if not audience_fixed:
+            st.selectbox("Class level", list(AUDIENCES), key="lab_audience")
         st.form_submit_button("Start session", type="primary", on_click=start)
     error = st.session_state.pop("lab_start_error", None)
     if error:
@@ -116,7 +135,7 @@ def _start_form(project_root: Path, db_dir: str, model: str, log_dir: Path) -> N
     for ex in exercises:
         practice = by_id.get(ex.prerequisite)
         if practice:
-            required = " Required." if ex.prerequisite_required else ""
+            required = " Required." if ex.prerequisite_required or settings.require_practice else ""
             st.caption(f'Before "{ex.title}", do "{practice.title}".{required}')
 
 

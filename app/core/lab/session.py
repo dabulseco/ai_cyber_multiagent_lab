@@ -8,7 +8,7 @@ by hand later, so the score fields are logged empty.
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
-from typing import Callable, Dict, List
+from typing import Callable, Dict, List, Optional
 import time
 
 from core.lab.exercise import Exercise, Step, StepKey, answer_matches, command_matches
@@ -71,8 +71,10 @@ class LabSession:
 
     @classmethod
     def start(cls, exercise: Exercise, world: World, tutor: TutorAgent, log: SessionLog, student_id: str,
-              audience: str, main_model: str, clock: Callable[[], float] = time.monotonic) -> "LabSession":
-        ladder = PRESETS.get(audience, PRESETS["college"])
+              audience: str, main_model: str, clock: Callable[[], float] = time.monotonic,
+              ladder: Optional[LadderConfig] = None, package_hash: Optional[str] = None) -> "LabSession":
+        # The class settings may supply their own hint timing; otherwise the audience's preset is used.
+        ladder = ladder or PRESETS.get(audience, PRESETS["college"])
         session = cls(exercise, world, tutor, log, ladder, clock, main_model)
         log.append(
             "session_start",
@@ -83,7 +85,7 @@ class LabSession:
             mode=exercise.mode,
             main_model=main_model,
             judge_model=None,
-            package_hash=None,
+            package_hash=package_hash,
         )
         session._pose_current_step()
         return session
