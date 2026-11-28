@@ -86,3 +86,46 @@ def test_damaged_file_and_missing_folder_do_not_break_the_check(tmp_path):
 def test_student_id_case_does_not_matter_when_finding_finished_work(tmp_path):
     _session(tmp_path, "Stu 1", "practice_a", finish=True)
     assert completed_exercise_ids(tmp_path, "stu 1") == {"practice_a"}
+
+
+def _bundle(tmp_path):
+    from core.lab.session_log import SessionLog, export_bundle
+    log = SessionLog.create(tmp_path, "s-101")
+    log.append("session_start", student_id="s-101", exercise_id="x")
+    log.append("session_end", steps_completed=1)
+    return log, export_bundle(log.path, tmp_path / "out")
+
+
+def test_read_bundle_returns_the_events_and_verifies(tmp_path):
+    from core.lab.session_log import read_bundle, read_session
+    log, bundle = _bundle(tmp_path)
+    contents = read_bundle(bundle)
+    assert contents.verified and contents.events == read_session(log.path)
+    assert contents.sha256 == contents.manifest["sha256"]
+
+
+def test_read_bundle_reports_a_session_edited_after_export(tmp_path):
+    import zipfile
+    from core.lab.session_log import read_bundle
+    _, bundle = _bundle(tmp_path)
+    with zipfile.ZipFile(bundle) as zf:
+        raw, manifest = zf.read("session.jsonl"), zf.read("manifest.json")
+    with zipfile.ZipFile(bundle, "w") as zf:
+        zf.writestr("session.jsonl", raw.replace(b"s-101", b"s-999"))
+        zf.writestr("manifest.json", manifest)
+    assert read_bundle(bundle).verified is False
+
+
+def test_read_bundle_refuses_a_file_that_is_not_a_turn_in(tmp_path):
+    import zipfile
+    import pytest
+    from core.lab.session_log import read_bundle
+    fake = tmp_path / "notes.zip"
+    fake.write_text("hello")
+    with pytest.raises(ValueError, match="not a turn-in file"):
+        read_bundle(fake)
+    empty = tmp_path / "empty.zip"
+    with zipfile.ZipFile(empty, "w") as zf:
+        zf.writestr("readme.txt", "x")
+    with pytest.raises(ValueError, match="not a turn-in file"):
+        read_bundle(empty)

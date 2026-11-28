@@ -1,0 +1,88 @@
+"""Gather, from a finished session, what a marker needs to see for each rubric criterion.
+
+This only reads logged events. It decides nothing: the judge model and the
+instructor do the judging.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import datetime
+from typing import Dict, List, Optional
+
+from core.lab.exercise import Exercise
+
+MAX_COMMANDS = 30
+MAX_ANSWER_CHARS = 2000
+
+
+@dataclass
+class StepEvidence:
+    step_id: str
+    phase: str
+    prompt: str
+    response_type: str
+    expected_answer: str
+    reached: bool = False
+    attempts: List[dict] = field(default_factory=list)   # {"answer", "accepted"}
+    commands: List[dict] = field(default_factory=list)   # {"tool", "command", "error", "total"}, the most recent ones
+    commands_run: int = 0
+    help_requests: int = 0
+    highest_level: int = 0
+    revealed: bool = False
+    seconds: Optional[int] = None
+    state_evidence: Dict[str, bool] = field(default_factory=dict)
+
+
+def _seconds_between(start: Optional[str], end: Optional[str]) -> Optional[int]:
+    try:
+        return max(0, int((datetime.fromisoformat(end) - datetime.fromisoformat(start)).total_seconds()))
+    except (TypeError, ValueError):
+        return None
+
+
+def step_evidence(events: List[dict], exercise: Exercise) -> Dict[str, StepEvidence]:
+    """Evidence for every step of the exercise, keyed by step id."""
+    steps = {
+        s.id: StepEvidence(s.id, s.phase, s.prompt, s.response_type, exercise.answer_key[s.id].expected_answer)
+        for s in exercise.steps
+    }
+    posed_at: Dict[str, str] = {}
+    for event in events:
+        item = steps.get(event.get("step_id"))
+        if item is None:
+            continue
+        kind = event.get("type")
+        if kind == "prompt_posed":
+            item.reached = True
+            posed_at.setdefault(item.step_id, event.get("ts"))
+        elif kind == "tool_command":
+            item.commands_run += 1
+            error = event.get("error")
+            if event.get("tool") == "response" and not event.get("ok", True):
+                error = event.get("message")
+            item.commands.append(
+                {"tool": event.get("tool"), "command": event.get("command", ""), "error": error, "total": event.get("total")}
+            )
+        elif kind == "tutor_turn":
+            if event.get("source") != "error":
+                item.help_requests += 1
+                item.highest_level = max(item.highest_level, int(event.get("level") or 0))
+            item.revealed = item.revealed or event.get("source") == "reveal"
+        elif kind == "submission":
+            accepted = bool(event.get("accepted"))
+            item.attempts.append({"answer": str(event.get("answer") or "")[:MAX_ANSWER_CHARS], "accepted": accepted})
+            item.state_evidence = dict(event.get("evidence") or {})
+            if accepted and item.seconds is None:
+                item.seconds = _seconds_between(posed_at.get(item.step_id), event.get("ts"))
+    for item in steps.values():
+        item.commands = item.commands[-MAX_COMMANDS:]
+    return steps
+
+
+def criterion_evidence(events: List[dict], exercise: Exercise) -> Dict[str, List[StepEvidence]]:
+    """The steps that count toward each rubric criterion, in exercise order."""
+    steps = step_evidence(events, exercise)
+    return {
+        criterion["id"]: [steps[s.id] for s in exercise.steps if s.criterion_id == criterion["id"]]
+        for criterion in exercise.rubric.get("criteria", [])
+    }

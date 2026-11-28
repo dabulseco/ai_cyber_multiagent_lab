@@ -5,9 +5,11 @@ session keeps everything recorded up to the interruption.
 """
 from __future__ import annotations
 
+from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Set
+import io
 import hashlib
 import json
 import re
@@ -81,8 +83,12 @@ def find_sessions(log_dir: Path, student_id: str) -> List[Path]:
 
 def read_session(path: Path) -> List[Dict[str, Any]]:
     """Read a session file, skipping any line that is not valid JSON."""
+    return _parse_events(Path(path).read_text(encoding="utf-8"))
+
+
+def _parse_events(text: str) -> List[Dict[str, Any]]:
     events: List[Dict[str, Any]] = []
-    for line in Path(path).read_text(encoding="utf-8").splitlines():
+    for line in text.splitlines():
         if not line.strip():
             continue
         try:
@@ -140,3 +146,26 @@ def verify_bundle(bundle_path: Path) -> bool:
     except (KeyError, OSError, zipfile.BadZipFile, json.JSONDecodeError):
         return False
     return isinstance(manifest, dict) and manifest.get("sha256") == hashlib.sha256(raw).hexdigest()
+
+
+@dataclass
+class BundleContents:
+    events: List[Dict[str, Any]]
+    manifest: Dict[str, Any]
+    verified: bool  # the session inside still matches the hash written at export
+    sha256: str     # hash of the session as it is now
+
+
+def read_bundle(bundle_path: Path) -> BundleContents:
+    """Open a turn-in zip without unpacking it to disk."""
+    try:
+        with zipfile.ZipFile(io.BytesIO(Path(bundle_path).read_bytes())) as zf:
+            raw = zf.read("session.jsonl")
+            manifest = json.loads(zf.read("manifest.json"))
+        text = raw.decode("utf-8")
+    except (KeyError, OSError, zipfile.BadZipFile, json.JSONDecodeError, UnicodeDecodeError) as exc:
+        raise ValueError("not a turn-in file") from exc
+    if not isinstance(manifest, dict):
+        raise ValueError("not a turn-in file")
+    digest = hashlib.sha256(raw).hexdigest()
+    return BundleContents(_parse_events(text), manifest, manifest.get("sha256") == digest, digest)
