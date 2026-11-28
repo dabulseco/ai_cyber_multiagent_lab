@@ -28,9 +28,9 @@ def by_schema():
     return chat
 
 
-def review_of(bundle, exercise=None, judge_model="qwen3:4b", chat=None):
+def review_of(bundle, exercise=None, judge_model="qwen3:4b", chat=None, minute=0):
     return build_review(read_bundle(bundle), exercise or load(), chat or by_schema(), judge_model, TAXONOMY,
-                        now=lambda: datetime(2026, 11, 28, 9, 0, 0))
+                        now=lambda: datetime(2026, 11, 28, 9, minute, 0))
 
 
 def test_a_graded_review_holds_advisory_scores_and_no_official_score(play):
@@ -108,8 +108,9 @@ def test_every_review_run_is_kept_as_its_own_file(play, tmp_path):
 def test_review_history_lists_a_sessions_reviews_oldest_first(play, tmp_path):
     from core.evaluation.review import review_history
     bundle, out = play(), tmp_path / "reviews"
-    first = write_review(review_of(bundle), out)
-    second = write_review(review_of(bundle, judge_model="gemma4:e4b"), out)
+    # Written newest first, with a judge name that sorts the other way, so only the review time can order them.
+    second = write_review(review_of(bundle, judge_model="gemma4:e4b", minute=5), out)
+    first = write_review(review_of(bundle, minute=1), out)
     write_review(review_of(play(student_id="s-202")), out)
     review = review_of(bundle)
     assert review_history(out, review["student_id"], review["session_id"]) == [first, second]
