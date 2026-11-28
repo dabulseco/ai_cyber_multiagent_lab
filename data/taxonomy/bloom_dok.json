@@ -1,0 +1,16 @@
+{
+  "bloom": [
+    {"id": "remember", "description": "Asks for a fact, a definition or the name of a command or field, to be recalled as is."},
+    {"id": "understand", "description": "Asks what something means or why it works, or restates an idea to check it is understood."},
+    {"id": "apply", "description": "Asks how to use a known command or technique on the task in front of them."},
+    {"id": "analyze", "description": "Compares pieces of evidence, looks for a pattern or a cause, or asks how events relate to each other."},
+    {"id": "evaluate", "description": "Weighs options or judges whether evidence is strong enough to support a conclusion or an action."},
+    {"id": "create", "description": "Proposes a new plan, query, rule or procedure of their own and asks for a reaction to it."}
+  ],
+  "dok": [
+    {"id": 1, "description": "Recall: a fact, a term or a single simple step."},
+    {"id": 2, "description": "Skill or concept: using information in two or more steps, such as building or adapting a query."},
+    {"id": 3, "description": "Strategic thinking: reasoning from evidence, justifying a conclusion, choosing between approaches."},
+    {"id": 4, "description": "Extended thinking: connecting several sources or ideas into an investigation or a design."}
+  ]
+}
