@@ -16,7 +16,7 @@ import streamlit as st
 from core.evaluation.agreement import pairs, summarise
 from core.evaluation.classify import NOT_CONTENT
 from core.evaluation.cohort import SessionRow, bloom_dok_totals, grades_csv, latest_review, load_cohort
-from core.evaluation.grading import current_scores, grade_matches, load_grade, official_total, record_scores
+from core.evaluation.grading import current_scores, grade_matches, official_total, read_grade, record_scores
 from core.evaluation.transcript import build as build_transcript
 from core.lab.exercise import Exercise, list_exercises
 from core.lab.session_log import read_bundle, safe_student_id
@@ -28,8 +28,9 @@ OFFICIAL_NOTE = (
     "and is never filled in for you."
 )
 AGREEMENT_NOTE = (
-    "Agreement compares the judge's advisory score with your official score, for criteria you have scored. "
-    "Small numbers of sessions say little."
+    "Agreement compares the judge's advisory score with your official score, for criteria you have scored, "
+    "using each judge model's latest review of a session. Small numbers of sessions say little, and on a "
+    "four-point scale two scores land within one point of each other more often than not by chance alone."
 )
 HIDE_LABEL = "Hide judge scores until I have saved my own"
 STALE_GRADE = "These scores were entered for an earlier version of this file. Check them and save again."
@@ -43,10 +44,12 @@ def _table(records: List[dict]) -> None:
 def _total_text(row: SessionRow, exercise: Exercise) -> str:
     if row.mode == "practice":
         return "practice"
-    total = official_total(row.grade, exercise)
+    if not grade_matches(row.grade, row.sha256):
+        return "needs re-check (the file changed after scoring)"
+    total = official_total(row.grade, exercise, row.sha256)
     if total:
         return f"{total['percent']}% ({total['points']} / {total['max_points']})"
-    entered = sum(1 for e in current_scores(row.grade).values() if e["score"] is not None)
+    entered = sum(1 for e in current_scores(row.grade, row.sha256).values() if e["score"] is not None)
     return f"{entered} of {len(exercise.rubric.get('criteria', []))} criteria scored" if entered else "not scored yet"
 
 
@@ -54,8 +57,10 @@ def _total_text(row: SessionRow, exercise: Exercise) -> str:
 
 def _cohort_tab(rows: List[SessionRow], problems: List[str], exercises: List[Exercise]) -> None:
     by_id = {ex.id: ex for ex in exercises}
-    for problem in problems:
-        st.warning(problem)
+    if problems:
+        st.warning("Some files could not be used. They are listed below.")
+        for problem in problems:
+            st.text(problem)  # plain text: file names and ids come from the files themselves
     if not rows:
         return
     _table([
@@ -95,6 +100,7 @@ def _cohort_tab(rows: List[SessionRow], problems: List[str], exercises: List[Exe
             _table([
                 {
                     heading: model_label(s[by]) if by == "judge_model" else criterion_names.get(s[by], s[by]),
+                    "Sessions": s["sessions"],
                     "Scores compared": s["n"],
                     "Judge gave no score": s["no_score"],
                     "Exact match": "" if s["exact_percent"] is None else f"{s['exact_percent']}%",
@@ -122,12 +128,15 @@ def _cohort_tab(rows: List[SessionRow], problems: List[str], exercises: List[Exe
 
 # ---- student tab --------------------------------------------------------------------
 
-def _score_form(row: SessionRow, exercise: Exercise, grade_dir: Path) -> None:
+def _score_form(row: SessionRow, exercise: Exercise, grade_dir: Path, label: str) -> None:
     saved = current_scores(row.grade)
-    prefix = row.session_id[:8]
+    prefix = row.sha256[:16]  # unique to this exact file, so one student's choices never show in another's form
     criteria = exercise.rubric.get("criteria", [])
 
     def save() -> None:
+        if st.session_state.get("ir_session") != label:
+            st.session_state["ir_message"] = ("error", "The scores were not saved: another session was selected. Try again.")
+            return
         entries = {}
         for criterion in criteria:
             choice = st.session_state.get(f"ir_score_{prefix}_{criterion['id']}", NOT_ENTERED)
@@ -164,12 +173,12 @@ def _score_form(row: SessionRow, exercise: Exercise, grade_dir: Path) -> None:
                 format_func=lambda v, d=descriptors: v if v == NOT_ENTERED else f"{v}: {d[v]}",
                 key=f"ir_score_{prefix}_{criterion['id']}",
             )
-            st.text_input("Note (optional)", value=saved.get(criterion["id"], {}).get("note", ""),
+            st.text_input("Note (optional)", value=saved.get(criterion["id"], {}).get("note", ""), max_chars=1000,
                           key=f"ir_note_{prefix}_{criterion['id']}")
         st.text_input("Marker (your name or initials)", key="ir_marker")
         st.form_submit_button("Save official scores", type="primary", on_click=save)
 
-    total = official_total(row.grade, exercise)
+    total = official_total(row.grade, exercise, row.sha256)
     if total:
         st.markdown(f"Official total: **{total['percent']}%** ({total['points']} of {total['max_points']} points)")
 
@@ -184,7 +193,7 @@ def _judge_scores(row: SessionRow, exercise: Exercise) -> None:
         st.caption("No judge review yet. Run one on the Judge Review page.")
         return
     hide = st.checkbox(HIDE_LABEL, value=True, key="ir_hide_judge")
-    scored = {cid for cid, e in current_scores(row.grade).items() if e["score"] is not None}
+    scored = {cid for cid, e in current_scores(row.grade, row.sha256).items() if e["score"] is not None}
     names = {c["id"]: c.get("description", c["id"]) for c in exercise.rubric.get("criteria", [])}
     hidden = 0
     for review in reviews:
@@ -251,13 +260,14 @@ def _transcript(row: SessionRow, exercise: Exercise, events: List[dict]) -> None
 
 def _student_tab(rows: List[SessionRow], exercises: List[Exercise], inbox_dir: Path, grade_dir: Path) -> None:
     by_id = {ex.id: ex for ex in exercises}
-    real = {r.file: r for r in rows if r.duplicate_of is None}
+    # The file name is part of each label, so every label is different even for look-alike students.
+    real = {
+        f"{safe_student_id(r.student_id)} · {r.exercise_title} · {r.started[:16]} · {r.file}": r
+        for r in rows if r.duplicate_of is None
+    }
     if not real:
         return
-    chosen = st.selectbox(
-        "Session", list(real), key="ir_session",
-        format_func=lambda name: f"{safe_student_id(real[name].student_id)} · {real[name].exercise_title} · {real[name].started[:16]}",
-    )
+    chosen = st.selectbox("Session", list(real), key="ir_session")
     row, exercise = real[chosen], by_id[real[chosen].exercise_id]
     st.markdown(f"### {safe_student_id(row.student_id)} · {exercise.title}")
     if not row.verified:
@@ -268,8 +278,10 @@ def _student_tab(rows: List[SessionRow], exercises: List[Exercise], inbox_dir: P
     if exercise.mode == "practice":
         st.markdown("Practice session: not scored.")
     else:
-        row.grade = load_grade(grade_dir, row.student_id, row.session_id)
-        _score_form(row, exercise, grade_dir)
+        row.grade, status = read_grade(grade_dir, row.student_id, row.session_id)
+        if status in ("unreadable", "unavailable", "other_session"):
+            st.warning("The grade file for this session could not be read. Nothing has been deleted. Saving may not be possible until it is fixed.")
+        _score_form(row, exercise, grade_dir, chosen)
         _judge_scores(row, exercise)
     try:
         events = read_bundle(inbox_dir / row.file).events

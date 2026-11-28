@@ -115,7 +115,9 @@ The **Instructor Review** page (instructor copies only) is where the official sc
 - **Judge scores stay out of the way.** By default the judge's score for a criterion is hidden until you have saved your own, so it cannot sway you. Untick the box to see them at once.
 - **A resubmitted file.** If scores were entered for an earlier version of a turn-in file, the page says so and asks you to check and save again.
 - **Cohort tab.** One row per session with time taken, steps done, tutor help and reveals, and the official total. Below it: who has finished each practice walk-through, how closely each judge model agrees with you (exact match, within one point, and whether it scores higher or lower than you on average), and the Bloom and DOK levels of the class's questions. Official scores can be downloaded as CSV.
-- **Agreement needs your scores first.** Only criteria you have scored are compared. A judge that gave no score is counted on its own and is not treated as a zero. With only a few sessions the percentages mean little.
+- **One grade file per student and session.** The file name carries a fingerprint of the exact student ID and session ID, and the page will not use or write into a grade file that belongs to a different session. Scores entered for an earlier version of a file show as "needs re-check" in the cohort, are left out of the CSV and are not used for agreement until you save them again.
+- **The CSV holds only your scores.** Judge scores are left out of the download, so it never shows a judge's score for work you have not scored.
+- **Agreement needs your scores first.** Each judge model's latest review of a session is used, so re-running a judge does not give that session more weight. Only criteria you have scored are compared. A judge that gave no score is counted on its own and is not treated as a zero. With only a few sessions the percentages mean little.
 
 ### Test mode
 

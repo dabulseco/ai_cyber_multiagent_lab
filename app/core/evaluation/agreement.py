@@ -16,14 +16,21 @@ def pairs(rows) -> List[dict]:
     for row in rows:
         if row.duplicate_of is not None or row.mode == "practice":
             continue
-        official = {cid: e["score"] for cid, e in current_scores(row.grade).items() if e["score"] is not None}
+        # Only scores entered for this exact version of the file are compared.
+        official = {cid: e["score"] for cid, e in current_scores(row.grade, row.sha256).items() if e["score"] is not None}
         if not official:
             continue
-        for review in row.reviews:
-            if review.get("session_sha256") != row.sha256:
-                continue  # the judge looked at a different version of the file
+        # One review per judge model: the latest one made on this version of the file.
+        # Counting every re-run would give a session more weight each time it was re-run.
+        latest: Dict[str, dict] = {}
+        for review in row.reviews:  # oldest first
+            if review.get("session_sha256") == row.sha256:
+                latest[str(review.get("judge_model") or "")] = review
+        for review in latest.values():
             for criterion in review.get("criteria", []):
-                if not isinstance(criterion, dict) or criterion.get("criterion_id") not in official:
+                if not isinstance(criterion, dict) or not isinstance(criterion.get("criterion_id"), str):
+                    continue
+                if criterion["criterion_id"] not in official:
                     continue
                 judge = criterion.get("judge_score")
                 found.append({
@@ -32,6 +39,7 @@ def pairs(rows) -> List[dict]:
                     "official": official[criterion["criterion_id"]],
                     "judge": judge if type(judge) is int else None,
                     "max_score": criterion.get("max_score"),
+                    "session": row.sha256,
                 })
     return found
 
@@ -44,7 +52,8 @@ def summarise(found: List[dict], by: str = "judge_model") -> List[dict]:
     summary = []
     for name in sorted(groups):
         scored = [p for p in groups[name] if p["judge"] is not None]
-        item = {by: name, "n": len(scored), "no_score": len(groups[name]) - len(scored),
+        item = {by: name, "sessions": len({p.get("session") for p in groups[name]}),
+                "n": len(scored), "no_score": len(groups[name]) - len(scored),
                 "exact_percent": None, "within_one_percent": None, "mean_difference": None}
         if scored:
             differences = [p["judge"] - p["official"] for p in scored]

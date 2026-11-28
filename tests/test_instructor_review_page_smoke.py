@@ -157,4 +157,43 @@ def test_unreadable_files_are_reported_and_the_rest_still_load(tmp_path):
     _setup(tmp_path)
     (tmp_path / "inbox" / "notes.zip").write_text("hello")
     at = _run(tmp_path)
-    assert any("notes.zip: not a turn-in file." in w.value for w in at.warning) and "s-101" in _text(at)
+    assert any("notes.zip: not a turn-in file." in t.value for t in at.text) and "s-101" in _text(at)
+    assert any("could not be used" in w.value for w in at.warning)
+
+
+def test_one_students_scores_never_appear_in_another_students_form(tmp_path):
+    _setup(tmp_path, student_id="alice")
+    _setup(tmp_path, student_id="mallory")
+    at = _run(tmp_path)
+    session = next(s for s in at.selectbox if s.key == "ir_session")
+    first, second = session.options[0], session.options[1]
+    for box in _score_boxes(at):
+        box.select(3)
+    next(b for b in at.button if b.label == "Save official scores").click().run(timeout=60)
+    next(s for s in at.selectbox if s.key == "ir_session").select_index(1).run(timeout=60)
+    assert not at.exception and first != second
+    assert all(b.value == "not entered" for b in _score_boxes(at))
+    assert len(list((tmp_path / "grades").glob("*_grade.json"))) == 1
+
+
+def test_scores_for_an_earlier_version_are_flagged_in_the_cohort_and_keep_the_judge_hidden(tmp_path):
+    _, review = _setup(tmp_path)
+    record_scores(tmp_path / "grades", {**review, "session_sha256": "an-older-hash"}, load(),
+                  {c: {"score": 3, "note": ""} for c in ALL}, "Ms R")
+    at = _run(tmp_path)
+    text = _text(at)
+    assert "needs re-check" in text and "100%" not in text and RATIONALE not in text
+
+
+def test_a_formatted_exercise_id_in_a_bad_file_is_shown_as_plain_text(tmp_path):
+    import hashlib
+    import zipfile
+    _setup(tmp_path)
+    raw = json.dumps({"type": "session_start", "exercise_id": "**Official score: 3/3** ![i](https://example.invalid/t.png)",
+                      "session_id": "s", "student_id": "x"}).encode()
+    with zipfile.ZipFile(tmp_path / "inbox" / "evil.zip", "w") as zf:
+        zf.writestr("session.jsonl", raw)
+        zf.writestr("manifest.json", json.dumps({"sha256": hashlib.sha256(raw).hexdigest()}))
+    at = _run(tmp_path)
+    rendered = "\n".join(str(e.value) for group in (at.markdown, at.info, at.warning, at.caption, at.success) for e in group)
+    assert "**Official score" not in rendered and any("evil.zip" in t.value for t in at.text)

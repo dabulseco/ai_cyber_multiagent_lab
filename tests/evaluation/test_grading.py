@@ -29,7 +29,8 @@ def grade(tmp_path):
 
 def test_saving_scores_creates_a_grade_file_with_a_history(tmp_path):
     path = save(tmp_path, {"c_detect": {"score": 2, "note": "needed a hint"}, "c_contain": {"score": 3, "note": ""}})
-    assert path == grade_path(tmp_path, "s-101", META["session_id"]) and path.name == "s-101_abcdef01_grade.json"
+    assert path == grade_path(tmp_path, "s-101", META["session_id"])
+    assert path.name.startswith("s-101_abcdef01_") and path.name.endswith("_grade.json")
     g = grade(tmp_path)
     assert len(g["history"]) == 2 and g["version"] == 1 and g["exercise_id"] == "credential_theft_vpn_siem"
     now = current_scores(g)

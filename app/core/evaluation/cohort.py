@@ -9,8 +9,8 @@ import csv
 import io
 import json
 
-from core.evaluation.grading import current_scores, load_grade, official_total
-from core.evaluation.review import review_history
+from core.evaluation.grading import current_scores, grade_matches, official_total, read_grade
+from core.evaluation.review import _session_prefix
 from core.lab.exercise import Exercise
 from core.lab.session_log import read_bundle
 
@@ -46,17 +46,38 @@ def _minutes(first: str, last: str) -> Optional[int]:
         return None
 
 
-def _load_reviews(review_dir: Path, student_id: str, session_id: str) -> List[dict]:
-    reviews = []
-    for path in review_history(review_dir, student_id, session_id):
+MAX_ID_SHOWN = 60
+
+
+def _short(value) -> str:
+    text = str(value)
+    return text if len(text) <= MAX_ID_SHOWN else text[:MAX_ID_SHOWN] + "..."
+
+
+def _load_reviews(review_dir: Path, student_id: str, session_id: str) -> Tuple[List[dict], List[str]]:
+    """Reviews saved for this session (oldest first), and the names of review files that could not be read."""
+    reviews: List[dict] = []
+    unreadable: List[str] = []
+    review_dir = Path(review_dir)
+    prefix = f"{_session_prefix(student_id, session_id)}"
+    paths = sorted(review_dir.glob(f"{prefix}*_review.json")) if review_dir.is_dir() else []
+    for path in paths:
         try:
             review = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
+        except (OSError, ValueError, RecursionError):
+            unreadable.append(path.name)
             continue
-        if isinstance(review, dict) and isinstance(review.get("criteria"), list) and str(review.get("session_id")) == session_id:
-            review["_file"] = path.name
-            reviews.append(review)
-    return reviews
+        if not isinstance(review, dict) or not isinstance(review.get("criteria"), list):
+            unreadable.append(path.name)
+            continue
+        if str(review.get("session_id")) != session_id or str(review.get("student_id")) != student_id:
+            continue  # a look-alike name: this review is for another student or session
+        # Keep only criteria that are well formed, so nothing downstream has to check again.
+        review["criteria"] = [c for c in review["criteria"] if isinstance(c, dict) and isinstance(c.get("criterion_id"), str)]
+        review["_file"] = path.name
+        reviews.append(review)
+    reviews.sort(key=lambda r: (str(r.get("generated") or ""), r["_file"]))
+    return reviews, unreadable
 
 
 def load_cohort(inbox_dir: Path, review_dir: Path, grade_dir: Path, exercises: List[Exercise]) -> Tuple[List[SessionRow], List[str]]:
@@ -77,7 +98,7 @@ def load_cohort(inbox_dir: Path, review_dir: Path, grade_dir: Path, exercises: L
                 continue
             exercise = by_id.get(start.get("exercise_id"))
             if exercise is None:
-                problems.append(f"{path.name}: exercise '{start.get('exercise_id')}' is not installed on this computer.")
+                problems.append(f"{path.name}: exercise '{_short(start.get('exercise_id'))}' is not installed on this computer.")
                 continue
             student_id, session_id = str(start.get("student_id") or ""), str(start.get("session_id") or "")
             accepted = {e.get("step_id") for e in events if e.get("type") == "submission" and e.get("accepted")}
@@ -98,8 +119,16 @@ def load_cohort(inbox_dir: Path, review_dir: Path, grade_dir: Path, exercises: L
                 row.duplicate_of = seen[bundle.sha256]
             else:
                 seen[bundle.sha256] = path.name
-                row.reviews = _load_reviews(review_dir, student_id, session_id)
-                row.grade = load_grade(grade_dir, student_id, session_id) if exercise.mode != "practice" else None
+                row.reviews, bad_reviews = _load_reviews(review_dir, student_id, session_id)
+                for name in bad_reviews:
+                    problems.append(f"{name}: this review file could not be read and is left out.")
+                if exercise.mode != "practice":
+                    row.grade, status = read_grade(grade_dir, student_id, session_id)
+                    if status in ("unreadable", "unavailable", "other_session"):
+                        problems.append(
+                            f"{path.name}: the grade file for this session could not be read, so its official scores are not shown. "
+                            "Nothing has been deleted."
+                        )
             rows.append(row)
         except ValueError:
             problems.append(f"{path.name}: not a turn-in file.")
@@ -131,13 +160,17 @@ def bloom_dok_totals(rows: List[SessionRow]) -> Tuple[Dict[str, int], Dict[str, 
 
 
 def _cell(value) -> str:
-    """Text for a spreadsheet cell. A leading =, +, - or @ would be run as a formula, so it is quoted."""
+    """Text for a spreadsheet cell. A cell that starts with =, +, -, @, a tab or a return could be run as a formula, so it is quoted."""
     text = "" if value is None else str(value)
-    return "'" + text if text[:1] in ("=", "+", "-", "@") else text
+    return "'" + text if text[:1] in ("=", "+", "-", "@", "\t", "\r") else text
 
 
 def grades_csv(rows: List[SessionRow], exercises: List[Exercise]) -> str:
-    """Official scores (and each judge model's latest scores) for every graded session, as CSV."""
+    """Official scores for every graded session, as CSV.
+
+    Judge scores are deliberately left out: this is the instructor's own record,
+    and it must not show a judge's score for work the instructor has not scored yet.
+    """
     by_id = {ex.id: ex for ex in exercises}
     graded = [r for r in rows if r.duplicate_of is None and r.mode != "practice" and r.exercise_id in by_id]
     criteria: List[str] = []
@@ -145,23 +178,18 @@ def grades_csv(rows: List[SessionRow], exercises: List[Exercise]) -> str:
         for criterion in by_id[row.exercise_id].rubric.get("criteria", []):
             if criterion["id"] not in criteria:
                 criteria.append(criterion["id"])
-    models = sorted({str(rv.get("judge_model") or "") for r in graded for rv in r.reviews if rv.get("session_sha256") == r.sha256})
-    header = ["student_id", "exercise_id", "file", "finished"] + [f"official_{c}" for c in criteria] + ["official_percent"]
-    header += [f"judge_{m}_{c}" for m in models for c in criteria]
+    header = ["student_id", "exercise_id", "file", "finished"] + [f"official_{c}" for c in criteria]
+    header += ["official_percent", "scores_need_recheck"]
     out = io.StringIO()
     writer = csv.writer(out, lineterminator="\n")
     writer.writerow(header)
     for row in graded:
-        scores = current_scores(row.grade)
-        total = official_total(row.grade, by_id[row.exercise_id])
-        line = [_cell(row.student_id), row.exercise_id, _cell(row.file), "yes" if row.finished else "no"]
+        # Scores entered for an earlier version of the file are not exported as this file's scores.
+        scores = current_scores(row.grade, row.sha256)
+        total = official_total(row.grade, by_id[row.exercise_id], row.sha256)
+        line = [_cell(row.student_id), _cell(row.exercise_id), _cell(row.file), "yes" if row.finished else "no"]
         line += ["" if scores.get(c, {}).get("score") is None else scores[c]["score"] for c in criteria]
         line.append(total["percent"] if total else "")
-        for model in models:
-            judged = {}
-            for review in row.reviews:  # oldest first, so the latest review by this model wins
-                if str(review.get("judge_model") or "") == model and review.get("session_sha256") == row.sha256:
-                    judged = {c.get("criterion_id"): c.get("judge_score") for c in review.get("criteria", []) if isinstance(c, dict)}
-            line += ["" if judged.get(c) is None else judged[c] for c in criteria]
+        line.append("no" if grade_matches(row.grade, row.sha256) else "yes")
         writer.writerow(line)
     return out.getvalue()
