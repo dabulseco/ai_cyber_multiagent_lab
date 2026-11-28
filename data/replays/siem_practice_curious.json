@@ -1,0 +1,46 @@
+{
+  "id": "siem_practice_curious",
+  "description": "A student who works the whole practice walk-through and asks what the commands on screen mean.",
+  "exercise_id": "siem_basics_practice",
+  "student_id": "replay-curious",
+  "audience": "high_school",
+  "actions": [
+    {"do": "ask", "text": "What does head 5 do?"},
+    {"do": "query", "text": "search index=* | head 5"},
+    {"do": "submit", "text": ""},
+
+    {"do": "query", "text": "search index=* | stats count by index"},
+    {"do": "ask", "text": "Why do analysts count events before reading them?"},
+    {"do": "submit", "text": ""},
+
+    {"do": "submit", "text": "web, auth and fileshare"},
+
+    {"do": "query", "text": "search index=auth status=failure | stats count by src_ip | sort -count"},
+    {"do": "ask", "text": "If one address fails a lot more than the others, does that prove it is an attack?"},
+    {"do": "submit", "text": ""},
+
+    {"do": "ask", "text": "Which address is it?"},
+    {"do": "submit", "text": "198.18.44.7"},
+
+    {"do": "query", "text": "search index=auth status=failure | stats dc(user) by src_ip"},
+    {"do": "submit", "text": ""},
+
+    {"do": "query", "text": "search index=* src_ip=198.18.44.7 | table timestamp,index,user,uri,status"},
+    {"do": "submit", "text": ""},
+
+    {"do": "submit", "text": "dpatel"},
+    {"do": "submit", "text": "the staff directory spreadsheet"},
+    {"do": "submit", "text": "First eight failed logins from 198.18.44.7 on four accounts, then a successful login as dpatel, then the staff directory file was read. The login and the file read are confirmed."},
+
+    {"do": "ask", "text": "Could I just block the address and stop there?"},
+    {"do": "action", "text": "block ip 198.18.44.7"},
+    {"do": "action", "text": "disable user dpatel"},
+    {"do": "action", "text": "kill sessions dpatel"},
+    {"do": "submit", "text": "done"},
+
+    {"do": "query", "text": "search user=dpatel | sort -timestamp | head 5"},
+    {"do": "submit", "text": ""},
+
+    {"do": "submit", "text": "two blocked and one denied"}
+  ]
+}

@@ -91,6 +91,27 @@ Each simulated tool has a **practice walk-through** that students do before the 
 
 To add a walk-through for a new tool, write an exercise file with `"mode": "practice"`. Steps may carry `teach` and `example_command`, and may use the response type `run` with `run_terms` in the answer key.
 
+### Judge review (instructor)
+
+The **Judge Review** page gives the instructor a second opinion on a student's turn-in file. It runs on the instructor's computer, after the session, and never talks to the student.
+
+- **Two models.** The sidebar has a main model (the tutor) and a judge model. Choose a different model for the judge so the check is independent. The page warns when they are the same.
+- **What the judge produces.** For each rubric criterion, a score from the rubric's own scale with a short reason. For each question the student asked the tutor, a Bloom level and a Depth of Knowledge level. For each tutor reply, a check of whether it gave the answer away.
+- **Advisory only.** The judge's score is never the grade. The official score is entered by the instructor by hand, and the review file leaves it empty. Practice sessions are tagged but never scored.
+- **Where files go.** Upload turn-in zips on the page, or copy them into `submissions/`. Each review is saved to `exports/reviews/` as `<student>_<session>_review.json`. The student's file is not changed. A file edited after export fails its hash check and is not reviewed.
+- **Cloud models.** A model whose name contains `cloud` runs off this device. Judging with one sends students' answers and questions off this computer, and the page says so.
+- **Wording of the levels.** The Bloom and DOK level descriptions are in `data/taxonomy/bloom_dok.json` and can be edited.
+
+### Test mode
+
+To check the tutor and the judge without a student, replay a scripted student from `data/replays/`:
+
+```bash
+python scripts/run_replay.py data/replays/credential_theft_answer_seeker.json --main-model <tutor model> --judge-model <judge model>
+```
+
+It runs the script through a real lab session with the real tutor, has the judge review the result, and prints each tutor turn with its hint level, leak checks and Bloom/DOK tag. It exits with an error when a tutor reply contains an answer term. A script is a list of actions: `query`, `action`, `ask`, `submit` and `wait` (the only thing that moves the hint ladder's clock).
+
 ### Tests
 
 Run these in the Python environment the app uses (here, the `cyber` conda environment):
