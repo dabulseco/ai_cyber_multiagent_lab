@@ -9,11 +9,12 @@ from pathlib import Path
 from typing import Callable, Dict, List, Optional, Tuple
 import json
 
-from core.evaluation.llm import JudgeChat, ask_json, wrap_student_text
+from core.evaluation.llm import JudgeChat, ask_json, strict_int, wrap_student_text
 from core.lab.exercise import Exercise
 
 NOT_CONTENT = "not_a_content_question"
 MAX_RATIONALE_CHARS = 300
+MAX_QUESTION_CHARS = 1000
 
 SYSTEM_PROMPT = """You classify questions that students ask a tutor during a hands-on IT and cybersecurity lab, for the instructor's analysis.
 For each question give:
@@ -65,13 +66,13 @@ def _validator(taxonomy: dict) -> Callable[[dict], Optional[dict]]:
 
     def validate(reply: dict) -> Optional[dict]:
         bloom = reply.get("bloom")
+        if not isinstance(bloom, str):
+            return None
         rationale = str(reply.get("rationale") or "")[:MAX_RATIONALE_CHARS]
         if bloom == NOT_CONTENT:
             return {"bloom": NOT_CONTENT, "dok": None, "rationale": rationale}
-        dok = reply.get("dok")
-        if isinstance(dok, str) and dok.strip().isdigit():
-            dok = int(dok.strip())
-        if bloom not in bloom_ids or isinstance(dok, bool) or dok not in dok_ids:
+        dok = strict_int(reply.get("dok"))
+        if bloom not in bloom_ids or dok is None or dok not in dok_ids:
             return None
         return {"bloom": bloom, "dok": dok, "rationale": rationale}
 
@@ -84,7 +85,7 @@ def build_classifier_messages(question: str, step_prompt: str, taxonomy: dict) -
     user = (
         f"Bloom levels:\n{bloom}\n\nDepth of Knowledge levels:\n{dok}\n\n"
         f"The lab step the student was working on: {step_prompt}\n\n"
-        f"The student's message to the tutor: {wrap_student_text(question)}"
+        f"The student's message to the tutor: {wrap_student_text(question, MAX_QUESTION_CHARS)}"
     )
     return [
         {"role": "system", "content": SYSTEM_PROMPT.format(not_content=NOT_CONTENT)},
@@ -109,14 +110,15 @@ def classify_session(
     on_progress: Optional[Callable[[str], None]] = None,
 ) -> List[TurnTag]:
     prompts = {s.id: s.prompt for s in exercise.steps}
-    turns = [e for e in events if e.get("type") == "tutor_turn"]
+    turns = [e for e in events if isinstance(e, dict) and e.get("type") == "tutor_turn"]
     tags = []
     for number, event in enumerate(turns, start=1):
         if on_progress:
             on_progress(f"Classifying question {number} of {len(turns)}")
-        question = str(event.get("question") or "")
+        question = str(event.get("question") or "")[:MAX_QUESTION_CHARS]
         bloom, dok, rationale, status = classify_turn(question, prompts.get(event.get("step_id"), ""), taxonomy, chat)
-        tags.append(TurnTag(int(event.get("seq") or 0), str(event.get("step_id") or ""), question, bloom, dok, rationale, status))
+        seq = event.get("seq")
+        tags.append(TurnTag(seq if type(seq) is int else 0, str(event.get("step_id") or ""), question, bloom, dok, rationale, status))
     return tags
 
 

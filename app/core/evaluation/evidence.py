@@ -40,6 +40,10 @@ def _seconds_between(start: Optional[str], end: Optional[str]) -> Optional[int]:
         return None
 
 
+def _as_int(value, default):
+    return value if type(value) is int else default
+
+
 def step_evidence(events: List[dict], exercise: Exercise) -> Dict[str, StepEvidence]:
     """Evidence for every step of the exercise, keyed by step id."""
     steps = {
@@ -48,7 +52,9 @@ def step_evidence(events: List[dict], exercise: Exercise) -> Dict[str, StepEvide
     }
     posed_at: Dict[str, str] = {}
     for event in events:
-        item = steps.get(event.get("step_id"))
+        if not isinstance(event, dict) or not isinstance(event.get("step_id"), str):
+            continue
+        item = steps.get(event["step_id"])
         if item is None:
             continue
         kind = event.get("type")
@@ -61,17 +67,21 @@ def step_evidence(events: List[dict], exercise: Exercise) -> Dict[str, StepEvide
             if event.get("tool") == "response" and not event.get("ok", True):
                 error = event.get("message")
             item.commands.append(
-                {"tool": event.get("tool"), "command": event.get("command", ""), "error": error, "total": event.get("total")}
+                {"tool": str(event.get("tool") or ""), "command": str(event.get("command") or ""),
+                 "error": str(error) if error else None, "total": _as_int(event.get("total"), None)}
             )
         elif kind == "tutor_turn":
-            if event.get("source") != "error":
+            # An outage or a canned fallback is not help the student received (the hint ladder agrees).
+            if event.get("source") not in ("error", "fallback"):
                 item.help_requests += 1
-                item.highest_level = max(item.highest_level, int(event.get("level") or 0))
+                item.highest_level = max(item.highest_level, _as_int(event.get("level"), 0))
             item.revealed = item.revealed or event.get("source") == "reveal"
         elif kind == "submission":
             accepted = bool(event.get("accepted"))
-            item.attempts.append({"answer": str(event.get("answer") or "")[:MAX_ANSWER_CHARS], "accepted": accepted})
-            item.state_evidence = dict(event.get("evidence") or {})
+            answer = event.get("answer")
+            item.attempts.append({"answer": str("" if answer is None else answer)[:MAX_ANSWER_CHARS], "accepted": accepted})
+            checks = event.get("evidence")
+            item.state_evidence = {str(k): bool(v) for k, v in checks.items()} if isinstance(checks, dict) else {}
             if accepted and item.seconds is None:
                 item.seconds = _seconds_between(posed_at.get(item.step_id), event.get("ts"))
     for item in steps.values():

@@ -1,7 +1,7 @@
 # Hands-On Simulated-Tool Lab with a Socratic Tutor Agent — Design
 
 Status: APPROVED by the instructor. Build steps 1 and 1b (section 11) are built and on `main`.
-Step 2 is planned in `docs/superpowers/plans/2026-11-28-judge-and-classifier.md`.
+Step 2 is built on `feature/judge-and-classifier` (plan: `docs/superpowers/plans/2026-11-28-judge-and-classifier.md`).
 Items marked **[my call]** are assumptions made by the author, not decisions made by the instructor.
 
 ## 1. Intent and why
@@ -225,6 +225,16 @@ switch for "practice required".
    and more elaborate hint wording for high school. This replaces the open question about per-audience tools.
 4. **Guided practice.** Students get a guided walk-through for each hands-on tool before the graded lab, so
    they learn what should be done first. Details are in section 7a.
+
+## 11c. Calls made while building step 2 (all **[my call]**)
+
+- **Review file, not log events.** The judge's output is saved as a separate review file beside the turn-in file.
+  It is not appended to the session log as `judge_review` events, because that would change the file whose hash
+  the student turned in. The `judge_score`, `bloom` and `dok` fields in the session log stay empty.
+- **Instructor switch.** Until step 3 builds the instructor mode, instructor pages appear only when
+  `LAB_INSTRUCTOR_MODE=1` is set. It keeps the answer-key-reading judge page off student copies. It is not a lock.
+- **Cloud judge needs a confirmation** on the page, and is never the default when a local model exists.
+- **Unreached work is "no score"**, not zero. An unusable judge reply is "no score", never a guess.
 
 ## 12. Left to the builder
 

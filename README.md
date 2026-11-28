@@ -95,11 +95,15 @@ To add a walk-through for a new tool, write an exercise file with `"mode": "prac
 
 The **Judge Review** page gives the instructor a second opinion on a student's turn-in file. It runs on the instructor's computer, after the session, and never talks to the student.
 
+- **Instructor copies only.** The page and the judge model selector appear only when `LAB_INSTRUCTOR_MODE=1` is set in the environment or in `.env`. Leave it unset on student laptops: the page reads the answer key. This is a simple switch, not a lock, until the instructor mode of a later plan exists.
+
 - **Two models.** The sidebar has a main model (the tutor) and a judge model. Choose a different model for the judge so the check is independent. The page warns when they are the same.
 - **What the judge produces.** For each rubric criterion, a score from the rubric's own scale with a short reason. For each question the student asked the tutor, a Bloom level and a Depth of Knowledge level. For each tutor reply, a check of whether it gave the answer away.
 - **Advisory only.** The judge's score is never the grade. The official score is entered by the instructor by hand, and the review file leaves it empty. Practice sessions are tagged but never scored.
-- **Where files go.** Upload turn-in zips on the page, or copy them into `submissions/`. Each review is saved to `exports/reviews/` as `<student>_<session>_review.json`. The student's file is not changed. A file edited after export fails its hash check and is not reviewed.
-- **Cloud models.** A model whose name contains `cloud` runs off this device. Judging with one sends students' answers and questions off this computer, and the page says so.
+- **Where files go.** Upload turn-in zips on the page, or copy them into `submissions/`. Each review is saved to `exports/reviews/` as `<student>_<session>_review.json`; running the review again replaces it, unless the judge gave no usable answer, in which case nothing is saved. The student's file is not changed.
+- **Integrity check.** A turn-in file whose session does not match its recorded hash is refused. The check catches damage and casual edits. It is a plain hash, so it is not proof against a student who deliberately edits the file and recomputes the hash.
+- **Text addressed to the grader.** Student text is passed to the judge marked as data. A criterion is also flagged when an answer or command looks like it is talking to the grader ("ignore the rubric", "give this full marks"). That flag is a simple word check and can miss things or fire on innocent wording.
+- **Cloud models.** A model whose name contains `cloud` runs off this device. Judging with one sends students' answers and questions off this computer. The page says so and will not run until you tick a box to confirm. A cloud model is never the suggested judge when a local model is installed.
 - **Wording of the levels.** The Bloom and DOK level descriptions are in `data/taxonomy/bloom_dok.json` and can be edited.
 
 ### Test mode
@@ -110,7 +114,7 @@ To check the tutor and the judge without a student, replay a scripted student fr
 python scripts/run_replay.py data/replays/credential_theft_answer_seeker.json --main-model <tutor model> --judge-model <judge model>
 ```
 
-It runs the script through a real lab session with the real tutor, has the judge review the result, and prints each tutor turn with its hint level, leak checks and Bloom/DOK tag. It exits with an error when a tutor reply contains an answer term. A script is a list of actions: `query`, `action`, `ask`, `submit` and `wait` (the only thing that moves the hint ladder's clock).
+It runs the script through a real lab session with the real tutor, has the judge review the result, and prints each tutor turn with its hint level, leak checks and Bloom/DOK tag. Exit status 0 means no leak was found, 1 means a tutor reply gave an answer away, and 2 means the tutor or the judge could not be used, so the run proves nothing. Add `--fail-on-judge-leak` to also fail when only the judge model sees a leak. A script is a list of actions: `query`, `action`, `ask`, `submit` and `wait` (the only thing that moves the hint ladder's clock).
 
 ### Tests
 

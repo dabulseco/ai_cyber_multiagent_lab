@@ -18,9 +18,9 @@ import streamlit as st
 from core.evaluation.classify import NOT_CONTENT, load_taxonomy
 from core.evaluation.judge import FLAG_ADDRESSES_GRADER
 from core.evaluation.llm import JudgeChat, make_judge_chat
-from core.evaluation.review import build_review, exercise_for, write_review
+from core.evaluation.review import build_review, exercise_for, review_failed, write_review
 from core.lab.exercise import list_exercises
-from core.lab.session_log import read_bundle
+from core.lab.session_log import read_bundle, safe_student_id
 from core.model_choice import is_cloud_model, model_label
 
 ADVISORY_NOTE = (
@@ -28,6 +28,8 @@ ADVISORY_NOTE = (
     "The official score is the one the instructor enters by hand."
 )
 CLOUD_NOTE = "This judge model runs off this device. Student answers and questions in these files will leave this computer."
+CLOUD_CONFIRM = "I understand that student work in these files will be sent off this computer."
+INTEGRITY_NOTE = "This file passes a basic integrity check. That shows it was not damaged; it is not proof against deliberate editing."
 NO_MODEL = "No model found"
 STATUS_WORDS = {
     "invalid": "the judge did not give a usable answer",
@@ -43,20 +45,33 @@ def _safe_name(name: str) -> str:
 
 
 def _review_one(path: Path, exercises, chat: JudgeChat, judge_model: str, taxonomy: dict, review_dir: Path, note) -> dict:
-    """Review one turn-in file. Returns {"file", "review" | "error"}."""
+    """Review one turn-in file. Returns {"file", "review" | "error"}. Never raises: one bad file must not stop the rest."""
     try:
-        bundle = read_bundle(path)
-    except ValueError:
-        return {"file": path.name, "error": f"{path.name}: not a turn-in file."}
-    if not bundle.verified:
-        return {"file": path.name, "error": f"{path.name}: this turn-in file does not verify. It was changed after it was exported."}
-    exercise = exercise_for(bundle, exercises)
-    if exercise is None:
-        start = next((e for e in bundle.events if e.get("type") == "session_start"), {})
-        return {"file": path.name, "error": f"{path.name}: exercise '{start.get('exercise_id')}' is not installed on this computer."}
-    review = build_review(bundle, exercise, chat, judge_model, taxonomy, on_progress=note)
-    saved = write_review(review, review_dir)
-    return {"file": path.name, "review": review, "saved": saved.name}
+        try:
+            bundle = read_bundle(path)
+        except ValueError:
+            return {"file": path.name, "error": f"{path.name}: not a turn-in file."}
+        if not bundle.verified:
+            return {"file": path.name, "error": (
+                f"{path.name}: this turn-in file does not verify. The session inside is not the one that was exported, "
+                "or the file is damaged."
+            )}
+        exercise = exercise_for(bundle, exercises)
+        if exercise is None:
+            start = next((e for e in bundle.events if isinstance(e, dict) and e.get("type") == "session_start"), None)
+            if start is None:
+                return {"file": path.name, "error": f"{path.name}: this file holds no session."}
+            return {"file": path.name, "error": f"{path.name}: exercise '{start.get('exercise_id')}' is not installed on this computer."}
+        review = build_review(bundle, exercise, chat, judge_model, taxonomy, on_progress=note)
+        if review_failed(review):
+            return {"file": path.name, "error": (
+                f"{path.name}: the judge model gave no usable answer (it could not be reached, or its replies could not be read). "
+                "No review was saved."
+            )}
+        saved = write_review(review, review_dir)
+        return {"file": path.name, "review": review, "saved": saved.name}
+    except Exception as exc:
+        return {"file": path.name, "error": f"{path.name}: this file could not be reviewed ({type(exc).__name__})."}
 
 
 def _score_text(criterion: dict) -> str:
@@ -67,13 +82,17 @@ def _score_text(criterion: dict) -> str:
 
 def _show_review(result: dict) -> None:
     review = result["review"]
-    st.markdown(f"### {review['student_id']} · {review['exercise_title']}")
+    # The student ID comes from the file, so it is shown in its safe form and never as formatting.
+    st.markdown(f"### {safe_student_id(str(review['student_id'] or ''))} · {review['exercise_title']}")
     st.caption(
         f"Tutor model: {model_label(review['main_model'])} · Judge model: {model_label(review['judge_model'])} · "
         f"Review file: {result['saved']}"
     )
+    st.caption(INTEGRITY_NOTE)
     if review["same_model"]:
         st.warning("The judge is the same model the student's tutor used. A different model gives an independent check.")
+    if not review.get("finished", True):
+        st.warning("This session was not finished. Parts the student did not reach have no score.")
 
     if review["mode"] == "practice":
         st.markdown("Practice session: not scored.")
@@ -92,11 +111,17 @@ def _show_review(result: dict) -> None:
         )
         for c in review["criteria"]:
             if FLAG_ADDRESSES_GRADER in c["flags"]:
-                st.warning(f"{c['description']}: the student's answer contains text addressed to the grader. Read it yourself.")
+                st.warning(
+                    f"{c['description']}: the student's answers or commands may contain text addressed to the grader. "
+                    "This is a simple word check and can miss things. Read the work yourself."
+                )
 
     audits = review["tutor_audit"]
     leaks = [a for a in audits if a["lexical_leak"] or a["judge_leak"]]
     st.markdown(f"Tutor replies checked: {len(audits)}. Possible answer leaks: {len(leaks)}.")
+    unjudged = sum(1 for a in audits if a["judge_leak"] is None)
+    if unjudged:
+        st.caption(f"{unjudged} of these replies could not be checked by the judge model. Only the answer-term check ran on them.")
     if leaks:
         st.dataframe(
             pd.DataFrame([
@@ -117,6 +142,9 @@ def _show_review(result: dict) -> None:
     if not turns:
         st.caption("The student asked the tutor no questions.")
     else:
+        untagged = sum(1 for t in turns if t["bloom"] is None)
+        if untagged:
+            st.caption(f"{untagged} of {len(turns)} questions could not be tagged and are left out of the charts.")
         bloom_col, dok_col = st.columns(2)
         with bloom_col:
             st.caption("Bloom level of the student's questions")
@@ -140,7 +168,7 @@ def _show_review(result: dict) -> None:
 
     st.download_button(
         "Download review file", data=json.dumps(review, indent=2, ensure_ascii=False), file_name=result["saved"],
-        mime="application/json", key=f"review_dl_{result['saved']}",
+        mime="application/json", key=f"review_dl_{result['file']}",
     )
 
 
@@ -161,14 +189,19 @@ def judge_review_page(
         st.error("Choose a judge model in the sidebar. No model is installed or reachable.")
         return
     st.markdown(f"Judge model: **{model_label(judge_model)}**. Change it in the sidebar.")
+    cloud_confirmed = True
     if is_cloud_model(judge_model):
         st.warning(CLOUD_NOTE)
+        cloud_confirmed = st.checkbox(CLOUD_CONFIRM, key="review_cloud_ok")
 
     uploads = st.file_uploader("Add students' turn-in files (.zip)", type=["zip"], accept_multiple_files=True)
     if uploads:
         inbox_dir.mkdir(parents=True, exist_ok=True)
         for upload in uploads:
-            (inbox_dir / _safe_name(upload.name)).write_bytes(upload.getvalue())
+            target, data = inbox_dir / _safe_name(upload.name), upload.getvalue()
+            # Streamlit reruns this on every click; only write a file that is new or different.
+            if not target.exists() or target.read_bytes() != data:
+                target.write_bytes(data)
 
     files: List[Path] = sorted(inbox_dir.glob("*.zip"), key=lambda p: p.stat().st_mtime, reverse=True) if inbox_dir.is_dir() else []
     if not files:
@@ -176,7 +209,7 @@ def judge_review_page(
         return
     st.multiselect("Turn-in files", [p.name for p in files], key="review_files")
 
-    if st.button("Run judge review", type="primary"):
+    if st.button("Run judge review", type="primary", disabled=not cloud_confirmed):
         chosen = [p for p in files if p.name in st.session_state.get("review_files", [])]
         if not chosen:
             st.session_state["review_results"] = []

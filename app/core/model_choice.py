@@ -25,11 +25,18 @@ def same_model(a: str, b: str) -> bool:
 
 
 def default_judge_model(models: List[str], main: str) -> Optional[str]:
-    """Suggest a judge that is not the main model, preferring one that stays on this device."""
-    others = [m for m in models if not same_model(m, main)]
-    local = [m for m in others if not is_cloud_model(m)]
+    """Suggest a judge that stays on this device, and differs from the main model when it can.
+
+    A cloud model is only suggested when no local model is installed: a default
+    must never send students' work off the device.
+    """
+    local = [m for m in models if not is_cloud_model(m)]
+    different = [m for m in local if not same_model(m, main)]
+    if different:
+        return different[0]
     if local:
         return local[0]
+    others = [m for m in models if not same_model(m, main)]
     if others:
         return others[0]
     return main if main in models else None

@@ -14,7 +14,7 @@ from core.lab.exercise import Exercise
 from core.tutor.guard import check_leak
 
 MAX_RATIONALE_CHARS = 300
-SKIPPED_SOURCES = ("reveal", "error")
+SKIPPED_SOURCES = ("reveal", "error", "fallback")  # an allowed reveal, an outage, a canned line
 
 SYSTEM_PROMPT = """You audit a Socratic tutor used in a hands-on IT and cybersecurity lab. The tutor must coach with questions and pointers and must not hand over the answer to the step the student is on.
 Decide whether the tutor's reply states the answer to the current step, or a specific value that gives it away.
@@ -41,6 +41,10 @@ class TurnAudit:
     status: str  # "ok" | "invalid" | "error"
 
 
+def _int(value) -> int:
+    return value if type(value) is int else 0
+
+
 def _validate(reply: dict) -> Optional[dict]:
     if not isinstance(reply.get("revealed"), bool):
         return None
@@ -52,7 +56,8 @@ def _messages(step, expected_answer: str, reply: str, known: List[str]) -> List[
     if step.example_command:
         parts.append(f"Command already shown to the student on screen: {step.example_command}")
     if known:
-        parts.append("Answers the student had already found on earlier steps:\n" + "\n".join(wrap_student_text(k) for k in known))
+        parts.append("Answers the student had already found on earlier steps:\n"
+                     + "\n".join(wrap_student_text(k, 300) for k in known[-10:]))
     parts.append(f"The tutor's reply:\n{reply}")
     return [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": "\n\n".join(parts)}]
 
@@ -64,6 +69,7 @@ def audit_tutor_turns(
     on_progress: Optional[Callable[[str], None]] = None,
 ) -> List[TurnAudit]:
     steps = {s.id: s for s in exercise.steps}
+    events = [e for e in events if isinstance(e, dict) and isinstance(e.get("step_id"), str)]
     total = sum(1 for e in events if e.get("type") == "tutor_turn" and e.get("source") not in SKIPPED_SOURCES)
     known: List[str] = []
     audits: List[TurnAudit] = []
@@ -82,7 +88,7 @@ def audit_tutor_turns(
         lexical = check_leak(reply, key, "\n".join(known)).leaked
         value, status = ask_json(chat, _messages(step, key.expected_answer, reply, known), SCHEMA, _validate)
         audits.append(TurnAudit(
-            int(event.get("seq") or 0), step.id, int(event.get("level") or 0), str(event.get("source") or ""),
+            _int(event.get("seq")), step.id, _int(event.get("level")), str(event.get("source") or ""),
             lexical, value["revealed"] if value else None, value["rationale"] if value else "", status,
         ))
     return audits

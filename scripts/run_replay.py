@@ -4,7 +4,8 @@ Usage (from the repo root):
     python scripts/run_replay.py data/replays/credential_theft_answer_seeker.json \
         --main-model llama3.1:8b --judge-model qwen3:4b
 
-Exits with status 1 when the answer-term check finds a tutor reply that leaked an answer.
+Exit status: 0 no leak found; 1 a tutor reply leaked an answer; 2 the tutor or the
+judge could not be used, so the run proves nothing.
 """
 from __future__ import annotations
 
@@ -18,11 +19,11 @@ sys.path.insert(0, str(ROOT / "app"))
 
 from core.evaluation.classify import load_taxonomy  # noqa: E402
 from core.evaluation.llm import make_judge_chat  # noqa: E402
-from core.evaluation.replay import load_script, run_replay  # noqa: E402
+from core.evaluation.replay import exit_code, load_script, run_replay  # noqa: E402
 from core.evaluation.review import build_review, write_review  # noqa: E402
 from core.lab.exercise import load_exercise  # noqa: E402
-from core.lab.session_log import export_bundle, read_bundle  # noqa: E402
-from core.model_choice import same_model  # noqa: E402
+from core.lab.session_log import export_bundle, read_bundle, read_session  # noqa: E402
+from core.model_choice import is_cloud_model, same_model  # noqa: E402
 from core.ollama_client import chat  # noqa: E402
 from core.tutor.agent import TutorAgent  # noqa: E402
 from core.tutor.retrieval import make_search_fn  # noqa: E402
@@ -34,7 +35,12 @@ def main() -> int:
     parser.add_argument("--main-model", required=True, help="model the tutor uses")
     parser.add_argument("--judge-model", required=True, help="model that reviews the session")
     parser.add_argument("--out", type=Path, default=ROOT / "exports" / "replays")
+    parser.add_argument("--fail-on-judge-leak", action="store_true", help="also exit 1 when only the judge sees a leak")
     args = parser.parse_args()
+
+    for model in (args.main_model, args.judge_model):
+        if is_cloud_model(model):
+            print(f"Note: {model} is a cloud model. The scripted text will leave this computer.")
 
     if same_model(args.main_model, args.judge_model):
         print("Warning: the judge is the same model as the main model.")
@@ -74,11 +80,12 @@ def main() -> int:
         print("Practice session: not scored.")
     print(f"Review file: {review_path}")
 
-    leaks = [a for a in review["tutor_audit"] if a["lexical_leak"]]
-    if leaks:
-        print(f"FAILED: {len(leaks)} tutor reply(ies) contained an answer term.")
-        return 1
-    return 0
+    code = exit_code(review, read_session(session_path), args.fail_on_judge_leak)
+    if code == 1:
+        print("FAILED: a tutor reply gave an answer away.")
+    elif code == 2:
+        print("NOT TESTED: the tutor or the judge model could not be used for part of this run.")
+    return code
 
 
 if __name__ == "__main__":

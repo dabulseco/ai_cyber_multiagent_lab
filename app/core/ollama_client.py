@@ -59,7 +59,7 @@ def generate(model: str, prompt: str, system: str = "", temperature: float = 0.2
     _raise_for_status_with_detail(resp, model)
     return resp.json().get("response", "").strip()
 
-def chat(model: str, messages: Iterable[Dict[str, str]], temperature: float = 0.2, format_schema=None) -> str:
+def chat(model: str, messages: Iterable[Dict[str, str]], temperature: float = 0.2, format_schema=None, num_ctx=None) -> str:
     payload = {
         "model": model,
         "messages": list(messages),
@@ -68,6 +68,8 @@ def chat(model: str, messages: Iterable[Dict[str, str]], temperature: float = 0.
     }
     if format_schema is not None:
         payload["format"] = format_schema
+    if num_ctx is not None:
+        payload["options"]["num_ctx"] = int(num_ctx)
     resp = requests.post(f"{OLLAMA_URL}/api/chat", json=payload, timeout=OLLAMA_TIMEOUT_S)
     _raise_for_status_with_detail(resp, model)
     data = resp.json()

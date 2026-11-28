@@ -32,6 +32,7 @@ from core.interaction_log import log_event, read_events
 from core.guided_workflow import build_workflow_plan, execute_step, format_workflow_document, format_sop_report, render_card
 from lab_page import hands_on_lab_page
 from review_page import judge_review_page
+from core.app_mode import instructor_mode
 from core.model_choice import default_judge_model, model_label, same_model
 
 APP_DIR = Path(__file__).resolve().parent
@@ -76,12 +77,13 @@ with st.sidebar:
     model_options = models if models else ["No model found"]
     st.selectbox("Main model (tutor)", model_options, key="selected_model", format_func=model_label)
     suggested_judge = default_judge_model(models, model_options[0])
-    st.selectbox(
-        "Judge model (advisory scoring)", model_options, key="judge_model", format_func=model_label,
-        index=model_options.index(suggested_judge) if suggested_judge in model_options else 0,
-    )
-    if models and same_model(st.session_state.selected_model, st.session_state.judge_model):
-        st.warning("The judge is the same model as the main model. A different model gives an independent check.")
+    if instructor_mode():
+        st.selectbox(
+            "Judge model (advisory scoring)", model_options, key="judge_model", format_func=model_label,
+            index=model_options.index(suggested_judge) if suggested_judge in model_options else 0,
+        )
+        if models and same_model(st.session_state.selected_model, st.session_state.judge_model):
+            st.warning("The judge is the same model as the main model. A different model gives an independent check.")
     st.checkbox("Use RAG grounding", value=True, key="use_rag")
     st.slider("Top-k retrieved chunks", 2, 8, 4, key="top_k")
     st.selectbox("Run mode", ["CrewAI (preferred)", "Sequential fallback"], key="run_mode")
@@ -103,10 +105,11 @@ pages = st.navigation([
         page=lambda: hands_on_lab_page(PROJECT_ROOT, DB_DIR, st.session_state.selected_model),
         title="Hands-On Lab", icon="🛠️", url_path="lab",
     ),
-    st.Page(
+    # Instructor only: this page reads the answer key. Set LAB_INSTRUCTOR_MODE=1 to show it.
+    *([st.Page(
         page=lambda: judge_review_page(PROJECT_ROOT, st.session_state.judge_model),
         title="Judge Review", icon="⚖️", url_path="judge",
-    ),
+    )] if instructor_mode() else []),
     st.Page(page=lambda: scenario_page(DB_DIR), title="Scenario Lab", icon="🧪", url_path="scenario"),
     st.Page(page=lambda: crew_page(DB_DIR), title="Crew Run", icon="🤖", url_path="crew"),
     st.Page(page=lambda: guided_page(DB_DIR), title="Guided Walkthrough", icon="🧭", url_path="guided"),

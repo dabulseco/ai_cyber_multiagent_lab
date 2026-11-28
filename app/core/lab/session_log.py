@@ -163,7 +163,7 @@ def read_bundle(bundle_path: Path) -> BundleContents:
             raw = zf.read("session.jsonl")
             manifest = json.loads(zf.read("manifest.json"))
         text = raw.decode("utf-8")
-    except (KeyError, OSError, zipfile.BadZipFile, json.JSONDecodeError, UnicodeDecodeError) as exc:
+    except Exception as exc:  # encrypted, damaged, oversized or not a zip at all
         raise ValueError("not a turn-in file") from exc
     if not isinstance(manifest, dict):
         raise ValueError("not a turn-in file")

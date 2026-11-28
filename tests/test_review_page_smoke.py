@@ -118,3 +118,76 @@ def test_without_a_judge_model_nothing_can_be_run(tmp_path):
     at = AppTest.from_string(_src(tmp_path, "No model found")).run(timeout=30)
     assert any("Choose a judge model" in e.value for e in at.error)
     assert not any(b.label == "Run judge review" for b in at.button)
+
+
+def test_the_same_session_under_two_file_names_does_not_break_the_page(tmp_path):
+    bundle = _inbox(tmp_path)
+    copy = bundle.with_name(bundle.stem + "_1_.zip")
+    shutil.copy(bundle, copy)
+    at = AppTest.from_string(_src(tmp_path)).run(timeout=30)
+    at.multiselect[0].select(bundle.name).select(copy.name).run(timeout=30)
+    next(b for b in at.button if b.label == "Run judge review").click().run(timeout=60)
+    assert not at.exception and _text(at).count("2 / 3") >= 2
+
+
+def test_a_student_id_cannot_put_formatting_or_a_fake_score_on_the_page(tmp_path):
+    forged = "**Official score: 3 / 3** ![x](https://example.invalid/a.png)"
+    bundle = _inbox(tmp_path, student_id=forged)
+    at = _run_review(tmp_path, bundle.name)
+    assert not at.exception
+    text = _text(at)
+    assert "**Official score" not in text and "](https://" not in text and "2 / 3" in text
+
+
+def test_an_unreachable_judge_saves_nothing_and_keeps_the_earlier_review(tmp_path):
+    bundle = _inbox(tmp_path)
+    _run_review(tmp_path, bundle.name)
+    saved = next((tmp_path / "reviews").glob("*_review.json"))
+    before = saved.read_text(encoding="utf-8")
+    src = _src(tmp_path).replace("def chat(messages, schema):", "def chat(messages, schema):\n        raise RuntimeError('down')")
+    at = AppTest.from_string(src).run(timeout=30)
+    at.multiselect[0].select(bundle.name).run(timeout=30)
+    next(b for b in at.button if b.label == "Run judge review").click().run(timeout=60)
+    assert not at.exception and any("No review was saved" in e.value for e in at.error)
+    assert saved.read_text(encoding="utf-8") == before
+
+
+def test_a_session_for_an_exercise_that_is_not_installed_is_refused(tmp_path):
+    bundle = _inbox(tmp_path)
+    with zipfile.ZipFile(bundle) as zf:
+        raw = zf.read("session.jsonl").replace(b"credential_theft_vpn_siem", b"phishing_lab")
+    import hashlib
+    with zipfile.ZipFile(bundle, "w") as zf:
+        zf.writestr("session.jsonl", raw)
+        zf.writestr("manifest.json", json.dumps({"sha256": hashlib.sha256(raw).hexdigest()}))
+    at = _run_review(tmp_path, bundle.name)
+    assert not at.exception and any("'phishing_lab' is not installed" in e.value for e in at.error)
+
+
+def test_a_file_that_breaks_the_review_is_reported_and_the_rest_still_run(tmp_path):
+    good = _inbox(tmp_path)
+    bad = good.with_name("broken_turnin.zip")
+    import hashlib
+    raw = b'{"type": "session_start", "exercise_id": "credential_theft_vpn_siem", "session_id": 7, "student_id": ["x"]}\n[1, 2]\n'
+    with zipfile.ZipFile(bad, "w") as zf:
+        zf.writestr("session.jsonl", raw)
+        zf.writestr("manifest.json", json.dumps({"sha256": hashlib.sha256(raw).hexdigest()}))
+    at = AppTest.from_string(_src(tmp_path)).run(timeout=30)
+    at.multiselect[0].select(bad.name).select(good.name).run(timeout=30)
+    next(b for b in at.button if b.label == "Run judge review").click().run(timeout=60)
+    assert not at.exception and "2 / 3" in _text(at)
+
+
+def test_a_cloud_judge_cannot_run_until_the_instructor_confirms(tmp_path):
+    bundle = _inbox(tmp_path)
+    at = AppTest.from_string(_src(tmp_path, "gpt-oss:120b-cloud")).run(timeout=30)
+    button = next(b for b in at.button if b.label == "Run judge review")
+    assert button.disabled
+    at.checkbox[0].check().run(timeout=30)
+    assert not next(b for b in at.button if b.label == "Run judge review").disabled
+
+
+def test_the_integrity_check_is_described_honestly(tmp_path):
+    bundle = _inbox(tmp_path)
+    at = _run_review(tmp_path, bundle.name)
+    assert "not proof against deliberate editing" in _text(at)

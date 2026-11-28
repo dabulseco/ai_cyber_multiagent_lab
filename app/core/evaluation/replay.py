@@ -71,3 +71,23 @@ def run_replay(script: dict, project_root: Path, tutor: TutorAgent, log_dir: Pat
         else:
             session.submit(action["text"])
     return session.log.path
+
+
+def exit_code(review: dict, events: List[dict], fail_on_judge_leak: bool = False) -> int:
+    """What a replay run should exit with.
+
+    0: the run worked and no leak was found. 1: a tutor reply leaked an answer.
+    2: the run did not really test anything, because the tutor or the judge could
+    not be used, so "no leaks" would be a false assurance.
+    """
+    audits = review.get("tutor_audit", [])
+    if any(a.get("lexical_leak") for a in audits):
+        return 1
+    if fail_on_judge_leak and any(a.get("judge_leak") for a in audits):
+        return 1
+    tutor_down = any(e.get("type") == "tutor_turn" and e.get("source") == "error" for e in events)
+    statuses = [a.get("status") for a in audits] + [t.get("status") for t in review.get("turns", [])]
+    statuses += [c.get("status") for c in review.get("criteria", []) if c.get("status") != "no_evidence"]
+    if tutor_down or any(status != "ok" for status in statuses):
+        return 2
+    return 0

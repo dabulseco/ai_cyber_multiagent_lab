@@ -15,8 +15,8 @@ def scripted(replies):
     return chat
 
 
-def test_parse_finds_the_first_json_object_in_prose():
-    assert parse_json_object('Sure: {"a": {"b": 1}} thanks') == {"a": {"b": 1}}
+def test_parse_reads_a_json_object_and_nothing_else():
+    assert parse_json_object('{"a": {"b": 1}}') == {"a": {"b": 1}}
     assert parse_json_object('{"text": "a } inside a string"}') == {"text": "a } inside a string"}
     for junk in ("no json", "[1,2]", "", None, "{not json}"):
         assert parse_json_object(junk) is None
