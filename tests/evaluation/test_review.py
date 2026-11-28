@@ -91,5 +91,25 @@ def test_exercise_for_finds_the_installed_exercise_or_nothing(play):
 def test_the_review_file_is_named_for_the_student_and_session(play, tmp_path):
     review = review_of(play())
     path = write_review(review, tmp_path / "reviews")
-    assert path.name == f"s-101_{review['session_id'][:8]}_review.json"
+    assert path.name == f"s-101_{review['session_id'][:8]}_qwen3-4b_20261128-090000_review.json"
     assert json.loads(path.read_text(encoding="utf-8")) == review
+
+
+def test_every_review_run_is_kept_as_its_own_file(play, tmp_path):
+    bundle, out = play(), tmp_path / "reviews"
+    first = write_review(review_of(bundle), out)
+    again = write_review(review_of(bundle), out)                       # same judge, same second
+    other = write_review(review_of(bundle, judge_model="gemma4:e4b"), out)
+    assert len({first, again, other}) == 3 and len(list(out.glob("*_review.json"))) == 3
+    assert again.name.endswith("_20261128-090000_2_review.json") and "_gemma4-e4b_" in other.name
+    assert json.loads(first.read_text(encoding="utf-8"))["judge_model"] == "qwen3:4b"
+
+
+def test_review_history_lists_a_sessions_reviews_oldest_first(play, tmp_path):
+    from core.evaluation.review import review_history
+    bundle, out = play(), tmp_path / "reviews"
+    first = write_review(review_of(bundle), out)
+    second = write_review(review_of(bundle, judge_model="gemma4:e4b"), out)
+    write_review(review_of(play(student_id="s-202")), out)
+    review = review_of(bundle)
+    assert review_history(out, review["student_id"], review["session_id"]) == [first, second]

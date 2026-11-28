@@ -150,6 +150,17 @@ def test_an_unreachable_judge_saves_nothing_and_keeps_the_earlier_review(tmp_pat
     next(b for b in at.button if b.label == "Run judge review").click().run(timeout=60)
     assert not at.exception and any("No review was saved" in e.value for e in at.error)
     assert saved.read_text(encoding="utf-8") == before
+    assert len(list((tmp_path / "reviews").glob("*_review.json"))) == 1
+
+
+def test_reviewing_the_same_file_again_keeps_both_reviews(tmp_path):
+    bundle = _inbox(tmp_path)
+    _run_review(tmp_path, bundle.name)
+    at = _run_review(tmp_path, bundle.name, judge_model="gemma4:e4b")
+    assert not at.exception
+    saved = sorted(p.name for p in (tmp_path / "reviews").glob("*_review.json"))
+    assert len(saved) == 2 and any("_qwen3-4b_" in n for n in saved) and any("_gemma4-e4b_" in n for n in saved)
+    assert "2 saved reviews" in _text(at)
 
 
 def test_a_session_for_an_exercise_that_is_not_installed_is_refused(tmp_path):

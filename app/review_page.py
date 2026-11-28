@@ -18,7 +18,7 @@ import streamlit as st
 from core.evaluation.classify import NOT_CONTENT, load_taxonomy
 from core.evaluation.judge import FLAG_ADDRESSES_GRADER
 from core.evaluation.llm import JudgeChat, make_judge_chat
-from core.evaluation.review import build_review, exercise_for, review_failed, write_review
+from core.evaluation.review import build_review, exercise_for, review_failed, review_history, write_review
 from core.lab.exercise import list_exercises
 from core.lab.session_log import read_bundle, safe_student_id
 from core.model_choice import is_cloud_model, model_label
@@ -69,7 +69,8 @@ def _review_one(path: Path, exercises, chat: JudgeChat, judge_model: str, taxono
                 "No review was saved."
             )}
         saved = write_review(review, review_dir)
-        return {"file": path.name, "review": review, "saved": saved.name}
+        runs = len(review_history(review_dir, review["student_id"], review["session_id"]))
+        return {"file": path.name, "review": review, "saved": saved.name, "runs": runs}
     except Exception as exc:
         return {"file": path.name, "error": f"{path.name}: this file could not be reviewed ({type(exc).__name__})."}
 
@@ -88,6 +89,11 @@ def _show_review(result: dict) -> None:
         f"Tutor model: {model_label(review['main_model'])} · Judge model: {model_label(review['judge_model'])} · "
         f"Review file: {result['saved']}"
     )
+    if result.get("runs", 1) > 1:
+        st.caption(
+            f"This session now has {result['runs']} saved reviews. Each run is kept as its own file, "
+            "so reviews by different models or at different times can be compared."
+        )
     st.caption(INTEGRITY_NOTE)
     if review["same_model"]:
         st.warning("The judge is the same model the student's tutor used. A different model gives an independent check.")

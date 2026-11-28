@@ -95,7 +95,34 @@ def build_review(
 def write_review(review: dict, out_dir: Path) -> Path:
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    session = re.sub(r"[^0-9a-f]", "", str(review.get("session_id") or "").lower())[:8] or "session"
-    path = out_dir / f"{safe_student_id(str(review.get('student_id') or ''))}_{session}_review.json"
+    judge = re.sub(r"[^A-Za-z0-9.]+", "-", str(review.get("judge_model") or "")).strip("-")[:40] or "judge"
+    stamp = re.sub(r"[^0-9T]", "", str(review.get("generated") or "")).replace("T", "-") or "undated"
+    stem = f"{_session_prefix(review.get('student_id'), review.get('session_id'))}{judge}_{stamp}"
+    # Every run is kept. Reviews of the same session by different models, or at different
+    # times, are how the judge itself gets evaluated, so nothing is ever written over.
+    path, number = out_dir / f"{stem}_review.json", 1
+    while path.exists():
+        number += 1
+        path = out_dir / f"{stem}_{number}_review.json"
     path.write_text(json.dumps(review, indent=2, ensure_ascii=False), encoding="utf-8")
     return path
+
+
+def _session_prefix(student_id, session_id) -> str:
+    session = re.sub(r"[^0-9a-f]", "", str(session_id or "").lower())[:8] or "session"
+    return f"{safe_student_id(str(student_id or ''))}_{session}_"
+
+
+def review_history(out_dir: Path, student_id, session_id) -> List[Path]:
+    """Every saved review of one session, oldest first."""
+    out_dir = Path(out_dir)
+    if not out_dir.is_dir():
+        return []
+    found = []
+    for path in out_dir.glob(f"{_session_prefix(student_id, session_id)}*_review.json"):
+        try:
+            generated = str(json.loads(path.read_text(encoding="utf-8")).get("generated") or "")
+        except (OSError, ValueError, AttributeError):
+            continue
+        found.append((generated, path.stat().st_mtime_ns, path.name, path))
+    return [item[-1] for item in sorted(found)]
