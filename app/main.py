@@ -35,7 +35,8 @@ from review_page import judge_review_page
 from instructor_review_page import instructor_review_page
 from authoring_page import authoring_page
 from core.app_mode import instructor_mode
-from core.model_choice import default_judge_model, model_label, same_model
+from core.model_choice import allowed_models, default_judge_model, model_label, same_model
+from core.package.settings import load_settings
 
 APP_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = APP_DIR.parent
@@ -71,7 +72,8 @@ if "guided_chat" not in st.session_state:
 st.title("Multi-Agent Cybersecurity Lab Environment")
 st.caption("Local Streamlit + Ollama + CrewAI + RAG + simulation engine")
 
-models = list_models()
+# When the class settings forbid models that run off this device, they are not offered on any page.
+models = allowed_models(list_models(), load_settings(DATA_DIR)[0].allow_cloud_models)
 
 with st.sidebar:
     st.header("Environment")

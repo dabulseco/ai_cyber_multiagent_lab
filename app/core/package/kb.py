@@ -11,10 +11,10 @@ from typing import Callable, Dict, List, Tuple
 import os
 import tempfile
 
-from core.package.bundle import KB_DIR, install_package, name_is_allowed
+from core.package.bundle import KB_DIR, KB_SUFFIXES, install_package, name_is_allowed
 
 MAX_UPLOAD_BYTES = 20 * 1024 * 1024
-ALLOWED_SUFFIXES = (".txt", ".md", ".pdf", ".docx", ".csv", ".json", ".log")
+ALLOWED_SUFFIXES = KB_SUFFIXES
 
 
 def kb_files(project_root: Path) -> List[Path]:
@@ -34,8 +34,11 @@ def save_kb_upload(project_root: Path, name: str, data: bytes) -> Path:
     folder = Path(project_root) / KB_DIR
     folder.mkdir(parents=True, exist_ok=True)
     target = folder / safe
-    if not target.exists() or target.read_bytes() != data:  # the page reruns often; only write what is new
-        target.write_bytes(data)
+    if target.exists():
+        if target.read_bytes() == data:
+            return target  # the same document again
+        raise ValueError(f"{name}: a different document is already saved as {safe}. Remove that one first, or rename this file.")
+    target.write_bytes(data)
     return target
 
 
@@ -63,28 +66,31 @@ def flagged_files(project_root: Path) -> Dict[str, List[str]]:
 def reindex(project_root: Path, db_dir: str) -> Tuple[bool, str]:
     """Rebuild the tutor's knowledge base from the folder, so it holds exactly these documents."""
     try:
-        from core.rag import INSTRUCTOR_COLLECTION, get_client, ingest_paths
+        import core.rag as rag
 
+        paths = kb_files(project_root)
+        if paths:
+            rag.embed_texts(["ready"])  # prove the embedding model answers before the old index is removed
         try:
-            get_client(db_dir).delete_collection(INSTRUCTOR_COLLECTION)
+            rag.get_client(db_dir).delete_collection(rag.INSTRUCTOR_COLLECTION)
         except Exception:
             pass  # nothing indexed yet
-        paths = kb_files(project_root)
         if not paths:
-            return True, "The knowledge base folder is empty. The tutor will answer from the model alone."
-        documents, chunks = ingest_paths(paths, db_dir, INSTRUCTOR_COLLECTION)
+            return True, "There are no course documents, so the tutor will answer from the model alone."
+        documents, chunks = rag.ingest_paths(paths, db_dir, rag.INSTRUCTOR_COLLECTION)
         return True, f"Indexed {documents} document(s) in {chunks} part(s) for the tutor."
     except Exception as exc:
         return False, (
-            "The knowledge base could not be indexed. The tutor will answer from the model alone until it is. "
-            f"Check that the model server is running and has the embedding model. ({type(exc).__name__})"
+            "The course documents could not be indexed for the tutor, so it is not using them yet. "
+            "Check that the model server is running and has the embedding model, then index again "
+            f"(students: load the package again). ({type(exc).__name__})"
         )
 
 
 @dataclass
 class LoadOutcome:
     ok: bool
-    lines: List[str] = field(default_factory=list)
+    lines: List[Tuple[str, str]] = field(default_factory=list)  # (kind, text); kind is "ok", "warn" or "error"
 
 
 def load_package_bytes(
@@ -101,18 +107,21 @@ def load_package_bytes(
         try:
             result = install_package(Path(temp_name), project_root)
         except ValueError as exc:
-            return LoadOutcome(False, [f"This package could not be loaded: {exc}. Nothing was changed. Ask your instructor for the file again."])
+            return LoadOutcome(False, [("error", f"This package could not be loaded: {exc}. Nothing was changed. Ask your instructor for the file again.")])
         except OSError as exc:
-            return LoadOutcome(False, [f"This package could not be loaded ({type(exc).__name__}). Close other programs using the lab folder and try again."])
+            return LoadOutcome(False, [("error", f"This package could not be loaded: {exc}. Close other programs using the lab folder and try again.")])
+        except Exception as exc:
+            return LoadOutcome(False, [("error", f"This package could not be loaded ({type(exc).__name__}). Nothing was changed. Ask your instructor for the file again.")])
     finally:
         try:
             os.unlink(temp_name)
         except OSError:
             pass
     lines = [
-        f"Loaded the class package \"{result.title}\" ({result.package_hash[:12]}).",
-        f"Exercises: {len(result.exercise_ids)}. Knowledge-base documents: {len(result.kb_files)}.",
+        ("ok", f"Loaded the class package \"{result.title}\" ({result.package_hash[:12]})."),
+        ("ok", f"Exercises: {len(result.exercise_ids)}. Course documents: {len(result.kb_files)}."),
     ]
-    if result.kb_files:
-        lines.append(indexer(Path(project_root), db_dir)[1])
+    # Always rebuild the tutor's index, so documents from an earlier package never linger.
+    indexed, message = indexer(Path(project_root), db_dir)
+    lines.append(("ok" if indexed else "warn", message))
     return LoadOutcome(True, lines)

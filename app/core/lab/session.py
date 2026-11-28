@@ -86,6 +86,7 @@ class LabSession:
             main_model=main_model,
             judge_model=None,
             package_hash=package_hash,
+            ladder={"unlocks": [list(pair) for pair in ladder.unlocks], "hint_style": ladder.hint_style},
         )
         session._pose_current_step()
         return session

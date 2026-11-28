@@ -14,3 +14,7 @@ kb_instructor/
 data/lab_settings.json
 data/exercises/_history/
 data/.staging_*/
+data/_package_history/
+data/.backup_*/
+data/built_packages.json
+data/exercises/.check_*/

@@ -18,6 +18,7 @@ from core.lab.session_log import SessionLog, completed_exercise_ids, export_bund
 from core.lab.world import World
 from core.model_choice import is_cloud_model
 from core.package.kb import load_package_bytes
+from core.textsafe import plain
 from core.package.settings import ladder_for, load_settings, visible_exercises
 from core.ollama_client import chat
 from core.tutor.agent import TutorAgent
@@ -85,9 +86,10 @@ def _load_package(project_root: Path, db_dir: str) -> None:
             st.session_state["lab_package_msg"] = (outcome.ok, outcome.lines)
 
         st.button("Load package", key="lab_package_load", on_click=load, disabled=upload is None)
-        ok, lines = st.session_state.pop("lab_package_msg", (None, []))
-        for line in lines:
-            (st.success if ok else st.error)(line)
+        _, lines = st.session_state.pop("lab_package_msg", (None, []))
+        show = {"ok": st.success, "warn": st.warning, "error": st.error}
+        for kind, line in lines:
+            show.get(kind, st.info)(plain(line))  # titles and file names come from the package: show them as written
 
 
 def _start_form(project_root: Path, db_dir: str, model: str, log_dir: Path) -> None:
@@ -96,10 +98,13 @@ def _start_form(project_root: Path, db_dir: str, model: str, log_dir: Path) -> N
         st.warning(settings_warning)
     exercises = visible_exercises(list_exercises(project_root / "data" / "exercises"), settings)
     if not exercises:
-        st.warning("No exercises are installed for this class. Ask your instructor for the class package.")
+        if list_exercises(project_root / "data" / "exercises"):
+            st.warning("None of the installed exercises matches this class's settings. Tell your instructor.")
+        else:
+            st.warning("No exercises are installed for this class. Ask your instructor for the class package.")
         return
     if settings.package_hash:
-        st.caption(f"Class package: {settings.title or 'untitled'} ({settings.package_hash[:12]})")
+        st.caption(f"Class package: {plain(settings.title or 'untitled')} ({plain(settings.package_hash[:12])})")
     st.info(PRIVACY_NOTE)
     cloud_blocked = is_cloud_model(model) and not settings.allow_cloud_models
     if cloud_blocked:

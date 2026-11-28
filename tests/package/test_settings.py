@@ -81,7 +81,7 @@ def test_a_missing_file_means_defaults_and_no_warning(tmp_path):
 def test_a_damaged_file_means_defaults_and_a_warning(tmp_path, content):
     (tmp_path / "lab_settings.json").write_text(content, encoding="utf-8")
     settings, warning = load_settings(tmp_path)
-    assert settings == LabSettings() and "standard settings are in use" in warning
+    assert settings == LabSettings(allow_cloud_models=False) and "standard settings are in use" in warning
 
 
 def test_invalid_settings_are_never_written(tmp_path):

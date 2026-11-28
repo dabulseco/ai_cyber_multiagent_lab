@@ -21,6 +21,7 @@ from core.evaluation.transcript import build as build_transcript
 from core.lab.exercise import Exercise, list_exercises
 from core.lab.session_log import read_bundle, safe_student_id
 from core.model_choice import model_label
+from core.package.bundle import built_packages
 
 NOT_ENTERED = "not entered"
 OFFICIAL_NOTE = (
@@ -258,7 +259,30 @@ def _transcript(row: SessionRow, exercise: Exercise, events: List[dict]) -> None
                 ])
 
 
-def _student_tab(rows: List[SessionRow], exercises: List[Exercise], inbox_dir: Path, grade_dir: Path) -> None:
+def _class_setup(project_root: Path, events: List[dict]) -> None:
+    """Which class package and hint timing this session ran under, as the session itself recorded them."""
+    start = next((e for e in events if isinstance(e, dict) and e.get("type") == "session_start"), {})
+    st.markdown("#### Class setup this session ran under")
+    package_hash = start.get("package_hash")
+    known = {p["package_hash"]: p for p in built_packages(project_root)}
+    if not isinstance(package_hash, str) or not package_hash:
+        st.warning("No class package was loaded for this session, so it ran on the standard settings.")
+    elif package_hash in known:
+        st.text(f"Class package: {known[package_hash].get('title', '')} ({package_hash[:12]}), built on this computer.")
+    else:
+        st.warning("This session ran under a class package that was not built on this computer.")
+        st.text(f"Package fingerprint: {package_hash[:12]}")
+    ladder = start.get("ladder")
+    if isinstance(ladder, dict) and isinstance(ladder.get("unlocks"), list):
+        st.text(f"Class level: {start.get('audience', '')}. Hint levels unlock at (attempts or requests, seconds): "
+                + ", ".join(str(tuple(pair)) for pair in ladder["unlocks"] if isinstance(pair, list)))
+    st.caption(
+        "The fingerprint shows which content a session used. It is not a signature: a student who edits the "
+        "files on their own computer can change what a session records."
+    )
+
+
+def _student_tab(rows: List[SessionRow], exercises: List[Exercise], inbox_dir: Path, grade_dir: Path, project_root: Path) -> None:
     by_id = {ex.id: ex for ex in exercises}
     # The file name is part of each label, so every label is different even for look-alike students.
     real = {
@@ -288,6 +312,7 @@ def _student_tab(rows: List[SessionRow], exercises: List[Exercise], inbox_dir: P
     except ValueError:
         st.error("This file can no longer be read.")
         return
+    _class_setup(project_root, events)
     _transcript(row, exercise, events)
 
 
@@ -312,4 +337,4 @@ def instructor_review_page(
     with cohort_tab:
         _cohort_tab(rows, problems, exercises)
     with student_tab:
-        _student_tab(rows, exercises, inbox_dir, grade_dir)
+        _student_tab(rows, exercises, inbox_dir, grade_dir, project_root)

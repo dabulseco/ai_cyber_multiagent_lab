@@ -40,3 +40,8 @@ def default_judge_model(models: List[str], main: str) -> Optional[str]:
     if others:
         return others[0]
     return main if main in models else None
+
+
+def allowed_models(models: List[str], allow_cloud: bool) -> List[str]:
+    """The models that may be offered. When the class settings forbid cloud models they are not listed at all."""
+    return list(models) if allow_cloud else [m for m in models if not is_cloud_model(m)]

@@ -78,7 +78,7 @@ def test_practice_can_be_made_required_for_the_whole_class(project):
 def test_the_track_setting_limits_the_exercises_offered(project):
     save_settings(project / "data", LabSettings(track="it"))
     at = AppTest.from_string(_src(project)).run(timeout=30)
-    assert not at.exception and any("No exercises are installed for this class" in w.value for w in at.warning)
+    assert not at.exception and any("None of the installed exercises matches" in w.value for w in at.warning)
 
 
 def test_a_damaged_settings_file_gives_a_warning_and_a_working_lab(project):

@@ -134,11 +134,11 @@ def test_a_student_loading_a_package_gets_the_class_and_an_indexed_knowledge_bas
         return True, "Indexed 1 document(s) in 1 part(s) for the tutor."
 
     outcome = load_package_bytes(package.read_bytes(), student, "db", indexer=indexer)
-    assert outcome.ok and "Period 3" in outcome.lines[0] and outcome.lines[-1].startswith("Indexed 1")
+    assert outcome.ok and "Period 3" in outcome.lines[0][1] and outcome.lines[-1] == ("ok", "Indexed 1 document(s) in 1 part(s) for the tutor.")
     assert indexed == [(student, "db")] and load_settings(student / "data")[0].audience == "high_school"
 
 
 def test_a_bad_package_from_a_student_is_refused_with_a_plain_reason(tmp_path):
     outcome = load_package_bytes(b"not a zip", tmp_path / "student", "db", indexer=lambda r, d: (True, ""))
-    assert outcome.ok is False and "Nothing was changed" in outcome.lines[0]
+    assert outcome.ok is False and "Nothing was changed" in outcome.lines[0][1]
     assert not (tmp_path / "student").exists()

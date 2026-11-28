@@ -16,6 +16,7 @@ from core.package.bundle import KB_DIR, build_package, read_package
 from core.package.kb import ALLOWED_SUFFIXES, flagged_files, kb_files, reindex, remove_kb_file, save_kb_upload
 from core.package.rubric_edit import save_rubric, validate_rubric
 from core.package.settings import LADDER_LEVELS, LabSettings, load_settings, save_settings
+from core.textsafe import plain
 from core.tutor.ladder import LEVEL_NAMES, LadderConfig
 
 TRACK_LABELS = {"both": "IT and Cyber", "cyber": "Cyber only", "it": "IT only"}
@@ -130,6 +131,20 @@ def _collect(exercise: Exercise, working: dict) -> tuple:
     return {"criteria": criteria}, steps
 
 
+def _graded_sessions(project_root: Path, exercise_id: str) -> int:
+    """How many sessions of this exercise already have official scores on this computer."""
+    import json
+
+    count = 0
+    for path in (project_root / "grades").glob("*_grade.json") if (project_root / "grades").is_dir() else []:
+        try:
+            if json.loads(path.read_text(encoding="utf-8")).get("exercise_id") == exercise_id:
+                count += 1
+        except (OSError, ValueError, AttributeError):
+            continue
+    return count
+
+
 def _rubric_tab(exercise_dir: Path, exercises: List[Exercise]) -> None:
     graded = {ex.title: ex for ex in exercises if ex.mode != "practice"}
     if not graded:
@@ -137,6 +152,12 @@ def _rubric_tab(exercise_dir: Path, exercises: List[Exercise]) -> None:
         return
     exercise = graded[st.selectbox("Exercise", list(graded), key="au_rubric_exercise")]
     working = _working_rubric(exercise)
+    scored = _graded_sessions(exercise_dir.parent.parent, exercise.id)
+    if scored:
+        st.warning(
+            f"{scored} session(s) of this exercise already have official scores. Changing a weight changes their totals, "
+            "and adding or removing a criterion leaves them without a total until you score them again."
+        )
     st.caption(
         "Editing a rubric changes how the work is scored, not what students see or what answers are accepted. "
         "The file you replace is kept in data/exercises/_history."
@@ -204,12 +225,21 @@ def _kb_tab(project_root: Path, db_dir: str) -> None:
         f"Documents in the {KB_DIR} folder travel in the class package. The tutor answers from them first "
         "and only falls back to the model when they do not cover the question."
     )
-    uploads = st.file_uploader("Add documents", type=[s.lstrip(".") for s in ALLOWED_SUFFIXES], accept_multiple_files=True, key="au_kb_upload")
-    for upload in uploads or []:
-        try:
-            save_kb_upload(project_root, upload.name, upload.getvalue())
-        except ValueError as exc:
-            st.error(str(exc))
+    uploads = st.file_uploader("Choose documents", type=[s.lstrip(".") for s in ALLOWED_SUFFIXES], accept_multiple_files=True, key="au_kb_upload")
+
+    def add() -> None:
+        errors = []
+        for upload in uploads or []:
+            try:
+                save_kb_upload(project_root, upload.name, upload.getvalue())
+            except ValueError as exc:
+                errors.append(str(exc))
+        st.session_state["au_kb_add_errors"] = errors
+
+    # Saved only when asked, so a document you remove does not come back while it is still listed above.
+    st.button("Add to the knowledge base", key="au_kb_add", on_click=add, disabled=not uploads)
+    for error in st.session_state.pop("au_kb_add_errors", []):
+        st.error(plain(error))
 
     files = kb_files(project_root)
     if not files:

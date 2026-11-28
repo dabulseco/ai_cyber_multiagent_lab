@@ -124,7 +124,11 @@ def load_settings(data_dir: Path) -> Tuple[LabSettings, Optional[str]]:
         return from_dict(json.loads(path.read_text(encoding="utf-8"))), None
     except (OSError, ValueError, RecursionError) as exc:
         reason = str(exc) if isinstance(exc, ValueError) and not isinstance(exc, json.JSONDecodeError) else "the file is damaged"
-        return LabSettings(), f"The class settings file could not be used ({reason}). The standard settings are in use. Tell your instructor."
+        # The instructor's choices cannot be read, so the cautious choice is made: nothing leaves this device.
+        return LabSettings(allow_cloud_models=False), (
+            f"The class settings file could not be used ({reason}). The standard settings are in use, and models that "
+            "run off this device are turned off until it is fixed. Tell your instructor."
+        )
 
 
 def save_settings(data_dir: Path, settings: LabSettings) -> Path:

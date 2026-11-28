@@ -44,7 +44,7 @@ def validate_rubric(rubric, step_criteria: Dict[str, Optional[str]], exercise: E
         if not isinstance(criterion.get("description"), str) or not criterion["description"].strip():
             problems.append(f"Criterion {name}: the description is empty.")
         weight = criterion.get("weight", 1)
-        if isinstance(weight, bool) or not isinstance(weight, (int, float)) or weight <= 0:
+        if isinstance(weight, bool) or not isinstance(weight, (int, float)) or not (0 < weight < 1000):
             problems.append(f"Criterion {name}: the weight must be a number above zero.")
         levels = criterion.get("levels")
         if not isinstance(levels, list) or len(levels) < 2:
@@ -71,6 +71,11 @@ def validate_rubric(rubric, step_criteria: Dict[str, Optional[str]], exercise: E
         if cid and cid not in used:
             problems.append(f"Criterion {cid}: no step counts toward it, so there would be nothing to score.")
     return problems
+
+
+def _weight(value):
+    """A whole-number weight is stored as a whole number, so totals and package fingerprints do not shift."""
+    return int(value) if float(value).is_integer() else value
 
 
 def _history_copy(exercise_path: Path, now: Callable[[], datetime]) -> Path:
@@ -115,7 +120,7 @@ def save_rubric(
     data = json.loads(exercise_path.read_text(encoding="utf-8"))
     data["rubric"] = {"criteria": [
         {
-            "id": c["id"], "description": c["description"].strip(), "weight": c.get("weight", 1),
+            "id": c["id"], "description": c["description"].strip(), "weight": _weight(c.get("weight", 1)),
             "levels": [{"score": level["score"], "descriptor": level["descriptor"].strip()}
                        for level in sorted(c["levels"], key=lambda level: level["score"])],
         }
