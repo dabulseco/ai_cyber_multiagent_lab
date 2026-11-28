@@ -31,6 +31,7 @@ from core.reporting import export_run_bundle, markdown_to_html
 from core.interaction_log import log_event, read_events
 from core.guided_workflow import build_workflow_plan, execute_step, format_workflow_document, format_sop_report, render_card
 from lab_page import hands_on_lab_page
+from review_page import judge_review_page
 from core.model_choice import default_judge_model, model_label, same_model
 
 APP_DIR = Path(__file__).resolve().parent
@@ -101,6 +102,10 @@ pages = st.navigation([
     st.Page(
         page=lambda: hands_on_lab_page(PROJECT_ROOT, DB_DIR, st.session_state.selected_model),
         title="Hands-On Lab", icon="🛠️", url_path="lab",
+    ),
+    st.Page(
+        page=lambda: judge_review_page(PROJECT_ROOT, st.session_state.judge_model),
+        title="Judge Review", icon="⚖️", url_path="judge",
     ),
     st.Page(page=lambda: scenario_page(DB_DIR), title="Scenario Lab", icon="🧪", url_path="scenario"),
     st.Page(page=lambda: crew_page(DB_DIR), title="Crew Run", icon="🤖", url_path="crew"),
