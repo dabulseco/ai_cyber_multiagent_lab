@@ -31,6 +31,7 @@ from core.reporting import export_run_bundle, markdown_to_html
 from core.interaction_log import log_event, read_events
 from core.guided_workflow import build_workflow_plan, execute_step, format_workflow_document, format_sop_report, render_card
 from lab_page import hands_on_lab_page
+from core.model_choice import default_judge_model, model_label, same_model
 
 APP_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = APP_DIR.parent
@@ -71,7 +72,15 @@ models = list_models()
 with st.sidebar:
     st.header("Environment")
     st.write(f"Ollama reachable: {'Yes' if healthcheck() else 'No'}")
-    st.selectbox("Local model", models if models else ["No model found"], key="selected_model")
+    model_options = models if models else ["No model found"]
+    st.selectbox("Main model (tutor)", model_options, key="selected_model", format_func=model_label)
+    suggested_judge = default_judge_model(models, model_options[0])
+    st.selectbox(
+        "Judge model (advisory scoring)", model_options, key="judge_model", format_func=model_label,
+        index=model_options.index(suggested_judge) if suggested_judge in model_options else 0,
+    )
+    if models and same_model(st.session_state.selected_model, st.session_state.judge_model):
+        st.warning("The judge is the same model as the main model. A different model gives an independent check.")
     st.checkbox("Use RAG grounding", value=True, key="use_rag")
     st.slider("Top-k retrieved chunks", 2, 8, 4, key="top_k")
     st.selectbox("Run mode", ["CrewAI (preferred)", "Sequential fallback"], key="run_mode")

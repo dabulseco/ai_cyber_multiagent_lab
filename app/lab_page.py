@@ -16,6 +16,7 @@ from core.lab.exercise import PHASES, list_exercises
 from core.lab.session import LabSession
 from core.lab.session_log import SessionLog, completed_exercise_ids, export_bundle, find_sessions
 from core.lab.world import World
+from core.model_choice import is_cloud_model
 from core.ollama_client import chat
 from core.tutor.agent import TutorAgent
 from core.tutor.retrieval import make_search_fn
@@ -36,10 +37,6 @@ PRIVACY_NOTE = (
 CLOUD_WARNING = "This model runs off this device. Your questions to the tutor will leave this computer."
 PRACTICE_NOTE = "Practice walk-through. Not graded. Your instructor can see that you completed it."
 STATE_KEYS = ("lab_session", "lab_chat", "lab_last_query", "lab_last_action", "lab_feedback", "lab_model_answer")
-
-
-def _is_cloud_model(model: str) -> bool:
-    return "cloud" in (model or "").lower()
 
 
 def _reset_state() -> None:
@@ -76,7 +73,7 @@ def _start_form(project_root: Path, db_dir: str, model: str, log_dir: Path) -> N
         st.warning("No exercises are installed. Ask your instructor for the exercise files.")
         return
     st.info(PRIVACY_NOTE)
-    if _is_cloud_model(model):
+    if is_cloud_model(model):
         st.warning(CLOUD_WARNING)
     # Practice walk-throughs come first: they teach the commands the graded labs use.
     exercises = sorted(exercises, key=lambda ex: (ex.mode != "practice", ex.title))
@@ -236,7 +233,7 @@ def _tutor_panel(session: LabSession) -> None:
     st.markdown("#### Tutor")
     st.caption("The tutor asks questions and gives pointers. It will not hand you the answer.")
     # Warn from the model this session was started with, not whatever the sidebar shows now.
-    if _is_cloud_model(session.main_model):
+    if is_cloud_model(session.main_model):
         st.warning(CLOUD_WARNING)
     for turn in st.session_state.get("lab_chat", []):
         with st.chat_message(turn["role"]):
