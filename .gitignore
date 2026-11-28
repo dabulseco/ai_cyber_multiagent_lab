@@ -6,3 +6,5 @@ __pycache__/
 exports/
 logs/
 .DS_Store
+multi_agent_lab.zip
+.superpowers/
