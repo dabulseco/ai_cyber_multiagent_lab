@@ -106,6 +106,17 @@ The **Judge Review** page gives the instructor a second opinion on a student's t
 - **Cloud models.** A model whose name contains `cloud` runs off this device. Judging with one sends students' answers and questions off this computer. The page says so and will not run until you tick a box to confirm. A cloud model is never the suggested judge when a local model is installed.
 - **Wording of the levels.** The Bloom and DOK level descriptions are in `data/taxonomy/bloom_dok.json` and can be edited.
 
+### Instructor review
+
+The **Instructor Review** page (instructor copies only) is where the official score is entered and where you can see how well a judge model's scoring matches yours.
+
+- **Student session tab.** Choose a turn-in file to see each step: what was posed, the expected answer, every answer the student gave, the commands they ran, the state they left the system in, and the whole conversation with the tutor with its hint level and Bloom and DOK tags.
+- **Official score.** For each rubric criterion you choose a score from the rubric's own scale and may add a note. The inputs always start at "not entered" or at the score you saved earlier, never at the judge's score. Scores are saved to `grades/<student>_<session>_grade.json`. Every change is added to a history in that file, so an earlier score is never lost.
+- **Judge scores stay out of the way.** By default the judge's score for a criterion is hidden until you have saved your own, so it cannot sway you. Untick the box to see them at once.
+- **A resubmitted file.** If scores were entered for an earlier version of a turn-in file, the page says so and asks you to check and save again.
+- **Cohort tab.** One row per session with time taken, steps done, tutor help and reveals, and the official total. Below it: who has finished each practice walk-through, how closely each judge model agrees with you (exact match, within one point, and whether it scores higher or lower than you on average), and the Bloom and DOK levels of the class's questions. Official scores can be downloaded as CSV.
+- **Agreement needs your scores first.** Only criteria you have scored are compared. A judge that gave no score is counted on its own and is not treated as a zero. With only a few sessions the percentages mean little.
+
 ### Test mode
 
 To check the tutor and the judge without a student, replay a scripted student from `data/replays/`:

@@ -32,6 +32,7 @@ from core.interaction_log import log_event, read_events
 from core.guided_workflow import build_workflow_plan, execute_step, format_workflow_document, format_sop_report, render_card
 from lab_page import hands_on_lab_page
 from review_page import judge_review_page
+from instructor_review_page import instructor_review_page
 from core.app_mode import instructor_mode
 from core.model_choice import default_judge_model, model_label, same_model
 
@@ -105,11 +106,17 @@ pages = st.navigation([
         page=lambda: hands_on_lab_page(PROJECT_ROOT, DB_DIR, st.session_state.selected_model),
         title="Hands-On Lab", icon="🛠️", url_path="lab",
     ),
-    # Instructor only: this page reads the answer key. Set LAB_INSTRUCTOR_MODE=1 to show it.
-    *([st.Page(
-        page=lambda: judge_review_page(PROJECT_ROOT, st.session_state.judge_model),
-        title="Judge Review", icon="⚖️", url_path="judge",
-    )] if instructor_mode() else []),
+    # Instructor only: these pages read the answer key. Set LAB_INSTRUCTOR_MODE=1 to show them.
+    *([
+        st.Page(
+            page=lambda: judge_review_page(PROJECT_ROOT, st.session_state.judge_model),
+            title="Judge Review", icon="⚖️", url_path="judge",
+        ),
+        st.Page(
+            page=lambda: instructor_review_page(PROJECT_ROOT),
+            title="Instructor Review", icon="📝", url_path="instructor-review",
+        ),
+    ] if instructor_mode() else []),
     st.Page(page=lambda: scenario_page(DB_DIR), title="Scenario Lab", icon="🧪", url_path="scenario"),
     st.Page(page=lambda: crew_page(DB_DIR), title="Crew Run", icon="🤖", url_path="crew"),
     st.Page(page=lambda: guided_page(DB_DIR), title="Guided Walkthrough", icon="🧭", url_path="guided"),
