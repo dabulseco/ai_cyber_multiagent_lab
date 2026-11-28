@@ -91,6 +91,19 @@ Each simulated tool has a **practice walk-through** that students do before the 
 
 To add a walk-through for a new tool, write an exercise file with `"mode": "practice"`. Steps may carry `teach` and `example_command`, and may use the response type `run` with `run_terms` in the answer key.
 
+### Setting up a class (instructor)
+
+The **Authoring** page (instructor copies only) sets up a class and exports it as one file for students.
+
+- **Class settings.** Choose the track (IT, Cyber or both), the class level, whether models that run off the device are allowed, and whether the practice walk-through must be finished before a graded lab. Hint timing for college and high school can be changed level by level.
+- **Class level changes hints only.** High school students get hints sooner and with more explanation. The tools, the exercises and the answer checks are the same for everyone.
+- **Rubrics.** For each graded exercise, edit what each criterion looks for, its weight, what each score means, and which criterion each step counts toward. A rubric that would leave a step or a criterion with nothing to score cannot be saved. The file you replace is kept in `data/exercises/_history/`.
+- **Tutor knowledge base.** Add your own course documents to `kb_instructor/`. The tutor answers from them first. A document with wording that looks like an instruction to the model is flagged, and such passages are never given to the tutor. Press "Index for the tutor" after adding documents.
+- **Package.** Choose the exercises and build the package. It holds those exercises, their practice walk-throughs, their data, your knowledge-base documents and the class settings. Give the `.labpkg.zip` file to students.
+- **Students load it** on the Hands-On Lab page under "Load a package from your instructor". The package is checked completely before anything is copied; a damaged or altered package changes nothing. Loading a newer package replaces the older one. Every session then records the package's fingerprint, so you can tell which version of the class a turn-in file came from.
+- **What a package does not protect.** It includes the answer keys, because each student's computer needs them to check answers. The checks stop accidents and tampering with the package file; they do not stop a determined student reading the key on their own disk.
+- **Not here yet.** Steps, answer keys and simulated data are still edited as files. A "friction" setting will come with the next simulators.
+
 ### Judge review (instructor)
 
 The **Judge Review** page gives the instructor a second opinion on a student's turn-in file. It runs on the instructor's computer, after the session, and never talks to the student.

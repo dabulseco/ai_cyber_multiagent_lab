@@ -2,7 +2,8 @@
 
 Status: APPROVED by the instructor. Build steps 1 and 1b (section 11) are built and on `main`.
 Step 2 is built and on `main`. Step 3 is split: 3a (official scores, judge agreement, student and cohort views) is built
-(plan: `docs/superpowers/plans/2026-11-28-instructor-review.md`); 3b (content package and authoring) is not written yet.
+(plan: `docs/superpowers/plans/2026-11-28-instructor-review.md`); 3b (class settings, rubric editing, knowledge-base folder, content package) is built
+(plan: `docs/superpowers/plans/2026-11-28-content-package.md`). A friction setting is deferred to steps 4 and 5.
 Items marked **[my call]** are assumptions made by the author, not decisions made by the instructor.
 
 ## 1. Intent and why

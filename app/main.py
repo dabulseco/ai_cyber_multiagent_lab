@@ -33,6 +33,7 @@ from core.guided_workflow import build_workflow_plan, execute_step, format_workf
 from lab_page import hands_on_lab_page
 from review_page import judge_review_page
 from instructor_review_page import instructor_review_page
+from authoring_page import authoring_page
 from core.app_mode import instructor_mode
 from core.model_choice import default_judge_model, model_label, same_model
 
@@ -115,6 +116,10 @@ pages = st.navigation([
         st.Page(
             page=lambda: instructor_review_page(PROJECT_ROOT),
             title="Instructor Review", icon="📝", url_path="instructor-review",
+        ),
+        st.Page(
+            page=lambda: authoring_page(PROJECT_ROOT, DB_DIR),
+            title="Authoring", icon="🧰", url_path="authoring",
         ),
     ] if instructor_mode() else []),
     st.Page(page=lambda: scenario_page(DB_DIR), title="Scenario Lab", icon="🧪", url_path="scenario"),

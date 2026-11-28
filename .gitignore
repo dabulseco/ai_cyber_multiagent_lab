@@ -10,3 +10,7 @@ multi_agent_lab.zip
 .superpowers/
 submissions/
 grades/
+kb_instructor/
+data/lab_settings.json
+data/exercises/_history/
+data/.staging_*/

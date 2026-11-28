@@ -17,6 +17,7 @@ from core.lab.session import LabSession
 from core.lab.session_log import SessionLog, completed_exercise_ids, export_bundle, find_sessions
 from core.lab.world import World
 from core.model_choice import is_cloud_model
+from core.package.kb import load_package_bytes
 from core.package.settings import ladder_for, load_settings, visible_exercises
 from core.ollama_client import chat
 from core.tutor.agent import TutorAgent
@@ -68,6 +69,25 @@ def _recover_earlier_sessions(log_dir: Path, export_dir: Path) -> None:
                 f"Download {bundle.name}", data=bundle.read_bytes(), file_name=bundle.name,
                 mime="application/zip", key=f"lab_recover_{path.stem}",
             )
+
+
+def _load_package(project_root: Path, db_dir: str) -> None:
+    """Students load the class package their instructor gave them."""
+    with st.expander("Load a package from your instructor"):
+        st.caption(
+            "Your instructor gives you one file for the class. Loading it sets up the exercises, "
+            "the tutor's course material and the class settings on this computer."
+        )
+        upload = st.file_uploader("Class package (.zip)", type=["zip"], key="lab_package_upload")
+
+        def load() -> None:
+            outcome = load_package_bytes(upload.getvalue(), project_root, db_dir)
+            st.session_state["lab_package_msg"] = (outcome.ok, outcome.lines)
+
+        st.button("Load package", key="lab_package_load", on_click=load, disabled=upload is None)
+        ok, lines = st.session_state.pop("lab_package_msg", (None, []))
+        for line in lines:
+            (st.success if ok else st.error)(line)
 
 
 def _start_form(project_root: Path, db_dir: str, model: str, log_dir: Path) -> None:
@@ -300,6 +320,7 @@ def hands_on_lab_page(
             "Work an incident yourself with simulated tools. You run the searches, you decide what to do, "
             "and a tutor coaches you with questions along the way."
         )
+        _load_package(project_root, db_dir)
         _start_form(project_root, db_dir, model, log_dir)
         _recover_earlier_sessions(log_dir, export_dir)
         return
