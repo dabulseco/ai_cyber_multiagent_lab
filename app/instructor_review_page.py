@@ -18,7 +18,7 @@ from core.evaluation.classify import NOT_CONTENT
 from core.evaluation.cohort import SessionRow, bloom_dok_totals, grades_csv, latest_review, load_cohort
 from core.evaluation.grading import current_scores, grade_matches, official_total, read_grade, record_scores
 from core.evaluation.transcript import build as build_transcript
-from core.lab.exercise import Exercise, list_exercises
+from core.lab.exercise import PHASE_LABELS, Exercise, list_exercises
 from core.lab.session_log import read_bundle, safe_student_id
 from core.model_choice import model_label
 from core.package.bundle import built_packages
@@ -35,7 +35,6 @@ AGREEMENT_NOTE = (
 )
 HIDE_LABEL = "Hide judge scores until I have saved my own"
 STALE_GRADE = "These scores were entered for an earlier version of this file. Check them and save again."
-PHASE_LABELS = {"setup": "Set up", "detect": "Detect", "investigate": "Investigate", "defend": "Defend", "verify": "Verify"}
 
 
 def _table(records: List[dict]) -> None:

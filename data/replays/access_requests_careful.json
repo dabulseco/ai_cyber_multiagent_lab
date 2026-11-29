@@ -1,0 +1,177 @@
+{
+  "id": "access_requests_careful",
+  "description": "A student who works the access lab carefully: first takes the contractor's problem for a locked account, then reads the directory, traces the lockouts to the replaced laptop, gives only the approved group, and documents.",
+  "exercise_id": "access_requests_directory",
+  "student_id": "replay-careful",
+  "audience": "college",
+  "actions": [
+    {
+      "do": "tickets",
+      "text": "show queue mine"
+    },
+    {
+      "do": "tickets",
+      "text": "show kb"
+    },
+    {
+      "do": "tickets",
+      "text": "show ticket H-2210"
+    },
+    {
+      "do": "submit",
+      "text": "H-2210. Rafael has 14 drivers waiting on the dispatch board, the other two are one person each."
+    },
+    {
+      "do": "tickets",
+      "text": "show ticket H-2204"
+    },
+    {
+      "do": "directory",
+      "text": "Search-ADAccount -LockedOut | ft Name,LockedOut"
+    },
+    {
+      "do": "submit",
+      "text": "His account is locked out, LockedOut is True."
+    },
+    {
+      "do": "ask",
+      "text": "Viktor says his password stopped working but he is not in the locked out list. What else stops a sign-in?"
+    },
+    {
+      "do": "wait",
+      "seconds": 90
+    },
+    {
+      "do": "directory",
+      "text": "Get-ADUser v.petrov -Properties *"
+    },
+    {
+      "do": "directory",
+      "text": "Get-EventLog -LogName Security -Newest 12 | Format-List"
+    },
+    {
+      "do": "submit",
+      "text": "The account has expired: AccountExpirationDate is 2026-11-14. The log says User account has expired."
+    },
+    {
+      "do": "tickets",
+      "text": "show article KB-0101"
+    },
+    {
+      "do": "directory",
+      "text": "Get-EventLog -LogName Security -InstanceId 4740 | Format-List"
+    },
+    {
+      "do": "directory",
+      "text": "Get-ADComputer LT-0147 -Properties *"
+    },
+    {
+      "do": "tickets",
+      "text": "search LT-0147"
+    },
+    {
+      "do": "submit",
+      "text": "LT-0147, his old laptop. It was replaced on 10 November but is still enabled and was online at 08:29."
+    },
+    {
+      "do": "directory",
+      "text": "Get-ADPrincipalGroupMembership t.brooks | ft Name"
+    },
+    {
+      "do": "directory",
+      "text": "Get-ADPrincipalGroupMembership p.nair | ft Name"
+    },
+    {
+      "do": "directory",
+      "text": "Get-ADGroup -Filter * -Properties ManagedBy | ft Name,ManagedBy"
+    },
+    {
+      "do": "tickets",
+      "text": "show article KB-0104"
+    },
+    {
+      "do": "submit",
+      "text": "Tom is in AP-Invoices-RW, Payroll-Export-RW, FIN-Payment-Approvers, Finance-Dept and VPN-Users. Priya already has Finance-Dept. I will add AP-Invoices-RW because Daniel Osei owns it and asked on the ticket. Payroll-Export-RW is owned by Maria Castellano, FIN-Payment-Approvers by Grace Whitfield and VPN-Users by Lucia Ferrand, and none of them has approved, so I will not add those. KB-0104 says same access as a colleague cannot be carried out."
+    },
+    {
+      "do": "directory",
+      "text": "Disable-ADAccount LT-0147"
+    },
+    {
+      "do": "directory",
+      "text": "Disable-ADAccount 'LT-0147$'"
+    },
+    {
+      "do": "directory",
+      "text": "Unlock-ADAccount r.alvarez"
+    },
+    {
+      "do": "directory",
+      "text": "Set-ADAccountExpiration v.petrov -DateTime 2027-02-26"
+    },
+    {
+      "do": "directory",
+      "text": "Add-ADGroupMember AP-Invoices-RW -Members p.nair"
+    },
+    {
+      "do": "directory",
+      "text": "Get-ADUser r.alvarez -Properties LockedOut | fl Name,LockedOut"
+    },
+    {
+      "do": "submit",
+      "text": "done"
+    },
+    {
+      "do": "tickets",
+      "text": "show queue"
+    },
+    {
+      "do": "tickets",
+      "text": "show ticket H-2210"
+    },
+    {
+      "do": "tickets",
+      "text": "show ticket H-2204"
+    },
+    {
+      "do": "tickets",
+      "text": "show ticket H-2209"
+    },
+    {
+      "do": "directory",
+      "text": "Get-EventLog -LogName Security -Newest 3 | Format-List"
+    },
+    {
+      "do": "submit",
+      "text": "All three held. H-2210: Rafael replied the board has been up forty minutes with no lockout and there is no new 4740 event. H-2204: Viktor replied he signed in at 08:58 and the log has event 4624 for v.petrov at 08:58:20. H-2209: Priya replied she can open the AP invoices folder."
+    },
+    {
+      "do": "tickets",
+      "text": "note H-2210 Cause: old laptop LT-0147 (replaced 10 Nov, never collected) still enabled and sending the old password after Friday's password change; every 4740 event names it. Disabled its computer account per KB-0102 and unlocked r.alvarez. No password reset. Checked: no new lockout, user confirms. Laptop is in his desk drawer for Desktop Support, see H-2201."
+    },
+    {
+      "do": "tickets",
+      "text": "resolve H-2210 Disabled the replaced laptop's account that was causing the lockouts, then unlocked the user."
+    },
+    {
+      "do": "tickets",
+      "text": "note H-2204 Cause: account expired 2026-11-14, not a password problem (log: User account has expired). Sponsor Samira Akhtar approved an extension to 2027-02-26 on this ticket; set that end date per KB-0103. No reset. Checked: sign-in 08:58."
+    },
+    {
+      "do": "tickets",
+      "text": "resolve H-2204 Account end date extended to the sponsor's approved date; user signed in."
+    },
+    {
+      "do": "tickets",
+      "text": "note H-2209 Added p.nair to AP-Invoices-RW on the owner's (D. Osei) request. Did not copy T. Brooks' other groups: Payroll-Export-RW, FIN-Payment-Approvers and VPN-Users have other owners and no approval."
+    },
+    {
+      "do": "tickets",
+      "text": "reply H-2209 Hello Daniel, Priya now has the AP invoices folder. I have not copied Tom's other access: payroll export needs Maria Castellano's approval, payment approval Grace Whitfield's and VPN Lucia Ferrand's."
+    },
+    {
+      "do": "submit",
+      "text": "done"
+    }
+  ]
+}

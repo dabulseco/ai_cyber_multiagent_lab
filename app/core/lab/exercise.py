@@ -13,18 +13,24 @@ from typing import Dict, List, Optional, Union
 import json
 import re
 
-PHASES = ("setup", "detect", "investigate", "defend", "verify")
+PHASES = ("setup", "detect", "investigate", "defend", "verify")  # the Cyber track
+IT_PHASES = ("setup", "diagnose", "fix", "verify", "document")
+TRACK_PHASES = {"cyber": PHASES, "it": IT_PHASES}
+PHASE_LABELS = {"setup": "Set up", "detect": "Detect", "investigate": "Investigate", "defend": "Defend", "verify": "Verify",
+                "diagnose": "Diagnose", "fix": "Fix", "document": "Document"}
+CHANGE_PHASES = ("defend", "verify", "fix")  # when a student may change the organisation's systems
 RESPONSE_TYPES = ("fact", "explain", "action", "run")
 MODES = ("graded", "practice")
-TOOLS = ("siem", "response", "scan", "firewall", "edr", "mail", "pcap", "vuln", "attack", "timeline")
+TOOLS = ("siem", "response", "scan", "firewall", "edr", "mail", "pcap", "vuln", "attack", "timeline",
+         "directory", "tickets")
 DEFAULT_TOOLS = ("siem", "response")  # exercises written before there was a choice
 NETWORK_TOOLS = ("scan", "firewall")
 FLOW_CHECKS = ("exposure_closed", "needed_connections_kept")
 # The part of the world file each tool reads, and the tool that can change what each state check looks at.
 TOOL_SECTIONS = {"scan": "network", "firewall": "network", "edr": "edr", "mail": "mail", "pcap": "capture", "vuln": "vulns",
-                 "attack": "attack", "timeline": "timeline"}
-# The analyst's own notes rather than the organisation's systems: open from the first step, not only from Defend.
-NOTEBOOK_TOOLS = ("attack", "timeline")
+                 "attack": "attack", "timeline": "timeline", "directory": "directory", "tickets": "tickets"}
+# The student's own record rather than the organisation's systems: open from the first step, not only from Defend or Fix.
+NOTEBOOK_TOOLS = ("attack", "timeline", "tickets")
 CHECK_TOOLS = {
     "exposure_closed": "firewall", "needed_connections_kept": "firewall",
     "hosts_isolated": "edr", "hosts_kept_online": "edr", "processes_stopped": "edr",
@@ -35,6 +41,11 @@ CHECK_TOOLS = {
     "observations_mapped": "attack", "tactics_mapped": "attack", "observations_not_attack": "attack",
     "observations_not_dismissed": "attack",
     "clocks_corrected": "timeline", "timeline_includes": "timeline", "timeline_excludes": "timeline", "timeline_order": "timeline",
+    **{name: "directory" for name in ("dir_unlocked", "dir_enabled", "dir_disabled", "dir_password_reset", "dir_password_not_reset",
+                                      "dir_must_change", "dir_unchanged", "dir_members", "dir_not_members", "dir_expiry",
+                                      "dir_not_expired")},
+    **{name: "tickets" for name in ("tickets_priority", "tickets_category", "tickets_assigned", "tickets_grouped", "tickets_resolved",
+                                    "tickets_not_resolved", "tickets_noted", "tickets_replied", "tickets_not_replied")},
 }
 
 
@@ -88,6 +99,10 @@ def load_exercise(path: Path) -> Exercise:
     if mode not in MODES:
         raise ValueError(f"{path.name}: unknown mode '{mode}'")
 
+    track = data.get("track")
+    if track not in TRACK_PHASES:
+        raise ValueError(f"{path.name}: the track must be one of: {', '.join(TRACK_PHASES)}")
+
     steps: List[Step] = []
     seen = set()
     for raw in data.get("steps", []):
@@ -95,8 +110,9 @@ def load_exercise(path: Path) -> Exercise:
         if step_id in seen:
             raise ValueError(f"{path.name}: duplicate step id '{step_id}'")
         seen.add(step_id)
-        if raw["phase"] not in PHASES:
-            raise ValueError(f"{path.name}: step '{step_id}' has unknown phase '{raw['phase']}'")
+        if raw["phase"] not in TRACK_PHASES[track]:
+            raise ValueError(f"{path.name}: step '{step_id}' has the phase '{raw['phase']}', which the {track} track "
+                             f"does not have. Its phases are: {', '.join(TRACK_PHASES[track])}")
         if raw["response_type"] not in RESPONSE_TYPES:
             raise ValueError(f"{path.name}: step '{step_id}' has unknown response_type '{raw['response_type']}'")
         criterion = raw.get("criterion_id")
@@ -152,6 +168,12 @@ def load_exercise(path: Path) -> Exercise:
         prerequisite_required=required,
         tools=list(tools),
     )
+
+
+def phases_used(exercise: Exercise) -> tuple:
+    """The phases this exercise has, in its track's order. An IT exercise may have no Fix phase."""
+    used = {step.phase for step in exercise.steps}
+    return tuple(phase for phase in TRACK_PHASES[exercise.track] if phase in used)
 
 
 def exercise_fits_world(exercise: Exercise, world) -> Optional[str]:

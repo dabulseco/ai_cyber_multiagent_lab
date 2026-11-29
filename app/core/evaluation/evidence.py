@@ -11,7 +11,7 @@ from typing import Dict, List, Optional
 
 from core.lab.exercise import Exercise
 
-MAX_COMMANDS = 30
+MAX_COMMANDS = 80
 MAX_ANSWER_CHARS = 2000
 MAX_OUTPUT_CHARS = 2000
 MAX_RULES_SHOWN = 60
@@ -19,7 +19,8 @@ MAX_STATE_ROWS = 100
 # Parts of the logged world snapshot that Instructor Review shows as a table: the tool they belong to and the heading.
 STATE_TABLES = {"edr_hosts": ("edr", "Machines"), "mail_state": ("mail", "Mail"), "vuln_triage": ("vuln", "Triage"),
                 "attack_map": ("attack", "ATT&CK map"), "timeline_entries": ("timeline", "Timeline"),
-                "timeline_clocks": ("timeline", "Clock settings")}
+                "timeline_clocks": ("timeline", "Clock settings"), "directory_changes": ("directory", "Directory changes"),
+                "ticket_state": ("tickets", "Tickets")}
 
 
 @dataclass

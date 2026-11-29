@@ -12,7 +12,7 @@ from typing import Optional
 import pandas as pd
 import streamlit as st
 
-from core.lab.exercise import PHASES, list_exercises
+from core.lab.exercise import CHANGE_PHASES, PHASE_LABELS, list_exercises, phases_used
 from core.lab.session import LabSession
 from core.lab.session_log import SessionLog, completed_exercise_ids, export_bundle, find_sessions
 from core.lab.world import World
@@ -25,7 +25,9 @@ from core.tutor.agent import TutorAgent
 from core.tutor.retrieval import make_search_fn
 
 AUDIENCES = {"College": "college", "High school": "high_school"}
-PHASE_LABELS = {"setup": "Set up", "detect": "Detect", "investigate": "Investigate", "defend": "Defend", "verify": "Verify"}
+DONE_LABELS = {"defend": "I'm done containing", "fix": "I'm done fixing", "document": "I'm done documenting"}
+DONE_LABEL = "I'm done with this step"
+CLOSED_NOTE = "Your changes have taken effect. This console is now read-only."
 SOURCE_LABELS = {
     "instructor_kb": "from instructor material",
     "model": "from the model",
@@ -44,7 +46,7 @@ PRACTICE_NOTE = "Practice walk-through. Not graded. Your instructor can see that
 STATE_KEYS = (
     "lab_session", "lab_chat", "lab_last_query", "lab_last_action", "lab_last_scan", "lab_last_firewall",
     "lab_last_edr", "lab_last_mail", "lab_last_pcap", "lab_last_vuln", "lab_last_attack", "lab_last_timeline",
-    "lab_feedback", "lab_model_answer",
+    "lab_last_directory", "lab_last_tickets", "lab_feedback", "lab_model_answer",
 )
 # The consoles that print plain text: heading, hint, prompt and button for each.
 TEXT_CONSOLES = {
@@ -94,12 +96,26 @@ TEXT_CONSOLES = {
         "commands. You can build the timeline until the Verify step begins.",
         "timeline>", "Run timeline command",
     ),
+    "tickets": (
+        "Ticket queue",
+        "The help desk's tickets, support groups and knowledge articles. Start with `show queue` and `show kb`. Type `help` to "
+        "list the commands. Notes, replies and resolving are open to the end; priority, category, group and links until the "
+        "Verify step begins.",
+        "tickets>", "Run ticket command",
+    ),
+    "directory": (
+        "Directory console",
+        "Accounts, computers and groups, read and changed with a set of the Active Directory PowerShell commands. Type `help` "
+        "to list them. Example: `Get-ADUser j.smith -Properties *`.",
+        "PS>", "Run directory command",
+    ),
 }
 LOCKED_NOTES = {
     "firewall": "The rules are read-only until the Defend phase.",
     "edr": "Isolating machines and killing processes are locked until the Defend phase.",
     "mail": "Blocking senders and quarantining messages are locked until the Defend phase.",
     "vuln": "Triage is locked until the Defend phase.",
+    "directory": "Changes to accounts and groups are locked until the Fix phase.",
 }
 
 
@@ -224,8 +240,9 @@ def _start_form(project_root: Path, db_dir: str, model: str, log_dir: Path) -> N
 
 
 def _phase_strip(session: LabSession) -> None:
-    current = PHASES.index(session.step.phase)
-    for col, (i, phase) in zip(st.columns(len(PHASES)), enumerate(PHASES)):
+    phases = phases_used(session.exercise)
+    current = phases.index(session.step.phase)
+    for col, (i, phase) in zip(st.columns(len(phases)), enumerate(phases)):
         label = PHASE_LABELS[phase]
         if session.finished or i < current:
             col.markdown(f"✅ {label}")
@@ -269,7 +286,9 @@ def _text_console(session: LabSession, tool: str) -> None:
     st.markdown(f"#### {heading}")
     st.caption(hint)
     if tool in LOCKED_NOTES and not session.response_console_open:
-        st.caption(LOCKED_NOTES[tool])
+        phases = phases_used(session.exercise)
+        opens = min((phases.index(p) for p in CHANGE_PHASES if p in phases), default=len(phases))
+        st.caption(LOCKED_NOTES[tool] if phases.index(session.step.phase) < opens else CLOSED_NOTE)
     with st.form(f"lab_{tool}_form"):
         command = st.text_input(prompt, key=f"lab_{tool}_command")
         run = st.form_submit_button(button)
@@ -341,7 +360,7 @@ def _answer_box(session: LabSession) -> None:
     def done_containing() -> None:
         if record(session.submit("done")):
             for key in ("lab_last_action", "lab_last_firewall", "lab_last_edr", "lab_last_mail", "lab_last_vuln", "lab_last_attack",
-                        "lab_last_timeline"):
+                        "lab_last_timeline", "lab_last_directory", "lab_last_tickets"):
                 st.session_state.pop(key, None)
 
     def next_step() -> None:
@@ -351,7 +370,7 @@ def _answer_box(session: LabSession) -> None:
         st.button("I ran it. Next step", type="primary", key=f"lab_next_{step.id}", on_click=next_step)
         return
     if step.response_type == "action":
-        st.button("I'm done containing", type="primary", key=f"lab_done_{step.id}", on_click=done_containing)
+        st.button(DONE_LABELS.get(step.phase, DONE_LABEL), type="primary", key=f"lab_done_{step.id}", on_click=done_containing)
         return
     with st.form("lab_answer_form"):
         st.text_area("Your answer", key="lab_answer")
@@ -414,7 +433,7 @@ def hands_on_lab_page(
     session: Optional[LabSession] = st.session_state.get("lab_session")
     if session is None:
         st.markdown(
-            "Work an incident yourself with simulated tools. You run the searches, you decide what to do, "
+            "Work an incident or a support problem yourself with simulated tools. You run the commands, you decide what to do, "
             "and a tutor coaches you with questions along the way."
         )
         _load_package(project_root, db_dir)

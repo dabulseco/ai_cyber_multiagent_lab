@@ -42,6 +42,9 @@ def _page(tmp_path, script_name):
     ("leaked_key_careful", "ATT&CK map: what the student had changed", "technique", "attack> map O-05 T1078.004 initial-access"),
     ("sabotage_timeline_careful", "Timeline: what the student had changed", "utc", "timeline> set clock backup fast 7"),
     ("sabotage_timeline_careful", "Clock settings: what the student had changed", "zone", "timeline> search svc-backup-temp"),
+    ("access_requests_careful", "Directory changes: what the student had changed", "change", "directory> Unlock-ADAccount r.alvarez"),
+    ("access_requests_careful", "Tickets: what the student had changed", "notes", "tickets> show article KB-0104"),
+    ("queue_triage_careful", "Tickets: what the student had changed", "linked_to", "tickets> assign Q-503 Network"),
 ])
 def test_the_review_page_shows_tool_output_and_the_state_left(tmp_path, script_name, heading, column, printed):
     text, tables = _page(tmp_path, script_name)

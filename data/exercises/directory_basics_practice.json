@@ -1,0 +1,526 @@
+{
+  "id": "directory_basics_practice",
+  "title": "Practice: Directory Console Basics",
+  "mode": "practice",
+  "track": "it",
+  "tool": "directory",
+  "tools": [
+    "directory"
+  ],
+  "scenario_id": "directory_practice_centre",
+  "world": "directory_practice_centre",
+  "briefing": "This is a practice walk-through. It is not graded. It is Monday 14 September at Riverbend Community Centre, and you are the centre's IT support. Two people cannot sign in and a new member of staff needs access to a shared folder. You will learn the directory console one command at a time, in the five phases of IT work: Set up, Diagnose, Fix, Verify, Document. Type every command yourself: reading it is not the same as running it.",
+  "steps": [
+    {
+      "id": "d01_user",
+      "phase": "setup",
+      "response_type": "run",
+      "objective": "Look up one account.",
+      "teach": "A directory is the list of every account, computer and group in an organisation. When someone cannot sign in or cannot open a folder, the answer is usually in the directory. This console accepts a set of the PowerShell commands that administrators use with Microsoft's Active Directory. Each command is a verb, a dash and a noun: Get-ADUser gets a user. Mona Haddad at the front desk says she cannot sign in. Her account name is m.haddad.",
+      "example_command": "Get-ADUser m.haddad",
+      "prompt": "Type the command below into the directory console and run it. Each line is one property of the account and its value.",
+      "criterion_id": null
+    },
+    {
+      "id": "d02_ou",
+      "phase": "setup",
+      "response_type": "fact",
+      "objective": "Read where an account sits in the directory.",
+      "prompt": "DistinguishedName is the account's full address in the directory, read from right to left. Which OU (organisational unit) is Mona's account in? Give the first OU after her name.",
+      "criterion_id": null
+    },
+    {
+      "id": "d03_all",
+      "phase": "diagnose",
+      "response_type": "run",
+      "objective": "Ask for every property.",
+      "teach": "That short list said nothing about why Mona cannot sign in. By default Get-ADUser shows only a few properties. Add -Properties * to see all of them, or name the ones you want: -Properties LockedOut,LastLogonDate.",
+      "example_command": "Get-ADUser m.haddad -Properties *",
+      "prompt": "Run the command below and find LockedOut, BadLogonCount and LastBadPasswordAttempt.",
+      "criterion_id": null
+    },
+    {
+      "id": "d04_locked",
+      "phase": "diagnose",
+      "response_type": "fact",
+      "objective": "Read the state of an account.",
+      "prompt": "Is Mona's account locked out, and how many bad passwords has the directory counted?",
+      "criterion_id": null
+    },
+    {
+      "id": "d05_search",
+      "phase": "diagnose",
+      "response_type": "run",
+      "objective": "Find every locked account, and shape the output with a pipe.",
+      "teach": "Search-ADAccount finds accounts by their state. The | character, called a pipe, hands the results to a second command that shapes them. Format-Table (ft for short) prints the properties you name as columns. Format-List (fl) prints one property to a line.",
+      "example_command": "Search-ADAccount -LockedOut | Format-Table Name,SamAccountName,LockedOut",
+      "prompt": "Run the command below. It lists every locked account as a table.",
+      "criterion_id": null
+    },
+    {
+      "id": "d06_events",
+      "phase": "diagnose",
+      "response_type": "run",
+      "objective": "Find where the bad passwords came from.",
+      "teach": "Unlocking an account does not remove the cause. The Security log records every lockout as event 4740, and the event names the computer the bad passwords came from. Get-EventLog prints a table that cuts long messages short, so pipe it to Format-List to read the whole message.",
+      "example_command": "Get-EventLog -LogName Security -InstanceId 4740 | Format-List",
+      "prompt": "Run the command below and read the Message line.",
+      "criterion_id": null
+    },
+    {
+      "id": "d07_source",
+      "phase": "diagnose",
+      "response_type": "fact",
+      "objective": "Read a lockout event.",
+      "prompt": "Which computer were the bad passwords typed on?",
+      "criterion_id": null
+    },
+    {
+      "id": "d08_expired",
+      "phase": "diagnose",
+      "response_type": "run",
+      "objective": "Find accounts that have passed their end date.",
+      "teach": "A volunteer, Lena Brandt, also cannot sign in. Not every sign-in problem is a password. An account can carry an end date, and after that date it stops working even with the right password.",
+      "example_command": "",
+      "prompt": "List the accounts that have expired. Search-ADAccount takes -AccountExpired in place of -LockedOut.",
+      "criterion_id": null
+    },
+    {
+      "id": "d09_expiry",
+      "phase": "diagnose",
+      "response_type": "fact",
+      "objective": "Tell an expired account from a locked one.",
+      "prompt": "Whose account has expired, and on what date did it expire?",
+      "criterion_id": null
+    },
+    {
+      "id": "d10_members",
+      "phase": "diagnose",
+      "response_type": "run",
+      "objective": "See who is in a group.",
+      "teach": "Access is given through groups: a shared folder or the Wi-Fi allows a group, and people are put in the group. A group can also hold other groups.",
+      "example_command": "Get-ADGroupMember WiFi-Users",
+      "prompt": "Run the command below. Look at objectClass: are the members people or groups?",
+      "criterion_id": null
+    },
+    {
+      "id": "d11_recursive",
+      "phase": "diagnose",
+      "response_type": "run",
+      "objective": "Open the groups inside a group, and count the result.",
+      "teach": "-Recursive opens every group inside the group and lists the people. Measure-Object counts whatever is piped to it.",
+      "example_command": "Get-ADGroupMember WiFi-Users -Recursive | Measure-Object",
+      "prompt": "Run the command below and read Count.",
+      "criterion_id": null
+    },
+    {
+      "id": "d12_count",
+      "phase": "diagnose",
+      "response_type": "fact",
+      "objective": "Read a count.",
+      "prompt": "How many accounts get Wi-Fi through the WiFi-Users group?",
+      "criterion_id": null
+    },
+    {
+      "id": "d13_group",
+      "phase": "diagnose",
+      "response_type": "run",
+      "objective": "Find who owns a group.",
+      "teach": "Ray Okafor started today and needs the Programmes shared folder. Before adding anyone to a group, find out what the group gives and who owns it. The owner, shown as ManagedBy, is the person who can approve a new member.",
+      "example_command": "Get-ADGroup Programme-Files-RW -Properties *",
+      "prompt": "Run the command below and read Description and ManagedBy.",
+      "criterion_id": null
+    },
+    {
+      "id": "d14_owner",
+      "phase": "diagnose",
+      "response_type": "fact",
+      "objective": "Read who can approve access.",
+      "prompt": "Who owns the Programme-Files-RW group?",
+      "criterion_id": null
+    },
+    {
+      "id": "d15_mona",
+      "phase": "fix",
+      "response_type": "action",
+      "objective": "Unlock an account and reset a forgotten password.",
+      "teach": "Now the changes. They are open in the Fix phase. As in PowerShell, a change that works prints nothing, so check it afterwards with a Get- command.\n\n`Unlock-ADAccount m.haddad` removes the lock.\n\n`Set-ADAccountPassword m.haddad -Reset` sets a new temporary password. The real command asks you to type the password; this console makes one up. Mona has said she has forgotten hers, and you can see her at the desk, so a reset is right here.\n\n`Set-ADUser m.haddad -ChangePasswordAtLogon $true` makes her choose her own password at the next sign-in, so nobody else knows it. Do this after the reset: a reset clears it.",
+      "prompt": "Unlock Mona's account, reset her password, then set her account to change its password at the next sign-in. When you have checked it, press the button.",
+      "criterion_id": null
+    },
+    {
+      "id": "d16_others",
+      "phase": "fix",
+      "response_type": "action",
+      "objective": "Extend an account, add a group member and retire an old computer.",
+      "teach": "Three more changes, each with its reason.\n\nLena is back for the autumn and her manager Joy has approved her placement to 18 December. `Set-ADAccountExpiration <name> -DateTime 2026-12-18` sets an end date. Clearing the date altogether would be easier and wrong: a volunteer's account should end when the placement does.\n\nJoy, who owns Programme-Files-RW, has asked for Ray Okafor (r.okafor) to be added. `Add-ADGroupMember <group> -Members <name>` adds a member.\n\n`Get-ADComputer -Filter * | ft Name,Enabled,Description` lists the computers. One was replaced in August and its account is still enabled. A computer's account name ends in a dollar sign, so the old front desk PC is disabled with `Disable-ADAccount 'FD-PC-00$'`.",
+      "prompt": "Set Lena Brandt's account to end on 2026-12-18, add Ray Okafor to Programme-Files-RW, and disable the account of the computer that was replaced. Check each change, then press the button.",
+      "criterion_id": null
+    },
+    {
+      "id": "d17_check",
+      "phase": "verify",
+      "response_type": "run",
+      "objective": "Check a change by reading it back.",
+      "teach": "Verify means looking, not assuming. The directory is now fixed as you left it, as it would be once people are using it. An account that must change its password shows PasswordExpired True and an empty PasswordLastSet until the person has chosen a new one.",
+      "example_command": "Get-ADUser m.haddad -Properties LockedOut,PasswordExpired,PasswordLastSet",
+      "prompt": "Run the command below.",
+      "criterion_id": null
+    },
+    {
+      "id": "d18_log",
+      "phase": "verify",
+      "response_type": "run",
+      "objective": "Confirm from the log that the person got in.",
+      "teach": "The best proof of a fix is the person using what you fixed. The Security log records a successful sign-in as event 4624.",
+      "example_command": "",
+      "prompt": "Show the three newest events in the Security log. Get-EventLog takes -Newest and a number.",
+      "criterion_id": null
+    },
+    {
+      "id": "d19_signin",
+      "phase": "verify",
+      "response_type": "fact",
+      "objective": "Read the evidence that the fix worked.",
+      "prompt": "At what time did Mona sign in successfully after your change?",
+      "criterion_id": null
+    },
+    {
+      "id": "d20_explain",
+      "phase": "document",
+      "response_type": "explain",
+      "objective": "Write down the cause, the change and the check.",
+      "teach": "The last phase of IT work is Document. A work note says what was wrong, what you changed and how you know it worked, so that the next person does not have to find it out again.",
+      "prompt": "In three or four sentences, write the work note for Mona's problem: the cause, what you changed and how you checked it. Then say why resetting Lena's password would not have helped her.",
+      "criterion_id": null
+    }
+  ],
+  "rubric": {
+    "criteria": []
+  },
+  "answer_key": {
+    "d01_user": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "get-aduser"
+        ],
+        [
+          "m.haddad"
+        ]
+      ],
+      "feedback": "Type Get-ADUser m.haddad into the console as shown and run it."
+    },
+    "d02_ou": {
+      "expected_answer": "Front Desk. CN=Mona Haddad,OU=Front Desk,OU=Staff,DC=riverbend,DC=example: the account Mona Haddad, in Front Desk, inside Staff, in the domain riverbend.example.",
+      "accept_terms": [
+        [
+          "front desk"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read DistinguishedName from the left: CN is her name, and the next part starts with OU=."
+    },
+    "d03_all": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "get-aduser"
+        ],
+        [
+          "m.haddad"
+        ],
+        [
+          "-properties"
+        ]
+      ],
+      "feedback": "Type Get-ADUser m.haddad -Properties * into the console as shown and run it."
+    },
+    "d04_locked": {
+      "expected_answer": "Yes: LockedOut is True and BadLogonCount is 6. An account locks itself when too many wrong passwords are typed. Locked is not the same as disabled (switched off by an administrator) or expired (past its end date).",
+      "accept_terms": [
+        [
+          "true",
+          "yes",
+          "locked"
+        ],
+        [
+          "6",
+          "six"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Find the lines LockedOut and BadLogonCount in the output of the last command."
+    },
+    "d05_search": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "search-adaccount"
+        ],
+        [
+          "-lockedout"
+        ],
+        [
+          "|"
+        ]
+      ],
+      "feedback": "Type Search-ADAccount -LockedOut | Format-Table Name,SamAccountName,LockedOut into the console as shown and run it."
+    },
+    "d06_events": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "get-eventlog"
+        ],
+        [
+          "security"
+        ],
+        [
+          "4740"
+        ],
+        [
+          "format-list",
+          "fl"
+        ]
+      ],
+      "feedback": "Type the command as shown. Without | Format-List the message is cut short and the computer's name is hidden."
+    },
+    "d07_source": {
+      "expected_answer": "FD-PC-01, the front desk PC. That is Mona's own desk, on her first morning back from leave, so this looks like a forgotten password and not somebody else guessing.",
+      "accept_terms": [
+        [
+          "fd-pc-01",
+          "fdpc01",
+          "fd-pc01"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read 'Caller Computer Name' at the end of the Message line."
+    },
+    "d08_expired": {
+      "expected_answer": "Search-ADAccount -AccountExpired",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "search-adaccount"
+        ],
+        [
+          "-accountexpired"
+        ]
+      ],
+      "feedback": "Not quite. A command that does this is: Search-ADAccount -AccountExpired"
+    },
+    "d09_expiry": {
+      "expected_answer": "Lena Brandt (l.brandt), on 2026-09-12. Resetting her password would change nothing: the account itself has ended.",
+      "accept_terms": [
+        [
+          "brandt",
+          "lena"
+        ],
+        [
+          "2026-09-12",
+          "12 sep",
+          "sep 12",
+          "september 12",
+          "12th of sep",
+          "12/09",
+          "09/12"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read Name and AccountExpirationDate in the output of Search-ADAccount -AccountExpired."
+    },
+    "d10_members": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "get-adgroupmember"
+        ],
+        [
+          "wifi-users"
+        ]
+      ],
+      "feedback": "Type Get-ADGroupMember WiFi-Users into the console as shown and run it."
+    },
+    "d11_recursive": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "get-adgroupmember"
+        ],
+        [
+          "wifi-users"
+        ],
+        [
+          "-recursive"
+        ],
+        [
+          "measure"
+        ]
+      ],
+      "feedback": "Type Get-ADGroupMember WiFi-Users -Recursive | Measure-Object into the console as shown and run it."
+    },
+    "d12_count": {
+      "expected_answer": "7: the six accounts in All-Staff and the one in Volunteers.",
+      "accept_terms": [
+        [
+          "7",
+          "seven"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the Count line."
+    },
+    "d13_group": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "get-adgroup"
+        ],
+        [
+          "programme-files-rw"
+        ],
+        [
+          "-properties"
+        ]
+      ],
+      "feedback": "Type Get-ADGroup Programme-Files-RW -Properties * into the console as shown and run it."
+    },
+    "d14_owner": {
+      "expected_answer": "Joy Adeyemi. ManagedBy holds her distinguished name. She is also Ray's manager and has asked for him to be added.",
+      "accept_terms": [
+        [
+          "joy",
+          "adeyemi"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the ManagedBy line: CN= is followed by a person's name."
+    },
+    "d15_mona": {
+      "expected_answer": "Unlock-ADAccount m.haddad, then Set-ADAccountPassword m.haddad -Reset, then Set-ADUser m.haddad -ChangePasswordAtLogon $true. Get-ADUser m.haddad -Properties * now shows LockedOut False.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "dir_unlocked": [
+          "m.haddad"
+        ],
+        "dir_password_reset": [
+          "m.haddad"
+        ],
+        "dir_must_change": [
+          "m.haddad"
+        ]
+      }
+    },
+    "d16_others": {
+      "expected_answer": "Set-ADAccountExpiration l.brandt -DateTime 2026-12-18; Add-ADGroupMember Programme-Files-RW -Members r.okafor; Disable-ADAccount 'FD-PC-00$'.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "dir_expiry": [
+          [
+            "l.brandt",
+            [
+              "2026-12-18",
+              "2026-12-19"
+            ]
+          ]
+        ],
+        "dir_members": [
+          [
+            "Programme-Files-RW",
+            "r.okafor"
+          ]
+        ],
+        "dir_disabled": [
+          "FD-PC-00"
+        ]
+      }
+    },
+    "d17_check": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "get-aduser"
+        ],
+        [
+          "m.haddad"
+        ],
+        [
+          "lockedout"
+        ]
+      ],
+      "feedback": "Type Get-ADUser m.haddad -Properties LockedOut,PasswordExpired,PasswordLastSet into the console as shown and run it."
+    },
+    "d18_log": {
+      "expected_answer": "Get-EventLog -LogName Security -Newest 3 | Format-List",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "get-eventlog"
+        ],
+        [
+          "security"
+        ],
+        [
+          "-newest"
+        ]
+      ],
+      "feedback": "Not quite. A command that does this is: Get-EventLog -LogName Security -Newest 3 | Format-List"
+    },
+    "d19_signin": {
+      "expected_answer": "09:24:10, event 4624 from FD-PC-01.",
+      "accept_terms": [
+        [
+          "09:24",
+          "9:24"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Find the newest event 4624 for m.haddad and read its time. Add | Format-List to see the whole message."
+    },
+    "d20_explain": {
+      "expected_answer": "Mona's account was locked after six bad passwords typed at FD-PC-01 on her first morning back from leave (event 4740). She had forgotten her password, so I unlocked the account, reset the password and set it to change at the next sign-in. The Security log shows her signing in at 09:24. Lena's account was not locked: it had expired on 12 September, so no password would have worked until the end date was moved.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null
+    }
+  }
+}

@@ -54,9 +54,9 @@ def _events(n_queries, answer):
 
 
 def test_long_sessions_are_capped_and_time_is_measured():
-    s1 = by_step(criterion_evidence(_events(40, "y" * 5000), load()))["s1_orient"]
-    assert len(s1.commands) == MAX_COMMANDS == 30 and s1.commands_run == 40
-    assert s1.commands[-1]["command"] == "search q39"
+    s1 = by_step(criterion_evidence(_events(100, "y" * 5000), load()))["s1_orient"]
+    assert len(s1.commands) == MAX_COMMANDS == 80 and s1.commands_run == 100
+    assert s1.commands[-1]["command"] == "search q99"
     assert len(s1.attempts[0]["answer"]) == MAX_ANSWER_CHARS == 2000
     assert s1.seconds == 90
 

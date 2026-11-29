@@ -92,8 +92,11 @@ def test_invalid_settings_are_never_written(tmp_path):
 
 
 def test_track_and_exercise_choice_decide_what_is_offered():
-    assert visible_exercises(EXERCISES, LabSettings(track="it")) == []
-    assert len(visible_exercises(EXERCISES, LabSettings(track="cyber"))) == len(EXERCISES)
+    it = visible_exercises(EXERCISES, LabSettings(track="it"))
+    cyber = visible_exercises(EXERCISES, LabSettings(track="cyber"))
+    assert it and {ex.track for ex in it} == {"it"} and {ex.track for ex in cyber} == {"cyber"}
+    assert len(it) + len(cyber) == len(EXERCISES) == len(visible_exercises(EXERCISES, LabSettings(track="both")))
+    assert visible_exercises(EXERCISES, LabSettings(track="it", exercise_ids=[GRADED])) == []  # a Cyber exercise on the IT track
     chosen = visible_exercises(EXERCISES, LabSettings(exercise_ids=[GRADED]))
     assert {ex.id for ex in chosen} == {GRADED, "siem_basics_practice"}          # its practice comes with it
     assert [ex.id for ex in visible_exercises(EXERCISES, LabSettings(exercise_ids=["siem_basics_practice"]))] == ["siem_basics_practice"]

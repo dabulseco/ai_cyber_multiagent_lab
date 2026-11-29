@@ -1,0 +1,393 @@
+{
+  "id": "tickets_basics_practice",
+  "title": "Practice: Ticket Queue Basics",
+  "mode": "practice",
+  "track": "it",
+  "tool": "tickets",
+  "tools": [
+    "tickets"
+  ],
+  "scenario_id": "tickets_practice_makerspace",
+  "world": "tickets_practice_makerspace",
+  "briefing": "This is a practice walk-through. It is not graded. It is Monday 5 October at Tidewater Makerspace, a community workshop run largely by volunteers. You are taking over the help desk for the morning from another volunteer. You will learn to read a ticket queue, triage it (decide how urgent each ticket is and who should handle it) and document your work, one command at a time. This walk-through has no Fix phase: on a help desk a great deal of the work is deciding who should fix something.",
+  "steps": [
+    {
+      "id": "t01_queue",
+      "phase": "setup",
+      "response_type": "run",
+      "objective": "Read the queue.",
+      "teach": "A help desk keeps every request as a ticket: who asked, what they said, who is dealing with it, and everything done about it. The queue is the list of tickets that are still open. Working a queue well is mostly deciding what to do first and who should do it.",
+      "example_command": "show queue",
+      "prompt": "Type the command below into the ticket queue and run it. Read the PRI (priority), GROUP and ASSIGNEE columns.",
+      "criterion_id": null
+    },
+    {
+      "id": "t02_mine",
+      "phase": "setup",
+      "response_type": "fact",
+      "objective": "Read the queue list.",
+      "prompt": "How many tickets are open, and which one is assigned to you? Give its ID.",
+      "criterion_id": null
+    },
+    {
+      "id": "t03_ticket",
+      "phase": "setup",
+      "response_type": "run",
+      "objective": "Open one ticket.",
+      "teach": "The queue shows one line for each ticket. The ticket itself holds what the person said, the conversation with them, and the work notes that technicians write for each other.",
+      "example_command": "show ticket M-104",
+      "prompt": "Open your ticket with the command below. Read the conversation and the work notes.",
+      "criterion_id": null
+    },
+    {
+      "id": "t04_note",
+      "phase": "setup",
+      "response_type": "fact",
+      "objective": "Read a colleague's work note.",
+      "prompt": "Who worked on M-104 before you, and what did they do?",
+      "criterion_id": null
+    },
+    {
+      "id": "t05_kb",
+      "phase": "diagnose",
+      "response_type": "run",
+      "objective": "Find the organisation's own rules.",
+      "teach": "A help desk does not decide priority or ownership by feel. The organisation writes its rules down as knowledge articles, and the queue keeps them next to the tickets.",
+      "example_command": "show kb",
+      "prompt": "List the knowledge articles.",
+      "criterion_id": null
+    },
+    {
+      "id": "t06_article",
+      "phase": "diagnose",
+      "response_type": "run",
+      "objective": "Read the priority rules.",
+      "teach": "Priority is not how upset someone is. Read how this organisation sets it.",
+      "example_command": "show article KB-01",
+      "prompt": "Open the article on priority.",
+      "criterion_id": null
+    },
+    {
+      "id": "t07_priority",
+      "phase": "diagnose",
+      "response_type": "fact",
+      "objective": "Apply the priority rules.",
+      "prompt": "By KB-01, what priority is a problem that stops one person from working?",
+      "criterion_id": null
+    },
+    {
+      "id": "t08_search",
+      "phase": "diagnose",
+      "response_type": "run",
+      "objective": "Look for tickets that are one problem.",
+      "teach": "When something breaks, several people report it, each in their own words. Treating them as separate problems wastes time and hides how big the problem is. `search` finds every ticket and article that holds the words you give.",
+      "example_command": "",
+      "prompt": "Search the queue for the word classroom.",
+      "criterion_id": null
+    },
+    {
+      "id": "t09_same",
+      "phase": "diagnose",
+      "response_type": "fact",
+      "objective": "Recognise one problem in two tickets.",
+      "prompt": "Which two tickets describe the same problem? Give both IDs.",
+      "criterion_id": null
+    },
+    {
+      "id": "t10_triage",
+      "phase": "diagnose",
+      "response_type": "action",
+      "objective": "Triage: priority, category, group and links.",
+      "teach": "Triage means deciding, for each ticket, how urgent it is and who should handle it. The commands:\n\n`set priority <id> <p1|p2|p3|p4>` and `set category <id> <category>` (see `show categories`).\n\n`assign <id> <group>` hands the ticket to a support group (see `show groups` and article KB-02).\n\n`link <id> <parent id>` marks a ticket as part of the same problem as an earlier one.",
+      "prompt": "Triage these. M-102: set the priority KB-01 gives a class that will be stopped at a set time today, set the category to Network, and assign it to the group KB-02 names for Wi-Fi. Link M-103 to M-102. M-105: set the priority KB-01 gives it. M-106: assign it to the group KB-02 names for a message that asks for a password. Then press the button.",
+      "criterion_id": null
+    },
+    {
+      "id": "t11_replies",
+      "phase": "verify",
+      "response_type": "run",
+      "objective": "See what came back.",
+      "teach": "Some time has passed and the groups have acted on your triage. Priority, category, group and links are now fixed. The queue names the tickets that have a new reply.",
+      "example_command": "show queue",
+      "prompt": "Run the command below and read the last line.",
+      "criterion_id": null
+    },
+    {
+      "id": "t12_cause",
+      "phase": "verify",
+      "response_type": "fact",
+      "objective": "Read a reply from another group.",
+      "prompt": "Open M-102 and read the new reply. What had happened to the classroom's access point?",
+      "criterion_id": null
+    },
+    {
+      "id": "t13_document",
+      "phase": "document",
+      "response_type": "action",
+      "objective": "Write a work note, reply and resolve.",
+      "teach": "Notes, replies and resolving stay open to the end. Read KB-03 and KB-04 first.\n\n`note <id> <text>` adds a work note for other technicians. The requester does not see it.\n\n`reply <id> <text>` sends a message to the requester.\n\n`resolve <id> <text>` closes the ticket and records what fixed it.",
+      "prompt": "Finish your own ticket, M-104. Add a work note that says what was done and how it was confirmed, send Sam a short reply, and resolve the ticket with what fixed it. Do not resolve tickets that belong to other groups.",
+      "criterion_id": null
+    },
+    {
+      "id": "t14_readback",
+      "phase": "document",
+      "response_type": "run",
+      "objective": "Read the finished ticket.",
+      "teach": "Read a ticket back before you leave it. Would someone who has never seen it understand what happened?",
+      "example_command": "",
+      "prompt": "Open M-104 again and read it from top to bottom.",
+      "criterion_id": null
+    },
+    {
+      "id": "t15_explain",
+      "phase": "document",
+      "response_type": "explain",
+      "objective": "Explain the reasoning behind triage.",
+      "prompt": "In two or three sentences: why was M-105 a p4 although it said URGENT, and what did linking M-103 to M-102 achieve?",
+      "criterion_id": null
+    }
+  ],
+  "rubric": {
+    "criteria": []
+  },
+  "answer_key": {
+    "t01_queue": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showqueue"
+        ]
+      ],
+      "feedback": "Type show queue into the console as shown and run it."
+    },
+    "t02_mine": {
+      "expected_answer": "6 open tickets. M-104 is assigned to you. The others have no group yet: nobody has triaged them.",
+      "accept_terms": [
+        [
+          "6",
+          "six"
+        ],
+        [
+          "m-104",
+          "m104"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Count the lines under the heading, then find the line whose ASSIGNEE is you."
+    },
+    "t03_ticket": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showticket"
+        ],
+        [
+          "m-104"
+        ]
+      ],
+      "feedback": "Type show ticket M-104 into the console as shown and run it."
+    },
+    "t04_note": {
+      "expected_answer": "r.voss. They saw Sam's member card, reset the password and set it to change at the next sign-in. What was left was for Sam to confirm it works, and Sam has now replied that it does.",
+      "accept_terms": [
+        [
+          "voss"
+        ],
+        [
+          "reset"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the lines under Work notes."
+    },
+    "t05_kb": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showkb"
+        ]
+      ],
+      "feedback": "Type show kb into the console as shown and run it."
+    },
+    "t06_article": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showarticle"
+        ],
+        [
+          "kb-01"
+        ]
+      ],
+      "feedback": "Type show article KB-01 into the console as shown and run it."
+    },
+    "t07_priority": {
+      "expected_answer": "p3. p2 is a group or a class stopped, or about to be at a set time today; p4 is an inconvenience or a request.",
+      "accept_terms": [
+        [
+          "p3"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read KB-01 again: each priority is one sentence."
+    },
+    "t08_search": {
+      "expected_answer": "search classroom",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "search"
+        ],
+        [
+          "classroom"
+        ]
+      ],
+      "feedback": "Not quite. A command that does this is: search classroom"
+    },
+    "t09_same": {
+      "expected_answer": "M-102 and M-103: the Wi-Fi in the classroom. Luis reported it by phone and Priya, setting up the same room, through the portal.",
+      "accept_terms": [
+        [
+          "m-102",
+          "m102"
+        ],
+        [
+          "m-103",
+          "m103"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Two of the tickets found by the search are about laptops in the classroom not getting online."
+    },
+    "t10_triage": {
+      "expected_answer": "set priority M-102 p2; set category M-102 Network; assign M-102 Network; link M-103 M-102; set priority M-105 p4 (one person inconvenienced: who is asking, and how loudly, does not change it); assign M-106 Security.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "tickets_priority": [
+          [
+            "M-102",
+            [
+              "p2"
+            ]
+          ],
+          [
+            "M-105",
+            [
+              "p4"
+            ]
+          ]
+        ],
+        "tickets_category": [
+          [
+            "M-102",
+            [
+              "Network"
+            ]
+          ]
+        ],
+        "tickets_assigned": [
+          [
+            "M-102",
+            [
+              "Network"
+            ]
+          ],
+          [
+            "M-106",
+            [
+              "Security"
+            ]
+          ]
+        ],
+        "tickets_grouped": [
+          [
+            "M-102",
+            "M-103"
+          ]
+        ]
+      }
+    },
+    "t11_replies": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showqueue"
+        ]
+      ],
+      "feedback": "Type show queue into the console as shown and run it."
+    },
+    "t12_cause": {
+      "expected_answer": "It had been unplugged for the floor polisher. Network plugged it back in, and the reply says that covers the linked ticket M-103 as well.",
+      "accept_terms": [
+        [
+          "unplug",
+          "plug",
+          "power"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Run show ticket M-102 and read the line marked (new)."
+    },
+    "t13_document": {
+      "expected_answer": "For example: note M-104 Password was reset by r.voss after seeing Sam's member card. Sam confirmed at 09:05 that sign-in works and a new password is set. Then reply M-104 Thanks Sam, glad it works. I am closing this ticket. Then resolve M-104 Password reset at the front desk after ID check; user confirmed sign-in.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "tickets_noted": [
+          "M-104"
+        ],
+        "tickets_replied": [
+          "M-104"
+        ],
+        "tickets_resolved": [
+          "M-104"
+        ]
+      }
+    },
+    "t14_readback": {
+      "expected_answer": "show ticket M-104",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showticket"
+        ],
+        [
+          "m-104"
+        ]
+      ],
+      "feedback": "Not quite. A command that does this is: show ticket M-104"
+    },
+    "t15_explain": {
+      "expected_answer": "Priority comes from how many people are affected and whether they can work, not from who is asking or how loudly: a font in a newsletter template stops nobody working. Linking made the two reports one problem, so Network fixed it once and both people were covered, and nobody spent time on the second ticket.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null
+    }
+  }
+}

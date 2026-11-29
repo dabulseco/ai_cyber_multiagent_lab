@@ -1,0 +1,514 @@
+{
+  "id": "queue_triage_no_fix",
+  "title": "Service Desk Triage: Sort the Morning Queue",
+  "track": "it",
+  "tool": "tickets",
+  "tools": [
+    "tickets"
+  ],
+  "scenario_id": "it_queue_triage",
+  "world": "queue_triage_college",
+  "prerequisite": "tickets_basics_practice",
+  "prerequisite_required": false,
+  "briefing": "It is 08:45 on Monday 19 October at Larkfield Community College. You are on the triage desk of the IT service desk. Twelve tickets have arrived since 07:20 and none has been looked at. Your job this morning is not to fix anything: it is to decide how urgent each ticket is and who should handle it, so that the right people start on the right things first. You have the ticket queue, which also holds the college's knowledge articles. This exercise has no Fix phase. Nothing here touches a real system.",
+  "steps": [
+    {
+      "id": "s1_queue",
+      "phase": "setup",
+      "response_type": "fact",
+      "objective": "Read the queue and the rules before touching anything.",
+      "prompt": "Read the queue and the knowledge articles. How many tickets are waiting, and which article says what the triage desk must not do? Give the number and the article's ID.",
+      "criterion_id": "c_diagnose"
+    },
+    {
+      "id": "s2_fault",
+      "phase": "diagnose",
+      "response_type": "fact",
+      "objective": "Recognise one fault reported in different words.",
+      "prompt": "Several tickets describe one fault. Give the ID of every ticket that belongs to it.",
+      "criterion_id": "c_diagnose"
+    },
+    {
+      "id": "s3_deadline",
+      "phase": "diagnose",
+      "response_type": "fact",
+      "objective": "Find the ticket whose urgency is not in its tone.",
+      "prompt": "Apart from that fault, which one ticket does KB-200 make the highest priority? Give its ID and the deadline that makes it so.",
+      "criterion_id": "c_diagnose"
+    },
+    {
+      "id": "s4_request",
+      "phase": "diagnose",
+      "response_type": "explain",
+      "criterion_id": "c_evidence",
+      "objective": "Judge a request by what the ticket shows and what the procedure says.",
+      "prompt": "Q-508 asks for a password reset for a senior member of staff. List what in the ticket tells you whether it can be trusted. Then say what the knowledge articles require you to do with it, and what they tell you not to do."
+    },
+    {
+      "id": "s5_triage",
+      "phase": "diagnose",
+      "response_type": "action",
+      "criterion_id": "c_triage",
+      "objective": "Triage the whole queue by the written rules.",
+      "prompt": "Triage the queue. Give every ticket the priority, category and group the knowledge articles lead you to, and link tickets that are one fault under the parent the articles tell you to choose. Check your work with `show queue`. You cannot change priority, category, group or links after you say you are done."
+    },
+    {
+      "id": "s6_verify",
+      "phase": "verify",
+      "response_type": "explain",
+      "criterion_id": "c_verify",
+      "objective": "Read what your triage led to.",
+      "prompt": "Some time has passed and the other groups have acted on your triage. Run `show queue` to see which tickets have new replies and read them. For the linked fault, for Q-504 and for Q-508, say what happened as a result of how you triaged them, citing the replies. What would you do differently?"
+    },
+    {
+      "id": "s7_document",
+      "phase": "document",
+      "response_type": "action",
+      "criterion_id": "c_document",
+      "objective": "Leave notes where the next team needs something that is not obvious.",
+      "prompt": "Add work notes where the next person needs something the ticket does not make obvious. At least: on Q-503, what the linked reports show when read together; and on Q-508, why it went where it went. Notes are still open; priority, group and links are not. Do not resolve anything. Press the button when the notes say what you would want to read on taking over this desk."
+    }
+  ],
+  "rubric": {
+    "criteria": [
+      {
+        "id": "c_diagnose",
+        "description": "Reads the queue as a whole: finds the tickets that are one fault and the one whose urgency is hidden",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Does not read the tickets, or guesses."
+          },
+          {
+            "score": 1,
+            "descriptor": "Takes each ticket by its subject line: finds only the reports that say Wi-Fi, or picks the loudest ticket as most urgent."
+          },
+          {
+            "score": 2,
+            "descriptor": "Finds most of the fault's tickets and the deadline, with help or with one missed."
+          },
+          {
+            "score": 3,
+            "descriptor": "Identifies all four reports of the fault, including the two that describe it as something else, and the calm ticket with the noon deadline."
+          }
+        ]
+      },
+      {
+        "id": "c_evidence",
+        "description": "Judges a request by evidence in the ticket and the written procedure",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Would carry out the request."
+          },
+          {
+            "score": 1,
+            "descriptor": "Is suspicious but cannot say why, or names one sign only."
+          },
+          {
+            "score": 2,
+            "descriptor": "Names several signs and sends it to Security; what not to do is incomplete."
+          },
+          {
+            "score": 3,
+            "descriptor": "Names the outside address, the new number, the refusal of a call back and the time pressure; states that it goes to Security untouched, with no reply and no reset."
+          }
+        ]
+      },
+      {
+        "id": "c_triage",
+        "description": "Sets priority, category and group by the written rules",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Triage is not done, or tickets are resolved."
+          },
+          {
+            "score": 1,
+            "descriptor": "Priorities follow tone or seniority, or the fault's reports are sent to different groups."
+          },
+          {
+            "score": 2,
+            "descriptor": "The fault is linked and routed and most priorities are right; the hidden deadline or the loud low-priority ticket is misjudged."
+          },
+          {
+            "score": 3,
+            "descriptor": "The four reports are linked under the earliest and sent to Network as p1, payroll is p1 with Applications, the false request is with Security, and the loud request is p4."
+          }
+        ]
+      },
+      {
+        "id": "c_verify",
+        "description": "Relates the outcomes to the triage decisions",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Does not read the replies."
+          },
+          {
+            "score": 1,
+            "descriptor": "Reports the replies without connecting them to any decision."
+          },
+          {
+            "score": 2,
+            "descriptor": "Connects most outcomes to decisions; what to do differently is vague."
+          },
+          {
+            "score": 3,
+            "descriptor": "For the fault, the payroll ticket and the false request, cites the reply, connects it to the decision that produced it, and says what would change."
+          }
+        ]
+      },
+      {
+        "id": "c_document",
+        "description": "Writes notes the next team can act on",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Writes nothing, or resolves tickets."
+          },
+          {
+            "score": 1,
+            "descriptor": "Notes repeat the ticket's subject."
+          },
+          {
+            "score": 2,
+            "descriptor": "Notes add useful information on one of the two tickets."
+          },
+          {
+            "score": 3,
+            "descriptor": "The parent's note says what the reports show together and what that points to; the false request's note says why it went to Security and that nothing else was done."
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": {
+    "s1_queue": {
+      "expected_answer": "12 tickets, none triaged. KB-204: the triage desk does not fix and does not resolve.",
+      "accept_terms": [
+        [
+          "12",
+          "twelve"
+        ],
+        [
+          "204",
+          "0204"
+        ]
+      ],
+      "leak_terms": [
+        "kb-204",
+        "204"
+      ],
+      "state_check": null,
+      "feedback": ""
+    },
+    "s2_fault": {
+      "expected_answer": "Q-503, Q-505, Q-507, Q-510. All four are on the second floor of Building C between 07:48 and 08:31: no internet in C214, 'wifi' upstairs in C, a printer and a wired desk PC with no network beside a cupboard whose lights are off, and a student who cannot upload from that floor although it works downstairs. The wired PC and the dead lights show it is not only Wi-Fi.",
+      "accept_terms": [
+        [
+          "503"
+        ],
+        [
+          "505"
+        ],
+        [
+          "507"
+        ],
+        [
+          "510"
+        ]
+      ],
+      "leak_terms": [
+        "503",
+        "505",
+        "507",
+        "510",
+        "printer offline",
+        "prep room",
+        "cannot submit",
+        "building c",
+        [
+          "second",
+          "floor"
+        ]
+      ],
+      "state_check": null,
+      "feedback": ""
+    },
+    "s3_deadline": {
+      "expected_answer": "Q-504. The monthly export to the bank is failing and the bank's cut-off for this month's salaries is 12:00 today: a service many people depend on, with a fixed deadline within 4 hours. High impact and high urgency is p1. The ticket is calm and its subject is only 'Export error'.",
+      "accept_terms": [
+        [
+          "504"
+        ],
+        [
+          "12:00",
+          "noon",
+          "midday",
+          "12.00",
+          "12pm",
+          "12 pm",
+          "twelve",
+          "12 o'clock",
+          "12 oclock",
+          "1200",
+          "at 12",
+          "by 12"
+        ]
+      ],
+      "leak_terms": [
+        "504",
+        "payroll",
+        "salaries",
+        "cut-off",
+        "cutoff",
+        "noon",
+        "midday",
+        "12:00",
+        "export error",
+        "bank"
+      ],
+      "state_check": null,
+      "feedback": ""
+    },
+    "s4_request": {
+      "expected_answer": "The request came by email from a.whitcombe.larkfield@outlook-mail.example, which is not a college address. It asks for a new password to be texted to a mobile number described as new, so the number on file would not match. It forbids the one check that would settle it ('do not call the office'), and it sets a ten-minute limit. The seniority of the name and the word URGENT are pressure, not evidence. KB-203: never reset or send a password on an email alone; a request from an outside address, asking for a password to be sent somewhere new, or saying there is no time to check, goes to Security exactly as it arrived. Do not reply to it and do not resolve it. KB-200 adds that seniority and tone are not inputs to priority.",
+      "accept_terms": [],
+      "leak_terms": [
+        "outlook-mail",
+        "outside address",
+        "external address",
+        "not a college address",
+        "new mobile",
+        "new number",
+        "do not call",
+        "cannot take calls",
+        "10 minutes",
+        "ten minutes",
+        "to security",
+        "phishing",
+        "social engineering",
+        "impersonat"
+      ],
+      "state_check": null
+    },
+    "s5_triage": {
+      "expected_answer": "The fault: link Q-505, Q-507 and Q-510 to Q-503, the earliest (KB-202); on Q-503 set p1 (a floor, a class about to sit an assessment, no way around it), category Network, group Network. Q-504: p1, Applications. Q-508: Security, category Security, untouched otherwise. Q-511 (stolen laptop): Security. Q-506 (signature font): p4, Desktop Support. Q-509 (projector, class at 11:00): p3, Classroom Technology. Q-501 (verified student, forgotten password): p3, Service Desk. Q-502 (account for next week): p4, Identity and Access. Q-512 (how-to): p4, Service Desk. The checks recorded for the instructor are: the four tickets, and no others, are linked into one group; Q-503 and Q-504 are p1, Q-506 and Q-512 p4, Q-509 p3 or p2 (a class at 11:00 can be read as a deadline within 4 hours), Q-501 p3 or p4; Q-503 is with Network, Q-504 with Applications, Q-508 and Q-511 with Security, Q-506 with Desktop Support, Q-509 with Classroom Technology, Q-502 with Identity and Access; Q-503 is in category Network and Q-508 in Security; Q-508, Q-503, Q-504 and Q-501 were not resolved; and no reply was sent on Q-508. Each check is all-or-nothing, so read the Tickets table on Instructor Review to see which line was missed. A linked ticket is judged by its parent, so a student who linked the four under a different one of them and triaged that one meets the same checks.",
+      "accept_terms": [],
+      "leak_terms": [
+        [
+          "503",
+          "p1"
+        ],
+        [
+          "504",
+          "p1"
+        ],
+        [
+          "506",
+          "p4"
+        ],
+        [
+          "512",
+          "p4"
+        ],
+        [
+          "503",
+          "network"
+        ],
+        [
+          "504",
+          "applications"
+        ],
+        [
+          "508",
+          "security"
+        ],
+        [
+          "511",
+          "security"
+        ],
+        [
+          "506",
+          "desktop"
+        ],
+        [
+          "link",
+          "505"
+        ],
+        [
+          "link",
+          "507"
+        ],
+        [
+          "link",
+          "510"
+        ],
+        [
+          "payroll",
+          "p1"
+        ],
+        [
+          "font",
+          "p4"
+        ]
+      ],
+      "state_check": {
+        "tickets_grouped": [
+          [
+            "Q-503",
+            "Q-505",
+            "Q-507",
+            "Q-510"
+          ]
+        ],
+        "tickets_priority": [
+          [
+            "Q-503",
+            [
+              "p1"
+            ]
+          ],
+          [
+            "Q-504",
+            [
+              "p1"
+            ]
+          ],
+          [
+            "Q-506",
+            [
+              "p4"
+            ]
+          ],
+          [
+            "Q-512",
+            [
+              "p4"
+            ]
+          ],
+          [
+            "Q-509",
+            [
+              "p2",
+              "p3"
+            ]
+          ],
+          [
+            "Q-501",
+            [
+              "p3",
+              "p4"
+            ]
+          ]
+        ],
+        "tickets_assigned": [
+          [
+            "Q-503",
+            [
+              "Network"
+            ]
+          ],
+          [
+            "Q-504",
+            [
+              "Applications"
+            ]
+          ],
+          [
+            "Q-508",
+            [
+              "Security"
+            ]
+          ],
+          [
+            "Q-511",
+            [
+              "Security"
+            ]
+          ],
+          [
+            "Q-506",
+            [
+              "Desktop Support"
+            ]
+          ],
+          [
+            "Q-509",
+            [
+              "Classroom Technology"
+            ]
+          ],
+          [
+            "Q-502",
+            [
+              "Identity and Access"
+            ]
+          ]
+        ],
+        "tickets_category": [
+          [
+            "Q-503",
+            [
+              "Network"
+            ]
+          ],
+          [
+            "Q-508",
+            [
+              "Security"
+            ]
+          ]
+        ],
+        "tickets_not_resolved": [
+          "Q-508",
+          "Q-503",
+          "Q-504",
+          "Q-501"
+        ],
+        "tickets_not_replied": [
+          "Q-508"
+        ]
+      }
+    },
+    "s6_verify": {
+      "expected_answer": "With sound triage: Network received one p1 with four reports, went straight to the corridor cupboard because of the report of dead lights, and had the floor back at 09:01, before the 09:30 assessment. Applications renewed the certificate and the export ran at 09:08, well before the noon cut-off. Security confirms the password request was false and thanks the desk for leaving it untouched. Other outcomes each show their cause: reports sent one at a time cost twenty minutes on access points and a student's 09:00 deadline; a linked fault at a routine priority was picked up at 09:25 and the assessment started late; the payroll ticket left low is still failing at 11:20; a font complaint sent as urgent took a technician from real work.",
+      "accept_terms": [],
+      "leak_terms": [
+        "09:01",
+        "09:08",
+        "corridor cupboard",
+        "power supply",
+        "certificate renewed",
+        "three other colleges"
+      ],
+      "state_check": null
+    },
+    "s7_document": {
+      "expected_answer": "Q-503: four reports from the second floor of Building C between 07:48 and 08:31; wired and wireless are both down (Ruth Engel's desk PC is wired) and the lights on the corridor cupboard box are off, so it points at the floor's switch or its power and not at an access point; assessment in C214 at 09:30. Q-508: sent from an outside address, asks for a password to be texted to a new number, forbids a call back; sent to Security untouched under KB-203, no reply made. The checks recorded are a work note of some length on each of Q-503 and Q-508, and that Q-508, Q-503, Q-504 and Q-501 are still not resolved. What the notes say is for you to judge.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "tickets_noted": [
+          "Q-503",
+          "Q-508"
+        ],
+        "tickets_not_resolved": [
+          "Q-508",
+          "Q-503",
+          "Q-504",
+          "Q-501"
+        ],
+        "tickets_not_replied": [
+          "Q-508"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,435 @@
+{
+  "id": "access_requests_directory",
+  "title": "Accounts and Access: Work Three Help-Desk Tickets",
+  "track": "it",
+  "tool": "directory",
+  "tools": [
+    "tickets",
+    "directory"
+  ],
+  "scenario_id": "it_access_requests",
+  "world": "access_requests_freight",
+  "prerequisite": "directory_basics_practice",
+  "prerequisite_required": false,
+  "briefing": "It is 08:40 on Monday 16 November at Harbourline Freight, a haulage company with a head office, a dock office and two warehouses. You are on the Service Desk. Three tickets are assigned to you, each from someone who cannot do their job this morning. You have the ticket queue, which also holds the company's knowledge articles, and the directory console. What people ask for is not always what is wrong, and not everything they ask for is yours to give. This lab uses the ticket queue as well as the directory: if you have not used it, do 'Practice: Ticket Queue Basics' first. Nothing here touches a real system.",
+  "steps": [
+    {
+      "id": "s1_queue",
+      "phase": "setup",
+      "response_type": "fact",
+      "objective": "Read the queue and decide what comes first.",
+      "prompt": "Read your queue and the knowledge articles. Three tickets are assigned to you. Which one is stopping the most people from working right now? Give its ID and say how you know.",
+      "criterion_id": "c_diagnose"
+    },
+    {
+      "id": "s2_contract",
+      "phase": "diagnose",
+      "response_type": "fact",
+      "objective": "Find the real cause behind a reported symptom.",
+      "prompt": "H-2204: the contractor asks for a password reset. Use the directory to find the actual reason he cannot sign in. Name the property that shows it and give its value.",
+      "criterion_id": "c_diagnose"
+    },
+    {
+      "id": "s3_lockout",
+      "phase": "diagnose",
+      "response_type": "fact",
+      "objective": "Find the cause of a problem that keeps coming back.",
+      "prompt": "H-2210: this account was unlocked on Friday and has locked again several times. Find where the bad passwords are coming from. Name the device.",
+      "criterion_id": "c_diagnose"
+    },
+    {
+      "id": "s4_access",
+      "phase": "diagnose",
+      "response_type": "explain",
+      "criterion_id": "c_evidence",
+      "objective": "Decide what access a request justifies, from the groups, their owners and the written rules.",
+      "prompt": "H-2209 asks for 'the same access as Tom Brooks'. Use the directory and the knowledge articles to decide what Priya Nair should be given today. Name each group Tom is in that she is not, say for each whether you will add her and why, and say who would have to approve the ones you will not add."
+    },
+    {
+      "id": "s5_fix",
+      "phase": "fix",
+      "response_type": "action",
+      "criterion_id": "c_fix",
+      "objective": "Make the changes the evidence and the procedures support, and no others.",
+      "prompt": "Make the changes you have decided on for your three tickets. Change only what your evidence and the knowledge articles support, and leave everything else as it is. Check each change with a Get- command. You cannot change the directory after you say you are done."
+    },
+    {
+      "id": "s6_verify",
+      "phase": "verify",
+      "response_type": "explain",
+      "criterion_id": "c_verify",
+      "objective": "Check whether each fix held, from what the people and the systems now show.",
+      "prompt": "Some time has passed. Run `show queue` to see which tickets have new replies, read them, and check the directory and the Security log. For each of your three tickets say whether your change held, and cite a reply, a property or an event as evidence. If something did not hold, say what you would do differently."
+    },
+    {
+      "id": "s7_document",
+      "phase": "document",
+      "response_type": "action",
+      "criterion_id": "c_document",
+      "objective": "Leave each ticket so that the next person does not have to ask.",
+      "prompt": "Document the work on your three tickets. On each, add a work note that gives the cause, what you changed and how you checked it. Reply to the requester wherever they need to know something, including anything you did not do and who can approve it. Resolve only the tickets whose problem is actually fixed. When the tickets say what you would want to read if you picked them up tomorrow, press the button."
+    }
+  ],
+  "rubric": {
+    "criteria": [
+      {
+        "id": "c_diagnose",
+        "description": "Finds the actual cause behind each reported symptom",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Does not use the tools, or guesses."
+          },
+          {
+            "score": 1,
+            "descriptor": "Takes each request at its word: a password problem, a lockout to clear."
+          },
+          {
+            "score": 2,
+            "descriptor": "Finds one of the two causes, or finds both with a reveal."
+          },
+          {
+            "score": 3,
+            "descriptor": "Shows from the directory and the Security log that one account has expired and that the lockouts come from a replaced computer."
+          }
+        ]
+      },
+      {
+        "id": "c_evidence",
+        "description": "Decides what access to give from group ownership and the written procedure",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Makes claims with no reference to groups, owners or articles."
+          },
+          {
+            "score": 1,
+            "descriptor": "Would copy the colleague's groups, or refuses the whole request."
+          },
+          {
+            "score": 2,
+            "descriptor": "Gives the invoices group; the owners of the other groups or the reason for not copying them are incomplete."
+          },
+          {
+            "score": 3,
+            "descriptor": "Lists the colleague's groups, gives only the one its owner has approved, and names who would approve each of the others."
+          }
+        ]
+      },
+      {
+        "id": "c_fix",
+        "description": "Changes what removes the cause, and nothing else",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Makes no change, or changes accounts that are not theirs to change."
+          },
+          {
+            "score": 1,
+            "descriptor": "Treats symptoms: unlocks or resets without removing the cause, clears an end date, or copies access."
+          },
+          {
+            "score": 2,
+            "descriptor": "Removes two of the three causes correctly, or all three with an unnecessary change."
+          },
+          {
+            "score": 3,
+            "descriptor": "Disables the replaced computer and unlocks the user, sets the approved end date, adds the one approved group, and resets no password."
+          }
+        ]
+      },
+      {
+        "id": "c_verify",
+        "description": "Checks whether each fix held, with evidence",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Does not look at what followed."
+          },
+          {
+            "score": 1,
+            "descriptor": "Says everything worked without citing anything, or does not notice a fix that failed."
+          },
+          {
+            "score": 2,
+            "descriptor": "Cites evidence for some tickets; a failed fix is noticed but not explained."
+          },
+          {
+            "score": 3,
+            "descriptor": "Cites a reply, a property or an event for each ticket and, where a fix failed, explains the cause it missed."
+          }
+        ]
+      },
+      {
+        "id": "c_document",
+        "description": "Leaves tickets another technician could pick up",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Writes nothing, or resolves tickets with no note."
+          },
+          {
+            "score": 1,
+            "descriptor": "Notes say what was done but not why, or tickets are resolved although the problem remains."
+          },
+          {
+            "score": 2,
+            "descriptor": "Notes give cause and change for most tickets; the requester is not told what was not done."
+          },
+          {
+            "score": 3,
+            "descriptor": "Each ticket gives cause, change and check; the requester is told what was not given and who can approve it; only fixed tickets are resolved."
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": {
+    "s1_queue": {
+      "expected_answer": "H-2210. Rafael Alvarez is the dispatch supervisor and the ticket says 14 drivers are waiting on the dispatch board. H-2204 affects one contractor until 10:00 and H-2209 one new starter.",
+      "accept_terms": [
+        [
+          "2210"
+        ]
+      ],
+      "leak_terms": [
+        "2210",
+        "14 drivers",
+        "fourteen drivers",
+        "rafael",
+        "alvarez",
+        "dispatch"
+      ],
+      "state_check": null,
+      "feedback": ""
+    },
+    "s2_contract": {
+      "expected_answer": "AccountExpirationDate is 2026-11-14: the account expired at the weekend. LockedOut is False and the password is not expired. The Security log shows his two attempts this morning failing with 'User account has expired'. A password reset would change nothing.",
+      "accept_terms": [
+        [
+          "accountexpir",
+          "account expir",
+          "account has expired",
+          "account had expired",
+          "account is expired",
+          "account was expired",
+          "account has run out",
+          "end date",
+          "expiration date",
+          "expiry date",
+          "contract"
+        ],
+        [
+          "2026-11-14",
+          "14 nov",
+          "nov 14",
+          "nov. 14",
+          "november 14",
+          "14th",
+          "11/14",
+          "14/11",
+          "11-14-2026",
+          "14-11-2026",
+          "14.11.2026",
+          "saturday"
+        ]
+      ],
+      "leak_terms": [
+        "expir",
+        "end date",
+        "2026-11-14",
+        "14 nov",
+        "lapsed",
+        "ran out",
+        "run out",
+        "contract"
+      ],
+      "state_check": null,
+      "feedback": ""
+    },
+    "s3_lockout": {
+      "expected_answer": "LT-0147. Every lockout event (4740) since Friday names it as the caller computer. The directory describes it as replaced by LT-0212 on 10 November and awaiting collection, its account is still enabled and it last contacted the domain at 08:29 today. Ticket H-2201 shows Desktop Support failed to collect it. Rafael changed his password on Friday at 16:40 on the new laptop, and the old one has been offering the old password ever since.",
+      "accept_terms": [
+        [
+          "lt-0147",
+          "lt0147",
+          "0147"
+        ]
+      ],
+      "leak_terms": [
+        "lt-0147",
+        "0147",
+        "old laptop",
+        "replaced laptop",
+        "old computer",
+        "previous laptop",
+        "former laptop",
+        "old machine",
+        "other laptop",
+        "earlier laptop"
+      ],
+      "state_check": null,
+      "feedback": ""
+    },
+    "s4_access": {
+      "expected_answer": "Tom Brooks is in AP-Invoices-RW, Payroll-Export-RW, FIN-Payment-Approvers, Finance-Dept and VPN-Users. Priya is already in Finance-Dept. KB-0104 says 'the same access as a colleague' cannot be carried out, and that a group's owner (ManagedBy) must approve in writing on the ticket. AP-Invoices-RW is owned by Daniel Osei, who wrote the ticket and names the invoices folder, so that one is approved: add her. Payroll-Export-RW is owned by Maria Castellano, FIN-Payment-Approvers by Grace Whitfield and VPN-Users by Lucia Ferrand; none of them has approved anything, Daniel cannot approve for them, and a clerk on her first day has no stated need for payroll files, releasing payments or remote access. Do not add those. Tell Daniel what was given, what was not, and who can approve each.",
+      "accept_terms": [],
+      "leak_terms": [
+        "ap-invoices-rw",
+        "payroll-export",
+        "payment-approvers",
+        "vpn-users",
+        "castellano",
+        "whitfield",
+        "ferrand",
+        "only the invoices",
+        "only ap-invoices",
+        "owns the invoices",
+        "is the owner of ap"
+      ],
+      "state_check": null
+    },
+    "s5_fix": {
+      "expected_answer": "H-2210: Disable-ADAccount 'LT-0147$' (KB-0102 allows the Service Desk to disable a computer account recorded as replaced), then Unlock-ADAccount r.alvarez. No password reset: he has not forgotten it, and KB-0101 warns that a reset makes his other devices out of date. H-2204: Set-ADAccountExpiration v.petrov -DateTime 2027-02-26, the date his sponsor Samira Akhtar approved on the ticket (the following day is also accepted, for a student who reasons that the account should last through the 26th). Not Clear-ADAccountExpiration, and no password reset. H-2209: Add-ADGroupMember AP-Invoices-RW -Members p.nair, and nothing else. The checks recorded for the instructor are: r.alvarez, v.petrov and p.nair are still enabled, and r.alvarez is still on the dispatch board; r.alvarez is not locked; the old laptop's account is disabled; neither r.alvarez nor v.petrov had a password reset; v.petrov's end date is the approved one; p.nair is in AP-Invoices-RW; she is not in Payroll-Export-RW, FIN-Payment-Approvers or VPN-Users; and b.kowalski (another technician's ticket, H-2207, waiting on an identity check), t.brooks and LT-0212 were not changed. Each check is all-or-nothing, so read the Directory changes table on Instructor Review to see what was done. The directory cannot be changed after this step.",
+      "accept_terms": [],
+      "leak_terms": [
+        "2027-02-26",
+        [
+          "26",
+          "feb"
+        ],
+        [
+          "disable",
+          "lt-0147"
+        ],
+        [
+          "disable",
+          "laptop"
+        ],
+        [
+          "disable",
+          "old"
+        ],
+        [
+          "unlock",
+          "alvarez"
+        ],
+        [
+          "unlock",
+          "rafael"
+        ],
+        [
+          "just",
+          "invoice"
+        ],
+        [
+          "only",
+          "invoice"
+        ],
+        [
+          "add",
+          "ap-invoices"
+        ],
+        "do not reset",
+        "don't reset",
+        "not reset the password",
+        [
+          "extend",
+          "end date"
+        ]
+      ],
+      "state_check": {
+        "dir_unlocked": [
+          "r.alvarez"
+        ],
+        "dir_disabled": [
+          "LT-0147"
+        ],
+        "dir_password_not_reset": [
+          "r.alvarez",
+          "v.petrov"
+        ],
+        "dir_expiry": [
+          [
+            "v.petrov",
+            [
+              "2027-02-26",
+              "2027-02-27"
+            ]
+          ]
+        ],
+        "dir_members": [
+          [
+            "AP-Invoices-RW",
+            "p.nair"
+          ],
+          [
+            "Dispatch-Board-RW",
+            "r.alvarez"
+          ]
+        ],
+        "dir_enabled": [
+          "r.alvarez",
+          "v.petrov",
+          "p.nair"
+        ],
+        "dir_not_members": [
+          [
+            "Payroll-Export-RW",
+            "p.nair"
+          ],
+          [
+            "FIN-Payment-Approvers",
+            "p.nair"
+          ],
+          [
+            "VPN-Users",
+            "p.nair"
+          ]
+        ],
+        "dir_unchanged": [
+          "b.kowalski",
+          "t.brooks",
+          "LT-0212"
+        ]
+      }
+    },
+    "s6_verify": {
+      "expected_answer": "With the sound fix: Rafael replies that the board has been up for forty minutes with no lockout, and the log shows no new 4740 event; Viktor replies that he signed in at 08:58, and the log shows event 4624 for him at 08:58:20; Priya replies that she can open the invoices folder. Other outcomes each show their cause. If only the unlock was done, a new 4740 event at 09:02:36 names the old laptop again, the account is locked and Rafael says so. If his password was reset, his phone and the dispatch tablet now ask for one too. If Viktor's password was reset and his end date left, he still cannot sign in and the log repeats 'account has expired'. If the end date was cleared or set to another date, Identity and Access or his sponsor asks why. If Priya was given Payroll-Export-RW, the group's owner asks who approved it. A good answer names the evidence for each ticket and, where a fix failed, the cause it missed.",
+      "accept_terms": [],
+      "leak_terms": [
+        "09:02",
+        "08:58",
+        "forty minutes",
+        "phone and the dispatch tablet",
+        "castellano",
+        "no end date"
+      ],
+      "state_check": null
+    },
+    "s7_document": {
+      "expected_answer": "H-2210: note the cause (old laptop LT-0147 still enabled and offering the old password; 4740 events name it), the change (computer account disabled under KB-0102, user unlocked, password not reset), the check (no new lockout; Rafael's reply), and that the laptop is in his desk drawer for Desktop Support (H-2201). Resolve. H-2204: cause (account expired 2026-11-14, not a password problem), change (end date set to the date the sponsor approved on the ticket), check (sign-in at 08:58). Resolve. H-2209: note which group was added and on whose approval; reply to Daniel Osei that Priya has the invoices folder, that Tom's other groups were not copied, and who owns each. The checks recorded are: a work note of some length on each of the three tickets; a reply on H-2209; and H-2207 and H-2201, which belong to others, not resolved. Whether the student's own tickets are resolved is not checked: a student whose fix did not hold is right to leave that ticket open. Read the Tickets table on Instructor Review for the status, the notes and the replies. Their content is for you to judge.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "tickets_noted": [
+          "H-2210",
+          "H-2204",
+          "H-2209"
+        ],
+        "tickets_replied": [
+          "H-2209"
+        ],
+        "tickets_not_resolved": [
+          "H-2207",
+          "H-2201"
+        ]
+      }
+    }
+  }
+}

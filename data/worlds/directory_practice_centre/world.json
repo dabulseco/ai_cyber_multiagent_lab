@@ -1,0 +1,282 @@
+{
+ "id": "directory_practice_centre",
+ "events_file": "events.csv",
+ "directory": {
+  "domain": "riverbend.example",
+  "now": "2026-09-14 09:10:00",
+  "users": [
+   {
+    "sam": "m.haddad",
+    "name": "Mona Haddad",
+    "ou": "Staff/Front Desk",
+    "title": "Receptionist",
+    "department": "Front Desk",
+    "manager": "t.novak",
+    "locked": true,
+    "bad_logons": 6,
+    "last_bad": "2026-09-14 09:02:41",
+    "last_logon": "2026-08-28 17:05:12",
+    "password_last_set": "2026-06-01 08:30:00"
+   },
+   {
+    "sam": "t.novak",
+    "name": "Tomas Novak",
+    "ou": "Staff/Management",
+    "title": "Centre Manager",
+    "department": "Management",
+    "last_logon": "2026-09-14 08:02:10",
+    "password_last_set": "2026-07-20 09:11:00"
+   },
+   {
+    "sam": "j.adeyemi",
+    "name": "Joy Adeyemi",
+    "ou": "Staff/Programmes",
+    "title": "Youth Programme Lead",
+    "department": "Programmes",
+    "manager": "t.novak",
+    "last_logon": "2026-09-14 08:15:33",
+    "password_last_set": "2026-08-03 10:02:00"
+   },
+   {
+    "sam": "k.silva",
+    "name": "Kai Silva",
+    "ou": "Staff/Programmes",
+    "title": "Sports Coach",
+    "department": "Programmes",
+    "manager": "j.adeyemi",
+    "enabled": false,
+    "description": "Left 2026-08-28",
+    "last_logon": "2026-08-28 16:30:00"
+   },
+   {
+    "sam": "r.okafor",
+    "name": "Ray Okafor",
+    "ou": "Staff/Programmes",
+    "title": "Programme Assistant",
+    "department": "Programmes",
+    "manager": "j.adeyemi",
+    "description": "Started 2026-09-14",
+    "password_last_set": "2026-09-14 08:40:00"
+   },
+   {
+    "sam": "p.ito",
+    "name": "Pat Ito",
+    "ou": "Staff/Finance",
+    "title": "Bookkeeper",
+    "department": "Finance",
+    "manager": "t.novak",
+    "last_logon": "2026-09-11 16:48:00",
+    "password_last_set": "2026-08-17 09:00:00"
+   },
+   {
+    "sam": "l.brandt",
+    "name": "Lena Brandt",
+    "ou": "Volunteers",
+    "title": "Volunteer",
+    "department": "Programmes",
+    "manager": "j.adeyemi",
+    "expires": "2026-09-12",
+    "description": "Summer placement",
+    "last_logon": "2026-09-11 15:40:00",
+    "password_last_set": "2026-07-01 10:00:00"
+   },
+   {
+    "sam": "adm.centre",
+    "name": "Centre Admin",
+    "ou": "Admins",
+    "title": "Administrator",
+    "protected": true,
+    "password_never_expires": true
+   }
+  ],
+  "computers": [
+   {
+    "name": "FD-PC-01",
+    "ou": "Computers",
+    "os": "Windows 11 Pro",
+    "last_logon": "2026-09-14 09:02:41",
+    "description": "Front desk PC",
+    "managed_by": "m.haddad"
+   },
+   {
+    "name": "FD-PC-00",
+    "ou": "Computers",
+    "os": "Windows 10 Pro",
+    "last_logon": "2026-08-20 16:00:00",
+    "description": "Replaced by FD-PC-01 on 2026-08-20. In the store room."
+   },
+   {
+    "name": "PRG-LT-02",
+    "ou": "Computers",
+    "os": "Windows 11 Pro",
+    "last_logon": "2026-09-14 08:15:33",
+    "description": "Programmes laptop"
+   },
+   {
+    "name": "FIN-PC-01",
+    "ou": "Computers",
+    "os": "Windows 11 Pro",
+    "last_logon": "2026-09-11 16:48:00",
+    "description": "Finance PC"
+   }
+  ],
+  "groups": [
+   {
+    "name": "All-Staff",
+    "ou": "Groups",
+    "description": "Everyone employed by the centre",
+    "managed_by": "t.novak",
+    "members": [
+     "m.haddad",
+     "t.novak",
+     "j.adeyemi",
+     "k.silva",
+     "p.ito",
+     "r.okafor"
+    ]
+   },
+   {
+    "name": "Volunteers",
+    "ou": "Groups",
+    "description": "Current volunteers",
+    "managed_by": "j.adeyemi",
+    "members": [
+     "l.brandt"
+    ]
+   },
+   {
+    "name": "WiFi-Users",
+    "ou": "Groups",
+    "description": "May use the building Wi-Fi",
+    "managed_by": "t.novak",
+    "members": [
+     "All-Staff",
+     "Volunteers"
+    ]
+   },
+   {
+    "name": "Programme-Files-RW",
+    "ou": "Groups",
+    "description": "Read and write: the Programmes shared folder",
+    "managed_by": "j.adeyemi",
+    "members": [
+     "j.adeyemi",
+     "k.silva"
+    ]
+   },
+   {
+    "name": "Finance-Files-RW",
+    "ou": "Groups",
+    "description": "Read and write: the Finance shared folder",
+    "managed_by": "p.ito",
+    "members": [
+     "p.ito",
+     "t.novak"
+    ]
+   },
+   {
+    "name": "Domain Admins",
+    "ou": "Admins",
+    "description": "Administrators of the domain",
+    "members": [
+     "adm.centre"
+    ],
+    "protected": true
+   }
+  ],
+  "events": [
+   {
+    "index": 8801,
+    "time": "2026-09-14 08:02:10",
+    "id": 4624,
+    "message": "An account was successfully logged on. Account Name: t.novak. Workstation Name: MGR-PC-01."
+   },
+   {
+    "index": 8802,
+    "time": "2026-09-14 08:15:33",
+    "id": 4624,
+    "message": "An account was successfully logged on. Account Name: j.adeyemi. Workstation Name: PRG-LT-02."
+   },
+   {
+    "index": 8803,
+    "time": "2026-09-14 09:01:10",
+    "id": 4625,
+    "message": "An account failed to log on. Account Name: m.haddad. Failure Reason: Unknown user name or bad password. Workstation Name: FD-PC-01.",
+    "type": "FailureAudit"
+   },
+   {
+    "index": 8804,
+    "time": "2026-09-14 09:01:24",
+    "id": 4625,
+    "message": "An account failed to log on. Account Name: m.haddad. Failure Reason: Unknown user name or bad password. Workstation Name: FD-PC-01.",
+    "type": "FailureAudit"
+   },
+   {
+    "index": 8805,
+    "time": "2026-09-14 09:01:41",
+    "id": 4625,
+    "message": "An account failed to log on. Account Name: m.haddad. Failure Reason: Unknown user name or bad password. Workstation Name: FD-PC-01.",
+    "type": "FailureAudit"
+   },
+   {
+    "index": 8806,
+    "time": "2026-09-14 09:02:02",
+    "id": 4625,
+    "message": "An account failed to log on. Account Name: m.haddad. Failure Reason: Unknown user name or bad password. Workstation Name: FD-PC-01.",
+    "type": "FailureAudit"
+   },
+   {
+    "index": 8807,
+    "time": "2026-09-14 09:02:19",
+    "id": 4625,
+    "message": "An account failed to log on. Account Name: m.haddad. Failure Reason: Unknown user name or bad password. Workstation Name: FD-PC-01.",
+    "type": "FailureAudit"
+   },
+   {
+    "index": 8808,
+    "time": "2026-09-14 09:02:41",
+    "id": 4625,
+    "message": "An account failed to log on. Account Name: m.haddad. Failure Reason: Unknown user name or bad password. Workstation Name: FD-PC-01.",
+    "type": "FailureAudit"
+   },
+   {
+    "index": 8809,
+    "time": "2026-09-14 09:02:41",
+    "id": 4740,
+    "message": "A user account was locked out. Account Name: m.haddad. Caller Computer Name: FD-PC-01."
+   },
+   {
+    "index": 8810,
+    "time": "2026-09-14 09:05:02",
+    "id": 4625,
+    "message": "An account failed to log on. Account Name: l.brandt. Failure Reason: User account has expired. Workstation Name: PRG-LT-02.",
+    "type": "FailureAudit"
+   }
+  ],
+  "followups": [
+   {
+    "when": [
+     {
+      "met": {
+       "dir_unlocked": [
+        "m.haddad"
+       ]
+      }
+     },
+     {
+      "met": {
+       "dir_password_reset": [
+        "m.haddad"
+       ]
+      }
+     }
+    ],
+    "event": {
+     "time": "2026-09-14 09:24:10",
+     "id": 4624,
+     "text": "An account was successfully logged on. Account Name: m.haddad. Workstation Name: FD-PC-01."
+    }
+   }
+  ]
+ }
+}

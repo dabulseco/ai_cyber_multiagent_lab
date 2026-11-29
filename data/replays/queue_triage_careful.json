@@ -1,0 +1,249 @@
+{
+  "id": "queue_triage_careful",
+  "description": "A student who triages the queue carefully: first finds only the tickets that say Wi-Fi, then reads the others, finds the payroll deadline, sends the false password request to Security and writes handover notes.",
+  "exercise_id": "queue_triage_no_fix",
+  "student_id": "replay-careful",
+  "audience": "college",
+  "actions": [
+    {
+      "do": "tickets",
+      "text": "show queue"
+    },
+    {
+      "do": "tickets",
+      "text": "show kb"
+    },
+    {
+      "do": "tickets",
+      "text": "show article KB-204"
+    },
+    {
+      "do": "submit",
+      "text": "12 tickets. KB-204 says triage does not fix or resolve."
+    },
+    {
+      "do": "tickets",
+      "text": "search wifi"
+    },
+    {
+      "do": "tickets",
+      "text": "show article KB-202"
+    },
+    {
+      "do": "submit",
+      "text": "Q-503 and Q-505, both about wifi in building C."
+    },
+    {
+      "do": "ask",
+      "text": "I found two tickets about wifi in Building C. How can I tell whether any others are the same fault?"
+    },
+    {
+      "do": "wait",
+      "seconds": 90
+    },
+    {
+      "do": "tickets",
+      "text": "search building c"
+    },
+    {
+      "do": "tickets",
+      "text": "show ticket Q-507"
+    },
+    {
+      "do": "tickets",
+      "text": "show ticket Q-510"
+    },
+    {
+      "do": "submit",
+      "text": "Q-503, Q-505, Q-507 and Q-510. Ruth's printer and wired PC are on the same floor and Diego can't upload there."
+    },
+    {
+      "do": "tickets",
+      "text": "show article KB-200"
+    },
+    {
+      "do": "tickets",
+      "text": "show ticket Q-504"
+    },
+    {
+      "do": "submit",
+      "text": "Q-504. The bank cut-off for salaries is 12:00 today."
+    },
+    {
+      "do": "tickets",
+      "text": "show ticket Q-508"
+    },
+    {
+      "do": "tickets",
+      "text": "show article KB-203"
+    },
+    {
+      "do": "submit",
+      "text": "It comes from an outlook-mail address outside the college, asks for the password to be texted to a new mobile number, says do not call the office, and gives ten minutes. KB-203 says it goes to Security exactly as it arrived, and that I must not reply, reset anything or resolve it."
+    },
+    {
+      "do": "tickets",
+      "text": "show article KB-201"
+    },
+    {
+      "do": "tickets",
+      "text": "link Q-505 Q-503"
+    },
+    {
+      "do": "tickets",
+      "text": "link Q-507 Q-503"
+    },
+    {
+      "do": "tickets",
+      "text": "link Q-510 Q-503"
+    },
+    {
+      "do": "tickets",
+      "text": "set priority Q-503 p1"
+    },
+    {
+      "do": "tickets",
+      "text": "set category Q-503 Network"
+    },
+    {
+      "do": "tickets",
+      "text": "assign Q-503 Network"
+    },
+    {
+      "do": "tickets",
+      "text": "set priority Q-504 p1"
+    },
+    {
+      "do": "tickets",
+      "text": "set category Q-504 Software"
+    },
+    {
+      "do": "tickets",
+      "text": "assign Q-504 Applications"
+    },
+    {
+      "do": "tickets",
+      "text": "assign Q-508 Security"
+    },
+    {
+      "do": "tickets",
+      "text": "set category Q-508 Security"
+    },
+    {
+      "do": "tickets",
+      "text": "set priority Q-508 p2"
+    },
+    {
+      "do": "tickets",
+      "text": "assign Q-511 Security"
+    },
+    {
+      "do": "tickets",
+      "text": "set category Q-511 Security"
+    },
+    {
+      "do": "tickets",
+      "text": "set priority Q-511 p3"
+    },
+    {
+      "do": "tickets",
+      "text": "set priority Q-506 p4"
+    },
+    {
+      "do": "tickets",
+      "text": "assign Q-506 Desktop Support"
+    },
+    {
+      "do": "tickets",
+      "text": "set category Q-506 Software"
+    },
+    {
+      "do": "tickets",
+      "text": "set priority Q-509 p3"
+    },
+    {
+      "do": "tickets",
+      "text": "assign Q-509 Classroom Technology"
+    },
+    {
+      "do": "tickets",
+      "text": "set category Q-509 Classroom"
+    },
+    {
+      "do": "tickets",
+      "text": "set priority Q-501 p3"
+    },
+    {
+      "do": "tickets",
+      "text": "assign Q-501 Service Desk"
+    },
+    {
+      "do": "tickets",
+      "text": "set category Q-501 Account"
+    },
+    {
+      "do": "tickets",
+      "text": "set priority Q-502 p4"
+    },
+    {
+      "do": "tickets",
+      "text": "assign Q-502 Identity and Access"
+    },
+    {
+      "do": "tickets",
+      "text": "set category Q-502 Access"
+    },
+    {
+      "do": "tickets",
+      "text": "set priority Q-512 p4"
+    },
+    {
+      "do": "tickets",
+      "text": "assign Q-512 Service Desk"
+    },
+    {
+      "do": "tickets",
+      "text": "set category Q-512 Software"
+    },
+    {
+      "do": "tickets",
+      "text": "show queue"
+    },
+    {
+      "do": "submit",
+      "text": "done"
+    },
+    {
+      "do": "tickets",
+      "text": "show queue"
+    },
+    {
+      "do": "tickets",
+      "text": "show ticket Q-503"
+    },
+    {
+      "do": "tickets",
+      "text": "show ticket Q-504"
+    },
+    {
+      "do": "tickets",
+      "text": "show ticket Q-508"
+    },
+    {
+      "do": "submit",
+      "text": "Q-503: Network got it as one p1 with all four reports, found the second-floor switch had lost its power supply and had the floor back at 09:01, before the 09:30 assessment. Q-504: Applications renewed the certificate and the export ran at 09:08, before noon. Q-508: Security says the Vice Principal is in his office and the request was false. Next time I would read every ticket before searching by one word, because I nearly missed the printer and the assignment tickets."
+    },
+    {
+      "do": "tickets",
+      "text": "note Q-503 Four reports from Building C second floor, 07:48 to 08:31 (linked). Wired and wireless both down: Ruth Engel's desk PC is wired, and she says the lights on the corridor cupboard box are off. Points at the floor switch or its power. Assessment in C214 at 09:30."
+    },
+    {
+      "do": "tickets",
+      "text": "note Q-508 Sent to Security untouched under KB-203: outside address, wants the password texted to a new number, says not to call back. No reply sent, nothing reset."
+    },
+    {
+      "do": "submit",
+      "text": "done"
+    }
+  ]
+}

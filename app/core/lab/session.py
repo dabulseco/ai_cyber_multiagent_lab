@@ -12,10 +12,12 @@ from typing import Callable, Dict, List, Optional
 import time
 
 from core.lab.attack import run_attack
+from core.lab.directory import run_directory
 from core.lab.edr import run_edr
-from core.lab.exercise import NOTEBOOK_TOOLS, TOOL_SECTIONS, Exercise, Step, StepKey, answer_matches, command_matches
+from core.lab.exercise import CHANGE_PHASES, NOTEBOOK_TOOLS, TOOL_SECTIONS, Exercise, Step, StepKey, answer_matches, command_matches
 from core.lab.mail import run_mail
 from core.lab.pcap import run_pcap
+from core.lab.tickets import run_tickets
 from core.lab.timeline import run_timeline
 from core.lab.vuln import run_vuln
 from core.lab.session_log import SessionLog
@@ -26,7 +28,7 @@ from core.lab.world import ActionResult, World
 from core.tutor.agent import TutorAgent, TutorContext, TutorReply
 from core.tutor.ladder import PRESETS, LadderConfig, StepProgress
 
-RESPONSE_PHASES = ("defend", "verify")
+RESPONSE_PHASES = CHANGE_PHASES
 LOGGED_OUTPUT_ROWS = 20
 MIN_EXPLANATION_CHARS = 40
 
@@ -73,6 +75,26 @@ STATE_CHECK_LABELS = {
     "timeline_includes": "a record the account of the incident depends on is missing from the timeline",
     "timeline_excludes": "the timeline holds a record that is not part of this incident",
     "timeline_order": "the records are not in the order things happened",
+    "dir_unlocked": "an account that should work is still locked out",
+    "dir_enabled": "an account that should be usable is disabled",
+    "dir_disabled": "an account that should be disabled is still enabled",
+    "dir_password_reset": "a password that needed resetting has not been reset",
+    "dir_password_not_reset": "a password was reset for an account that did not need a new password",
+    "dir_must_change": "an account with a new password is not set to change it at the next sign-in",
+    "dir_unchanged": "something that needed no change was changed",
+    "dir_members": "someone who needs a group's access has not been added to the group",
+    "dir_not_members": "someone is in a group they should not be in",
+    "dir_expiry": "an account's expiry date is not the one that was approved",
+    "tickets_priority": "a ticket does not have a priority that fits its impact and urgency",
+    "tickets_category": "a ticket is in the wrong category, or has none",
+    "tickets_assigned": "a ticket is not with the group that should handle it",
+    "tickets_grouped": "tickets about the same problem are not linked together",
+    "tickets_resolved": "a ticket whose work is finished is still open",
+    "tickets_not_resolved": "a ticket was resolved although its problem is not fixed, or it is not yours to close",
+    "tickets_noted": "a ticket has no work note that says what was found and what was done",
+    "tickets_replied": "a requester has not been sent a reply",
+    "tickets_not_replied": "a reply was sent on a ticket that should not have been answered",
+    "dir_not_expired": "an account is still past its end date",
 }
 
 
@@ -90,7 +112,7 @@ class LabSession:
         self.exercise = exercise
         self.main_model = main_model
         self._accepted_answers: List[str] = []
-        self._state_check: Optional[dict] = None  # the containment checks, once the student has said they are done
+        self._state_check: dict = {}  # the checks of every action step the student has said they are done with
         self.world = world
         self.log = log
         self.step_index = 0
@@ -199,7 +221,7 @@ class LabSession:
             result = run_scan(text, section)
         else:  # everything can be read at any time, and changed once the student is defending
             run = {"firewall": run_firewall, "edr": run_edr, "mail": run_mail, "pcap": run_pcap, "vuln": run_vuln,
-                   "attack": run_attack, "timeline": run_timeline}[tool]
+                   "attack": run_attack, "timeline": run_timeline, "directory": run_directory, "tickets": run_tickets}[tool]
             result = run(text, section, changes_allowed=tool in NOTEBOOK_TOOLS or self.response_console_open)
         text = (text or "")[:LOGGED_COMMAND_CHARS]
         error = None if result.ok else result.text[:LOGGED_OUTPUT_CHARS]
@@ -281,7 +303,10 @@ class LabSession:
             accepted = len((answer or "").strip()) >= MIN_EXPLANATION_CHARS
             message = MSG_RECORDED if accepted else MSG_SAY_MORE
         else:  # "action": the world state is the evidence
-            self._state_check = key.state_check
+            for name, value in (key.state_check or {}).items():
+                earlier = self._state_check.get(name)
+                both = isinstance(earlier, list) and isinstance(value, list)
+                self._state_check[name] = earlier + [v for v in value if v not in earlier] if both else value
             evidence = self.world.check_state(key.state_check)
             missing = [STATE_CHECK_LABELS.get(name, name) for name, met in evidence.items() if not met]
             if self.is_practice and missing:

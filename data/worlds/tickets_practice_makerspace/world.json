@@ -1,0 +1,185 @@
+{
+ "id": "tickets_practice_makerspace",
+ "events_file": "events.csv",
+ "tickets": {
+  "now": "2026-10-05 09:30:00",
+  "me": "you",
+  "my_group": "Help Desk",
+  "groups": [
+   "Help Desk",
+   "Network",
+   "Facilities",
+   "Security"
+  ],
+  "categories": [
+   "Account",
+   "Access",
+   "Hardware",
+   "Network",
+   "Software",
+   "Security"
+  ],
+  "kb": [
+   {
+    "id": "KB-01",
+    "title": "How we set priority",
+    "text": "Priority comes from two things: how many people are affected, and whether they can still work. p1: the whole site is stopped, or someone is at risk. p2: a group or a class is stopped, or will be at a set time today. p3: one person cannot work. p4: one person is inconvenienced or has a way around it, or it is a request for something new. Who is asking, and how loudly, does not change the priority."
+   },
+   {
+    "id": "KB-02",
+    "title": "Who handles what",
+    "text": "Network: Wi-Fi, internet, switches and access points. Facilities: door fobs, power, the machine room. Security: suspicious messages, lost devices, and anything that asks a member for a password. Help Desk: accounts, printing and software."
+   },
+   {
+    "id": "KB-03",
+    "title": "Writing a work note",
+    "text": "A work note says what you found, what you did and how you checked it. Write it so that the next volunteer does not have to ask you anything."
+   },
+   {
+    "id": "KB-04",
+    "title": "Before you resolve a ticket",
+    "text": "Resolve a ticket only when the person has confirmed it works, or you have tested it yourself. The resolution says what fixed it. If several tickets are one problem, link them to the first one and work that one."
+   }
+  ],
+  "tickets": [
+   {
+    "id": "M-100",
+    "opened": "2026-10-04 15:10:00",
+    "requester": "Luis Ortega",
+    "department": "Instructors",
+    "site": "Classroom",
+    "channel": "walk-up",
+    "subject": "Projector lamp warning",
+    "description": "The classroom projector shows a lamp warning.",
+    "priority": "p3",
+    "category": "Hardware",
+    "status": "resolved",
+    "group": "Help Desk",
+    "assignee": "r.voss",
+    "notes": [
+     {
+      "time": "2026-10-04 16:02:00",
+      "by": "r.voss",
+      "text": "Resolution: Fitted the spare lamp and reset the lamp timer. Tested with Luis."
+     }
+    ]
+   },
+   {
+    "id": "M-101",
+    "opened": "2026-10-05 07:55:00",
+    "requester": "Dana Whitlock",
+    "department": "Workshop",
+    "site": "Machine room",
+    "channel": "portal",
+    "subject": "Label printer not listed on the laser cutter PC",
+    "description": "The label printer has disappeared from the laser cutter PC. I can print labels from the workshop laptop for now, so no rush."
+   },
+   {
+    "id": "M-102",
+    "opened": "2026-10-05 08:40:00",
+    "requester": "Luis Ortega",
+    "department": "Instructors",
+    "site": "Classroom",
+    "channel": "phone",
+    "subject": "Wi-Fi down in the classroom",
+    "description": "None of the classroom laptops will connect to the Wi-Fi. The office Wi-Fi is fine. I have a class of 14 at 10:00 and the whole session is online."
+   },
+   {
+    "id": "M-103",
+    "opened": "2026-10-05 08:47:00",
+    "requester": "Priya Raman",
+    "department": "Volunteers",
+    "site": "Classroom",
+    "channel": "portal",
+    "subject": "Laptops cannot get online",
+    "description": "Setting up the room for Luis. The laptops in the classroom all say no internet."
+   },
+   {
+    "id": "M-104",
+    "opened": "2026-10-05 08:15:00",
+    "requester": "Sam Keller",
+    "contact": "sam.keller@tidewater.example",
+    "department": "Member services",
+    "site": "Front desk",
+    "channel": "walk-up",
+    "subject": "Forgot my password",
+    "description": "Back from leave and I cannot remember my password.",
+    "priority": "p3",
+    "category": "Account",
+    "status": "open",
+    "group": "Help Desk",
+    "assignee": "you",
+    "comments": [
+     {
+      "time": "2026-10-05 09:05:00",
+      "from": "Sam Keller",
+      "text": "Signed in fine now and set my own password. Thank you."
+     }
+    ],
+    "notes": [
+     {
+      "time": "2026-10-05 08:20:00",
+      "by": "r.voss",
+      "text": "Saw Sam's member card at the desk. Reset the password and set it to change at next sign-in. Handing over at 09:00: Sam still has to confirm it works."
+     }
+    ]
+   },
+   {
+    "id": "M-105",
+    "opened": "2026-10-05 09:02:00",
+    "requester": "Carol Finch",
+    "department": "Board",
+    "channel": "email",
+    "subject": "URGENT!!! Newsletter font",
+    "description": "The newsletter template is STILL in the wrong font. I asked for this last month. As a board member I expect it done TODAY."
+   },
+   {
+    "id": "M-106",
+    "opened": "2026-10-05 09:12:00",
+    "requester": "Jo Lindqvist",
+    "department": "Members",
+    "channel": "email",
+    "subject": "Email asking me to confirm my password",
+    "description": "I got a message from 'IT Support' with a link, asking me to confirm my password or lose my account. I have not clicked it. Is it real?"
+   }
+  ],
+  "followups": [
+   {
+    "when": {
+     "met": {
+      "tickets_assigned": [
+       [
+        "M-102",
+        [
+         "Network"
+        ]
+       ]
+      ]
+     }
+    },
+    "ticket": "M-102",
+    "from": "Imani Clarke (Network)",
+    "time": "2026-10-05 09:48:00",
+    "text": "Found it. The classroom access point had been unplugged for the floor polisher. It is plugged back in and all 14 laptops are online. This covers the linked ticket M-103 as well."
+   },
+   {
+    "when": {
+     "met": {
+      "tickets_assigned": [
+       [
+        "M-106",
+        [
+         "Security"
+        ]
+       ]
+      ]
+     }
+    },
+    "ticket": "M-106",
+    "from": "Security",
+    "time": "2026-10-05 09:52:00",
+    "text": "Thank you for sending this to us. It is a phishing message and three other members received it. The sender is now blocked."
+   }
+  ]
+ }
+}
