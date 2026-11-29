@@ -21,7 +21,7 @@ def test_attempts_help_and_commands_are_recorded_per_step(play):
         {"answer": "web only", "accepted": False}, {"answer": "web vpn auth fileshare", "accepted": True}]
     s2 = steps["s2_detect"]
     assert (s2.help_requests, s2.commands_run, s2.revealed) == (1, 1, False)
-    assert s2.commands[0] == {"tool": "siem", "command": "search index=* | head 5", "error": None, "total": 5}
+    assert s2.commands[0] == {"tool": "siem", "command": "search index=* | head 5", "error": None, "total": 5, "output": ""}
     assert s2.expected_answer.startswith("The anomalous login came from")
     assert s2.seconds is not None and s2.seconds >= 0
 

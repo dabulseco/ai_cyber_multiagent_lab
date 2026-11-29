@@ -11,8 +11,15 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Tuple
 import ipaddress
+import re
 
 MAX_RULES = 50
+MAX_ZONES = 20
+MAX_HOSTS = 300
+MAX_SERVICES = 60  # per host
+MAX_SOURCES = 20  # per rule
+MAX_OUTPUT_CHARS = 20000
+NAME_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,62}")  # host, zone and scanner names
 MAX_COMMENT = 80
 MAX_COMMAND_CHARS = 400
 PROTOS = ("tcp", "udp")
@@ -108,6 +115,27 @@ def _net(text) -> Optional[ipaddress.IPv4Network]:
         return None
 
 
+def digits(text: str) -> bool:
+    """Plain digits 0 to 9 only. str.isdigit also accepts characters such as superscripts."""
+    return text.isascii() and text.isdigit()
+
+
+def port_text(text: str) -> str:
+    """A valid port or range as it is stored and shown: no leading zeros."""
+    if text == "any":
+        return text
+    low, high = port_range(text)
+    return str(low) if low == high else f"{low}-{high}"
+
+
+def clip(text: str) -> str:
+    """Keep tool output to a size a page can show."""
+    if len(text) <= MAX_OUTPUT_CHARS:
+        return text
+    note = "\n... output cut short. Narrow the command to see the rest."
+    return text[: MAX_OUTPUT_CHARS - len(note)].rsplit("\n", 1)[0] + note
+
+
 def port_range(text) -> Optional[Tuple[int, int]]:
     """'any', '443' or '8000-8100' as (low, high). None when it is none of these."""
     if not isinstance(text, str):
@@ -115,7 +143,7 @@ def port_range(text) -> Optional[Tuple[int, int]]:
     if text == "any":
         return 1, 65535
     low, dash, high = text.partition("-")
-    if not low.isdigit() or (dash and not high.isdigit()) or len(text) > 11:
+    if not digits(low) or (dash and not digits(high)) or len(text) > 11:
         return None
     a, b = int(low), int(high) if dash else int(low)
     return (a, b) if 1 <= a <= b <= 65535 else None
@@ -134,7 +162,14 @@ def _normal_address(text: str) -> Optional[str]:
 
 
 def _text(value, limit: int = 200) -> str:
-    return value[:limit] if isinstance(value, str) else ""
+    """Text that is safe to print in a console: no control or direction-changing characters."""
+    if not isinstance(value, str):
+        return ""
+    return "".join(ch for ch in value[: limit * 4] if ch.isprintable())[:limit]
+
+
+def _name(value) -> bool:
+    return isinstance(value, str) and NAME_RE.fullmatch(value) is not None
 
 
 # ---- the network -----------------------------------------------------------------------------
@@ -146,6 +181,7 @@ class Network:
         self.hosts = hosts
         self.rules = rules
         self._zone_nets = {name: ipaddress.IPv4Network(cidr) for name, cidr in zones.items()}
+        self._last_id = max((r.id for r in rules), default=0)  # a deleted rule's id is never reused
         self._match_cache: Dict[tuple, tuple] = {}
 
     @classmethod
@@ -153,14 +189,21 @@ class Network:
         if not isinstance(spec, dict):
             raise ValueError("the network section must hold scanner, zones, hosts and rules")
         scanner = spec.get("scanner")
-        if not isinstance(scanner, dict) or not isinstance(scanner.get("name"), str) or _ip(scanner.get("ip")) is None:
-            raise ValueError("network: the scanner needs a name and a valid ip")
+        if not isinstance(scanner, dict) or not _name(scanner.get("name")) or _ip(scanner.get("ip")) is None:
+            raise ValueError("network: the scanner needs a plain name and a valid ip")
         zones = spec.get("zones", {})
-        if not isinstance(zones, dict) or not zones:
-            raise ValueError("network: at least one zone is needed, as name: network")
+        if not isinstance(zones, dict) or not 1 <= len(zones) <= MAX_ZONES:
+            raise ValueError(f"network: between 1 and {MAX_ZONES} zones are needed, as name: network")
+        nets = []
         for name, cidr in zones.items():
-            if not isinstance(name, str) or not isinstance(cidr, str) or "/" not in cidr or _net(cidr) is None:
-                raise ValueError(f"network: zone '{name}' is not a valid network such as 10.1.0.0/16")
+            if (not _name(name) or not isinstance(cidr, str) or "/" not in cidr or _net(cidr) is None
+                    or _net(cidr).prefixlen < 8):
+                raise ValueError(f"network: zone '{_text(name, 40)}' needs a plain name and a network such as 10.1.0.0/16")
+            if any(_net(cidr).overlaps(other) for other in nets):
+                raise ValueError(f"network: zone '{name}' overlaps another zone")
+            nets.append(_net(cidr))
+        if not any(_ip(scanner["ip"]) in net for net in nets):
+            raise ValueError("network: the scanner must sit inside one of the zones")
         hosts = cls._hosts(spec.get("hosts", []))
         rules = cls._rules(spec.get("rules", []))
         return cls({"name": scanner["name"], "ip": scanner["ip"]},
@@ -168,25 +211,25 @@ class Network:
 
     @staticmethod
     def _hosts(raw) -> List[Host]:
-        if not isinstance(raw, list):
-            raise ValueError("network: hosts must be a list")
+        if not isinstance(raw, list) or len(raw) > MAX_HOSTS:
+            raise ValueError(f"network: hosts must be a list of at most {MAX_HOSTS}")
         hosts, seen = [], set()
         for item in raw:
             name = item.get("name") if isinstance(item, dict) else None
-            if not isinstance(name, str) or not name or _ip(item.get("ip")) is None:
-                raise ValueError(f"network: host '{name}' needs a name and a valid ip")
+            if not _name(name) or _ip(item.get("ip")) is None:
+                raise ValueError(f"network: host '{_text(name, 40)}' needs a plain name and a valid ip")
             if item["ip"] in seen or name.lower() in seen:
                 raise ValueError(f"network: host '{name}' or its address is listed twice")
             seen.update((item["ip"], name.lower()))
             services = item.get("services", [])
-            if not isinstance(services, list):
-                raise ValueError(f"network: host '{name}' has services that are not a list")
+            if not isinstance(services, list) or len(services) > MAX_SERVICES:
+                raise ValueError(f"network: host '{name}' needs a list of at most {MAX_SERVICES} services")
             clean = []
             for service in services:
                 port = service.get("port") if isinstance(service, dict) else None
-                if type(port) is not int or not 1 <= port <= 65535 or not isinstance(service.get("service"), str):
+                if type(port) is not int or not 1 <= port <= 65535 or not _name(service.get("service")):
                     raise ValueError(f"network: host '{name}' has a service without a valid port and name")
-                clean.append({"port": port, "service": service["service"][:40], "version": _text(service.get("version"), 60)})
+                clean.append({"port": port, "service": service["service"][:30], "version": _text(service.get("version"), 60)})
             hosts.append(Host(name, item["ip"], sorted(clean, key=lambda s: s["port"])))
         return hosts
 
@@ -204,7 +247,7 @@ class Network:
             seen.add(rule_id)
             src, dst = item.get("src"), item.get("dst")
             sources = item.get("top_sources", [])
-            good_sources = isinstance(sources, list) and all(
+            good_sources = isinstance(sources, list) and len(sources) <= MAX_SOURCES and all(
                 isinstance(s, dict) and _ip(s.get("src")) is not None and type(s.get("hits")) is int for s in sources)
             if (item.get("action") not in ("allow", "deny") or item.get("proto") not in PROTOS + ("any",)
                     or not isinstance(src, str) or _normal_address(src) is None
@@ -214,7 +257,7 @@ class Network:
                 raise ValueError(f"network: rule {rule_id} is not valid")
             rules.append(Rule(
                 id=rule_id, action=item["action"], proto=item["proto"], src=_normal_address(src),
-                dst=_normal_address(dst), port=item["port"], enabled=item.get("enabled", True),
+                dst=_normal_address(dst), port=port_text(item["port"]), enabled=item.get("enabled", True),
                 comment=_text(item.get("comment"), MAX_COMMENT), added=_text(item.get("added"), 40),
                 added_by=_text(item.get("added_by"), 60), hits=item.get("hits", 0), last_hit=_text(item.get("last_hit"), 40),
                 top_sources=[{"src": s["src"], "hits": s["hits"], "first": _text(s.get("first"), 40),
@@ -267,6 +310,59 @@ class Network:
                 return Decision(rule.action == "allow", rule, f"rule {rule.id}")
         return Decision(False, None, "no rule matched, so the default deny applies")
 
+    def any_allowed(self, proto: str, src: str, dst: str, port: str) -> bool:
+        """Whether ANY connection from src to dst on the given ports gets through.
+
+        src and dst are an address, a network or any; port is a number, a range or any;
+        proto is tcp, udp or any. Used to check a student's fix against a whole network,
+        so denying a couple of addresses does not pass for closing a path.
+        """
+        low, high = port_range(str(port))
+        protos = PROTOS if proto == "any" else (proto,)
+        targets = self._edges(_net(dst), 1)
+        for source in self._edges(_net(src), 0):
+            for target in targets:
+                if not self.crosses_firewall(str(source), str(target)):
+                    return True
+                if any(self._pair_allows(p, source, target, low, high) for p in protos):
+                    return True
+        return False
+
+    def _edges(self, box, side: int) -> list:
+        """One address for every stretch of the box that the rules and zones treat alike."""
+        first, last = int(box.network_address), int(box.broadcast_address)
+        nets = [self._parts(r)[side] for r in self.rules if r.enabled] + list(self._zone_nets.values())
+        points = {first}
+        for net in nets:
+            for value in (int(net.network_address), int(net.broadcast_address) + 1):
+                if first <= value <= last:
+                    points.add(value)
+        return [ipaddress.IPv4Address(value) for value in sorted(points)]
+
+    def _pair_allows(self, proto: str, source, target, low: int, high: int) -> bool:
+        """Whether any port in low..high is allowed between two addresses, rule by rule in order."""
+        open_ports = [(low, high)]  # ports no earlier rule has decided yet
+        for rule in self.rules:
+            if not rule.enabled or rule.proto not in ("any", proto):
+                continue
+            src_net, dst_net, (a, b) = self._parts(rule)
+            if source not in src_net or target not in dst_net:
+                continue
+            if not any(x <= b and a <= y for x, y in open_ports):
+                continue
+            if rule.action == "allow":
+                return True
+            left = []
+            for x, y in open_ports:
+                if x < a:
+                    left.append((x, min(y, a - 1)))
+                if y > b:
+                    left.append((max(x, b + 1), y))
+            open_ports = left
+            if not open_ports:
+                return False
+        return False
+
     def port_breaks(self) -> List[int]:
         """Ports where a rule's reach starts or stops. Between two of them every port is treated alike."""
         breaks = set()
@@ -286,7 +382,7 @@ class Network:
 # ---- the firewall console --------------------------------------------------------------------
 
 def _rule_id(text: str, network: Network) -> Rule:
-    if not text.isdigit() or len(text) > 6:
+    if not digits(text) or len(text) > 6:
         raise _Mistake(f"Error: '{text[:20]}' is not a rule id. Use the number in the ID column of 'show rules'.")
     rule = network.rule(int(text))
     if rule is None:
@@ -328,14 +424,15 @@ def _show_rule(rule: Rule) -> ToolResult:
 
 def _show_zones(network: Network) -> ToolResult:
     lines = []
+    home = {h.ip: network.zone_of(h.ip) for h in network.hosts}
     for name, cidr in network.zones.items():
         lines.append(f"{name}  {cidr}")
-        members = [f"{h.name} ({h.ip})" for h in network.hosts if network.zone_of(h.ip) == name]
+        members = [f"{h.name} ({h.ip})" for h in network.hosts if home[h.ip] == name]
         if network.zone_of(network.scanner["ip"]) == name:
             members.append(f"{network.scanner['name']} ({network.scanner['ip']}) - you are here")
         lines.extend(f"    {member}" for member in members or ["(no known hosts)"])
     lines.append("Traffic between two addresses in the same zone does not pass through this firewall.")
-    return ToolResult(True, "\n".join(lines), count=len(network.zones))
+    return ToolResult(True, clip("\n".join(lines)), count=len(network.zones))
 
 
 def _test(words: List[str], network: Network) -> ToolResult:
@@ -346,7 +443,7 @@ def _test(words: List[str], network: Network) -> ToolResult:
         raise _Mistake("Error: the protocol must be tcp or udp")
     if _ip(src) is None or _ip(dst) is None:
         raise _Mistake("Error: test needs a single address on each side, such as 10.1.2.3, not a network or any")
-    if not port.isdigit() or len(port) > 5 or not 1 <= int(port) <= 65535:
+    if not digits(port) or len(port) > 5 or not 1 <= int(port) <= 65535:
         raise _Mistake("Error: the port must be a number from 1 to 65535")
     decision = network.decide(proto, src, dst, int(port))
     verdict = "ALLOW" if decision.allowed else "DENY"
@@ -386,11 +483,12 @@ def _add(parts: List[str], network: Network) -> ToolResult:
     if len(words) > rest:
         if words[rest] != "comment" or len(words) == rest + 1:
             raise _Mistake(f"Error: {USAGE_ADD}")
-        comment = " ".join(parts[rest + 1:])[:MAX_COMMENT]
+        comment = _text(" ".join(parts[rest + 1:]), MAX_COMMENT)
     if len(network.rules) >= MAX_RULES:
         raise _Mistake(f"Error: the rule table is full ({MAX_RULES} rules). Delete a rule first.")
-    rule = Rule(id=max((r.id for r in network.rules), default=0) + 10, action=action, proto=proto,
-                src=_normal_address(src), dst=_normal_address(dst), port=port, comment=comment)
+    network._last_id += 10
+    rule = Rule(id=network._last_id, action=action, proto=proto,
+                src=_normal_address(src), dst=_normal_address(dst), port=port_text(port), comment=comment)
     if before is None:
         network.rules.append(rule)
         place = "It is the last rule, checked after every rule above it."
@@ -423,7 +521,7 @@ def run_firewall(text: str, network: Network, changes_allowed: bool) -> ToolResu
         if words[0] == "test":
             return _test(words, network)
         if words[:2] == ["add", "rule"]:
-            if not changes_allowed and len(words) >= 3:
+            if not changes_allowed:
                 return ToolResult(False, LOCKED)
             return _add(parts, network)
         if len(words) >= 2 and words[1] == "rule" and words[0] in ("delete", "disable", "enable"):

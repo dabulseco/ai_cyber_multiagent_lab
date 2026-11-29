@@ -13,7 +13,7 @@ import csv
 import ipaddress
 import json
 
-from core.lab.network import Network
+from core.lab.network import Network, _net, port_range
 
 EVENT_COLUMNS = ["timestamp", "index", "src_ip", "user", "host", "uri", "action", "status", "bytes", "user_agent"]
 
@@ -44,11 +44,19 @@ def _is_ipv4(text: str) -> bool:
 
 
 def valid_flow(flow) -> bool:
-    """One connection to check: [protocol, source address, destination address, port]."""
+    """Connections to check: [protocol, source, destination, port].
+
+    The protocol is tcp, udp or any. Source and destination are an address, a network or any.
+    The port is a number, a range such as "8000-8100", or any.
+    """
+    if not isinstance(flow, (list, tuple)) or len(flow) != 4 or flow[0] not in ("tcp", "udp", "any"):
+        return False
+    port = flow[3]
+    if type(port) is int:
+        port = str(port)
     return (
-        isinstance(flow, (list, tuple)) and len(flow) == 4 and flow[0] in ("tcp", "udp")
-        and isinstance(flow[1], str) and _is_ipv4(flow[1]) and isinstance(flow[2], str) and _is_ipv4(flow[2])
-        and type(flow[3]) is int and 1 <= flow[3] <= 65535
+        isinstance(flow[1], str) and _net(flow[1]) is not None and isinstance(flow[2], str) and _net(flow[2]) is not None
+        and isinstance(port, str) and port_range(port) is not None
     )
 
 
@@ -169,7 +177,8 @@ class World:
             )
         if "sessions_killed" in check:
             result["sessions_killed"] = all(not self._has_active_session(u) for u in check["sessions_killed"])
-        # Firewall exercises: each entry is one connection, [protocol, source, destination, port].
+        # Firewall exercises: each entry is [protocol, source, destination, port]. "Closed" means nothing in the
+        # entry gets through, so an entry can name a whole network. "Kept" entries name single connections.
         if "exposure_closed" in check:
             result["exposure_closed"] = all(self._flow_allowed(f) is False for f in check["exposure_closed"])
         if "needed_connections_kept" in check:
@@ -177,11 +186,11 @@ class World:
         return result
 
     def _flow_allowed(self, flow) -> Optional[bool]:
-        """Whether the firewall allows one connection. None when the entry cannot be read."""
+        """Whether the firewall lets any of these connections through. None when the entry cannot be read."""
         if self.network is None or not valid_flow(flow):
             return None
         proto, src, dst, port = flow
-        return self.network.decide(proto, src, dst, port).allowed
+        return self.network.any_allowed(proto, src, dst, str(port))
 
     def snapshot(self) -> Dict[str, Any]:
         snap = {

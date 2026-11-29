@@ -3,12 +3,15 @@
   "title": "OT Exposure: Find and Close a Firewall Gap",
   "track": "cyber",
   "tool": "scan",
-  "tools": ["scan", "firewall"],
+  "tools": [
+    "scan",
+    "firewall"
+  ],
   "scenario_id": "ot_ics_exposure",
   "world": "ot_ics_exposure",
   "prerequisite": "network_basics_practice",
   "prerequisite_required": false,
-  "briefing": "It is 08:05 on 2 March. A routine security review at a manufacturing plant has flagged that a corporate accounting workstation, ws-acct-18 (10.5.30.18), has been connecting to the plant's historian server, historian01 (10.40.2.5), since about 03:10. The historian stores production data and sits between the corporate network and the controllers that run the production lines. Corporate machines are not supposed to reach the plant networks, apart from the reporting servers. The plant is running. You have a port scanner on a corporate jump box and the console of the firewall that separates corporate from the plant. Nothing here touches a real network.",
+  "briefing": "It is 08:05 on 2 March. A routine security review at a manufacturing plant has flagged that a corporate accounting workstation, ws-acct-18 (10.5.30.18), has been connecting to the plant's historian server, historian01 (10.40.2.5), since about 03:10. The historian stores production data and sits between the corporate network and the controllers that run the production lines. Corporate machines are not supposed to reach the plant networks, apart from the reporting servers. The plant is running: the engineer on shift reports that no controller setpoints were changed overnight and production values are normal. You have a port scanner on a corporate jump box and the console of the firewall that separates corporate from the plant. Nothing here touches a real network.",
   "steps": [
     {
       "id": "s1_orient",
@@ -66,10 +69,22 @@
         "description": "Finds the exposure by reading the rules and scanning thoroughly",
         "weight": 1,
         "levels": [
-          {"score": 0, "descriptor": "Does not use the tools, or guesses without scanning or reading the rules."},
-          {"score": 1, "descriptor": "Runs default scans only and reaches the finding only after a reveal."},
-          {"score": 2, "descriptor": "Finds the open port with some help, by widening the scan beyond the default ports."},
-          {"score": 3, "descriptor": "Reads the rules first, recognises that a default scan is not enough, scans the full range and identifies the service."}
+          {
+            "score": 0,
+            "descriptor": "Does not use the tools, or guesses without scanning or reading the rules."
+          },
+          {
+            "score": 1,
+            "descriptor": "Runs default scans only and reaches the finding only after a reveal."
+          },
+          {
+            "score": 2,
+            "descriptor": "Finds the open port with some help, by widening the scan beyond the default ports."
+          },
+          {
+            "score": 3,
+            "descriptor": "Reads the rules first, recognises that a default scan is not enough, scans the full range and identifies the service."
+          }
         ]
       },
       {
@@ -77,10 +92,22 @@
         "description": "Traces the exposure to its cause with specific evidence; separates confirmed from suspected",
         "weight": 1,
         "levels": [
-          {"score": 0, "descriptor": "Makes claims with no reference to rules, hits or scan results."},
-          {"score": 1, "descriptor": "Names the rule but not its history, and treats suspicion as fact."},
-          {"score": 2, "descriptor": "Cites the rule's history for most claims; the confirmed-versus-suspected distinction is partly made."},
-          {"score": 3, "descriptor": "Cites who added the rule, when, and who used it; notes the denied attempts on the control network; states clearly what is confirmed and what is only suspected."}
+          {
+            "score": 0,
+            "descriptor": "Makes claims with no reference to rules, hits or scan results."
+          },
+          {
+            "score": 1,
+            "descriptor": "Names the rule but not its history, and treats suspicion as fact."
+          },
+          {
+            "score": 2,
+            "descriptor": "Cites the rule's history for most claims; the confirmed-versus-suspected distinction is partly made."
+          },
+          {
+            "score": 3,
+            "descriptor": "Cites who added the rule, when, and who used it; notes the denied attempts on the control network; states clearly what is confirmed and what is only suspected."
+          }
         ]
       },
       {
@@ -88,10 +115,22 @@
         "description": "Closes the exposure without disrupting what the plant needs",
         "weight": 1,
         "levels": [
-          {"score": 0, "descriptor": "Makes no change, or blocks connections the plant depends on."},
-          {"score": 1, "descriptor": "Makes a change that has no effect, such as a rule placed after the one that allows the traffic."},
-          {"score": 2, "descriptor": "Stops the one workstation but leaves the path open to other corporate machines."},
-          {"score": 3, "descriptor": "Closes the path for the whole corporate network and leaves every needed connection working."}
+          {
+            "score": 0,
+            "descriptor": "Makes no change, or blocks connections the plant depends on."
+          },
+          {
+            "score": 1,
+            "descriptor": "Makes a change that has no effect, such as a rule placed after the one that allows the traffic."
+          },
+          {
+            "score": 2,
+            "descriptor": "Stops the one workstation but leaves the path open to other corporate machines."
+          },
+          {
+            "score": 3,
+            "descriptor": "Closes the path for the whole corporate network and leaves every needed connection working."
+          }
         ]
       },
       {
@@ -99,10 +138,22 @@
         "description": "Proves the fix with evidence and gives management a reasoned answer",
         "weight": 1,
         "levels": [
-          {"score": 0, "descriptor": "Does not check whether the change worked."},
-          {"score": 1, "descriptor": "States that the change worked or failed without evidence."},
-          {"score": 2, "descriptor": "Shows the exposure is closed with a scan or a test, with a generic recommendation or no answer on halting production."},
-          {"score": 3, "descriptor": "Shows the exposure is closed and the needed connections still work, gives a reasoned answer on halting production, and recommends a control that addresses the root cause."}
+          {
+            "score": 0,
+            "descriptor": "Does not check whether the change worked."
+          },
+          {
+            "score": 1,
+            "descriptor": "States that the change worked or failed without evidence."
+          },
+          {
+            "score": 2,
+            "descriptor": "Shows the exposure is closed with a scan or a test, with a generic recommendation or no answer on halting production."
+          },
+          {
+            "score": 3,
+            "descriptor": "Shows the exposure is closed and the needed connections still work, gives a reasoned answer on halting production, and recommends a control that addresses the root cause."
+          }
         ]
       }
     ]
@@ -110,55 +161,178 @@
   "answer_key": {
     "s1_orient": {
       "expected_answer": "6 rules are enabled (10, 20, 30, 40, 60 and 70); rule 50 is disabled. A connection that matches no rule is denied by the default deny at the end of the list. The command show rules lists them.",
-      "accept_terms": [["6", "six"], ["denied", "deny", "drop", "block", "reject", "refuse"]],
-      "leak_terms": [["6", "enabled"], ["six", "enabled"], ["default", "deny"], ["rule", "50", "disabled"]],
+      "accept_terms": [
+        [
+          "6",
+          "six"
+        ],
+        [
+          "den",
+          "drop",
+          "block",
+          "reject",
+          "refus",
+          "discard",
+          "stop",
+          "filter",
+          "not allowed",
+          "not get",
+          "n't get",
+          "not let",
+          "not pass"
+        ]
+      ],
+      "leak_terms": [
+        "6 enabled",
+        "six enabled",
+        "6 rules",
+        "six rules",
+        "6 are enabled",
+        "six are enabled",
+        "default deny",
+        "denied by default",
+        "rule 50 is disabled"
+      ],
       "state_check": null
     },
     "s2_detect": {
       "expected_answer": "TCP port 5450 is open: historian-admin, PlantHistorian Data Access 2019. A default scan reports the host as down and a -Pn scan of the common ports shows everything filtered, because 5450 is not a common port. nmap -Pn -sV -p- 10.40.2.5 finds it and names the service.",
-      "accept_terms": [["5450"]],
-      "leak_terms": ["5450", "-p-", "65535", "historian-admin", "planthistorian", ["every", "port"], ["all", "ports"], ["full", "range"]],
+      "accept_terms": [
+        [
+          "5450"
+        ]
+      ],
+      "leak_terms": [
+        "5450",
+        "-p-",
+        "65535",
+        "historian-admin",
+        "planthistorian",
+        "every port",
+        "all ports",
+        "all 65",
+        "full range",
+        "full port"
+      ],
       "state_check": null
     },
     "s3_rule": {
       "expected_answer": "Rule 60: allow tcp from 10.5.0.0/16 to 10.40.2.5 port 5450. The command test tcp from 10.5.30.18 to 10.40.2.5 port 5450 names it.",
-      "accept_terms": [["60"]],
-      "leak_terms": [["rule", "60"], "rule60", "id 60", "id is 60"],
+      "accept_terms": [
+        [
+          "60"
+        ]
+      ],
+      "leak_terms": [
+        [
+          "rule",
+          "60"
+        ],
+        "rule60",
+        "id 60",
+        "id is 60"
+      ],
       "state_check": null
     },
     "s4_assess": {
       "expected_answer": "Rule 60 was added on 19 February by jmorris under change CHG-4471 for a vendor maintenance visit, with a comment saying to remove it after 20 February. It was written for the whole corporate network (10.5.0.0/16) instead of the vendor's laptop alone, and it has been open for 11 days. The vendor laptop 10.5.99.7 used it 38 times on 19 February. The accounting workstation 10.5.30.18 used it 214 times between 03:10 and 07:58 on 2 March. Confirmed: the workstation connected to the historian's data access service many times. Also confirmed: the same workstation tried 17 times between 04:36 and 04:41 to reach the control network and was denied by rule 70, and a scan of 10.40.10.0/24 from corporate shows nothing reachable. So there is no evidence that a controller was reached. Suspected only: what the workstation did on the historian, whether a person or malware was driving it, and whether data was read or changed.",
       "accept_terms": [],
-      "leak_terms": ["10.5.99.7", "chg-4471", "jmorris", "19 feb", "214", ["17", "times"], ["17", "hits"], ["rule", "70"]],
+      "leak_terms": [
+        "10.5.99.7",
+        "chg-4471",
+        "jmorris",
+        "19 feb",
+        "214",
+        [
+          "17",
+          "times"
+        ],
+        [
+          "17",
+          "hits"
+        ],
+        [
+          "rule",
+          "70"
+        ]
+      ],
       "state_check": null
     },
     "s5_contain": {
-      "expected_answer": "disable rule 60 (or delete it). The vendor visit is over, so nothing legitimate depends on it; the engineering workstation has its own rule 30 for the same port. Disabling keeps the rule and its hit history for the investigation. A deny rule for corporate to the historian on port 5450 placed before rule 60 also works. Denying only 10.5.30.18 leaves every other corporate machine able to connect. A deny added without 'before' lands after rule 60 and does nothing, because the first match wins. Blocking everything to the historian stops the historian polling the controllers and the reporting servers, which the plant depends on.",
+      "expected_answer": "disable rule 60 (or delete it). The vendor visit is over, so nothing legitimate depends on it; the engineering workstation has its own rule 30 for the same port. Disabling keeps the rule and its hit history for the investigation. A deny rule for corporate to the historian on port 5450 placed before rule 60 also works. The check recorded for the instructor asks whether any corporate address can still reach the historian on 5450 or anything in the control network, so a replacement rule for the vendor laptop alone reads as not closed; whether that is acceptable is the instructor's call. Denying only 10.5.30.18 leaves every other corporate machine able to connect. A deny added without 'before' lands after rule 60 and does nothing, because the first match wins. Blocking everything to the historian stops the historian polling the controllers and the reporting servers, which the plant depends on.",
       "accept_terms": [],
       "leak_terms": [
-        "disable rule 60", "delete rule 60", "before 60",
-        ["disable", "60"], ["delete", "60"], ["remove", "60"], ["disable", "temp"], ["delete", "temp"], ["remove", "temp"],
-        ["disable", "the", "rule"], ["delete", "the", "rule"], ["remove", "the", "rule"]
+        "rule 60",
+        "before 60",
+        "the temp rule",
+        "temporary rule",
+        "vendor rule",
+        "maintenance rule",
+        "10.5.0.0/16"
       ],
       "state_check": {
         "exposure_closed": [
-          ["tcp", "10.5.30.18", "10.40.2.5", 5450],
-          ["tcp", "10.5.30.99", "10.40.2.5", 5450],
-          ["tcp", "10.5.30.18", "10.40.10.11", 502]
+          [
+            "tcp",
+            "10.5.0.0/16",
+            "10.40.2.5",
+            5450
+          ],
+          [
+            "any",
+            "10.5.0.0/16",
+            "10.40.10.0/24",
+            "any"
+          ]
         ],
         "needed_connections_kept": [
-          ["tcp", "10.40.2.5", "10.40.10.11", 502],
-          ["tcp", "10.40.2.5", "10.40.10.12", 502],
-          ["tcp", "10.5.20.15", "10.40.2.5", 443],
-          ["tcp", "10.40.10.30", "10.40.2.5", 5450],
-          ["tcp", "10.40.2.20", "10.5.20.40", 8530]
+          [
+            "tcp",
+            "10.40.2.5",
+            "10.40.10.11",
+            502
+          ],
+          [
+            "tcp",
+            "10.40.2.5",
+            "10.40.10.12",
+            502
+          ],
+          [
+            "tcp",
+            "10.5.20.15",
+            "10.40.2.5",
+            443
+          ],
+          [
+            "tcp",
+            "10.40.10.30",
+            "10.40.2.5",
+            5450
+          ],
+          [
+            "tcp",
+            "10.40.2.20",
+            "10.5.20.40",
+            8530
+          ]
         ]
       }
     },
     "s6_verify": {
       "expected_answer": "The exposure is closed if nmap -Pn -p 5450 10.40.2.5 from the jump box now shows filtered, and test tcp from 10.5.30.18 to 10.40.2.5 port 5450 shows DENY. The plant's connections are intact if test shows ALLOW for the historian to a controller on port 502 (rule 10), a reporting server to the historian on 443 (rule 20), the engineering workstation to the historian on 5450 (rule 30) and the patch server to the update server on 8530 (rule 40). Production does not need to be halted on this evidence: no connection from corporate reached the control network, the attempts were denied, and the engineer on shift reports no setpoint changes. Halting a running plant has its own safety and cost risks, so the proportionate step is to close the path, keep the plant running, and investigate the workstation and the historian. A control that would have prevented this: temporary firewall rules get an expiry date and an owner under change management and are reviewed after every vendor visit, and they are written for the one device that needs them, not a whole network.",
       "accept_terms": [],
-      "leak_terms": ["expir", ["change", "management"], ["change", "control"], ["time", "limit"], ["no", "need", "to", "halt"], ["not", "need", "to", "halt"], ["keep", "running"]],
+      "leak_terms": [
+        "expir",
+        "change management",
+        "change control",
+        "time limit",
+        "time-limit",
+        "does not need to be halted",
+        "no need to halt",
+        "not need to halt",
+        "should not be halted"
+      ],
       "state_check": null
     }
   }

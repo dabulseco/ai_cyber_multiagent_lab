@@ -116,7 +116,7 @@ def test_a_malformed_network_stops_the_world_loading(project):
 
 def test_scan_and_firewall_commands_run_and_are_logged(project):
     s = start(project)
-    scan = s.run_tool("scan", "nmap -p 7000 10.9.0.5")
+    scan = s.run_tool("scan", "nmap -Pn -p 7000 10.9.0.5")
     assert scan.ok and "7000/tcp open" in scan.text
     shown = s.run_tool("firewall", "show rule 20")
     assert shown.ok and "TEMP visit" in shown.text
@@ -126,7 +126,7 @@ def test_scan_and_firewall_commands_run_and_are_logged(project):
         ("scan", True, 1), ("firewall", True, 1), ("scan", False, 0)]
     events = tool_events(s)
     assert [(e["tool"], e["command"], e["ok"], e["step_id"]) for e in events] == [
-        ("scan", "nmap -p 7000 10.9.0.5", True, "s1"), ("firewall", "show rule 20", True, "s1"), ("scan", "nmap -x", False, "s1")]
+        ("scan", "nmap -Pn -p 7000 10.9.0.5", True, "s1"), ("firewall", "show rule 20", True, "s1"), ("scan", "nmap -x", False, "s1")]
     assert "7000/tcp open" in events[0]["message"] and events[0]["total"] == 1 and events[0]["error"] is None
     assert events[2]["error"] and "unrecognized option" in events[2]["error"]
 
@@ -229,7 +229,7 @@ def test_evidence_counts_tool_errors_for_the_new_tools(project):
 
 def test_a_replay_can_drive_the_new_tools(project):
     script = {"exercise_id": "net_ex", "actions": [
-        {"do": "scan", "text": "nmap -p- 10.9.0.5"}, {"do": "submit", "text": "7000"},
+        {"do": "scan", "text": "nmap -Pn -p- 10.9.0.5"}, {"do": "submit", "text": "7000"},
         {"do": "firewall", "text": "disable rule 20"}, {"do": "submit", "text": "done"},
         {"do": "scan", "text": "nmap -Pn -p 7000 10.9.0.5"}, {"do": "submit", "text": "filtered"}]}
     path = run_replay(script, project, TutorAgent(lambda m: "Hm?", lambda q: []), project / "replays")

@@ -13,6 +13,8 @@ from core.lab.exercise import Exercise
 
 MAX_COMMANDS = 30
 MAX_ANSWER_CHARS = 2000
+MAX_OUTPUT_CHARS = 2000
+MAX_RULES_SHOWN = 60
 
 
 @dataclass
@@ -24,13 +26,14 @@ class StepEvidence:
     expected_answer: str
     reached: bool = False
     attempts: List[dict] = field(default_factory=list)   # {"answer", "accepted"}
-    commands: List[dict] = field(default_factory=list)   # {"tool", "command", "error", "total"}, the most recent ones
+    commands: List[dict] = field(default_factory=list)   # {"tool", "command", "error", "total", "output"}, the most recent ones
     commands_run: int = 0
     help_requests: int = 0
     highest_level: int = 0
     revealed: bool = False
     seconds: Optional[int] = None
     state_evidence: Dict[str, bool] = field(default_factory=dict)
+    firewall_rules: List[dict] = field(default_factory=list)  # the rule table at the last answer on this step
 
 
 def _seconds_between(start: Optional[str], end: Optional[str]) -> Optional[int]:
@@ -66,9 +69,14 @@ def step_evidence(events: List[dict], exercise: Exercise) -> Dict[str, StepEvide
             error = event.get("error")
             if event.get("tool") == "response" and not event.get("ok", True):
                 error = event.get("message")
+            tool = str(event.get("tool") or "")
+            # Only a SIEM search has a row count. The other tools print text, which the marker needs to see.
+            message = event.get("message")
             item.commands.append(
-                {"tool": str(event.get("tool") or ""), "command": str(event.get("command") or ""),
-                 "error": str(error) if error else None, "total": _as_int(event.get("total"), None)}
+                {"tool": tool, "command": str(event.get("command") or ""),
+                 "error": str(error) if error else None,
+                 "total": _as_int(event.get("total"), None) if tool == "siem" else None,
+                 "output": message[:MAX_OUTPUT_CHARS] if isinstance(message, str) and tool != "siem" else ""}
             )
         elif kind == "tutor_turn":
             # An outage or a canned fallback is not help the student received (the hint ladder agrees).
@@ -82,6 +90,11 @@ def step_evidence(events: List[dict], exercise: Exercise) -> Dict[str, StepEvide
             item.attempts.append({"answer": str("" if answer is None else answer)[:MAX_ANSWER_CHARS], "accepted": accepted})
             checks = event.get("evidence")
             item.state_evidence = {str(k): bool(v) for k, v in checks.items()} if isinstance(checks, dict) else {}
+            snapshot = event.get("world_snapshot")
+            rules = snapshot.get("firewall_rules") if isinstance(snapshot, dict) else None
+            item.firewall_rules = [
+                {str(k)[:40]: v if type(v) in (int, bool) else str(v)[:120] for k, v in list(rule.items())[:12]} for rule in rules[:MAX_RULES_SHOWN] if isinstance(rule, dict)
+            ] if isinstance(rules, list) else []
             if accepted and item.seconds is None:
                 item.seconds = _seconds_between(posed_at.get(item.step_id), event.get("ts"))
     for item in steps.values():

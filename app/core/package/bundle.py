@@ -261,7 +261,8 @@ def _check_contents(files: Dict[str, bytes], exercise_ids: List[str], settings: 
                 exercise = load_exercise(scratch_dir / "exercises" / f"{exercise_id}.json")
                 world = World.load(scratch_dir / "worlds" / exercise.world)
             except Exception as exc:
-                raise ValueError(f"exercise '{exercise_id}' or its data cannot be loaded") from exc
+                reason = f": {str(exc)[:200]}" if isinstance(exc, ValueError) else ""
+                raise ValueError(f"exercise '{exercise_id}' or its data cannot be loaded{reason}") from exc
             misfit = exercise_fits_world(exercise, world)
             if misfit:
                 raise ValueError(misfit)

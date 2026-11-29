@@ -28,7 +28,8 @@ MSG_LOCKED = "Error: the response console is locked until the Defend phase."
 MSG_ENDED = "Error: this session has ended."
 MSG_NO_TOOL = "Error: this exercise does not use that tool."
 LOGGED_OUTPUT_CHARS = 4000
-MSG_NOT_YET = "Not yet. Your answer does not match the evidence. Check your query results, or ask the tutor."
+LOGGED_COMMAND_CHARS = 1000
+MSG_NOT_YET = "Not yet. Your answer does not match the evidence. Check the output of your commands, or ask the tutor."
 MSG_SAY_MORE = "Say more. Explain your reasoning and cite the events you are relying on."
 MSG_RECORDED = "Recorded."
 MSG_RUN_FIRST = "Run the command for this step in the console first. It has to finish without an error."
@@ -63,6 +64,7 @@ class LabSession:
         self.exercise = exercise
         self.main_model = main_model
         self._accepted_answers: List[str] = []
+        self._state_check: Optional[dict] = None  # the containment checks, once the student has said they are done
         self.world = world
         self.log = log
         self.step_index = 0
@@ -171,6 +173,7 @@ class LabSession:
             result = run_scan(text, network)
         else:  # rules can be read and tested at any time, and changed once the student is defending
             result = run_firewall(text, network, changes_allowed=self.response_console_open)
+        text = (text or "")[:LOGGED_COMMAND_CHARS]
         error = None if result.ok else result.text[:LOGGED_OUTPUT_CHARS]
         self.command_history.append(
             {"tool": tool, "step_id": self.step.id, "command": text, "error": error, "rows": result.count}
@@ -250,6 +253,7 @@ class LabSession:
             accepted = len((answer or "").strip()) >= MIN_EXPLANATION_CHARS
             message = MSG_RECORDED if accepted else MSG_SAY_MORE
         else:  # "action": the world state is the evidence
+            self._state_check = key.state_check
             evidence = self.world.check_state(key.state_check)
             missing = [STATE_CHECK_LABELS.get(name, name) for name, met in evidence.items() if not met]
             if self.is_practice and missing:
@@ -260,6 +264,11 @@ class LabSession:
             else:
                 accepted = True
                 message = MSG_RECORDED
+
+        if step.response_type != "action" and self._state_check:
+            # Tools stay usable after containment, so the state is recorded again with every later answer.
+            # It never affects whether the answer is accepted.
+            evidence = self.world.check_state(self._state_check)
 
         # Clicking "next" on a run step is not an attempt at an answer, so it earns no extra help.
         if not accepted and step.response_type != "run":

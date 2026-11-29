@@ -237,7 +237,7 @@ def _transcript(row: SessionRow, exercise: Exercise, events: List[dict]) -> None
                 for attempt in step["attempts"]:
                     st.text(f"[{'accepted' if attempt['accepted'] else 'not accepted'}] {attempt['answer']}")
             if step["state_evidence"]:
-                st.markdown("System state when the student said they were done")
+                st.markdown("System state at the student's last answer on this step")
                 _table([{"Check": name, "Result": "met" if met else "not met"} for name, met in step["state_evidence"].items()])
             if step["commands"]:
                 st.markdown("Commands")
@@ -246,6 +246,14 @@ def _transcript(row: SessionRow, exercise: Exercise, events: List[dict]) -> None
                      "Result": "error" if c["error"] else (f"{c['total']} rows" if c["total"] is not None else "ok")}
                     for c in step["commands"]
                 ])
+                printed = [c for c in step["commands"] if c.get("output")]
+                if printed:
+                    with st.expander(f"What the tools printed ({len(printed)})"):
+                        for c in printed:
+                            st.text(f"{c['tool']}> {c['command']}\n{c['output']}")  # plain text: it can hold student wording
+            if step.get("firewall_rules"):
+                st.markdown("Firewall rules at the student's last answer on this step, in the order they are checked")
+                _table(step["firewall_rules"])
             if step["tutor"]:
                 st.markdown("Conversation with the tutor")
                 _table([

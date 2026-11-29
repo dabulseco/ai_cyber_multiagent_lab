@@ -17,7 +17,9 @@ from __future__ import annotations
 from typing import List, Optional, Tuple
 import ipaddress
 
-from core.lab.network import Host, Network, ToolResult
+from core.lab.network import MAX_OUTPUT_CHARS, Host, Network, ToolResult, clip, digits
+
+__all__ = ["MAX_OUTPUT_CHARS", "run_scan"]
 
 MAX_COMMAND_CHARS = 400
 MAX_LISTED = 10  # a state with more ports than this is summed up in a "Not shown" line
@@ -41,8 +43,9 @@ NO_OP_OPTIONS = {"-sT", "-sS", "-n", "-v", "-T0", "-T1", "-T2", "-T3", "-T4", "-
 UNSUPPORTED = ("-sU", "-O", "-A", "-sn", "-sC", "-6", "--script", "-oN", "-oX", "-oG", "-iL")
 BAD_PORTS = (
     "Error #485: Your port specifications are illegal.  "
-    'Example of proper form: "-100,200-1024,T:3000-4000,U:60000-"\nQUITTING!'
+    "Forms this scanner accepts: -p 22   -p 80,443   -p 1-1024   -p-\nQUITTING!"
 )
+DISCOVERY_PORTS = (80, 443)  # without -Pn, a host counts as up only if one of these answers
 NO_TARGETS = "WARNING: No targets were specified, so 0 hosts scanned.\nNmap done: 0 IP addresses (0 hosts up) scanned"
 HELP_TEXT = (
     "Nmap 7.94 (simulated for this lab)\n"
@@ -50,9 +53,10 @@ HELP_TEXT = (
     "TARGET: one address (10.1.2.3), one host name, or one network of /24 or smaller (10.1.2.0/24)\n"
     "OPTIONS:\n"
     "  -Pn          treat the host as up: scan it even if it does not answer\n"
+    "               (without -Pn, a host is scanned only if port 80 or 443 gives any answer)\n"
     "  -p <ports>   ports to scan: -p 22  -p 80,443  -p 1-1024\n"
     "  -p-          scan every port, 1 to 65535\n"
-    "  -F           fast scan: the 20 most common ports\n"
+    "  -F           fast scan: the 20 most common ports (real nmap tries 100)\n"
     "  -sV          show what software and version is listening on each open port\n"
     "  -h           this help\n"
     "With no -p, this scanner tries the 100 most common TCP ports. (Real nmap tries 1000.)\n"
@@ -78,7 +82,7 @@ def _port_ranges(spec: str) -> Ranges:
     ranges = []
     for piece in pieces:
         low, dash, high = piece.partition("-")
-        if not low.isdigit() or len(piece) > 11 or (dash and not high.isdigit()):
+        if not digits(low) or len(piece) > 11 or (dash and not digits(high)):
             raise _Mistake(BAD_PORTS)
         a, b = int(low), int(high) if dash else int(low)
         if not 1 <= a <= b <= 65535:
@@ -104,6 +108,7 @@ def _parse(text: str):
         word = parts[0][:30] if parts else ""
         raise _Mistake(f"bash: {word}: command not found\nThis console runs nmap. Type 'nmap -h' for the options.")
     options = {"pn": False, "versions": False, "ranges": None, "help": False}
+    port_options = 0
     targets, i = [], 1
     while i < len(parts):
         part = parts[i]
@@ -119,8 +124,10 @@ def _parse(text: str):
             pass
         elif part == "-p":
             i += 1
+            port_options += 1
             options["ranges"] = _port_ranges(parts[i] if i < len(parts) else "")
         elif part.startswith("-p"):
+            port_options += 1
             options["ranges"] = _port_ranges(part[2:])
         elif part.startswith(UNSUPPORTED):
             raise _Mistake(f"This lab's scanner does not support {part[:20]}. Type 'nmap -h' for what it supports.")
@@ -129,6 +136,8 @@ def _parse(text: str):
         else:
             targets.append(part)
         i += 1
+    if port_options > 1:
+        raise _Mistake("Only 1 -p option allowed, separate multiple ranges with commas.\nQUITTING!")
     return options, targets
 
 
@@ -146,6 +155,8 @@ def _addresses(target: str, network: Network) -> Tuple[List[str], int]:
     try:
         return [str(ipaddress.IPv4Address(target))], 1
     except ValueError:
+        if target.lower() == network.scanner["name"].lower():
+            return [network.scanner["ip"]], 1
         host = network.host(target)
         if host is None:
             raise _Mistake(f'Failed to resolve "{target[:40]}".\n{NO_TARGETS}')
@@ -170,6 +181,8 @@ def _probe(ip: str, host: Optional[Host], ranges: Ranges, network: Network):
     services = {s["port"]: s for s in host.services} if host else {}
     opened, closed, filtered = [], [], []
     source = network.scanner["ip"]
+    if ip == source:  # the scanner looking at itself: nothing in the way, and it runs no services
+        return [], list(ranges), []
     for low, high in _split(ranges, network.port_breaks()):
         if host is None or not network.decide("tcp", source, ip, low).allowed:
             filtered.append((low, high))
@@ -184,6 +197,14 @@ def _probe(ip: str, host: Optional[Host], ranges: Ranges, network: Network):
         if start <= high:
             closed.append((start, high))
     return opened, closed, filtered
+
+
+def _answers_discovery(ip: str, host: Optional[Host], network: Network) -> bool:
+    """Whether nmap would see the host as up before scanning: does port 80 or 443 give any answer?"""
+    source = network.scanner["ip"]
+    if ip == source:
+        return True
+    return host is not None and any(network.decide("tcp", source, ip, port).allowed for port in DISCOVERY_PORTS)
 
 
 def _count(ranges: Ranges) -> int:
@@ -239,21 +260,30 @@ def run_scan(text: str, network: Network) -> ToolResult:
         ranges = options["ranges"] or _list_ranges(TOP_PORTS)
 
         lines = [f"Starting Nmap 7.94 (simulated) from {network.scanner['name']} ({network.scanner['ip']})"]
-        up = 0
+        hosts = {h.ip: h for h in network.hosts}
+        up = real = 0
         for ip in addresses:
-            host = next((h for h in network.hosts if h.ip == ip), None)
-            found = _probe(ip, host, ranges, network)
-            answered = bool(found[0] or found[1])
-            if not answered and not options["pn"]:
+            host = hosts.get(ip)
+            if not options["pn"] and not _answers_discovery(ip, host, network):
                 continue
+            found = _probe(ip, host, ranges, network)
+            if covered > 1 and not (found[0] or found[1]):
+                continue  # in a network scan, a silent address is summed up below, real or not
             up += 1
+            real += host is not None or ip == network.scanner["ip"]
             lines.extend(_report(ip, host, found, options["versions"]))
             lines.append("")
+            if sum(len(line) + 1 for line in lines) > MAX_OUTPUT_CHARS:
+                break
         if covered == 1 and not up:
             lines.append("Note: Host seems down. If it is really up, but blocking our ping probes, try -Pn")
+        if covered > 1 and options["pn"]:
+            lines.append(f"Not shown: {covered - up} addresses with every scanned port filtered (no-response)")
+            up = covered  # -Pn treats every address as up, whether or not anything is there
         noun = "IP address" if covered == 1 else "IP addresses"
         lines.append(f"Nmap done: {covered} {noun} ({up} host{'' if up == 1 else 's'} up) scanned")
-        return ToolResult(True, "\n".join(lines), count=up)
+        # count: real machines the scan showed. A step that needs a result is not met by a mistyped address.
+        return ToolResult(True, clip("\n".join(lines)), count=real)
     except _Mistake as exc:
         return ToolResult(False, str(exc))
     except Exception:  # a simulator bug must never surface as a traceback to a student

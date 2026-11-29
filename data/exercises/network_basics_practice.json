@@ -4,10 +4,13 @@
   "mode": "practice",
   "track": "cyber",
   "tool": "scan",
-  "tools": ["scan", "firewall"],
+  "tools": [
+    "scan",
+    "firewall"
+  ],
   "scenario_id": "network_practice_clinic",
   "world": "network_practice_clinic",
-  "briefing": "This is a practice walk-through. It is not graded. A small clinic has three networks: guest Wi-Fi, staff computers and servers. One firewall separates them. You are sitting on a test laptop on the guest Wi-Fi, and your job is to find out what a guest can reach. You will learn the port scanner and the firewall console one step at a time. Type every command yourself: reading it is not the same as running it.",
+  "briefing": "This is a practice walk-through. It is not graded. It is the morning of 10 February. A small clinic has three networks: guest Wi-Fi, staff computers and servers. One firewall separates them. You are sitting on a test laptop on the guest Wi-Fi, and your job is to find out what a guest can reach. You will learn the port scanner and the firewall console one step at a time. Type every command yourself: reading it is not the same as running it.",
   "steps": [
     {
       "id": "p01_scan",
@@ -70,7 +73,7 @@
       "phase": "investigate",
       "response_type": "fact",
       "criterion_id": null,
-      "objective": "Say why the exposure matters.",
+      "objective": "Read what software is behind an open port.",
       "prompt": "What software is listening on that port?"
     },
     {
@@ -158,11 +161,21 @@
       "prompt": "Use the firewall's `test` command to check that the front desk computer can still reach the records app."
     }
   ],
-  "rubric": {"criteria": []},
+  "rubric": {
+    "criteria": []
+  },
   "answer_key": {
     "p01_scan": {
       "expected_answer": "The command is on screen. It shows one open port on the patient portal and 99 filtered ports.",
-      "run_terms": [["nmap"], ["10.10.5.30"]],
+      "run_terms": [
+        [
+          "nmap"
+        ],
+        [
+          "10.10.5.30",
+          "portal01"
+        ]
+      ],
       "feedback": "Type nmap, a space, then the address 10.10.5.30, into the scanner (not the firewall console) and run it.",
       "accept_terms": [],
       "leak_terms": [],
@@ -170,22 +183,45 @@
     },
     "p02_open": {
       "expected_answer": "Port 443 (https). The other 99 ports the scan tried are filtered.",
-      "accept_terms": [["443"]],
+      "accept_terms": [
+        [
+          "443"
+        ]
+      ],
       "feedback": "Look at the line under the PORT, STATE and SERVICE headings. The number before /tcp is the port.",
-      "leak_terms": ["443"],
+      "leak_terms": [
+        "443"
+      ],
       "state_check": null
     },
     "p03_pn": {
       "expected_answer": "The command is on screen. With -Pn the scan lists the records server with all 100 common ports filtered. Without -Pn it says the host seems down.",
-      "run_terms": [["-pn"], ["10.10.5.10"]],
-      "feedback": "Include -Pn (capital P, small n) and the address 10.10.5.10. Without -Pn the scan gives up on a host that does not answer, so this step cannot continue.",
+      "run_terms": [
+        [
+          "-pn"
+        ],
+        [
+          "10.10.5.10",
+          "records01"
+        ]
+      ],
+      "feedback": "Include -Pn (capital P, small n) and the address 10.10.5.10, typed exactly. Without -Pn the scan gives up on a host that does not answer, so this step cannot continue.",
       "accept_terms": [],
       "leak_terms": [],
       "state_check": null
     },
     "p04_all_ports": {
       "expected_answer": "nmap -Pn -p- 10.10.5.10",
-      "run_terms": [["-p-", "-p1-65535"], ["10.10.5.10"]],
+      "run_terms": [
+        [
+          "-p-",
+          "-p1-65535"
+        ],
+        [
+          "10.10.5.10",
+          "records01"
+        ]
+      ],
       "feedback": "Not quite. Start from your last command and add -p- before the address, so every port is scanned: nmap -Pn -p- followed by the address of the records server.",
       "accept_terms": [],
       "leak_terms": [],
@@ -193,14 +229,31 @@
     },
     "p05_port": {
       "expected_answer": "Port 15432. A default scan missed it because 15432 is not one of the common ports.",
-      "accept_terms": [["15432"]],
+      "accept_terms": [
+        [
+          "15432"
+        ]
+      ],
       "feedback": "Run the scan of every port on 10.10.5.10 again and read the line that says open. The number before /tcp is the port.",
-      "leak_terms": ["15432"],
+      "leak_terms": [
+        "15432"
+      ],
       "state_check": null
     },
     "p06_version": {
       "expected_answer": "nmap -Pn -sV -p 15432 10.10.5.10",
-      "run_terms": [["-sv"], ["15432"], ["10.10.5.10"]],
+      "run_terms": [
+        [
+          "-sv"
+        ],
+        [
+          "15432"
+        ],
+        [
+          "10.10.5.10",
+          "records01"
+        ]
+      ],
       "feedback": "Not quite. The option that shows versions is -sV. Use it with -p 15432 and the address of the records server. Keep -Pn.",
       "accept_terms": [],
       "leak_terms": [],
@@ -208,14 +261,24 @@
     },
     "p07_service": {
       "expected_answer": "PostgreSQL, a database (PostgreSQL DB 15.4). It was moved to an unusual port, which hides it from a default scan and from nobody who scans every port.",
-      "accept_terms": [["postgres"]],
+      "accept_terms": [
+        [
+          "postgres"
+        ]
+      ],
       "feedback": "Run the scan with -sV again and read the SERVICE and VERSION columns on the open line.",
-      "leak_terms": ["postgres"],
+      "leak_terms": [
+        "postgres"
+      ],
       "state_check": null
     },
     "p08_rules": {
       "expected_answer": "The command is on screen. It lists six rules in the order they are checked, then the default deny.",
-      "run_terms": [["showrules"]],
+      "run_terms": [
+        [
+          "showrules"
+        ]
+      ],
       "feedback": "Type show rules into the firewall console (not the scanner) and run it.",
       "accept_terms": [],
       "leak_terms": [],
@@ -223,14 +286,27 @@
     },
     "p09_rule": {
       "expected_answer": "Rule 40. It allows tcp from 172.20.0.0/24 (the guest network) to 10.10.5.10 on port 15432.",
-      "accept_terms": [["40"]],
+      "accept_terms": [
+        [
+          "40"
+        ]
+      ],
       "feedback": "In the output of show rules, find the row whose SOURCE is the guest network 172.20.0.0/24 and whose PORT is the one you found open. Its ID is in the first column.",
-      "leak_terms": [["rule", "40"]],
+      "leak_terms": [
+        [
+          "rule",
+          "40"
+        ]
+      ],
       "state_check": null
     },
     "p10_detail": {
       "expected_answer": "show rule 40",
-      "run_terms": [["showrule40"]],
+      "run_terms": [
+        [
+          "showrule40"
+        ]
+      ],
       "feedback": "Not quite. Type show rule followed by the ID of the rule that lets guests reach the database.",
       "accept_terms": [],
       "leak_terms": [],
@@ -238,7 +314,11 @@
     },
     "p11_test": {
       "expected_answer": "The command is on screen. The firewall answers ALLOW, decided by rule 40.",
-      "run_terms": [["testtcpfrom"], ["15432"]],
+      "run_terms": [
+        [
+          "testtcpfrom172.20.0.31to10.10.5.10port15432"
+        ]
+      ],
       "feedback": "Type the test command exactly as shown, into the firewall console: test tcp from an address to an address port a number.",
       "accept_terms": [],
       "leak_terms": [],
@@ -247,28 +327,71 @@
     "p12_explain": {
       "expected_answer": "Rule 40 was added on 12 January by the contractor's setup account for a database migration and was meant to be removed on 16 January. The contractor's device 172.20.0.77 used it until 16 January. Confirmed: the rule is still enabled, any guest device can reach the database port, and a different guest device, 172.20.0.31, connected 35 times last night. Suspected only: who that device belongs to and whether it read any patient records, because the firewall records connections, not what was done inside them.",
       "accept_terms": [],
-      "leak_terms": ["172.20.0.77", "12 january", "16 january"],
+      "leak_terms": [
+        "172.20.0.77",
+        "12 january",
+        "16 january"
+      ],
       "state_check": null
     },
     "p13_contain": {
       "expected_answer": "disable rule 40. Disabling keeps the rule on record for the investigation; deleting it also closes the path. Nothing else needs to change: with rule 40 off, a guest connection to the database matches no rule and is denied by default, while staff, printing and the patient portal keep their own rules.",
       "accept_terms": [],
-      "leak_terms": ["disable rule 40", "delete rule 40"],
+      "leak_terms": [
+        "disable rule 40",
+        "delete rule 40"
+      ],
       "state_check": {
         "exposure_closed": [
-          ["tcp", "172.20.0.50", "10.10.5.10", 15432],
-          ["tcp", "172.20.0.31", "10.10.5.10", 15432]
+          [
+            "any",
+            "172.20.0.0/24",
+            "10.10.5.10",
+            "any"
+          ],
+          [
+            "any",
+            "172.20.0.0/24",
+            "10.10.1.0/24",
+            "any"
+          ]
         ],
         "needed_connections_kept": [
-          ["tcp", "10.10.1.15", "10.10.5.10", 443],
-          ["tcp", "10.10.1.15", "10.10.5.20", 9100],
-          ["tcp", "172.20.0.50", "10.10.5.30", 443]
+          [
+            "tcp",
+            "10.10.1.15",
+            "10.10.5.10",
+            443
+          ],
+          [
+            "tcp",
+            "10.10.1.15",
+            "10.10.5.20",
+            9100
+          ],
+          [
+            "tcp",
+            "172.20.0.50",
+            "10.10.5.30",
+            443
+          ]
         ]
       }
     },
     "p14_rescan": {
       "expected_answer": "The command is on screen. The port that was open is no longer open.",
-      "run_terms": [["-pn"], ["15432"], ["10.10.5.10"]],
+      "run_terms": [
+        [
+          "-pn"
+        ],
+        [
+          "15432"
+        ],
+        [
+          "10.10.5.10",
+          "records01"
+        ]
+      ],
       "feedback": "Type the command as shown, with -Pn. Without -Pn the scan reports the host as down and shows no ports, so this step cannot continue.",
       "accept_terms": [],
       "leak_terms": [],
@@ -276,14 +399,22 @@
     },
     "p15_state": {
       "expected_answer": "filtered. The firewall now drops the probe, so a guest device gets no answer from the database port.",
-      "accept_terms": [["filtered"]],
+      "accept_terms": [
+        [
+          "filtered"
+        ]
+      ],
       "feedback": "Read the STATE column of the scan you just ran. It is one of open, closed or filtered.",
       "leak_terms": [],
       "state_check": null
     },
     "p16_needed": {
       "expected_answer": "test tcp from 10.10.1.15 to 10.10.5.10 port 443",
-      "run_terms": [["testtcpfrom10.10.1.15to10.10.5.10port443"]],
+      "run_terms": [
+        [
+          "testtcpfrom10.10.1.15to10.10.5.10port443"
+        ]
+      ],
       "feedback": "Not quite. Use the same test command as before, in the firewall console, with the front desk computer as the source, the records server as the destination and port 443.",
       "accept_terms": [],
       "leak_terms": [],

@@ -18,11 +18,11 @@ from core.tutor.retrieval import DEFAULT_MAX_DISTANCE, kb_first
 
 FALLBACK_QUESTION = (
     "Look again at the output you already have. What in it differs from normal activity, "
-    "and how would you test that idea with one more query?"
+    "and how would you test that idea with one more command?"
 )
 FALLBACK_ACTION_QUESTION = (
-    "Think about what the attacker still has that would let them back in. "
-    "What would take each of those things away?"
+    "Think about every way in that is still open, and about what must keep working. "
+    "What is the smallest change that closes one without breaking the other?"
 )
 UNAVAILABLE_MESSAGE = (
     "The tutor is unavailable right now. Keep working with the tool, and try asking again in a moment."

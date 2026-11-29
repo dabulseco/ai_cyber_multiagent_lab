@@ -104,7 +104,7 @@ def _step_block(step: StepEvidence) -> str:
     if step.seconds is not None:
         lines.append(f"Time taken: {step.seconds} seconds")
     if step.state_evidence:
-        lines.append("System state checks when the student said they were done:")
+        lines.append("System state checks at the student's last answer on this step:")
         lines += [f"- {name}: {'met' if met else 'not met'}" for name, met in step.state_evidence.items()]
     return "\n".join(lines)
 

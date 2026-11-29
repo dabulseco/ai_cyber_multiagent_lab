@@ -20,7 +20,7 @@ def test_the_transcript_follows_the_exercise_step_by_step(play):
 
 def test_the_tutor_conversation_is_shown_with_its_hint_level(play):
     second = build(read_bundle(play(tutor_reply="What stands out?")).events, load())[1]
-    assert second["commands"] == [{"tool": "siem", "command": "search index=* | head 5", "error": None, "total": 5}]
+    assert second["commands"] == [{"tool": "siem", "command": "search index=* | head 5", "error": None, "total": 5, "output": ""}]
     assert second["tutor"] == [{"question": "How do I start?", "reply": "What stands out?", "level_name": "socratic_question",
                                 "source": "model", "bloom": None, "dok": None}]
 
