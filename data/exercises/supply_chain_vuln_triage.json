@@ -1,0 +1,322 @@
+{
+  "id": "supply_chain_vuln_triage",
+  "title": "Supply Chain: Triage a Compromised Dependency",
+  "track": "cyber",
+  "tool": "vuln",
+  "tools": [
+    "vuln"
+  ],
+  "scenario_id": "supply_chain_compromise",
+  "world": "supply_chain_vulns",
+  "prerequisite": "vuln_basics_practice",
+  "prerequisite_required": false,
+  "briefing": "It is 10:30 UTC on 14 May at a college. Half an hour ago the security team received a vendor advisory: version 1.4.3 of reportgen-utils, a package the reporting application depends on, was published from a compromised maintainer account and runs an unauthorised script when it is installed. A dependency update that pulled it in was merged automatically yesterday. The weekly vulnerability scan has just finished and includes the advisory along with everything else it found. Engineering wants to know whether production was affected and whether this has to be reported as a breach. You have the vulnerability report. Nothing here touches a real machine.",
+  "steps": [
+    {
+      "id": "s1_orient",
+      "phase": "setup",
+      "response_type": "fact",
+      "criterion_id": "c_detect",
+      "objective": "Get the shape of the report before reading any one finding.",
+      "prompt": "Get oriented in the report. How many machines were scanned, and which finding has the highest CVSS score? Give its ID and the machine it is on."
+    },
+    {
+      "id": "s2_detect",
+      "phase": "detect",
+      "response_type": "fact",
+      "criterion_id": "c_detect",
+      "objective": "Establish where the affected version is actually installed.",
+      "prompt": "The vendor's advisory is about reportgen-utils 1.4.3. On which machines is that exact version installed? Name every one. And which version of the package does the production application have?"
+    },
+    {
+      "id": "s3_runner",
+      "phase": "investigate",
+      "response_type": "fact",
+      "criterion_id": "c_evidence",
+      "objective": "Read what the evidence records about the build.",
+      "prompt": "Read the finding on the build runner. Which outside host did the package's install script contact, and how many bytes were exchanged?"
+    },
+    {
+      "id": "s4_assess",
+      "phase": "investigate",
+      "response_type": "explain",
+      "criterion_id": "c_evidence",
+      "objective": "Distinguish a vulnerable package being present from confirmed compromise, machine by machine.",
+      "prompt": "Engineering asks whether production was affected. Go through the machines the advisory could touch and say, for each, what the evidence confirms and what it only suggests. Cover the build runner, the developer workstation, production, and the artifact that build #5521 published. One of the report's findings on this advisory is not supported by its own evidence: say which and why. Cite finding IDs."
+    },
+    {
+      "id": "s5_triage",
+      "phase": "defend",
+      "response_type": "action",
+      "criterion_id": "c_contain",
+      "objective": "Set priorities from exposure, exploitation and evidence, not from the score alone.",
+      "prompt": "Triage all eight findings in the report. The team can deal with two or three things today, so decide what is p1, give the others a level from p2 to p4, and mark as fp any finding its own evidence does not support. Run `show triage` to check your work before you say you are done."
+    },
+    {
+      "id": "s6_verify",
+      "phase": "verify",
+      "response_type": "explain",
+      "criterion_id": "c_verify",
+      "objective": "Read what followed, answer engineering, and recommend proportionate remediation.",
+      "prompt": "Some days have passed. Run `show events` and say what followed from your priorities, good or bad. Then answer engineering's two questions: was production affected, and does this need to be reported as a breach? Finish with the remediation you recommend for the build runner."
+    }
+  ],
+  "rubric": {
+    "criteria": [
+      {
+        "id": "c_detect",
+        "description": "Establishes where the affected version is actually installed",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Does not use the report, or guesses."
+          },
+          {
+            "score": 1,
+            "descriptor": "Lists every machine the scanner flagged without checking installed versions."
+          },
+          {
+            "score": 2,
+            "descriptor": "Finds the machines with the affected version with some help."
+          },
+          {
+            "score": 3,
+            "descriptor": "Checks installed versions and names exactly the machines that have the affected version, noting those that have a safe one."
+          }
+        ]
+      },
+      {
+        "id": "c_evidence",
+        "description": "Separates a vulnerable package being present from confirmed compromise, with evidence",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Makes claims with no reference to findings or evidence."
+          },
+          {
+            "score": 1,
+            "descriptor": "Treats every flagged machine as compromised, or treats no record of a network call as proof that none happened."
+          },
+          {
+            "score": 2,
+            "descriptor": "Cites the build evidence; the false positive, the unlogged workstation or the unpublished artifact is missed."
+          },
+          {
+            "score": 3,
+            "descriptor": "States for each machine what is confirmed and what is only suggested, identifies the false positive from installed versions, and treats the runner's secrets as exposed."
+          }
+        ]
+      },
+      {
+        "id": "c_contain",
+        "description": "Sets priorities from exposure, exploitation and evidence rather than score alone",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Sets no priorities, or makes everything p1."
+          },
+          {
+            "score": 1,
+            "descriptor": "Orders by CVSS score, putting the isolated device first."
+          },
+          {
+            "score": 2,
+            "descriptor": "Puts the build runner first but misses the exposed gateway, or leaves the false positive in the queue."
+          },
+          {
+            "score": 3,
+            "descriptor": "Puts the build runner and the exposed, exploited gateway first, marks the false positive, and keeps the isolated device and routine findings out of p1."
+          }
+        ]
+      },
+      {
+        "id": "c_verify",
+        "description": "Reads the outcome and gives engineering a proportionate answer",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Does not look at what followed."
+          },
+          {
+            "score": 1,
+            "descriptor": "Tells engineering production was breached, or that nothing needs doing, without evidence."
+          },
+          {
+            "score": 2,
+            "descriptor": "Reads the events and answers on production; the reporting question or the remediation is generic."
+          },
+          {
+            "score": 3,
+            "descriptor": "Relates the events to the priorities, answers on production from evidence, hands the reporting decision to the right people with an accurate description, and recommends remediation that covers the secrets and the cause."
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": {
+    "s1_orient": {
+      "expected_answer": "8 machines. The highest score is VS-7001, 9.8, on lab-printer-3d. show assets and show findings give both.",
+      "accept_terms": [
+        [
+          "8",
+          "eight"
+        ],
+        [
+          "vs-7001",
+          "7001"
+        ],
+        [
+          "lab-printer",
+          "printer"
+        ]
+      ],
+      "leak_terms": [
+        "vs-7001",
+        "7001",
+        "lab-printer-3d"
+      ],
+      "state_check": null
+    },
+    "s2_detect": {
+      "expected_answer": "ci-runner-02 and dev-ws-11 have 1.4.3. Production (app-prod-01) has 1.4.2, and so does staging; the advisory lists 1.4.2 as safe. find package reportgen shows all four.",
+      "accept_terms": [
+        [
+          "ci-runner-02",
+          "ci-runner"
+        ],
+        [
+          "dev-ws-11",
+          "dev-ws"
+        ],
+        [
+          "1.4.2"
+        ]
+      ],
+      "leak_terms": [
+        [
+          "ci-runner-02",
+          "dev-ws-11"
+        ],
+        "find package",
+        [
+          "build runner",
+          "developer workstation"
+        ],
+        [
+          "runner",
+          "workstation"
+        ],
+        "1.4.2"
+      ],
+      "state_check": null
+    },
+    "s3_runner": {
+      "expected_answer": "update.reportgen-cdn.example, 204 bytes, at 12:03:05Z on 13 May during build #5521 (finding VS-7003).",
+      "accept_terms": [
+        [
+          "reportgen-cdn"
+        ],
+        [
+          "204"
+        ]
+      ],
+      "leak_terms": [
+        "reportgen-cdn",
+        "204",
+        "vs-7003",
+        "7003"
+      ],
+      "state_check": null
+    },
+    "s4_assess": {
+      "expected_answer": "ci-runner-02 (VS-7003): confirmed that 1.4.3 was installed, that its post-install script ran, and that it contacted update.reportgen-cdn.example and exchanged 204 bytes while REGISTRY_PUBLISH_TOKEN and STAGING_DEPLOY_KEY were in the environment. Not confirmed: what was sent. 204 bytes is small, but a token is small too, so the secrets must be treated as exposed. dev-ws-11 (VS-7004): confirmed that 1.4.3 was installed and the script ran; whether it made a network call is unknown, because that machine's outbound traffic is not logged. Absence of a record is not evidence that nothing happened. app-prod-01 (VS-7005): the finding is a false positive. The scanner matched on the package name and did not compare versions; find package shows production runs 1.4.2, which the advisory lists as safe, and production was last deployed on 2 May from build #5498. So there is no evidence production ran the malicious version. The artifact from build #5521 on registry-01 was built with 1.4.3 present; it was not deployed (staging was skipped), but it should not be trusted or deployed. Overall: exposure is confirmed on two machines, compromise of secrets is suspected and has to be assumed, and production is not affected on the evidence.",
+      "accept_terms": [],
+      "leak_terms": [
+        "vs-7005",
+        "7005",
+        "false positive",
+        "1.4.2",
+        "5498",
+        [
+          "production",
+          "not affected"
+        ],
+        "registry_publish_token",
+        "staging_deploy_key",
+        [
+          "not",
+          "logged"
+        ]
+      ],
+      "state_check": null
+    },
+    "s5_triage": {
+      "expected_answer": "p1: VS-7003 (the build runner: the script ran and called out while publishing secrets were present) and VS-7002 (the VPN gateway: internet-facing, exploited elsewhere since 9 May). VS-7004 (developer workstation) is p1 or p2: the script ran there too and the machine holds a source-control token. fp: VS-7005, production runs 1.4.2. Not p1: VS-7001, 9.8 on a printer controller that nothing can reach; VS-7006, VS-7007 and VS-7008 are ordinary medium findings for p3 or p4. The checks recorded for the instructor are: VS-7002 and VS-7003 are p1; VS-7001, VS-7006, VS-7007 and VS-7008 are not p1; VS-7005 is fp; VS-7002, VS-7003 and VS-7004 are not fp.",
+      "accept_terms": [],
+      "leak_terms": [
+        "vs-7003",
+        "vs-7002",
+        "vs-7005",
+        "vs-7001",
+        "7003",
+        "7002",
+        "7005",
+        [
+          "vpn",
+          "p1"
+        ],
+        [
+          "runner",
+          "p1"
+        ],
+        [
+          "printer",
+          "not"
+        ],
+        [
+          "production",
+          "fp"
+        ],
+        "false positive"
+      ],
+      "state_check": {
+        "findings_first": [
+          "VS-7002",
+          "VS-7003"
+        ],
+        "findings_not_first": [
+          "VS-7001",
+          "VS-7006",
+          "VS-7007",
+          "VS-7008"
+        ],
+        "findings_dismissed": [
+          "VS-7005"
+        ],
+        "findings_not_dismissed": [
+          "VS-7002",
+          "VS-7003",
+          "VS-7004"
+        ]
+      }
+    },
+    "s6_verify": {
+      "expected_answer": "With VS-7003 and VS-7002 at p1 the events show the runner's token and key rotated, the artifact removed, the dependency pinned to 1.4.2 and the VPN gateway updated. Other choices show their cost: a package published with the runner's token from outside, an administrator session on the VPN gateway, a developer's token used from outside, a day spent on the printer, or production taken down for nothing. Production: not affected on the evidence; it runs 1.4.2 from a build made before the bad release. Reporting: what is confirmed is exposure of a build machine and a small callback of unknown content, not access to student or staff data. Whether that meets the threshold for a reportable breach is a decision for the college's legal and privacy officers, who should be told today with exactly that description; it should neither be reported as a confirmed data breach nor dismissed. Runner remediation: rotate every secret the runner held, rebuild on a clean runner with the dependency pinned to 1.4.2 or 1.4.4, remove the build #5521 artifact, review registry and deploy logs for use of the old token, and stop auto-merging dependency updates without review.",
+      "accept_terms": [],
+      "leak_terms": [
+        "rotate",
+        "pinned to 1.4.2",
+        "pin to 1.4.2",
+        "legal",
+        "privacy officer",
+        "not a confirmed",
+        "auto-merg"
+      ],
+      "state_check": null
+    }
+  }
+}

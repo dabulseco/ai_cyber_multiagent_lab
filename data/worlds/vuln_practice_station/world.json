@@ -1,0 +1,207 @@
+{
+ "id": "vuln_practice_station",
+ "events_file": "events.csv",
+ "vulns": {
+  "scan_time": "2026-07-20T07:00:00Z",
+  "assets": [
+   {
+    "name": "stream-srv",
+    "ip": "198.51.100.150",
+    "role": "Streaming server: the station's live broadcast goes out through it",
+    "exposure": "internet",
+    "criticality": "high",
+    "packages": [
+     {
+      "name": "castd",
+      "version": "2.4.1"
+     },
+     {
+      "name": "openssl",
+      "version": "3.0.13"
+     }
+    ]
+   },
+   {
+    "name": "web-cms",
+    "ip": "198.51.100.151",
+    "role": "Station website",
+    "exposure": "internet",
+    "criticality": "medium",
+    "packages": [
+     {
+      "name": "sitepress",
+      "version": "6.5.2"
+     },
+     {
+      "name": "gallery-pro",
+      "version": "3.4"
+     }
+    ]
+   },
+   {
+    "name": "studio-pc",
+    "ip": "10.20.1.10",
+    "role": "On-air studio computer",
+    "exposure": "internal",
+    "criticality": "high",
+    "packages": [
+     {
+      "name": "playout-suite",
+      "version": "11.2"
+     }
+    ]
+   },
+   {
+    "name": "office-nas",
+    "ip": "10.20.1.40",
+    "role": "Office file storage",
+    "exposure": "internal",
+    "criticality": "medium",
+    "packages": [
+     {
+      "name": "nas-os",
+      "version": "5.1"
+     }
+    ]
+   },
+   {
+    "name": "old-mixer",
+    "ip": "10.20.9.2",
+    "role": "Controller for the old mixing desk in studio B",
+    "exposure": "isolated",
+    "criticality": "low",
+    "notes": "Connected only to the mixing desk by its own cable. It has no route to the office network or the internet.",
+    "packages": [
+     {
+      "name": "deskctl-firmware",
+      "version": "1.0"
+     }
+    ]
+   }
+  ],
+  "findings": [
+   {
+    "id": "VS-501",
+    "asset": "old-mixer",
+    "title": "Remote code execution in deskctl firmware 1.0",
+    "cvss": 9.8,
+    "vector": "AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "exploited": false,
+    "first_seen": "2025-11-03",
+    "evidence": "Firmware 1.0 answers on port 8080 with no sign-in.",
+    "fix": "No update exists. Replace the controller."
+   },
+   {
+    "id": "VS-502",
+    "asset": "stream-srv",
+    "title": "Remote crash and takeover in castd 2.4.1",
+    "cvss": 7.5,
+    "vector": "AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+    "exploited": true,
+    "exploit_note": "Attacks on streaming servers using this flaw have been reported since 14 July.",
+    "first_seen": "2026-07-20",
+    "evidence": "castd 2.4.1 is installed and listening on port 8000.",
+    "fix": "Update castd to 2.4.2."
+   },
+   {
+    "id": "VS-503",
+    "asset": "web-cms",
+    "title": "Takeover through file upload in gallery-pro before 3.3",
+    "cvss": 8.8,
+    "vector": "AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "exploited": true,
+    "exploit_note": "Widely used against unpatched sites.",
+    "first_seen": "2026-07-20",
+    "evidence": "Matched on the package name gallery-pro. The scanner could not read the installed version.",
+    "fix": "Update gallery-pro to 3.3 or later."
+   },
+   {
+    "id": "VS-504",
+    "asset": "office-nas",
+    "title": "Administrator account still has the factory password",
+    "cvss": 6.5,
+    "vector": "AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+    "exploited": false,
+    "first_seen": "2026-07-20",
+    "evidence": "Sign-in as admin with the factory password succeeded from the office network.",
+    "fix": "Set a new password."
+   },
+   {
+    "id": "VS-505",
+    "asset": "studio-pc",
+    "title": "Screen does not lock when left idle",
+    "cvss": 4.3,
+    "vector": "AV:P/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+    "exploited": false,
+    "first_seen": "2026-06-01",
+    "evidence": "No idle lock is configured.",
+    "fix": "Set the screen to lock after 10 minutes."
+   }
+  ],
+  "events": [
+   {
+    "time": "2026-07-20T07:00:00Z",
+    "text": "Weekly scan finished. 5 findings on 5 machines."
+   }
+  ],
+  "followups": [
+   {
+    "when": {
+     "priority_in": [
+      "VS-502",
+      [
+       "p1"
+      ]
+     ]
+    },
+    "event": {
+     "time": "2026-07-20T13:30:00Z",
+     "text": "stream-srv: castd updated to 2.4.2 during the lunchtime music hour. The broadcast was off air for 40 seconds."
+    }
+   },
+   {
+    "when": {
+     "priority_not_in": [
+      "VS-502",
+      [
+       "p1"
+      ]
+     ]
+    },
+    "event": {
+     "time": "2026-07-21T19:02:00Z",
+     "text": "stream-srv: castd crashed during the evening show and restarted playing audio the station did not send. Off air for 25 minutes."
+    }
+   },
+   {
+    "when": {
+     "priority_in": [
+      "VS-501",
+      [
+       "p1"
+      ]
+     ]
+    },
+    "event": {
+     "time": "2026-07-20T16:00:00Z",
+     "text": "old-mixer: an engineer spent the afternoon looking for a replacement controller. Nothing else can reach this device."
+    }
+   },
+   {
+    "when": {
+     "priority_in": [
+      "VS-503",
+      [
+       "p1",
+       "p2"
+      ]
+     ]
+    },
+    "event": {
+     "time": "2026-07-20T15:00:00Z",
+     "text": "web-cms: the website was taken offline for an hour to update gallery-pro, which was already at a safe version."
+    }
+   }
+  ]
+ }
+}

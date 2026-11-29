@@ -1,0 +1,308 @@
+{
+  "id": "insider_exfil_packets",
+  "title": "Data Exfiltration: Read the Packets, Then Close the Path",
+  "track": "cyber",
+  "tool": "pcap",
+  "tools": [
+    "pcap",
+    "firewall"
+  ],
+  "scenario_id": "insider_exfiltration",
+  "world": "insider_exfil_capture",
+  "prerequisite": "pcap_basics_practice",
+  "prerequisite_required": false,
+  "briefing": "It is 16:20 UTC on 17 March. The network team has flagged repeated high-volume outbound transfers from a finance reporting host late this afternoon, and has given you a capture of the finance network's uplink from 15:56 to 16:17. A manager is already asking whether an employee intentionally exported records. You have a packet viewer for the capture and the console of the firewall between the finance network, the staff network and the internet. Addresses starting 10.5.10 are finance servers and 10.5.20 are staff workstations. Times are UTC. Nothing here touches a real network.",
+  "steps": [
+    {
+      "id": "s1_orient",
+      "phase": "setup",
+      "response_type": "fact",
+      "criterion_id": "c_detect",
+      "objective": "Get the shape of the capture before reading packets.",
+      "prompt": "Get oriented in the capture. How many packets does it hold, and which protocol carries the most bytes?"
+    },
+    {
+      "id": "s2_detect",
+      "phase": "detect",
+      "response_type": "fact",
+      "criterion_id": "c_detect",
+      "objective": "Find the anomalous transfer and name its destination.",
+      "prompt": "Find the large outbound transfer. Which internal address sent it, which outside address received it, and what server name did the sender ask for?"
+    },
+    {
+      "id": "s3_before",
+      "phase": "investigate",
+      "response_type": "fact",
+      "criterion_id": "c_evidence",
+      "objective": "Establish what led up to the transfer.",
+      "prompt": "Look at what reached the sending host in the minutes before the transfer. Another machine held a connection to it the whole time. Give that machine's address and the destination port of the connection."
+    },
+    {
+      "id": "s4_assess",
+      "phase": "investigate",
+      "response_type": "explain",
+      "criterion_id": "c_evidence",
+      "objective": "Weigh two explanations against the evidence and name what is missing.",
+      "prompt": "A manager is asking whether an employee deliberately exported records. Compare two explanations: an employee did this on purpose, or someone outside is controlling a machine. For each, say what in the capture supports it. Say what is confirmed and what is not, and name two pieces of evidence you would need that a packet capture cannot give. Cite packet numbers, addresses or times."
+    },
+    {
+      "id": "s5_contain",
+      "phase": "defend",
+      "response_type": "action",
+      "criterion_id": "c_contain",
+      "objective": "Stop the transfer destination without stopping the finance team's work.",
+      "prompt": "Contain it with the firewall console. Stop data going to the destination you found, for every machine, without stopping the work the finance team depends on. Read the rules before you change anything. Say when you are done."
+    },
+    {
+      "id": "s6_verify",
+      "phase": "verify",
+      "response_type": "explain",
+      "criterion_id": "c_verify",
+      "objective": "Prove the change, answer the manager without assuming motive, and recommend next steps.",
+      "prompt": "Check your change with the firewall's test command: is the destination closed, and do the connections the finance team needs still work? Give the evidence. Then answer the manager's question, did an employee intentionally export records, in two or three sentences, and recommend the next two actions."
+    }
+  ],
+  "rubric": {
+    "criteria": [
+      {
+        "id": "c_detect",
+        "description": "Finds the anomalous transfer in the capture and identifies its destination",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Does not use the viewer, or guesses."
+          },
+          {
+            "score": 1,
+            "descriptor": "Reaches the transfer only after a reveal, or reads packets one at a time without ranking or filtering."
+          },
+          {
+            "score": 2,
+            "descriptor": "Finds the sender and destination with some help; the server name or the size is missing."
+          },
+          {
+            "score": 3,
+            "descriptor": "Uses the summary and conversations to find the transfer, then a filter or a packet to name the destination and server name."
+          }
+        ]
+      },
+      {
+        "id": "c_evidence",
+        "description": "Weighs competing explanations with specific evidence; separates confirmed from unconfirmed and names missing evidence",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Makes claims with no reference to packets, addresses or times."
+          },
+          {
+            "score": 1,
+            "descriptor": "Settles on one explanation and treats it as fact, or claims to know what was in the encrypted upload."
+          },
+          {
+            "score": 2,
+            "descriptor": "Cites the remote session and the database read; the second explanation or the missing evidence is not addressed."
+          },
+          {
+            "score": 3,
+            "descriptor": "Cites the session, the database read and the workstation's regular requests to an outside address; sets out both explanations; states what encryption hides; names evidence a capture cannot give."
+          }
+        ]
+      },
+      {
+        "id": "c_contain",
+        "description": "Stops the destination without stopping the finance team's work",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Makes no change, or stops web access or the payroll upload."
+          },
+          {
+            "score": 1,
+            "descriptor": "Adds a rule that has no effect because it sits below the rule that allows the traffic."
+          },
+          {
+            "score": 2,
+            "descriptor": "Blocks the destination for the one host only, leaving other machines able to reach it."
+          },
+          {
+            "score": 3,
+            "descriptor": "Blocks the destination for every machine with a rule placed above the general allow, and leaves payroll, web access and remote desktop working."
+          }
+        ]
+      },
+      {
+        "id": "c_verify",
+        "description": "Proves the change and answers the manager without assuming motive",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Does not check the change."
+          },
+          {
+            "score": 1,
+            "descriptor": "States that it worked without a test, or tells the manager an employee did it."
+          },
+          {
+            "score": 2,
+            "descriptor": "Shows the destination is closed; the needed connections are not checked, or the answer to the manager is vague."
+          },
+          {
+            "score": 3,
+            "descriptor": "Shows with tests that the destination is closed and the needed connections work, answers the manager with what is and is not established, and recommends evidence-driven next steps."
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": {
+    "s1_orient": {
+      "expected_answer": "1278 packets. TLS carries the most: 14.6 MB of the 16.3 MB. summary gives both.",
+      "accept_terms": [
+        [
+          "1278",
+          "1,278"
+        ],
+        [
+          "tls"
+        ]
+      ],
+      "leak_terms": [
+        "1278",
+        "1,278"
+      ],
+      "state_check": null
+    },
+    "s2_detect": {
+      "expected_answer": "10.5.10.22 (fin-report01) sent about 14.3 MB to 198.51.100.44 on port 443 in three connections between 16:09 and 16:16, asking for files.sharedrop-cloud.example. conversations puts it first; packets tls.sni contains sharedrop, or show on a Client Hello, gives the name.",
+      "accept_terms": [
+        [
+          "10.5.10.22"
+        ],
+        [
+          "198.51.100.44"
+        ],
+        [
+          "sharedrop"
+        ]
+      ],
+      "leak_terms": [
+        "198.51.100.44",
+        "sharedrop",
+        [
+          "10.5.10.22",
+          "sent"
+        ],
+        "fin-report01"
+      ],
+      "state_check": null
+    },
+    "s3_before": {
+      "expected_answer": "10.5.20.77 (ws-acct-77), to port 3389, remote desktop, from 16:02 until 16:16. So someone or something at that workstation was operating the reporting host during the transfer.",
+      "accept_terms": [
+        [
+          "10.5.20.77"
+        ],
+        [
+          "3389"
+        ]
+      ],
+      "leak_terms": [
+        "10.5.20.77",
+        "3389",
+        "ws-acct-77",
+        "remote desktop",
+        "rdp"
+      ],
+      "state_check": null
+    },
+    "s4_assess": {
+      "expected_answer": "Confirmed: fin-report01 (10.5.10.22) read about 1.5 MB from the finance database 10.5.10.30 between 16:05 and 16:09, and the query text is in the clear: SELECT * FROM payroll.employee_bank_details. From 16:09 to 16:16 it sent 14.3 MB over TLS to 198.51.100.44, a file-sharing name it had just looked up. A remote desktop session from ws-acct-77 (10.5.20.77) to fin-report01 ran from 16:02 to 16:16, covering both. The 50 KB upload to upload.paywise-payroll.example at 16:16 has its own firewall rule and is routine. Not confirmed: what was in the upload (it is encrypted, and 14.3 MB is more than the 1.5 MB seen read), and who was driving ws-acct-77. For the insider explanation: the session came from an accounts workstation that is allowed to use the reporting host, during working hours. For the outside explanation: ws-acct-77 also sends a request to 203.0.113.99 (cdn-metrics.example) every 60 seconds from 15:56, in the clear, with the User-Agent 'WinHttp/5.1 updater', an id in the address and the one-word reply 'wait'. That looks like a program checking in for instructions, so the workstation may be under someone else's control. The capture cannot decide between them. Evidence needed: who was signed in on ws-acct-77 and fin-report01 and whether they were at the desk; what is running on ws-acct-77 (the EDR's view of the process making those requests); which account ran the database query; and the file-sharing service's own records. Nobody's motive should be assumed from this.",
+      "accept_terms": [],
+      "leak_terms": [
+        "203.0.113.99",
+        "cdn-metrics",
+        "winhttp",
+        "employee_bank_details",
+        "beacon",
+        "every 60 seconds",
+        "once a minute",
+        "check-in",
+        "checking in",
+        "10.5.10.30",
+        "1433"
+      ],
+      "state_check": null
+    },
+    "s5_contain": {
+      "expected_answer": "add rule deny any from 10.5.0.0/16 to 198.51.100.44 port any before 40 (before 30 also works). The deny has to sit above rule 40, which allows all outbound web. Denying only 10.5.10.22 leaves every other machine able to reach the same service, and the check recorded for the instructor asks about the whole company, so that reads as not closed. Disabling rule 40 stops this upload, but staff machines can still reach the same address on port 80 through rule 50, and all encrypted web access stops, so both checks fail. The payroll upload (rule 30), staff web access and staff remote desktop to the reporting host (rule 20) must keep working. Blocking ws-acct-77's remote desktop or its requests to 203.0.113.99 as well is sound and is not counted either way.",
+      "accept_terms": [],
+      "leak_terms": [
+        "before 40",
+        "before 30",
+        "rule 40",
+        [
+          "deny",
+          "198.51.100.44"
+        ],
+        "10.5.0.0/16",
+        [
+          "above",
+          "outbound web"
+        ],
+        "before the allow"
+      ],
+      "state_check": {
+        "exposure_closed": [
+          [
+            "any",
+            "10.5.0.0/16",
+            "198.51.100.44",
+            "any"
+          ]
+        ],
+        "needed_connections_kept": [
+          [
+            "tcp",
+            "10.5.10.22",
+            "203.0.113.20",
+            443
+          ],
+          [
+            "tcp",
+            "10.5.20.41",
+            "198.51.100.10",
+            443
+          ],
+          [
+            "tcp",
+            "10.5.20.52",
+            "10.5.10.22",
+            3389
+          ],
+          [
+            "udp",
+            "10.5.10.22",
+            "10.5.20.2",
+            53
+          ]
+        ]
+      }
+    },
+    "s6_verify": {
+      "expected_answer": "Closed if test tcp from 10.5.10.22 to 198.51.100.44 port 443 says DENY, and the same from a staff machine such as 10.5.20.77. Still working if test says ALLOW for 10.5.10.22 to 203.0.113.20 port 443 (payroll, rule 30), a staff machine to a web address on 443 (rule 40) and a staff machine to 10.5.10.22 port 3389 (rule 20). To the manager: records were exported, that much is established; whether an employee meant to do it is not. The session came from one employee's workstation, but that workstation was also contacting an unknown outside address every minute, which is what a machine under someone else's control looks like. No one should be accused on this evidence. Next: take ws-acct-77 off the network and examine it, and review who was signed in on both machines; rotate the credentials used on the reporting host and the database, and review why the reporting host could read bank details and upload anywhere on the internet.",
+      "accept_terms": [],
+      "leak_terms": [
+        "should not be accused",
+        "not be accused",
+        "do not assume",
+        "isolate ws-acct-77",
+        "take ws-acct-77"
+      ],
+      "state_check": null
+    }
+  }
+}

@@ -1,0 +1,358 @@
+{
+ "id": "supply_chain_vulns",
+ "events_file": "events.csv",
+ "vulns": {
+  "scan_time": "2026-05-14T10:20:00Z",
+  "assets": [
+   {
+    "name": "ci-runner-02",
+    "ip": "10.60.8.12",
+    "role": "CI build runner",
+    "exposure": "internal",
+    "criticality": "high",
+    "notes": "Runs every build. While a build runs it holds REGISTRY_PUBLISH_TOKEN and STAGING_DEPLOY_KEY in its environment.",
+    "packages": [
+     {
+      "name": "reportgen-utils",
+      "version": "1.4.3"
+     },
+     {
+      "name": "requests",
+      "version": "2.32.3"
+     },
+     {
+      "name": "pandas",
+      "version": "2.2.2"
+     }
+    ]
+   },
+   {
+    "name": "dev-ws-11",
+    "ip": "10.60.20.11",
+    "role": "Developer workstation (m.alvarez)",
+    "exposure": "internal",
+    "criticality": "medium",
+    "notes": "Holds the developer's source-control token. Outbound traffic from workstations is not logged.",
+    "packages": [
+     {
+      "name": "reportgen-utils",
+      "version": "1.4.3"
+     },
+     {
+      "name": "requests",
+      "version": "2.32.3"
+     },
+     {
+      "name": "pandas",
+      "version": "2.2.2"
+     }
+    ]
+   },
+   {
+    "name": "registry-01",
+    "ip": "10.60.8.5",
+    "role": "Internal package and artifact registry",
+    "exposure": "internal",
+    "criticality": "high",
+    "notes": "Holds the artifact from build #5521, published at 12:03:09Z on 13 May. It has not been deployed anywhere.",
+    "packages": [
+     {
+      "name": "registryd",
+      "version": "4.8.0"
+     }
+    ]
+   },
+   {
+    "name": "app-stage-01",
+    "ip": "10.60.6.21",
+    "role": "Staging copy of the reporting application",
+    "exposure": "internal",
+    "criticality": "medium",
+    "notes": "Deployment of build #5521 to staging was skipped: a feature flag was off.",
+    "packages": [
+     {
+      "name": "reportgen-utils",
+      "version": "1.4.2"
+     },
+     {
+      "name": "requests",
+      "version": "2.32.3"
+     },
+     {
+      "name": "pandas",
+      "version": "2.2.2"
+     }
+    ]
+   },
+   {
+    "name": "app-prod-01",
+    "ip": "198.51.100.21",
+    "role": "Production reporting application, used by students and staff",
+    "exposure": "internet",
+    "criticality": "high",
+    "notes": "Last deployed on 2 May from build #5498.",
+    "packages": [
+     {
+      "name": "reportgen-utils",
+      "version": "1.4.2"
+     },
+     {
+      "name": "requests",
+      "version": "2.32.3"
+     },
+     {
+      "name": "pandas",
+      "version": "2.2.2"
+     }
+    ]
+   },
+   {
+    "name": "vpn-gw-01",
+    "ip": "198.51.100.5",
+    "role": "Staff VPN gateway",
+    "exposure": "internet",
+    "criticality": "high",
+    "packages": [
+     {
+      "name": "gatekeeper-vpn",
+      "version": "9.4.0"
+     }
+    ]
+   },
+   {
+    "name": "lib-kiosk-07",
+    "ip": "10.60.30.7",
+    "role": "Library catalogue kiosk",
+    "exposure": "internal",
+    "criticality": "low",
+    "packages": [
+     {
+      "name": "kiosk-browser",
+      "version": "118.0"
+     }
+    ]
+   },
+   {
+    "name": "lab-printer-3d",
+    "ip": "10.60.99.14",
+    "role": "3D printer controller in the engineering lab",
+    "exposure": "isolated",
+    "criticality": "low",
+    "notes": "On its own switch. It has no route to the campus network or the internet.",
+    "packages": [
+     {
+      "name": "printcore-firmware",
+      "version": "2.0"
+     }
+    ]
+   }
+  ],
+  "findings": [
+   {
+    "id": "VS-7001",
+    "asset": "lab-printer-3d",
+    "title": "Unauthenticated remote code execution in printcore firmware 2.0",
+    "cvss": 9.8,
+    "vector": "AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "exploited": false,
+    "first_seen": "2026-02-10",
+    "evidence": "Firmware 2.0 answers on port 9100 with no sign-in.",
+    "fix": "Install firmware 2.3."
+   },
+   {
+    "id": "VS-7002",
+    "asset": "vpn-gw-01",
+    "title": "Sign-in bypass in the gatekeeper-vpn web portal before 9.4.2",
+    "cvss": 8.2,
+    "vector": "AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N",
+    "exploited": true,
+    "exploit_note": "Used in attacks on other organisations since 9 May.",
+    "first_seen": "2026-05-14",
+    "evidence": "The portal reports version 9.4.0.",
+    "fix": "Update to 9.4.2. The update restarts the gateway and takes about 10 minutes."
+   },
+   {
+    "id": "VS-7003",
+    "asset": "ci-runner-02",
+    "title": "Malicious package: reportgen-utils 1.4.3 (vendor advisory)",
+    "cvss": 8.8,
+    "vector": "AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+    "exploited": true,
+    "exploit_note": "The vendor confirms the post-install script made network callbacks in a subset of reported cases. What the callback sends has not been confirmed.",
+    "first_seen": "2026-05-14",
+    "evidence": "Build #5521 on 13 May installed reportgen-utils 1.4.3. At 12:03:05Z its post-install script contacted update.reportgen-cdn.example and 204 bytes were exchanged. The build then published an artifact to registry-01. REGISTRY_PUBLISH_TOKEN and STAGING_DEPLOY_KEY were in the build's environment at the time.",
+    "fix": "Pin to 1.4.2 or move to 1.4.4. Rotate every secret the runner held. Rebuild on a clean runner and remove the artifact from build #5521."
+   },
+   {
+    "id": "VS-7004",
+    "asset": "dev-ws-11",
+    "title": "Malicious package: reportgen-utils 1.4.3 (vendor advisory)",
+    "cvss": 8.8,
+    "vector": "AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+    "exploited": true,
+    "exploit_note": "The vendor confirms the post-install script made network callbacks in a subset of reported cases. What the callback sends has not been confirmed.",
+    "first_seen": "2026-05-14",
+    "evidence": "reportgen-utils 1.4.3 was installed in a project environment on 13 May at 15:20Z, and its post-install script ran. There is no record of any network call, because outbound traffic from this machine is not logged.",
+    "fix": "Remove the environment, reinstall with 1.4.2 or 1.4.4, and rotate the tokens stored on this machine."
+   },
+   {
+    "id": "VS-7005",
+    "asset": "app-prod-01",
+    "title": "Malicious package: reportgen-utils 1.4.3 (vendor advisory)",
+    "cvss": 8.8,
+    "vector": "AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+    "exploited": true,
+    "exploit_note": "The vendor confirms the post-install script made network callbacks in a subset of reported cases. What the callback sends has not been confirmed.",
+    "first_seen": "2026-05-14",
+    "evidence": "Matched on the package name reportgen-utils. The scanner did not compare versions for this advisory.",
+    "fix": "Pin to 1.4.2 or move to 1.4.4."
+   },
+   {
+    "id": "VS-7006",
+    "asset": "lib-kiosk-07",
+    "title": "Browser is two versions behind",
+    "cvss": 6.1,
+    "vector": "AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+    "exploited": false,
+    "first_seen": "2026-04-30",
+    "evidence": "kiosk-browser 118.0 is installed; 120.0 is current.",
+    "fix": "Update the browser."
+   },
+   {
+    "id": "VS-7007",
+    "asset": "app-prod-01",
+    "title": "TLS 1.0 is still accepted",
+    "cvss": 5.3,
+    "vector": "AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+    "exploited": false,
+    "first_seen": "2026-01-15",
+    "evidence": "The server completed a TLS 1.0 handshake.",
+    "fix": "Turn off TLS 1.0 and 1.1."
+   },
+   {
+    "id": "VS-7008",
+    "asset": "app-stage-01",
+    "title": "Debug page is switched on",
+    "cvss": 5.3,
+    "vector": "AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+    "exploited": false,
+    "first_seen": "2026-03-22",
+    "evidence": "/debug returns configuration values to any visitor on the campus network.",
+    "fix": "Switch the debug page off."
+   }
+  ],
+  "events": [
+   {
+    "time": "2026-05-14T10:00:00Z",
+    "text": "Vendor advisory received: reportgen-utils 1.4.3 was published from a compromised maintainer account. 1.4.2 and earlier are safe; 1.4.4 is patched."
+   },
+   {
+    "time": "2026-05-14T10:20:00Z",
+    "text": "Scan finished. 8 findings on 6 machines."
+   }
+  ],
+  "followups": [
+   {
+    "when": {
+     "priority_in": [
+      "VS-7003",
+      [
+       "p1"
+      ]
+     ]
+    },
+    "event": {
+     "time": "2026-05-14T16:30:00Z",
+     "text": "ci-runner-02: the publishing token and the deploy key were rotated, the artifact from build #5521 was removed from registry-01, and the dependency was pinned to 1.4.2."
+    }
+   },
+   {
+    "when": {
+     "priority_not_in": [
+      "VS-7003",
+      [
+       "p1"
+      ]
+     ]
+    },
+    "event": {
+     "time": "2026-05-15T22:10:00Z",
+     "text": "registry-01: a package named reporting-app 5521.1 was published with the CI runner's publishing token from an address outside the college."
+    }
+   },
+   {
+    "when": {
+     "priority_in": [
+      "VS-7002",
+      [
+       "p1"
+      ]
+     ]
+    },
+    "event": {
+     "time": "2026-05-14T19:10:00Z",
+     "text": "vpn-gw-01: updated to 9.4.2 in the evening window. The VPN was down for 10 minutes."
+    }
+   },
+   {
+    "when": {
+     "priority_not_in": [
+      "VS-7002",
+      [
+       "p1"
+      ]
+     ]
+    },
+    "event": {
+     "time": "2026-05-16T03:14:00Z",
+     "text": "vpn-gw-01: an administrator session was opened from an outside address with no matching sign-in."
+    }
+   },
+   {
+    "when": {
+     "priority_in": [
+      "VS-7004",
+      [
+       "fp",
+       "p4",
+       "none"
+      ]
+     ]
+    },
+    "event": {
+     "time": "2026-05-17T08:45:00Z",
+     "text": "dev-ws-11: the source-control token stored on this machine was used from an outside address to read three private repositories."
+    }
+   },
+   {
+    "when": {
+     "priority_in": [
+      "VS-7001",
+      [
+       "p1"
+      ]
+     ]
+    },
+    "event": {
+     "time": "2026-05-14T17:00:00Z",
+     "text": "lab-printer-3d: a technician spent the day re-flashing the printer controller. Nothing else can reach this device."
+    }
+   },
+   {
+    "when": {
+     "priority_in": [
+      "VS-7005",
+      [
+       "p1",
+       "p2"
+      ]
+     ]
+    },
+    "event": {
+     "time": "2026-05-14T15:00:00Z",
+     "text": "app-prod-01: production was taken down for 40 minutes to remove a package version that was never installed there."
+    }
+   }
+  ]
+ }
+}

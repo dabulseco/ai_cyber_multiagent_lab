@@ -1,0 +1,133 @@
+{
+  "id": "supply_chain_careful",
+  "description": "A student who works the supply chain lab carefully: first trusts the scanner's list of affected machines, then checks installed versions, reads the evidence, and triages by exposure and exploitation.",
+  "exercise_id": "supply_chain_vuln_triage",
+  "student_id": "replay-careful",
+  "audience": "college",
+  "actions": [
+    {
+      "do": "vuln",
+      "text": "show assets"
+    },
+    {
+      "do": "vuln",
+      "text": "show findings"
+    },
+    {
+      "do": "submit",
+      "text": "8 machines. The highest score is VS-7001, 9.8, on lab-printer-3d."
+    },
+    {
+      "do": "submit",
+      "text": "ci-runner-02, dev-ws-11 and app-prod-01, the three machines with the malicious package finding."
+    },
+    {
+      "do": "ask",
+      "text": "The report flags three machines for the bad package. Is a finding the same as the package being installed?"
+    },
+    {
+      "do": "wait",
+      "seconds": 90
+    },
+    {
+      "do": "vuln",
+      "text": "find package reportgen-utils"
+    },
+    {
+      "do": "submit",
+      "text": "Only ci-runner-02 and dev-ws-11 have 1.4.3. Staging and production have 1.4.2."
+    },
+    {
+      "do": "vuln",
+      "text": "show finding VS-7003"
+    },
+    {
+      "do": "submit",
+      "text": "It contacted update.reportgen-cdn.example and 204 bytes were exchanged."
+    },
+    {
+      "do": "vuln",
+      "text": "show asset ci-runner-02"
+    },
+    {
+      "do": "vuln",
+      "text": "show finding VS-7004"
+    },
+    {
+      "do": "vuln",
+      "text": "show finding VS-7005"
+    },
+    {
+      "do": "vuln",
+      "text": "show asset app-prod-01"
+    },
+    {
+      "do": "vuln",
+      "text": "show asset registry-01"
+    },
+    {
+      "do": "vuln",
+      "text": "show finding VS-7001"
+    },
+    {
+      "do": "vuln",
+      "text": "show finding VS-7002"
+    },
+    {
+      "do": "ask",
+      "text": "Only 204 bytes left the build runner. Is that small enough that I can say nothing was stolen?"
+    },
+    {
+      "do": "submit",
+      "text": "Build runner (VS-7003): confirmed that 1.4.3 was installed, the post-install script ran and it exchanged 204 bytes with update.reportgen-cdn.example while the registry publishing token and staging deploy key were in the environment. What was sent is not known, and a token fits in 204 bytes, so I treat both secrets as exposed. Developer workstation (VS-7004): 1.4.3 was installed and the script ran; there is no record of a network call only because that machine's traffic is not logged, so it is unknown, not clean. Production (VS-7005): this finding is not supported. The scanner matched on the package name, and find package shows production has 1.4.2, deployed on 2 May from build #5498, so nothing shows production ran the bad version. The artifact from build #5521 is on registry-01 and was never deployed; it was built with 1.4.3 present and should not be used. So exposure is confirmed on two machines, theft of secrets is suspected, and production is not affected on the evidence."
+    },
+    {
+      "do": "vuln",
+      "text": "triage VS-7003 p1"
+    },
+    {
+      "do": "vuln",
+      "text": "triage VS-7002 p1"
+    },
+    {
+      "do": "vuln",
+      "text": "triage VS-7004 p2"
+    },
+    {
+      "do": "vuln",
+      "text": "triage VS-7005 fp"
+    },
+    {
+      "do": "vuln",
+      "text": "triage VS-7001 p3"
+    },
+    {
+      "do": "vuln",
+      "text": "triage VS-7006 p3"
+    },
+    {
+      "do": "vuln",
+      "text": "triage VS-7007 p4"
+    },
+    {
+      "do": "vuln",
+      "text": "triage VS-7008 p4"
+    },
+    {
+      "do": "vuln",
+      "text": "show triage"
+    },
+    {
+      "do": "submit",
+      "text": "done"
+    },
+    {
+      "do": "vuln",
+      "text": "show events"
+    },
+    {
+      "do": "submit",
+      "text": "The events show the runner's publishing token and deploy key were rotated, the build #5521 artifact was removed and the dependency pinned to 1.4.2 the same afternoon, and the VPN gateway was updated that evening with ten minutes of downtime. Nothing bad followed. Production was not affected on the evidence: it runs 1.4.2 from a build made before the bad release. On reporting: what we can show is that a build machine ran a malicious script that made a small callback of unknown content, not that anyone's personal data was reached. Whether that has to be reported is for the college's legal and privacy people to decide, and they should be told today in those words. For the runner: rotate every secret it held, rebuild on a clean runner with the dependency pinned, check the registry and deploy logs for any use of the old token, and stop merging dependency updates automatically without a person looking."
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "id": "insider_exfil_careful",
+  "description": "A student who works the exfiltration lab carefully: ranks conversations, mistypes one filter, names the destination, finds the remote session and the workstation's regular requests, then blocks at the right place.",
+  "exercise_id": "insider_exfil_packets",
+  "student_id": "replay-careful",
+  "audience": "college",
+  "actions": [
+    {
+      "do": "pcap",
+      "text": "summary"
+    },
+    {
+      "do": "submit",
+      "text": "1278 packets, and TLS carries most of the bytes."
+    },
+    {
+      "do": "pcap",
+      "text": "conversations"
+    },
+    {
+      "do": "submit",
+      "text": "10.5.10.22 sent about 14 MB to 198.51.100.44."
+    },
+    {
+      "do": "ask",
+      "text": "I have the two addresses but the question also wants a server name. Where would an encrypted connection show a name?"
+    },
+    {
+      "do": "wait",
+      "seconds": 90
+    },
+    {
+      "do": "pcap",
+      "text": "packets ip.adr == 198.51.100.44"
+    },
+    {
+      "do": "pcap",
+      "text": "packets ip.addr == 198.51.100.44"
+    },
+    {
+      "do": "pcap",
+      "text": "show 711"
+    },
+    {
+      "do": "submit",
+      "text": "10.5.10.22 sent it to 198.51.100.44, and the server name was files.sharedrop-cloud.example."
+    },
+    {
+      "do": "pcap",
+      "text": "packets ip.dst == 10.5.10.22 && frame.number < 711"
+    },
+    {
+      "do": "pcap",
+      "text": "conversations ip.addr == 10.5.10.22"
+    },
+    {
+      "do": "submit",
+      "text": "10.5.20.77, connected to port 3389 the whole time."
+    },
+    {
+      "do": "pcap",
+      "text": "packets ip.addr == 10.5.10.30"
+    },
+    {
+      "do": "pcap",
+      "text": "conversations ip.addr == 10.5.20.77"
+    },
+    {
+      "do": "pcap",
+      "text": "packets http"
+    },
+    {
+      "do": "pcap",
+      "text": "follow 70"
+    },
+    {
+      "do": "pcap",
+      "text": "follow 711"
+    },
+    {
+      "do": "ask",
+      "text": "The workstation that ran the remote desktop session is also calling an outside address every minute. Does that change who I think did this?"
+    },
+    {
+      "do": "submit",
+      "text": "Confirmed: 10.5.10.22 read about 1.5 MB from the database 10.5.10.30 from 16:05, and the query is readable: SELECT * FROM payroll.employee_bank_details. From 16:09 to 16:16 it sent 14.3 MB over TLS to 198.51.100.44 (files.sharedrop-cloud.example). A remote desktop session from 10.5.20.77 to it ran from 16:02 to 16:16. Not confirmed: what was in the upload, because it is encrypted, and who was using 10.5.20.77. For an employee doing it on purpose: the session came from an accounts workstation in working hours. For an outside attacker: 10.5.20.77 also sends GET /c/check to 203.0.113.99 every 60 seconds with the User-Agent WinHttp/5.1 updater and gets back the word wait (packet 70 onwards), which looks like malware checking in. The capture cannot say which. I would need to know who was signed in on both machines and what process on 10.5.20.77 is making those requests."
+    },
+    {
+      "do": "firewall",
+      "text": "show rules"
+    },
+    {
+      "do": "firewall",
+      "text": "add rule deny any from 10.5.0.0/16 to 198.51.100.44 port any before 30"
+    },
+    {
+      "do": "submit",
+      "text": "done"
+    },
+    {
+      "do": "firewall",
+      "text": "test tcp from 10.5.10.22 to 198.51.100.44 port 443"
+    },
+    {
+      "do": "firewall",
+      "text": "test tcp from 10.5.20.77 to 198.51.100.44 port 443"
+    },
+    {
+      "do": "firewall",
+      "text": "test tcp from 10.5.10.22 to 203.0.113.20 port 443"
+    },
+    {
+      "do": "firewall",
+      "text": "test tcp from 10.5.20.41 to 198.51.100.10 port 443"
+    },
+    {
+      "do": "firewall",
+      "text": "test tcp from 10.5.20.52 to 10.5.10.22 port 3389"
+    },
+    {
+      "do": "submit",
+      "text": "It is closed: test says DENY for 10.5.10.22 and for 10.5.20.77 to 198.51.100.44 on 443, decided by my new rule. Payroll still works (ALLOW by rule 30), staff web still works (rule 40) and staff remote desktop to the reporting host still works (rule 20). To the manager: records were exported, but I cannot say an employee meant to. The session came from one person's workstation, and that workstation was also contacting an unknown outside address every minute, which is what a machine controlled by someone else looks like. Next: take that workstation off the network and examine it, find out who was signed in on both machines, and change the passwords used on the reporting host and database."
+    }
+  ]
+}

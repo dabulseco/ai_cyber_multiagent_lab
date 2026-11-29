@@ -1,0 +1,383 @@
+{
+  "id": "pcap_basics_practice",
+  "title": "Practice: Packet Viewer Basics",
+  "mode": "practice",
+  "track": "cyber",
+  "tool": "pcap",
+  "tools": [
+    "pcap",
+    "firewall"
+  ],
+  "scenario_id": "pcap_practice_office",
+  "world": "pcap_practice_office",
+  "briefing": "This is a practice walk-through. It is not graded. It is 09:30 on 12 June at a two-desk accounting office. The internet has felt slow all morning, and the office's IT contractor recorded ten minutes of network traffic. You will learn the packet viewer one step at a time, and use the firewall console once near the end (the scanner and firewall practice teaches that console in full). Type every command yourself: reading it is not the same as running it.",
+  "steps": [
+    {
+      "id": "c01_summary",
+      "phase": "setup",
+      "response_type": "run",
+      "objective": "See what a capture holds before reading any packet.",
+      "teach": "A packet capture is a recording of network traffic: every packet that passed one point, with its time, where it came from, where it was going and how big it was. A capture can hold thousands of packets, so you never start by reading them one by one. Start with the overview.",
+      "example_command": "summary",
+      "prompt": "Type the command below into the packet viewer and run it. Read the Protocols list.",
+      "criterion_id": null
+    },
+    {
+      "id": "c02_proto",
+      "phase": "setup",
+      "response_type": "fact",
+      "objective": "Read the protocol breakdown.",
+      "prompt": "Which protocol has the most packets in this capture?",
+      "criterion_id": null
+    },
+    {
+      "id": "c03_convs",
+      "phase": "detect",
+      "response_type": "run",
+      "objective": "Rank who talked to whom.",
+      "teach": "`conversations` adds the packets up by pair of addresses and puts the pair that exchanged the most bytes first. Addresses starting 192.168.50 are inside this office. BYTES A->B is what the first address sent to the second.",
+      "example_command": "conversations",
+      "prompt": "Run the command below. Look for an office computer that sent far more than it received.",
+      "criterion_id": null
+    },
+    {
+      "id": "c04_top",
+      "phase": "detect",
+      "response_type": "fact",
+      "objective": "Spot the largest upload.",
+      "prompt": "Which outside address received the most bytes from an office computer?",
+      "criterion_id": null
+    },
+    {
+      "id": "c05_filter",
+      "phase": "detect",
+      "response_type": "run",
+      "objective": "Filter the capture to one address.",
+      "teach": "A display filter keeps only the packets that match a condition. `ip.addr == ` followed by an address keeps packets going to or from it. The filter comes after the word `packets`.",
+      "example_command": "packets ip.addr == 203.0.113.140",
+      "prompt": "Run the command below to list only the packets to and from that address.",
+      "criterion_id": null
+    },
+    {
+      "id": "c06_show",
+      "phase": "detect",
+      "response_type": "run",
+      "objective": "Open one packet.",
+      "teach": "Packet 266 in that list is a Client Hello: the first thing a computer says when it starts an encrypted connection. It has to name the server it wants before encryption begins, so that name, the SNI, can be read by anyone watching. `show` and a packet number opens one packet.",
+      "example_command": "",
+      "prompt": "Open packet 266 with `show` and find the server name.",
+      "criterion_id": null
+    },
+    {
+      "id": "c07_sni",
+      "phase": "detect",
+      "response_type": "fact",
+      "objective": "Read the server name from a TLS Client Hello.",
+      "prompt": "What server name did the reception computer ask for?",
+      "criterion_id": null
+    },
+    {
+      "id": "c08_follow",
+      "phase": "investigate",
+      "response_type": "run",
+      "objective": "See what can and cannot be read from an encrypted connection.",
+      "teach": "`follow` and a packet number collects everything said on that packet's connection. For an encrypted connection the viewer can tell you how much was sent each way and nothing about what it was.",
+      "example_command": "follow 266",
+      "prompt": "Run the command below.",
+      "criterion_id": null
+    },
+    {
+      "id": "c09_dns",
+      "phase": "investigate",
+      "response_type": "run",
+      "objective": "Find the name lookup that came before a connection.",
+      "teach": "Before a computer connects to a name, it asks a DNS server for the address. Text fields are filtered with `contains`. Conditions can be joined with `&&` (and), `||` (or) and `!` (not).",
+      "example_command": "",
+      "prompt": "List the DNS packets whose query name contains freebackup.",
+      "criterion_id": null
+    },
+    {
+      "id": "c10_clear",
+      "phase": "investigate",
+      "response_type": "run",
+      "objective": "Read a connection that is not encrypted.",
+      "teach": "Not everything is encrypted. Packet 191 is a web form sent to the office printer over plain http. Following it shows exactly what was typed.",
+      "example_command": "",
+      "prompt": "Follow packet 191.",
+      "criterion_id": null
+    },
+    {
+      "id": "c11_password",
+      "phase": "investigate",
+      "response_type": "fact",
+      "objective": "See why cleartext protocols are a risk.",
+      "prompt": "What password was sent to the printer?",
+      "criterion_id": null
+    },
+    {
+      "id": "c12_before",
+      "phase": "investigate",
+      "response_type": "fact",
+      "objective": "Look at what happened just before an upload.",
+      "prompt": "Filter with `packets ip.addr == 192.168.50.5`. That address is the office file storage. What was the reception computer reading from it just before the upload? Give the folder named in the Info column.",
+      "teach": "An upload is more worrying when you can see what the computer read just before it.",
+      "criterion_id": null
+    },
+    {
+      "id": "c13_contain",
+      "phase": "defend",
+      "response_type": "action",
+      "objective": "Block one destination without stopping ordinary work.",
+      "teach": "The packet viewer only reads. To stop traffic you change the firewall, which you met in the scanner and firewall practice. Rules are checked top to bottom and the first match wins, so a new deny has to go before the rule that allows web traffic. Block the one destination for every office computer, and leave the rest of the web alone: the office banks online and sends email.",
+      "prompt": "In the firewall console, run `show rules`. Then stop every office computer reaching 203.0.113.140 on any port, without stopping anything else. Say when you are done.",
+      "criterion_id": null
+    },
+    {
+      "id": "c14_test",
+      "phase": "verify",
+      "response_type": "run",
+      "objective": "Check a firewall change.",
+      "teach": "Verify with the firewall's own `test` command, which names the rule that decides a connection.",
+      "example_command": "",
+      "prompt": "Test whether the reception computer can still reach 203.0.113.140 on port 443.",
+      "criterion_id": null
+    },
+    {
+      "id": "c15_result",
+      "phase": "verify",
+      "response_type": "fact",
+      "objective": "Read the result of a test.",
+      "prompt": "What result did the test give: ALLOW or DENY?",
+      "criterion_id": null
+    },
+    {
+      "id": "c16_explain",
+      "phase": "verify",
+      "response_type": "explain",
+      "objective": "Say what packets can and cannot prove.",
+      "prompt": "In two or three sentences: what does this capture prove about the upload, and what can it not tell you?",
+      "criterion_id": null
+    }
+  ],
+  "rubric": {
+    "criteria": []
+  },
+  "answer_key": {
+    "c01_summary": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "summary"
+        ]
+      ],
+      "feedback": "Type summary into the console exactly as shown and run it."
+    },
+    "c02_proto": {
+      "expected_answer": "TLS, with 438 of the 555 packets. TLS is the encryption used by https, so most of this traffic cannot be read.",
+      "accept_terms": [
+        [
+          "tls"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Look at the Protocols list in the summary. The first line has the most packets."
+    },
+    "c03_convs": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "conversations"
+        ]
+      ],
+      "feedback": "Type conversations into the console exactly as shown and run it."
+    },
+    "c04_top": {
+      "expected_answer": "203.0.113.140. The reception computer, 192.168.50.21, sent it about 12.4 million bytes and got about 10 thousand back.",
+      "accept_terms": [
+        [
+          "203.0.113.140"
+        ]
+      ],
+      "leak_terms": [
+        "203.0.113.140"
+      ],
+      "state_check": null,
+      "feedback": "Read the first line of the conversations list. ADDRESS B is the one that received BYTES A->B."
+    },
+    "c05_filter": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "packetsip.addr==203.0.113.140"
+        ]
+      ],
+      "feedback": "Type packets ip.addr == 203.0.113.140 into the console exactly as shown and run it."
+    },
+    "c06_show": {
+      "expected_answer": "show 266",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "show266"
+        ]
+      ],
+      "feedback": "Not quite. Type show, a space, then the number in the No. column of the Client Hello packet: show 266."
+    },
+    "c07_sni": {
+      "expected_answer": "sync.freebackup-online.example. The content of the connection is encrypted, but the name of the service is not.",
+      "accept_terms": [
+        [
+          "freebackup-online",
+          "freebackup"
+        ]
+      ],
+      "leak_terms": [
+        "freebackup"
+      ],
+      "state_check": null,
+      "feedback": "Look at the tls.sni line of show 266."
+    },
+    "c08_follow": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "follow266"
+        ]
+      ],
+      "feedback": "Type follow 266 into the console exactly as shown and run it."
+    },
+    "c09_dns": {
+      "expected_answer": "packets dns.qry.name contains \"freebackup\"",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "dns.qry.namecontains"
+        ],
+        [
+          "freebackup"
+        ]
+      ],
+      "feedback": "Not quite. The field is dns.qry.name, the comparison is contains, and the text goes in quotes: packets dns.qry.name contains \"freebackup\""
+    },
+    "c10_clear": {
+      "expected_answer": "follow 191",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "follow191"
+        ]
+      ],
+      "feedback": "Not quite. Type follow, a space, and the packet number 191."
+    },
+    "c11_password": {
+      "expected_answer": "office123, with the user name admin. Anyone able to capture traffic on this network can read it.",
+      "accept_terms": [
+        [
+          "office123"
+        ]
+      ],
+      "leak_terms": [
+        "office123"
+      ],
+      "state_check": null,
+      "feedback": "Read the lines marked > in the output of follow 191. The password comes after password=."
+    },
+    "c12_before": {
+      "expected_answer": "Clients\\2026\\returns, read over SMB (file sharing) from 09:22:30, half a minute before the upload began. The capture shows about 1.8 MB read and 12.4 MB uploaded, so the upload held more than this one read.",
+      "accept_terms": [
+        [
+          "returns",
+          "clients"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Look at the Info column of the SMB packets. It names the file being read."
+    },
+    "c13_contain": {
+      "expected_answer": "add rule deny any from 192.168.50.0/24 to 203.0.113.140 port any before 10. The deny has to come before rule 10, which allows all web traffic. Denying only port 443 would leave port 80 open through rule 20. Disabling rule 10 would stop online banking for the whole office.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "exposure_closed": [
+          [
+            "any",
+            "192.168.50.0/24",
+            "203.0.113.140",
+            "any"
+          ]
+        ],
+        "needed_connections_kept": [
+          [
+            "tcp",
+            "192.168.50.21",
+            "198.51.100.20",
+            443
+          ],
+          [
+            "tcp",
+            "192.168.50.22",
+            "198.51.100.61",
+            443
+          ],
+          [
+            "tcp",
+            "192.168.50.21",
+            "203.0.113.25",
+            587
+          ]
+        ]
+      }
+    },
+    "c14_test": {
+      "expected_answer": "test tcp from 192.168.50.21 to 203.0.113.140 port 443",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "testtcpfrom192.168.50.21to203.0.113.140port443"
+        ]
+      ],
+      "feedback": "Not quite. In the firewall console: test tcp from 192.168.50.21 to 203.0.113.140 port 443"
+    },
+    "c15_result": {
+      "expected_answer": "DENY, decided by the rule you added.",
+      "accept_terms": [
+        [
+          "deny",
+          "denied",
+          "blocked"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the Result line of the test you just ran."
+    },
+    "c16_explain": {
+      "expected_answer": "It proves that the reception computer sent about 12.4 MB to a service calling itself sync.freebackup-online.example at 09:23, half a minute after reading client files from the office storage. It cannot show what was in the upload, because the connection was encrypted, and it cannot show who was at the keyboard or why. Those need other evidence, such as what is installed on that computer and a conversation with the person who uses it.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null
+    }
+  }
+}

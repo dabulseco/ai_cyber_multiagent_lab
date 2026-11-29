@@ -1,0 +1,348 @@
+{
+  "id": "vuln_basics_practice",
+  "title": "Practice: Vulnerability Report Basics",
+  "mode": "practice",
+  "track": "cyber",
+  "tool": "vuln",
+  "tools": [
+    "vuln"
+  ],
+  "scenario_id": "vuln_practice_station",
+  "world": "vuln_practice_station",
+  "briefing": "This is a practice walk-through. It is not graded. It is the morning of 20 July at a community radio station. The weekly vulnerability scan has finished and the station has one volunteer engineer for one afternoon, so not everything can be fixed today. You will learn to read the report and set priorities one step at a time. Type every command yourself: reading it is not the same as running it.",
+  "steps": [
+    {
+      "id": "v01_assets",
+      "phase": "setup",
+      "response_type": "run",
+      "objective": "See what was scanned.",
+      "teach": "A vulnerability scanner checks each machine for known flaws and writes a report. The report starts with the machines, called assets. Two columns matter for every decision you will make. EXPOSURE: can the machine be reached from the internet, only from inside, or from nowhere (isolated). CRITICALITY: how much the organisation depends on it.",
+      "example_command": "show assets",
+      "prompt": "Type the command below into the report console and run it. Read EXPOSURE and CRITICALITY for each machine.",
+      "criterion_id": null
+    },
+    {
+      "id": "v02_isolated",
+      "phase": "setup",
+      "response_type": "fact",
+      "objective": "Read an asset's exposure.",
+      "prompt": "Which machine is listed as isolated?",
+      "criterion_id": null
+    },
+    {
+      "id": "v03_findings",
+      "phase": "detect",
+      "response_type": "run",
+      "objective": "List the findings.",
+      "teach": "A finding is one flaw on one machine. Each has a CVSS score from 0 to 10 that describes how bad the flaw is in general: 9 and above is critical, 7 to 8.9 high, 4 to 6.9 medium, below 4 low. The report lists the highest score first. EXPLOITED says whether attackers are known to be using the flaw right now.",
+      "example_command": "show findings",
+      "prompt": "Run the command below.",
+      "criterion_id": null
+    },
+    {
+      "id": "v04_highest",
+      "phase": "detect",
+      "response_type": "fact",
+      "objective": "Read the findings list.",
+      "prompt": "Which finding has the highest CVSS score? Give its ID.",
+      "criterion_id": null
+    },
+    {
+      "id": "v05_finding",
+      "phase": "detect",
+      "response_type": "run",
+      "objective": "Read one finding in full.",
+      "teach": "`show finding` and an ID spells a finding out. The Vector line is how the score was worked out. Attack vector: Network means the flaw can be used from another machine, if that machine can reach this one. The score assumes it can. It knows nothing about where this particular machine sits. The Asset line at the bottom tells you that.",
+      "example_command": "show finding VS-501",
+      "prompt": "Run the command below and read the Attack vector line and the Asset line.",
+      "criterion_id": null
+    },
+    {
+      "id": "v06_reach",
+      "phase": "detect",
+      "response_type": "fact",
+      "objective": "Set a score against the machine's exposure.",
+      "prompt": "The score for VS-501 assumes an attacker can reach the machine over a network. According to the Asset line, what is this machine's exposure?",
+      "criterion_id": null
+    },
+    {
+      "id": "v07_second",
+      "phase": "investigate",
+      "response_type": "run",
+      "objective": "Compare with a lower-scored finding.",
+      "teach": "Now look at a finding with a lower score on a machine the internet can reach.",
+      "example_command": "",
+      "prompt": "Open finding VS-502.",
+      "criterion_id": null
+    },
+    {
+      "id": "v08_exploited",
+      "phase": "investigate",
+      "response_type": "fact",
+      "objective": "Read known exploitation.",
+      "prompt": "According to the Exploited line, since what date have attacks using VS-502 been reported?",
+      "criterion_id": null
+    },
+    {
+      "id": "v09_package",
+      "phase": "investigate",
+      "response_type": "run",
+      "objective": "Check what is actually installed.",
+      "teach": "Scanners make mistakes. VS-503 says the website's gallery-pro package is vulnerable before version 3.3, but its Evidence line says the scanner matched on the name and could not read the version. `find package` shows which machines have a package and at which version.",
+      "example_command": "",
+      "prompt": "Find which version of gallery-pro is installed.",
+      "criterion_id": null
+    },
+    {
+      "id": "v10_version",
+      "phase": "investigate",
+      "response_type": "fact",
+      "objective": "Recognise a false positive.",
+      "prompt": "Which version of gallery-pro is installed on web-cms?",
+      "criterion_id": null
+    },
+    {
+      "id": "v11_triage",
+      "phase": "defend",
+      "response_type": "action",
+      "objective": "Set priorities from exposure, exploitation and evidence, not from the score alone.",
+      "teach": "Triage means deciding the order of work. `triage`, an ID and a level sets it: p1 is fix first, p4 is fix last, and fp marks a false positive. There is never time to make everything p1, so p1 is for what is exposed and being attacked. A high score on a machine nothing can reach goes lower. A finding the evidence does not support is marked fp, so nobody spends a day on it.",
+      "prompt": "Triage all five findings. Decide which one is p1, mark the false positive, and give the rest a level. Run `show triage` to check your work before you say you are done.",
+      "criterion_id": null
+    },
+    {
+      "id": "v12_events",
+      "phase": "verify",
+      "response_type": "run",
+      "objective": "See what followed from the priorities.",
+      "teach": "A day has passed. The report keeps a short log of what happened to each machine.",
+      "example_command": "show events",
+      "prompt": "Run the command below.",
+      "criterion_id": null
+    },
+    {
+      "id": "v13_result",
+      "phase": "verify",
+      "response_type": "fact",
+      "objective": "Read the result of a priority.",
+      "prompt": "According to the events, which version was castd updated to?",
+      "criterion_id": null
+    },
+    {
+      "id": "v14_triage",
+      "phase": "verify",
+      "response_type": "run",
+      "objective": "Review the finished triage.",
+      "teach": "Finish by reading your priorities back.",
+      "example_command": "",
+      "prompt": "List the triage you set.",
+      "criterion_id": null
+    },
+    {
+      "id": "v15_explain",
+      "phase": "verify",
+      "response_type": "explain",
+      "objective": "Explain why the highest score was not first.",
+      "prompt": "In two or three sentences: why was the finding with the highest CVSS score not your first priority, and what three things did you weigh besides the score?",
+      "criterion_id": null
+    }
+  ],
+  "rubric": {
+    "criteria": []
+  },
+  "answer_key": {
+    "v01_assets": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showassets"
+        ]
+      ],
+      "feedback": "Type show assets into the console exactly as shown and run it."
+    },
+    "v02_isolated": {
+      "expected_answer": "old-mixer, the controller for the old mixing desk. show asset old-mixer says it has no route to the office network or the internet.",
+      "accept_terms": [
+        [
+          "old-mixer",
+          "old mixer",
+          "mixer"
+        ]
+      ],
+      "leak_terms": [
+        "old-mixer"
+      ],
+      "state_check": null,
+      "feedback": "Read the EXPOSURE column and find the line that says isolated."
+    },
+    "v03_findings": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showfindings"
+        ]
+      ],
+      "feedback": "Type show findings into the console exactly as shown and run it."
+    },
+    "v04_highest": {
+      "expected_answer": "VS-501, at 9.8, on old-mixer.",
+      "accept_terms": [
+        [
+          "vs-501",
+          "vs501"
+        ]
+      ],
+      "leak_terms": [
+        "vs-501"
+      ],
+      "state_check": null,
+      "feedback": "The list is ordered by score. Read the ID on the first line."
+    },
+    "v05_finding": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showfindingvs-501"
+        ]
+      ],
+      "feedback": "Type show finding VS-501 into the console exactly as shown and run it."
+    },
+    "v06_reach": {
+      "expected_answer": "isolated. Nothing can reach it, so the 9.8 describes a flaw that nobody is in a position to use. It still deserves a fix one day. It does not deserve to be first.",
+      "accept_terms": [
+        [
+          "isolated"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the Asset line at the bottom of show finding VS-501."
+    },
+    "v07_second": {
+      "expected_answer": "show finding VS-502",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showfindingvs-502"
+        ]
+      ],
+      "feedback": "Not quite. Type show finding, a space, and the ID: show finding VS-502."
+    },
+    "v08_exploited": {
+      "expected_answer": "14 July. The machine is the streaming server, it faces the internet, the station's broadcast depends on it, and attackers are using this flaw now. That outranks a higher score on a machine nobody can reach.",
+      "accept_terms": [
+        [
+          "14 jul",
+          "july 14",
+          "14th"
+        ]
+      ],
+      "leak_terms": [
+        "14 july",
+        "july 14"
+      ],
+      "state_check": null,
+      "feedback": "Read the Exploited line of show finding VS-502."
+    },
+    "v09_package": {
+      "expected_answer": "find package gallery-pro",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "findpackagegallery"
+        ]
+      ],
+      "feedback": "Not quite. Type find package, a space, and the package name: find package gallery-pro."
+    },
+    "v10_version": {
+      "expected_answer": "3.4. The flaw is fixed in 3.3 and later, so this finding is a false positive: the scanner reported a flaw the machine does not have.",
+      "accept_terms": [
+        [
+          "3.4"
+        ]
+      ],
+      "leak_terms": [
+        "3.4"
+      ],
+      "state_check": null,
+      "feedback": "Read the VERSION column of find package gallery-pro."
+    },
+    "v11_triage": {
+      "expected_answer": "triage VS-502 p1 then triage VS-503 fp then triage VS-504 p2 then triage VS-501 p3 then triage VS-505 p4. VS-502 is first: internet-facing, the broadcast depends on it, and it is being exploited now. VS-503 is a false positive. VS-504 (a factory password on the office storage) is real and reachable from the office, so it comes next. VS-501 scores 9.8 but nothing can reach that machine. Other orders for the last three are fine as long as VS-501 and VS-505 are not p1.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "findings_first": [
+          "VS-502"
+        ],
+        "findings_not_first": [
+          "VS-501",
+          "VS-505"
+        ],
+        "findings_dismissed": [
+          "VS-503"
+        ],
+        "findings_not_dismissed": [
+          "VS-502",
+          "VS-504"
+        ]
+      }
+    },
+    "v12_events": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showevents"
+        ]
+      ],
+      "feedback": "Type show events into the console exactly as shown and run it."
+    },
+    "v13_result": {
+      "expected_answer": "2.4.2, during the lunchtime music hour, with the broadcast off air for 40 seconds. That was the cost of fixing it first, and it was small.",
+      "accept_terms": [
+        [
+          "2.4.2"
+        ]
+      ],
+      "leak_terms": [
+        "2.4.2"
+      ],
+      "state_check": null,
+      "feedback": "Read the newest line of show events."
+    },
+    "v14_triage": {
+      "expected_answer": "show triage",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showtriage"
+        ]
+      ],
+      "feedback": "Type show triage and run it."
+    },
+    "v15_explain": {
+      "expected_answer": "The 9.8 is on a machine nothing can reach, so no attacker is in a position to use it. Besides the score I weighed exposure (can it be reached, and from where), whether the flaw is being exploited now, and how much the station depends on the machine. I also checked the evidence, which showed one finding was a false positive.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null
+    }
+  }
+}
