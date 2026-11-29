@@ -94,7 +94,7 @@
    {
     "id": "VS-502",
     "asset": "stream-srv",
-    "title": "Remote crash and takeover in castd 2.4.1",
+    "title": "Remote crash in castd 2.4.1",
     "cvss": 7.5,
     "vector": "AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
     "exploited": true,
@@ -130,7 +130,7 @@
     "id": "VS-505",
     "asset": "studio-pc",
     "title": "Screen does not lock when left idle",
-    "cvss": 4.3,
+    "cvss": 3.5,
     "vector": "AV:P/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
     "exploited": false,
     "first_seen": "2026-06-01",
@@ -170,7 +170,7 @@
     },
     "event": {
      "time": "2026-07-21T19:02:00Z",
-     "text": "stream-srv: castd crashed during the evening show and restarted playing audio the station did not send. Off air for 25 minutes."
+     "text": "stream-srv: castd was crashed from outside three times during the evening show. Off air for 25 minutes in all."
     }
    },
    {

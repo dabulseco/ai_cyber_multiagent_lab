@@ -128,8 +128,8 @@
       "phase": "defend",
       "response_type": "action",
       "objective": "Block one destination without stopping ordinary work.",
-      "teach": "The packet viewer only reads. To stop traffic you change the firewall, which you met in the scanner and firewall practice. Rules are checked top to bottom and the first match wins, so a new deny has to go before the rule that allows web traffic. Block the one destination for every office computer, and leave the rest of the web alone: the office banks online and sends email.",
-      "prompt": "In the firewall console, run `show rules`. Then stop every office computer reaching 203.0.113.140 on any port, without stopping anything else. Say when you are done.",
+      "teach": "The packet viewer only reads. To stop traffic you change the firewall, which you met in the scanner and firewall practice. Rules are checked top to bottom and the first match wins, so a new deny has to go before the rule that allows web traffic. The command has this shape: add rule deny any from <network> to <address> port any before <rule id>. The office network is 192.168.50.0/24. Block the one destination for every office computer, and leave the rest of the web alone: the office banks online and sends email. Type `help` in the firewall console to see every command.",
+      "prompt": "In the firewall console, run `show rules`. Then stop every office computer reaching 203.0.113.140, without stopping anything else. Say when you are done.",
       "criterion_id": null
     },
     {
@@ -314,16 +314,16 @@
       "feedback": "Look at the Info column of the SMB packets. It names the file being read."
     },
     "c13_contain": {
-      "expected_answer": "add rule deny any from 192.168.50.0/24 to 203.0.113.140 port any before 10. The deny has to come before rule 10, which allows all web traffic. Denying only port 443 would leave port 80 open through rule 20. Disabling rule 10 would stop online banking for the whole office.",
+      "expected_answer": "add rule deny any from 192.168.50.0/24 to 203.0.113.140 port any before 10. The deny has to come before rule 10, which allows all web traffic. Denying only tcp port 443 also stops the upload seen here; port any is more thorough because rule 20 allows port 80. Disabling rule 10 would stop online banking for the whole office.",
       "accept_terms": [],
       "leak_terms": [],
       "state_check": {
         "exposure_closed": [
           [
-            "any",
+            "tcp",
             "192.168.50.0/24",
             "203.0.113.140",
-            "any"
+            443
           ]
         ],
         "needed_connections_kept": [

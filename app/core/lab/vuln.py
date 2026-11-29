@@ -27,7 +27,7 @@ CRITICALITIES = ("high", "medium", "low")
 LEVELS = ("p1", "p2", "p3", "p4", "fp")
 ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,19}")
 VECTOR_RE = re.compile(r"AV:[NALP]/AC:[LH]/PR:[NLH]/UI:[NR]/S:[UC]/C:[HLN]/I:[HLN]/A:[HLN]")
-CHECKS = ("findings_first", "findings_not_first", "findings_dismissed", "findings_not_dismissed")
+CHECKS = ("findings_first", "findings_not_first", "findings_dismissed", "findings_not_dismissed", "findings_soon")
 USAGE_TRIAGE = "Usage: triage <id> <p1|p2|p3|p4|fp|clear>"
 
 VECTOR_WORDS = {
@@ -61,6 +61,7 @@ HELP_TEXT = (
 )
 UNKNOWN_COMMAND = "Error: unknown command. Type 'help' for available commands."
 LOCKED = "Error: triage is locked until the Defend phase. You can read the report now."
+ACTED_ON = "Error: the team has acted on the triage you set. It can no longer be changed. See 'show events'."
 
 
 class _Mistake(Exception):
@@ -220,6 +221,8 @@ class VulnReport:
         levels = [self.finding(entry).priority for entry in value]
         if name == "findings_first":
             return all(level == "p1" for level in levels)
+        if name == "findings_soon":  # first or second: dealt with in days, not left to the end
+            return all(level in ("p1", "p2") for level in levels)
         if name == "findings_not_first":
             return not any(level == "p1" for level in levels)
         if name == "findings_dismissed":
@@ -369,6 +372,8 @@ def run_vuln(text: str, report: VulnReport, changes_allowed: bool) -> ToolResult
                 raise _Mistake(f"Error: {USAGE_TRIAGE}")
             if not changes_allowed:
                 return ToolResult(False, LOCKED)
+            if report.followups_revealed:
+                return ToolResult(False, ACTED_ON)
             finding = _finding(report, parts[1])
             finding.priority = "" if words[2] == "clear" else words[2]
             said = "cleared" if not finding.priority else "marked as a false positive" if finding.priority == "fp" else f"set to {finding.priority}"

@@ -194,8 +194,7 @@
       "expected_answer": "VS-501, at 9.8, on old-mixer.",
       "accept_terms": [
         [
-          "vs-501",
-          "vs501"
+          "501"
         ]
       ],
       "leak_terms": [
@@ -296,7 +295,12 @@
           "VS-503"
         ],
         "findings_not_dismissed": [
+          "VS-501",
           "VS-502",
+          "VS-504",
+          "VS-505"
+        ],
+        "findings_soon": [
           "VS-504"
         ]
       }

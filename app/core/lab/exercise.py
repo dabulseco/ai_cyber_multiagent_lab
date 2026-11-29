@@ -27,6 +27,7 @@ CHECK_TOOLS = {
     "senders_blocked": "mail", "senders_not_blocked": "mail", "messages_quarantined": "mail",
     "messages_not_quarantined": "mail",
     "findings_first": "vuln", "findings_not_first": "vuln", "findings_dismissed": "vuln", "findings_not_dismissed": "vuln",
+    "findings_soon": "vuln",
 }
 
 

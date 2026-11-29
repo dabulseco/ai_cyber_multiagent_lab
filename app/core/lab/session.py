@@ -62,6 +62,7 @@ STATE_CHECK_LABELS = {
     "findings_not_first": "a finding that should not be p1 is set to p1",
     "findings_dismissed": "a false positive has not been marked fp",
     "findings_not_dismissed": "a real finding is marked as a false positive",
+    "findings_soon": "a finding that should be dealt with soon is not set to p1 or p2",
 }
 
 

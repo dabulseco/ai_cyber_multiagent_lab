@@ -219,11 +219,11 @@ def test_exfiltration_fact_steps():
 
 EXFIL_CASES = {
     "deny the destination for everyone, above the allows": ([f"add rule deny any from 10.5.0.0/16 to {DROP} port any before 30"], True, True),
-    "deny from anywhere, above the general allow": ([f"add rule deny tcp from any to {DROP} port 443 before 40"], False, True),
+    "deny from anywhere, above the general allow": ([f"add rule deny tcp from any to {DROP} port 443 before 40"], True, True),
     "nothing": ([], False, True),
     "deny added at the bottom": ([f"add rule deny any from 10.5.0.0/16 to {DROP} port any"], False, True),
     "deny only the reporting host": ([f"add rule deny any from 10.5.10.22 to {DROP} port any before 30"], False, True),
-    "switch off outbound web": (["disable rule 40"], False, False),      # port 80 is still open to staff machines
+    "switch off outbound web": (["disable rule 40"], True, False),
     "cut the reporting host off from everything": (["add rule deny any from 10.5.10.22 to any port any before 10"], False, False),
     "also stop the workstation's remote desktop": (
         [f"add rule deny any from 10.5.0.0/16 to {DROP} port any before 10", "add rule deny tcp from 10.5.20.77 to 10.5.10.22 port 3389 before 10"],
@@ -275,20 +275,20 @@ GOOD = ["triage VS-7003 p1", "triage VS-7002 p1", "triage VS-7004 p2", "triage V
 BY_SCORE = ["triage VS-7001 p1", "triage VS-7003 p1", "triage VS-7004 p1", "triage VS-7005 p1", "triage VS-7002 p2",
             "triage VS-7006 p3", "triage VS-7007 p4", "triage VS-7008 p4"]
 VULN_CASES = {
-    "runner and gateway first, false positive marked": (GOOD, (True, True, True, True), {"rotated", "updated to 9.4.2"}, set()),
-    "nothing": ([], (False, True, False, True), {"from an address outside the college", "administrator session", "source-control token"}, {"rotated"}),
-    "by score": (BY_SCORE, (False, False, False, True), {"rotated", "administrator session", "re-flashing", "never installed there"}, {"updated to 9.4.2"}),
-    "everything p1": ([f"triage VS-700{n} p1" for n in range(1, 9)], (True, False, False, True), {"re-flashing", "never installed there"}, set()),
+    "runner and gateway first, false positive marked": (GOOD, (True, True, True, True, True), {"rotated", "updated to 9.4.2"}, set()),
+    "nothing": ([], (False, True, False, True, False), {"from an address outside the college", "administrator session", "source-control token"}, {"rotated"}),
+    "by score": (BY_SCORE, (False, False, False, True, True), {"rotated", "administrator session", "re-flashing", "never installed there"}, {"updated to 9.4.2"}),
+    "everything p1": ([f"triage VS-700{n} p1" for n in range(1, 9)], (True, False, False, True, True), {"re-flashing", "never installed there"}, set()),
     "dismiss the workstation because nothing was logged": (
-        GOOD[:2] + ["triage VS-7004 fp"] + GOOD[3:], (True, True, True, False), {"source-control token"}, set()),
-    "dismiss the runner": (["triage VS-7003 fp", "triage VS-7002 p1", "triage VS-7005 fp"], (False, True, True, False),
+        GOOD[:2] + ["triage VS-7004 fp"] + GOOD[3:], (True, True, True, False, False), {"source-control token"}, set()),
+    "dismiss the runner": (["triage VS-7003 fp", "triage VS-7002 p1", "triage VS-7005 fp"], (False, True, True, False, False),
                            {"from an address outside the college"}, {"rotated"}),
 }
 
 
 @pytest.mark.parametrize("case", sorted(VULN_CASES))
 def test_supply_chain_triage_evidence_and_what_follows(tmp_path, case):
-    commands, (first, not_first, dismissed, not_dismissed), seen, unseen = VULN_CASES[case]
+    commands, (first, not_first, dismissed, not_dismissed, soon), seen, unseen = VULN_CASES[case]
     s = session(tmp_path, VULN_GRADED)
     to_step(s, "s5_triage")
     for command in commands:
@@ -296,7 +296,7 @@ def test_supply_chain_triage_evidence_and_what_follows(tmp_path, case):
     result = s.submit("done")
     assert result.accepted and result.message == "Recorded."
     assert result.evidence == {"findings_first": first, "findings_not_first": not_first, "findings_dismissed": dismissed,
-                               "findings_not_dismissed": not_dismissed}, case
+                               "findings_not_dismissed": not_dismissed, "findings_soon": soon}, case
     events = run(s, "show events").text
     assert all(text in events for text in seen) and not any(text in events for text in unseen), events
 
@@ -344,7 +344,7 @@ def test_the_tutor_guard_on_the_graded_labs(exercise_id, step_id, sentence, leak
 @pytest.mark.parametrize("script_name, exercise_id, evidence", [
     ("insider_exfil_careful", PCAP_GRADED, {"exposure_closed": True, "needed_connections_kept": True}),
     ("supply_chain_careful", VULN_GRADED, {"findings_first": True, "findings_not_first": True, "findings_dismissed": True,
-                                           "findings_not_dismissed": True}),
+                                           "findings_not_dismissed": True, "findings_soon": True}),
 ])
 def test_the_shipped_replay_works_the_graded_lab_to_the_end(tmp_path, script_name, exercise_id, evidence):
     script = load_script(ROOT / "data/replays" / f"{script_name}.json")

@@ -30,6 +30,9 @@ TEXT_FIELDS = ("dns.qry.name", "http.host", "http.request.uri", "http.request.me
 ADDRESS_FIELDS = ("ip.addr", "ip.src", "ip.dst")
 NUMBER_FIELDS = ("tcp.port", "tcp.srcport", "tcp.dstport", "udp.port", "udp.srcport", "udp.dstport", "frame.len", "frame.number")
 COMPARE = {"==": "==", "eq": "==", "!=": "!=", "ne": "!=", ">": ">", "<": "<", ">=": ">=", "<=": "<=", "contains": "contains"}
+ALIASES = {"tls.handshake.extensions_server_name": "tls.sni"}  # the name Wireshark uses
+WORDS = ("and", "or", "not", "contains", "eq", "ne")
+RESERVED_APPS = ("and", "or", "not", "tcp", "udp", "icmp")
 TOKEN_RE = re.compile(r'\s*(?:(&&|\|\||==|!=|>=|<=|[()!<>=])|"([^"]*)"|([A-Za-z0-9_.:/\-]+))')
 
 HELP_TEXT = (
@@ -48,7 +51,9 @@ HELP_TEXT = (
     "  compare      ==  !=  >  <  >=  <=  contains      tls.sni contains \"example\"\n"
     "  combine      &&  ||  !  and brackets             ip.src == 10.1.2.3 && !(dns || icmp)\n"
     "ip.addr and the port fields match either end of a packet. With != they mean neither end.\n"
-    "Encrypted traffic shows its sizes, addresses and server name. Its content cannot be read."
+    "Encrypted traffic shows its sizes, addresses and server name. Its content cannot be read.\n"
+    "Differences from Wireshark: tls.sni is short for tls.handshake.extensions_server_name (both work here);\n"
+    "text comparisons here ignore upper and lower case; only the fields listed above exist."
 )
 UNKNOWN_COMMAND = "Error: unknown command. Type 'help' for available commands."
 
@@ -109,12 +114,18 @@ class Capture:
                 raise ValueError(f"{where}: the protocol must be one of {', '.join(PROTOS)}")
             if not _port(item.get("sport")) or not _port(item.get("dport")):
                 raise ValueError(f"{where}: a port must be a whole number from 1 to 65535")
+            if item["proto"] != "icmp" and (item.get("sport") is None or item.get("dport") is None):
+                raise ValueError(f"{where}: a tcp or udp packet needs both a source port and a destination port")
             if type(item.get("len")) is not int or not 0 < item["len"] <= 65535:
                 raise ValueError(f"{where}: the length must be a whole number of bytes")
             app = item.get("app") or ""
             if not isinstance(app, str) or not APP_RE.fullmatch(app):
                 raise ValueError(f"{where}: the application name must be short, lower-case letters and digits")
+            if app in RESERVED_APPS and app != item["proto"]:
+                raise ValueError(f"{where}: the application name '{app}' is a word the filter language uses")
             data = item.get("data")
+            if app == "tls" and data:
+                raise ValueError(f"{where}: an encrypted (tls) packet cannot carry readable data")
             lines = [_text(line, 200) for line in data.split("\n")[:MAX_DATA_LINES]] if isinstance(data, str) else []
             ports = item["proto"] != "icmp"
             packets.append(Packet(
@@ -142,6 +153,8 @@ def _tokens(text: str) -> List[tuple]:
         if not match:
             raise _Mistake(f"Error: the filter has a character it cannot read near '{text[pos:pos + 10].strip()}'")
         symbol, quoted, word = match.groups()
+        if word and word.lower() in WORDS:
+            word = word.lower()
         out.append(("op", symbol) if symbol else ("text", quoted) if quoted is not None else ("word", word))
         pos = match.end()
     if len(out) > MAX_TERMS * 4:
@@ -200,6 +213,7 @@ class _Parser:
         return self.term(value.lower())
 
     def term(self, name: str) -> Predicate:
+        name = ALIASES.get(name, name)
         self.terms += 1
         if self.terms > MAX_TERMS:
             raise _Mistake(f"Error: the filter is too long (at most {MAX_TERMS} conditions)")
@@ -229,6 +243,8 @@ class _Parser:
             if op not in ("==", "!=", "contains"):
                 raise _Mistake(f'Error: "{name}" is text: only == != and contains work on it')
             needle = raw.lower()
+            if not needle:
+                raise _Mistake(f'Error: the text to compare "{name}" with is empty')
             if op == "contains":
                 return lambda p: needle in p.fields.get(name, "").lower()
             return lambda p: name in p.fields and (p.fields[name].lower() == needle) == (op == "==")
@@ -294,7 +310,7 @@ def _table(header: tuple, rows: List[tuple]) -> str:
 
 
 def _size(count: int) -> str:
-    for unit, scale in (("GB", 1024 ** 3), ("MB", 1024 ** 2), ("KB", 1024)):
+    for unit, scale in (("GB", 10 ** 9), ("MB", 10 ** 6), ("kB", 10 ** 3)):
         if count >= scale:
             return f"{count / scale:.1f} {unit}"
     return f"{count} bytes"
@@ -366,7 +382,7 @@ def _show(p: Packet) -> ToolResult:
     if p.data:
         lines.append("Data (not encrypted):")
         lines.extend(f"  {line}" for line in p.data)
-    elif p.app == "tls":
+    elif p.app == "tls" and not p.fields:
         lines.append("Data: encrypted. Only the size is visible.")
     return ToolResult(True, clip("\n".join(lines)), count=1)
 

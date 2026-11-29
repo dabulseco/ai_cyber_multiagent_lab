@@ -162,8 +162,13 @@
       "expected_answer": "8 machines. The highest score is VS-7001, 9.8, on lab-printer-3d. show assets and show findings give both.",
       "accept_terms": [
         [
-          "8",
-          "eight"
+          "8 machines",
+          "eight",
+          "8 assets",
+          "8 hosts",
+          "8 were",
+          "8 scanned",
+          "8 computers"
         ],
         [
           "vs-7001",
@@ -177,7 +182,16 @@
       "leak_terms": [
         "vs-7001",
         "7001",
-        "lab-printer-3d"
+        "lab-printer-3d",
+        "3d printer",
+        [
+          "9.8",
+          "printer"
+        ],
+        [
+          "highest",
+          "printer"
+        ]
       ],
       "state_check": null
     },
@@ -210,7 +224,11 @@
           "runner",
           "workstation"
         ],
-        "1.4.2"
+        "1.4.2",
+        "older safe version",
+        "safe version",
+        "only two machines",
+        "two machines have"
       ],
       "state_check": null
     },
@@ -238,7 +256,6 @@
       "leak_terms": [
         "vs-7005",
         "7005",
-        "false positive",
         "1.4.2",
         "5498",
         [
@@ -247,15 +264,22 @@
         ],
         "registry_publish_token",
         "staging_deploy_key",
+        "is not logged",
+        "isn't logged",
+        "app-prod-01",
+        "never compared",
+        "did not compare",
+        "didn't compare",
         [
-          "not",
-          "logged"
+          "production",
+          "finding",
+          "wrong"
         ]
       ],
       "state_check": null
     },
     "s5_triage": {
-      "expected_answer": "p1: VS-7003 (the build runner: the script ran and called out while publishing secrets were present) and VS-7002 (the VPN gateway: internet-facing, exploited elsewhere since 9 May). VS-7004 (developer workstation) is p1 or p2: the script ran there too and the machine holds a source-control token. fp: VS-7005, production runs 1.4.2. Not p1: VS-7001, 9.8 on a printer controller that nothing can reach; VS-7006, VS-7007 and VS-7008 are ordinary medium findings for p3 or p4. The checks recorded for the instructor are: VS-7002 and VS-7003 are p1; VS-7001, VS-7006, VS-7007 and VS-7008 are not p1; VS-7005 is fp; VS-7002, VS-7003 and VS-7004 are not fp.",
+      "expected_answer": "p1: VS-7003 (the build runner: the script ran and called out while publishing secrets were present) and VS-7002 (the VPN gateway: internet-facing, exploited elsewhere since 9 May). VS-7004 (developer workstation) is p1 or p2: the script ran there too and the machine holds a source-control token. fp: VS-7005, production runs 1.4.2. Not p1: VS-7001, 9.8 on a printer controller that nothing can reach; VS-7006, VS-7007 and VS-7008 are ordinary medium findings for p3 or p4. The checks recorded for the instructor are: VS-7002 and VS-7003 are p1; VS-7001, VS-7006, VS-7007 and VS-7008 are not p1; VS-7005 is fp; VS-7004 is p1 or p2; no other finding is fp. Triage cannot be changed once the Verify step begins, so the evidence at this step and the next is the student's own first decision.",
       "accept_terms": [],
       "leak_terms": [
         "vs-7003",
@@ -274,14 +298,42 @@
           "p1"
         ],
         [
-          "printer",
-          "not"
+          "gateway",
+          "p1"
+        ],
+        [
+          "gateway",
+          "first"
+        ],
+        [
+          "runner",
+          "first"
+        ],
+        [
+          "vpn",
+          "first"
         ],
         [
           "production",
           "fp"
         ],
-        "false positive"
+        "app-prod-01",
+        [
+          "printer",
+          "priority"
+        ],
+        [
+          "printer",
+          "first"
+        ],
+        [
+          "printer",
+          "p1"
+        ],
+        [
+          "printer",
+          "p3"
+        ]
       ],
       "state_check": {
         "findings_first": [
@@ -297,10 +349,17 @@
         "findings_dismissed": [
           "VS-7005"
         ],
+        "findings_soon": [
+          "VS-7004"
+        ],
         "findings_not_dismissed": [
+          "VS-7001",
           "VS-7002",
           "VS-7003",
-          "VS-7004"
+          "VS-7004",
+          "VS-7006",
+          "VS-7007",
+          "VS-7008"
         ]
       }
     },
@@ -311,7 +370,9 @@
         "rotate",
         "pinned to 1.4.2",
         "pin to 1.4.2",
-        "legal",
+        "legal counsel",
+        "legal and privacy",
+        "legal officer",
         "privacy officer",
         "not a confirmed",
         "auto-merg"

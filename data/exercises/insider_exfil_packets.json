@@ -160,7 +160,7 @@
   },
   "answer_key": {
     "s1_orient": {
-      "expected_answer": "1278 packets. TLS carries the most: 14.6 MB of the 16.3 MB. summary gives both.",
+      "expected_answer": "1278 packets. TLS carries the most: 15.3 MB of the 17.1 MB. summary gives both.",
       "accept_terms": [
         [
           "1278",
@@ -172,7 +172,15 @@
       ],
       "leak_terms": [
         "1278",
-        "1,278"
+        "1,278",
+        [
+          "tls",
+          "most"
+        ],
+        [
+          "tls",
+          "carries"
+        ]
       ],
       "state_check": null
     },
@@ -196,7 +204,11 @@
           "10.5.10.22",
           "sent"
         ],
-        "fin-report01"
+        "fin-report01",
+        ".44",
+        "first row",
+        "first line of conv",
+        "top of the conv"
       ],
       "state_check": null
     },
@@ -215,7 +227,9 @@
         "3389",
         "ws-acct-77",
         "remote desktop",
-        "rdp"
+        "remote-control",
+        "remote control",
+        ".77"
       ],
       "state_check": null
     },
@@ -233,12 +247,19 @@
         "check-in",
         "checking in",
         "10.5.10.30",
-        "1433"
+        "1433",
+        "phones home",
+        "phone home",
+        "phoning home",
+        "each minute",
+        "every minute",
+        "calls out",
+        "calling out"
       ],
       "state_check": null
     },
     "s5_contain": {
-      "expected_answer": "add rule deny any from 10.5.0.0/16 to 198.51.100.44 port any before 40 (before 30 also works). The deny has to sit above rule 40, which allows all outbound web. Denying only 10.5.10.22 leaves every other machine able to reach the same service, and the check recorded for the instructor asks about the whole company, so that reads as not closed. Disabling rule 40 stops this upload, but staff machines can still reach the same address on port 80 through rule 50, and all encrypted web access stops, so both checks fail. The payroll upload (rule 30), staff web access and staff remote desktop to the reporting host (rule 20) must keep working. Blocking ws-acct-77's remote desktop or its requests to 203.0.113.99 as well is sound and is not counted either way.",
+      "expected_answer": "add rule deny any from 10.5.0.0/16 to 198.51.100.44 port any before 40 (before 30 also works). The deny has to sit above rule 40, which allows all outbound web. A deny for tcp port 443 only, or one deny for each of the two networks, closes it as well. The check recorded for the instructor asks whether any finance or staff machine can still reach that address on port 443, so denying only 10.5.10.22 reads as not closed: every other machine can still use the same service. Disabling rule 40 closes it and also stops all encrypted web access, which fails the second check. The payroll upload (rule 30), staff web access and staff remote desktop to the reporting host (rule 20) must keep working. Blocking ws-acct-77's remote desktop or its requests to 203.0.113.99 as well is sound and is not counted either way.",
       "accept_terms": [],
       "leak_terms": [
         "before 40",
@@ -251,17 +272,34 @@
         "10.5.0.0/16",
         [
           "above",
-          "outbound web"
+          "allow"
         ],
-        "before the allow"
+        [
+          "ahead",
+          "allow"
+        ],
+        [
+          "before",
+          "allow"
+        ],
+        [
+          "higher",
+          "allow"
+        ]
       ],
       "state_check": {
         "exposure_closed": [
           [
-            "any",
-            "10.5.0.0/16",
+            "tcp",
+            "10.5.10.0/24",
             "198.51.100.44",
-            "any"
+            443
+          ],
+          [
+            "tcp",
+            "10.5.20.0/24",
+            "198.51.100.44",
+            443
           ]
         ],
         "needed_connections_kept": [
@@ -276,6 +314,12 @@
             "10.5.20.41",
             "198.51.100.10",
             443
+          ],
+          [
+            "tcp",
+            "10.5.20.41",
+            "198.51.100.10",
+            80
           ],
           [
             "tcp",
@@ -299,8 +343,11 @@
         "should not be accused",
         "not be accused",
         "do not assume",
-        "isolate ws-acct-77",
-        "take ws-acct-77"
+        "don't assume",
+        "assume intent",
+        "assume motive",
+        "ws-acct-77",
+        "10.5.20.77"
       ],
       "state_check": null
     }
