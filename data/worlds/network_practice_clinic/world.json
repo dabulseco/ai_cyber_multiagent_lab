@@ -1,0 +1,55 @@
+{
+  "id": "network_practice_clinic",
+  "events_file": "events.csv",
+  "network": {
+    "scanner": {"name": "guest-test01", "ip": "172.20.0.50"},
+    "zones": {
+      "guest": "172.20.0.0/24",
+      "staff": "10.10.1.0/24",
+      "servers": "10.10.5.0/24"
+    },
+    "hosts": [
+      {"name": "records01.clinic.local", "ip": "10.10.5.10", "services": [
+        {"port": 22, "service": "ssh", "version": "OpenSSH 9.3"},
+        {"port": 443, "service": "https", "version": "Clinic Records Web 6.1"},
+        {"port": 15432, "service": "postgresql", "version": "PostgreSQL DB 15.4"}
+      ]},
+      {"name": "print01.clinic.local", "ip": "10.10.5.20", "services": [
+        {"port": 631, "service": "ipp", "version": "CUPS 2.4"},
+        {"port": 9100, "service": "jetdirect", "version": ""}
+      ]},
+      {"name": "portal01.clinic.local", "ip": "10.10.5.30", "services": [
+        {"port": 80, "service": "http", "version": "nginx 1.24.0"},
+        {"port": 443, "service": "https", "version": "nginx 1.24.0"}
+      ]},
+      {"name": "frontdesk-pc.clinic.local", "ip": "10.10.1.15", "services": [
+        {"port": 135, "service": "msrpc", "version": "Microsoft Windows RPC"},
+        {"port": 445, "service": "microsoft-ds", "version": ""}
+      ]}
+    ],
+    "rules": [
+      {"id": 10, "action": "allow", "proto": "tcp", "src": "any", "dst": "10.10.5.30", "port": "443",
+       "comment": "Patient portal, open to everyone", "added": "2024-08-01", "added_by": "it-admin",
+       "hits": 52104, "last_hit": "2026-02-10T08:01:12Z"},
+      {"id": 20, "action": "allow", "proto": "tcp", "src": "10.10.1.0/24", "dst": "10.10.5.10", "port": "443",
+       "comment": "Staff use the records app", "added": "2024-08-01", "added_by": "it-admin",
+       "hits": 18877, "last_hit": "2026-02-10T07:59:40Z"},
+      {"id": 30, "action": "allow", "proto": "tcp", "src": "10.10.1.0/24", "dst": "10.10.5.20", "port": "9100",
+       "comment": "Staff printing", "added": "2024-08-01", "added_by": "it-admin",
+       "hits": 2390, "last_hit": "2026-02-09T17:12:05Z"},
+      {"id": 40, "action": "allow", "proto": "tcp", "src": "172.20.0.0/24", "dst": "10.10.5.10", "port": "15432",
+       "comment": "TEMP contractor database migration - remove Friday 16 Jan", "added": "2026-01-12",
+       "added_by": "contractor-setup", "hits": 96, "last_hit": "2026-02-09T21:14:50Z",
+       "top_sources": [
+         {"src": "172.20.0.77", "hits": 61, "first": "2026-01-12T09:02:11Z", "last": "2026-01-16T16:40:03Z"},
+         {"src": "172.20.0.31", "hits": 35, "first": "2026-02-09T20:58:30Z", "last": "2026-02-09T21:14:50Z"}
+       ]},
+      {"id": 50, "action": "deny", "proto": "any", "src": "172.20.0.0/24", "dst": "10.10.1.0/24", "port": "any",
+       "comment": "Guests never reach staff computers", "added": "2024-08-01", "added_by": "it-admin",
+       "hits": 412, "last_hit": "2026-02-08T13:30:00Z"},
+      {"id": 60, "action": "allow", "proto": "tcp", "src": "any", "dst": "10.10.5.30", "port": "80", "enabled": false,
+       "comment": "Old unencrypted portal - turned off in 2025", "added": "2024-08-01", "added_by": "it-admin",
+       "hits": 9031, "last_hit": "2025-03-14T10:00:00Z"}
+    ]
+  }
+}

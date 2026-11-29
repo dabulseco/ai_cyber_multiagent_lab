@@ -3,7 +3,7 @@
 Status: APPROVED by the instructor. Build steps 1 and 1b (section 11) are built and on `main`.
 Step 2 is built and on `main`. Step 3 is split: 3a (official scores, judge agreement, student and cohort views) is built
 (plan: `docs/superpowers/plans/2026-11-28-instructor-review.md`); 3b (class settings, rubric editing, knowledge-base folder, content package) is built
-(plan: `docs/superpowers/plans/2026-11-28-content-package.md`). A friction setting is deferred to steps 4 and 5.
+(plan: `docs/superpowers/plans/2026-11-28-content-package.md`). Step 4 is split by tool: 4a (tool framework, port scanner, firewall console, the OT exposure lab and its practice) is built (plan: `docs/superpowers/plans/2026-11-28-network-tools.md`); 4b to 4d are not written. A friction setting is not built: it conflicts with the ruling in section 11b item 3 and needs the instructor's decision.
 Items marked **[my call]** are assumptions made by the author, not decisions made by the instructor.
 
 ## 1. Intent and why

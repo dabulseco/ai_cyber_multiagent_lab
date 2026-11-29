@@ -90,7 +90,7 @@ Out of scope: a friction setting. The instructor ruled that every audience gets 
 
 **Files:** Create `data/worlds/network_practice_clinic/{world.json,events.csv}`, `data/worlds/ot_ics_exposure/{world.json,events.csv}`, `data/exercises/network_basics_practice.json`, `data/exercises/ot_exposure_scan_firewall.json`, `data/replays/ot_exposure_careful.json`; tests `tests/lab/test_network_content.py`.
 
-- Practice: a clinic where a contractor's temporary rule lets guest Wi-Fi reach a database on port 15432. Fifteen steps, "I do, we do, you do", every run step with its own coaching line.
+- Practice: a clinic where a contractor's temporary rule lets guest Wi-Fi reach a database on port 15432. Sixteen steps, "I do, we do, you do", every run step with its own coaching line.
 - Graded: the OT historian reachable from the whole corporate network on port 5450 through a rule left from a vendor visit 11 days earlier. Six steps, four rubric criteria with four levels each.
 - Content tests: every run step completes with its own command; every fact step accepts its expected answer; the scripted correct path finishes both exercises with all state checks met; "block everything" fails the still-needed checks; the practice and graded worlds share no addresses or ports of interest.
 

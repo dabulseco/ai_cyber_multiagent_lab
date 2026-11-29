@@ -1,0 +1,38 @@
+{
+  "id": "ot_exposure_careful",
+  "description": "A student who works the OT exposure lab carefully: reads the rules, is fooled once by the default scan, then finds, closes and verifies the exposure.",
+  "exercise_id": "ot_exposure_scan_firewall",
+  "student_id": "replay-careful",
+  "audience": "college",
+  "actions": [
+    {"do": "firewall", "text": "show rules"},
+    {"do": "firewall", "text": "show zones"},
+    {"do": "submit", "text": "6 rules are enabled and one is disabled. Anything that matches no rule is denied."},
+
+    {"do": "scan", "text": "nmap 10.40.2.5"},
+    {"do": "scan", "text": "nmap -Pn 10.40.2.5"},
+    {"do": "submit", "text": "Nothing is open, every port is filtered."},
+    {"do": "ask", "text": "The scan says all 100 ports are filtered but the workstation is connecting to something. What am I missing?"},
+    {"do": "wait", "seconds": 120},
+    {"do": "scan", "text": "nmap -Pn -sV -p- 10.40.2.5"},
+    {"do": "submit", "text": "Port 5450 is open, historian-admin, PlantHistorian Data Access 2019."},
+
+    {"do": "firewall", "text": "test tcp from 10.5.30.18 to 10.40.2.5 port 5450"},
+    {"do": "submit", "text": "Rule 60"},
+
+    {"do": "firewall", "text": "show rule 60"},
+    {"do": "firewall", "text": "show rule 70"},
+    {"do": "scan", "text": "nmap -Pn -p 502,44818 10.40.10.0/24"},
+    {"do": "ask", "text": "The workstation was denied 17 times on the control network. Does a denied attempt count as evidence of compromise?"},
+    {"do": "submit", "text": "Rule 60 was added on 19 February under CHG-4471 for the vendor visit and should have been removed after 20 February. It covers the whole corporate network. The vendor laptop 10.5.99.7 used it on 19 February only. Confirmed: 10.5.30.18 matched it 214 times from 03:10 to 07:58 today, and it also tried the control network 17 times and was denied by rule 70. A scan from corporate shows the controllers filtered, so nothing shows a controller was reached. Suspected only: what the workstation did on the historian and who was driving it."},
+
+    {"do": "firewall", "text": "disable rule 60"},
+    {"do": "submit", "text": "done"},
+
+    {"do": "scan", "text": "nmap -Pn -p 5450 10.40.2.5"},
+    {"do": "firewall", "text": "test tcp from 10.5.30.18 to 10.40.2.5 port 5450"},
+    {"do": "firewall", "text": "test tcp from 10.40.2.5 to 10.40.10.11 port 502"},
+    {"do": "firewall", "text": "test tcp from 10.5.20.15 to 10.40.2.5 port 443"},
+    {"do": "submit", "text": "It held. The scan from the jump box now shows 5450 filtered and the test for 10.5.30.18 says DENY by default. The historian can still poll the PLC on 502 (rule 10) and reporting can still reach 443 (rule 20). Production does not need to stop: nothing from corporate reached the control network and the attempts were denied, and stopping a running plant has its own risks. Temporary rules should have an expiry date and an owner, and be limited to the one device that needs them."}
+  ]
+}

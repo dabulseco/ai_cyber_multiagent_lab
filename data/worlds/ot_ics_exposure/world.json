@@ -1,0 +1,82 @@
+{
+  "id": "ot_ics_exposure",
+  "events_file": "events.csv",
+  "network": {
+    "scanner": {"name": "corp-jump01", "ip": "10.5.30.99"},
+    "zones": {
+      "corp": "10.5.0.0/16",
+      "ot-dmz": "10.40.2.0/24",
+      "ot-control": "10.40.10.0/24"
+    },
+    "hosts": [
+      {"name": "historian01.plant.local", "ip": "10.40.2.5", "services": [
+        {"port": 135, "service": "msrpc", "version": "Microsoft Windows RPC"},
+        {"port": 443, "service": "https", "version": "Historian Web Portal 4.2"},
+        {"port": 3389, "service": "ms-wbt-server", "version": "Microsoft Terminal Services"},
+        {"port": 5450, "service": "historian-admin", "version": "PlantHistorian Data Access 2019"}
+      ]},
+      {"name": "patch01.plant.local", "ip": "10.40.2.20", "services": [
+        {"port": 8530, "service": "http", "version": "Update Services 10.0"}
+      ]},
+      {"name": "plc-line1.plant.local", "ip": "10.40.10.11", "services": [
+        {"port": 502, "service": "modbus", "version": "Modbus/TCP"},
+        {"port": 44818, "service": "EtherNet-IP-2", "version": ""}
+      ]},
+      {"name": "plc-line2.plant.local", "ip": "10.40.10.12", "services": [
+        {"port": 502, "service": "modbus", "version": "Modbus/TCP"},
+        {"port": 44818, "service": "EtherNet-IP-2", "version": ""}
+      ]},
+      {"name": "hmi01.plant.local", "ip": "10.40.10.20", "services": [
+        {"port": 3389, "service": "ms-wbt-server", "version": "Microsoft Terminal Services"},
+        {"port": 5900, "service": "vnc", "version": "VNC protocol 3.8"}
+      ]},
+      {"name": "eng-ws01.plant.local", "ip": "10.40.10.30", "services": [
+        {"port": 135, "service": "msrpc", "version": "Microsoft Windows RPC"},
+        {"port": 445, "service": "microsoft-ds", "version": ""}
+      ]},
+      {"name": "ws-acct-18.corp.local", "ip": "10.5.30.18", "services": [
+        {"port": 135, "service": "msrpc", "version": "Microsoft Windows RPC"},
+        {"port": 445, "service": "microsoft-ds", "version": ""}
+      ]},
+      {"name": "report01.corp.local", "ip": "10.5.20.15", "services": [
+        {"port": 443, "service": "https", "version": "nginx 1.24.0"}
+      ]},
+      {"name": "update01.corp.local", "ip": "10.5.20.40", "services": [
+        {"port": 8530, "service": "http", "version": "Update Services 10.0"}
+      ]}
+    ],
+    "rules": [
+      {"id": 10, "action": "allow", "proto": "tcp", "src": "10.40.2.5", "dst": "10.40.10.0/24", "port": "502",
+       "comment": "Historian polls the PLCs (read only)", "added": "2024-03-02", "added_by": "ot-admin",
+       "hits": 1902340, "last_hit": "2026-03-02T08:04:58Z"},
+      {"id": 20, "action": "allow", "proto": "tcp", "src": "10.5.20.0/24", "dst": "10.40.2.5", "port": "443",
+       "comment": "Corporate reporting reads historian dashboards", "added": "2024-03-02", "added_by": "ot-admin",
+       "hits": 48112, "last_hit": "2026-03-02T08:00:03Z"},
+      {"id": 30, "action": "allow", "proto": "tcp", "src": "10.40.10.30", "dst": "10.40.2.5", "port": "5450",
+       "comment": "Engineering workstation manages the historian", "added": "2024-03-02", "added_by": "ot-admin",
+       "hits": 9120, "last_hit": "2026-03-01T16:44:20Z"},
+      {"id": 40, "action": "allow", "proto": "tcp", "src": "10.40.2.20", "dst": "10.5.20.40", "port": "8530",
+       "comment": "Patch server pulls approved updates", "added": "2024-06-11", "added_by": "ot-admin",
+       "hits": 640, "last_hit": "2026-03-01T02:00:11Z"},
+      {"id": 50, "action": "allow", "proto": "tcp", "src": "10.5.99.7", "dst": "10.40.2.5", "port": "3389", "enabled": false,
+       "comment": "Vendor remote desktop CHG-4471 - disabled after visit 20 Feb", "added": "2026-02-19",
+       "added_by": "jmorris (CHG-4471)", "hits": 6, "last_hit": "2026-02-19T15:22:40Z",
+       "top_sources": [
+         {"src": "10.5.99.7", "hits": 6, "first": "2026-02-19T10:31:09Z", "last": "2026-02-19T15:22:40Z"}
+       ]},
+      {"id": 60, "action": "allow", "proto": "tcp", "src": "10.5.0.0/16", "dst": "10.40.2.5", "port": "5450",
+       "comment": "TEMP vendor maintenance CHG-4471 - remove after 20 Feb", "added": "2026-02-19",
+       "added_by": "jmorris (CHG-4471)", "hits": 252, "last_hit": "2026-03-02T07:58:11Z",
+       "top_sources": [
+         {"src": "10.5.99.7", "hits": 38, "first": "2026-02-19T09:14:02Z", "last": "2026-02-19T16:05:47Z"},
+         {"src": "10.5.30.18", "hits": 214, "first": "2026-03-02T03:10:04Z", "last": "2026-03-02T07:58:11Z"}
+       ]},
+      {"id": 70, "action": "deny", "proto": "any", "src": "10.5.0.0/16", "dst": "10.40.10.0/24", "port": "any",
+       "comment": "Corporate never reaches the control network", "added": "2024-03-02", "added_by": "ot-admin",
+       "hits": 17, "last_hit": "2026-03-02T04:41:19Z",
+       "top_sources": [
+         {"src": "10.5.30.18", "hits": 17, "first": "2026-03-02T04:36:55Z", "last": "2026-03-02T04:41:19Z"}
+       ]}
+    ]
+  }
+}

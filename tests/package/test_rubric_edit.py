@@ -101,5 +101,7 @@ def test_two_saves_in_the_same_second_keep_two_copies(path):
 
 def test_history_copies_are_not_listed_as_exercises(path):
     rubric, steps, _ = parts(path)
+    before = sorted(ex.id for ex in list_exercises(path.parent))
     save_rubric(path, rubric, steps, now=NOW)
-    assert sorted(ex.id for ex in list_exercises(path.parent)) == ["credential_theft_vpn_siem", "siem_basics_practice"]
+    assert (path.parent / "_history").is_dir() and len(before) >= 2
+    assert sorted(ex.id for ex in list_exercises(path.parent)) == before

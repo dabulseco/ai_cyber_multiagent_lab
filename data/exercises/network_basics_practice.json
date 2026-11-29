@@ -1,0 +1,293 @@
+{
+  "id": "network_basics_practice",
+  "title": "Practice: Port Scanner and Firewall Basics",
+  "mode": "practice",
+  "track": "cyber",
+  "tool": "scan",
+  "tools": ["scan", "firewall"],
+  "scenario_id": "network_practice_clinic",
+  "world": "network_practice_clinic",
+  "briefing": "This is a practice walk-through. It is not graded. A small clinic has three networks: guest Wi-Fi, staff computers and servers. One firewall separates them. You are sitting on a test laptop on the guest Wi-Fi, and your job is to find out what a guest can reach. You will learn the port scanner and the firewall console one step at a time. Type every command yourself: reading it is not the same as running it.",
+  "steps": [
+    {
+      "id": "p01_scan",
+      "phase": "setup",
+      "response_type": "run",
+      "criterion_id": null,
+      "objective": "Run a first scan and read its output.",
+      "teach": "A port scanner asks a computer, one port at a time, \"is anything listening here?\" Each port is a numbered door that one program can answer on. `nmap` followed by an address scans the most common ports on that computer. The first line of the output tells you which machine the scan is run from, because what you can reach depends on where you are.",
+      "example_command": "nmap 10.10.5.30",
+      "prompt": "Type the command below into the scanner and run it. 10.10.5.30 is the clinic's patient portal. Read the PORT, STATE and SERVICE columns."
+    },
+    {
+      "id": "p02_open",
+      "phase": "setup",
+      "response_type": "fact",
+      "criterion_id": null,
+      "objective": "Read a scan result.",
+      "prompt": "Which port did the scan report as open on the patient portal?"
+    },
+    {
+      "id": "p03_pn",
+      "phase": "detect",
+      "response_type": "run",
+      "criterion_id": null,
+      "objective": "Tell a firewall's silence apart from a computer that is switched off.",
+      "teach": "A port has one of three states. `open`: a program answered. `closed`: the computer answered that nothing is listening. `filtered`: no answer at all, usually because a firewall threw the question away. When every port is filtered, nmap cannot tell the computer from one that is switched off, so it says \"Host seems down\". `-Pn` tells nmap to treat the computer as up and scan it anyway.",
+      "example_command": "nmap -Pn 10.10.5.10",
+      "prompt": "10.10.5.10 is the clinic's patient records server. Run the command below. Then, if you are curious, run it again without `-Pn` and compare."
+    },
+    {
+      "id": "p04_all_ports",
+      "phase": "detect",
+      "response_type": "run",
+      "criterion_id": null,
+      "objective": "Scan every port, not only the common ones.",
+      "teach": "That scan found nothing, but it only tried the 100 most common ports. There are 65535. A service on an unusual port is invisible to a default scan, and an attacker will not stop at the default. `-p-` scans every port. You can also name ports yourself: `-p 22`, `-p 80,443` or `-p 1-1024`.",
+      "example_command": "",
+      "prompt": "Scan the records server again, this time on every port. Keep `-Pn` and add `-p-` before the address."
+    },
+    {
+      "id": "p05_port",
+      "phase": "detect",
+      "response_type": "fact",
+      "criterion_id": null,
+      "objective": "Find the exposed port.",
+      "prompt": "Which port on the records server is open to a guest device?"
+    },
+    {
+      "id": "p06_version",
+      "phase": "investigate",
+      "response_type": "run",
+      "criterion_id": null,
+      "objective": "Identify what is listening on a port.",
+      "teach": "A port number does not tell you for certain what is behind it. nmap can ask the service to identify itself. Type `nmap -h` to see the options, and find the one that shows what software and version is listening.",
+      "example_command": "",
+      "prompt": "Find out what software is listening on the open port. Scan only that one port on the records server, and add the option that shows versions."
+    },
+    {
+      "id": "p07_service",
+      "phase": "investigate",
+      "response_type": "fact",
+      "criterion_id": null,
+      "objective": "Say why the exposure matters.",
+      "prompt": "What software is listening on that port?"
+    },
+    {
+      "id": "p08_rules",
+      "phase": "investigate",
+      "response_type": "run",
+      "criterion_id": null,
+      "objective": "Read a firewall rule list.",
+      "teach": "A database of patient records should not answer a guest's phone. Something is letting that traffic through, and the firewall decides what crosses between networks. It holds a list of rules and checks them from top to bottom. The first rule that matches a connection decides, and nothing below it is looked at. A connection that matches no rule is denied.",
+      "example_command": "show rules",
+      "prompt": "Type the command below into the firewall console. For each rule, read who (SOURCE) may reach what (DESTINATION and PORT), and read the comment."
+    },
+    {
+      "id": "p09_rule",
+      "phase": "investigate",
+      "response_type": "fact",
+      "criterion_id": null,
+      "objective": "Match a connection to the rule that allows it.",
+      "prompt": "Which rule lets a device on the guest network (172.20.0.0/24) reach the open port on the records server? Give its ID."
+    },
+    {
+      "id": "p10_detail",
+      "phase": "investigate",
+      "response_type": "run",
+      "criterion_id": null,
+      "objective": "Find out who added a rule, when, and who has used it.",
+      "teach": "The rule list shows what a rule does. `show rule` followed by an ID shows its history: who added it and when, and which addresses have used it. That history is your evidence.",
+      "example_command": "",
+      "prompt": "Show the details of the rule you just named."
+    },
+    {
+      "id": "p11_test",
+      "phase": "investigate",
+      "response_type": "run",
+      "criterion_id": null,
+      "objective": "Ask the firewall which rule decides one connection.",
+      "teach": "You do not have to work out by eye which rule a connection matches. `test` asks the firewall directly and names the rule that decides. Two guest addresses have used this rule. One stopped in January. The other, 172.20.0.31, first appeared last night.",
+      "example_command": "test tcp from 172.20.0.31 to 10.10.5.10 port 15432",
+      "prompt": "Run the command below and read which rule decides."
+    },
+    {
+      "id": "p12_explain",
+      "phase": "investigate",
+      "response_type": "explain",
+      "criterion_id": null,
+      "objective": "Separate what is confirmed from what is suspected.",
+      "teach": "Before changing anything, write down what the evidence shows. A confirmed claim points at something you saw in the tools. Anything else is only suspected.",
+      "prompt": "In two or three sentences: who was this rule added for, who has used it since, and what is confirmed versus only suspected?"
+    },
+    {
+      "id": "p13_contain",
+      "phase": "defend",
+      "response_type": "action",
+      "criterion_id": null,
+      "objective": "Close an exposure without breaking what people need.",
+      "teach": "Now close the exposure. The firewall console can change rules from this step on: `disable rule <id>` switches a rule off and keeps it for the record, and `delete rule <id>` removes it. Close only what should be closed. Staff still need the records app and the printer, and patients still need the portal. If you block more than you should, this walk-through will tell you.",
+      "prompt": "Stop guest devices from reaching the database, then say you are done."
+    },
+    {
+      "id": "p14_rescan",
+      "phase": "verify",
+      "response_type": "run",
+      "criterion_id": null,
+      "objective": "Prove a fix by scanning again.",
+      "teach": "A fix is proven by evidence, not by having typed the command. Scan the port again from the guest network. Use `-Pn`, because a port that is now filtered will make the server look switched off.",
+      "example_command": "nmap -Pn -p 15432 10.10.5.10",
+      "prompt": "Run the command below and read the STATE column."
+    },
+    {
+      "id": "p15_state",
+      "phase": "verify",
+      "response_type": "fact",
+      "criterion_id": null,
+      "objective": "Read the result of a fix.",
+      "prompt": "What state does the scan now report for port 15432?"
+    },
+    {
+      "id": "p16_needed",
+      "phase": "verify",
+      "response_type": "run",
+      "criterion_id": null,
+      "objective": "Check that the fix did not break anything.",
+      "teach": "The second half of verifying is checking that you did not break what people need. The front desk computer is 10.10.1.15, and staff use the records app on port 443 of 10.10.5.10.",
+      "example_command": "",
+      "prompt": "Use the firewall's `test` command to check that the front desk computer can still reach the records app."
+    }
+  ],
+  "rubric": {"criteria": []},
+  "answer_key": {
+    "p01_scan": {
+      "expected_answer": "The command is on screen. It shows one open port on the patient portal and 99 filtered ports.",
+      "run_terms": [["nmap"], ["10.10.5.30"]],
+      "feedback": "Type nmap, a space, then the address 10.10.5.30, into the scanner (not the firewall console) and run it.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null
+    },
+    "p02_open": {
+      "expected_answer": "Port 443 (https). The other 99 ports the scan tried are filtered.",
+      "accept_terms": [["443"]],
+      "feedback": "Look at the line under the PORT, STATE and SERVICE headings. The number before /tcp is the port.",
+      "leak_terms": ["443"],
+      "state_check": null
+    },
+    "p03_pn": {
+      "expected_answer": "The command is on screen. With -Pn the scan lists the records server with all 100 common ports filtered. Without -Pn it says the host seems down.",
+      "run_terms": [["-pn"], ["10.10.5.10"]],
+      "feedback": "Include -Pn (capital P, small n) and the address 10.10.5.10. Without -Pn the scan gives up on a host that does not answer, so this step cannot continue.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null
+    },
+    "p04_all_ports": {
+      "expected_answer": "nmap -Pn -p- 10.10.5.10",
+      "run_terms": [["-p-", "-p1-65535"], ["10.10.5.10"]],
+      "feedback": "Not quite. Start from your last command and add -p- before the address, so every port is scanned: nmap -Pn -p- followed by the address of the records server.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null
+    },
+    "p05_port": {
+      "expected_answer": "Port 15432. A default scan missed it because 15432 is not one of the common ports.",
+      "accept_terms": [["15432"]],
+      "feedback": "Run the scan of every port on 10.10.5.10 again and read the line that says open. The number before /tcp is the port.",
+      "leak_terms": ["15432"],
+      "state_check": null
+    },
+    "p06_version": {
+      "expected_answer": "nmap -Pn -sV -p 15432 10.10.5.10",
+      "run_terms": [["-sv"], ["15432"], ["10.10.5.10"]],
+      "feedback": "Not quite. The option that shows versions is -sV. Use it with -p 15432 and the address of the records server. Keep -Pn.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null
+    },
+    "p07_service": {
+      "expected_answer": "PostgreSQL, a database (PostgreSQL DB 15.4). It was moved to an unusual port, which hides it from a default scan and from nobody who scans every port.",
+      "accept_terms": [["postgres"]],
+      "feedback": "Run the scan with -sV again and read the SERVICE and VERSION columns on the open line.",
+      "leak_terms": ["postgres"],
+      "state_check": null
+    },
+    "p08_rules": {
+      "expected_answer": "The command is on screen. It lists six rules in the order they are checked, then the default deny.",
+      "run_terms": [["showrules"]],
+      "feedback": "Type show rules into the firewall console (not the scanner) and run it.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null
+    },
+    "p09_rule": {
+      "expected_answer": "Rule 40. It allows tcp from 172.20.0.0/24 (the guest network) to 10.10.5.10 on port 15432.",
+      "accept_terms": [["40"]],
+      "feedback": "In the output of show rules, find the row whose SOURCE is the guest network 172.20.0.0/24 and whose PORT is the one you found open. Its ID is in the first column.",
+      "leak_terms": [["rule", "40"]],
+      "state_check": null
+    },
+    "p10_detail": {
+      "expected_answer": "show rule 40",
+      "run_terms": [["showrule40"]],
+      "feedback": "Not quite. Type show rule followed by the ID of the rule that lets guests reach the database.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null
+    },
+    "p11_test": {
+      "expected_answer": "The command is on screen. The firewall answers ALLOW, decided by rule 40.",
+      "run_terms": [["testtcpfrom"], ["15432"]],
+      "feedback": "Type the test command exactly as shown, into the firewall console: test tcp from an address to an address port a number.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null
+    },
+    "p12_explain": {
+      "expected_answer": "Rule 40 was added on 12 January by the contractor's setup account for a database migration and was meant to be removed on 16 January. The contractor's device 172.20.0.77 used it until 16 January. Confirmed: the rule is still enabled, any guest device can reach the database port, and a different guest device, 172.20.0.31, connected 35 times last night. Suspected only: who that device belongs to and whether it read any patient records, because the firewall records connections, not what was done inside them.",
+      "accept_terms": [],
+      "leak_terms": ["172.20.0.77", "12 january", "16 january"],
+      "state_check": null
+    },
+    "p13_contain": {
+      "expected_answer": "disable rule 40. Disabling keeps the rule on record for the investigation; deleting it also closes the path. Nothing else needs to change: with rule 40 off, a guest connection to the database matches no rule and is denied by default, while staff, printing and the patient portal keep their own rules.",
+      "accept_terms": [],
+      "leak_terms": ["disable rule 40", "delete rule 40"],
+      "state_check": {
+        "exposure_closed": [
+          ["tcp", "172.20.0.50", "10.10.5.10", 15432],
+          ["tcp", "172.20.0.31", "10.10.5.10", 15432]
+        ],
+        "needed_connections_kept": [
+          ["tcp", "10.10.1.15", "10.10.5.10", 443],
+          ["tcp", "10.10.1.15", "10.10.5.20", 9100],
+          ["tcp", "172.20.0.50", "10.10.5.30", 443]
+        ]
+      }
+    },
+    "p14_rescan": {
+      "expected_answer": "The command is on screen. The port that was open is no longer open.",
+      "run_terms": [["-pn"], ["15432"], ["10.10.5.10"]],
+      "feedback": "Type the command as shown, with -Pn. Without -Pn the scan reports the host as down and shows no ports, so this step cannot continue.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null
+    },
+    "p15_state": {
+      "expected_answer": "filtered. The firewall now drops the probe, so a guest device gets no answer from the database port.",
+      "accept_terms": [["filtered"]],
+      "feedback": "Read the STATE column of the scan you just ran. It is one of open, closed or filtered.",
+      "leak_terms": [],
+      "state_check": null
+    },
+    "p16_needed": {
+      "expected_answer": "test tcp from 10.10.1.15 to 10.10.5.10 port 443",
+      "run_terms": [["testtcpfrom10.10.1.15to10.10.5.10port443"]],
+      "feedback": "Not quite. Use the same test command as before, in the firewall console, with the front desk computer as the source, the records server as the destination and port 443.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null
+    }
+  }
+}

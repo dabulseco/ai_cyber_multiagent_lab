@@ -103,7 +103,8 @@ def test_building_a_package_gives_a_file_a_student_computer_accepts(project):
     packages = list((project / "packages").glob("*.labpkg.zip"))
     assert len(packages) == 1
     info = read_package(packages[0])
-    assert info.title == "Period 3" and info.exercise_ids == ["siem_basics_practice", GRADED]
+    assert info.title == "Period 3" and set(info.exercise_ids) == {
+        "siem_basics_practice", GRADED, "network_basics_practice", "ot_exposure_scan_firewall"}
     assert info.kb_files == ["week_1_notes.md"]
     shown = "\n".join(t.value for t in at.text)
     assert info.package_hash[:12] in shown and "Practice: SIEM" in shown

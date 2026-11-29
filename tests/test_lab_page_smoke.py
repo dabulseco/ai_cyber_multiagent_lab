@@ -87,7 +87,10 @@ import json
 import shutil
 
 
-def _start(at, title=None, student="test-01"):
+SIEM_PRACTICE = "Practice: SIEM and Response Console Basics"
+
+
+def _start(at, title=SIEM_PRACTICE, student="test-01"):
     at.text_input(key="lab_student_id").set_value(student)
     if title:
         at.selectbox(key="lab_exercise_title").set_value(title)

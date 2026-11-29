@@ -41,7 +41,25 @@ CLOUD_WARNING = "This model runs off this device. Your questions to the tutor wi
 CLOUD_BLOCKED = "Your instructor has turned off models that run off this device. Choose a different model in the sidebar."
 AUDIENCE_LABELS = {"college": "College", "high_school": "High school"}
 PRACTICE_NOTE = "Practice walk-through. Not graded. Your instructor can see that you completed it."
-STATE_KEYS = ("lab_session", "lab_chat", "lab_last_query", "lab_last_action", "lab_feedback", "lab_model_answer")
+STATE_KEYS = (
+    "lab_session", "lab_chat", "lab_last_query", "lab_last_action", "lab_last_scan", "lab_last_firewall",
+    "lab_feedback", "lab_model_answer",
+)
+# The scanner and the firewall console: heading, hint, prompt and button for each.
+TEXT_CONSOLES = {
+    "scan": (
+        "Network scanner",
+        "Runs `nmap` from the machine named on the first line of the output. "
+        "Example: `nmap -Pn -p 1-1024 10.1.2.3`. Type `nmap -h` for the options.",
+        "scan>", "Run scan",
+    ),
+    "firewall": (
+        "Firewall console",
+        "Type `help` to list the commands. You can read and test the rules at any time.",
+        "firewall>", "Run firewall command",
+    ),
+}
+FIREWALL_LOCKED_NOTE = "The rules are read-only until the Defend phase."
 
 
 def _reset_state() -> None:
@@ -204,6 +222,37 @@ def _siem_console(session: LabSession) -> None:
             st.caption(f"{result.total} result(s).")
 
 
+def _text_console(session: LabSession, tool: str) -> None:
+    """A console whose output is plain text, exactly as the tool printed it."""
+    heading, hint, prompt, button = TEXT_CONSOLES[tool]
+    st.markdown(f"#### {heading}")
+    st.caption(hint)
+    if tool == "firewall" and not session.response_console_open:
+        st.caption(FIREWALL_LOCKED_NOTE)
+    with st.form(f"lab_{tool}_form"):
+        command = st.text_input(prompt, key=f"lab_{tool}_command")
+        run = st.form_submit_button(button)
+    if run:
+        st.session_state[f"lab_last_{tool}"] = (command, session.run_tool(tool, command))
+    last = st.session_state.get(f"lab_last_{tool}")
+    if last:
+        command, result = last
+        st.caption(f"Last command: `{command}`")
+        st.code(result.text, language=None)
+
+
+def _consoles(session: LabSession) -> None:
+    """One console for each tool the exercise uses, in the order the exercise lists them."""
+    for tool in session.exercise.tools:
+        if tool == "siem":
+            _siem_console(session)
+        elif tool == "response":
+            if session.response_console_open:
+                _response_console(session)
+        elif tool in TEXT_CONSOLES:
+            _text_console(session, tool)
+
+
 def _response_console(session: LabSession) -> None:
     st.markdown("#### Response console")
     st.caption("Type `help` to list the available commands.")
@@ -250,7 +299,8 @@ def _answer_box(session: LabSession) -> None:
 
     def done_containing() -> None:
         if record(session.submit("done")):
-            st.session_state.pop("lab_last_action", None)
+            for key in ("lab_last_action", "lab_last_firewall"):
+                st.session_state.pop(key, None)
 
     def next_step() -> None:
         record(session.submit(""))
@@ -362,9 +412,7 @@ def hands_on_lab_page(
             st.markdown(f"**{session.step.prompt}**")
             if session.step.example_command:
                 st.code(session.step.example_command, language=None)
-        _siem_console(session)
-        if session.response_console_open:
-            _response_console(session)
+        _consoles(session)
         _command_history(session)
         _answer_box(session)
         with st.expander("Save progress file"):
