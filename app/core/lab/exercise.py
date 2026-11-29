@@ -22,13 +22,14 @@ CHANGE_PHASES = ("defend", "verify", "fix")  # when a student may change the org
 RESPONSE_TYPES = ("fact", "explain", "action", "run")
 MODES = ("graded", "practice")
 TOOLS = ("siem", "response", "scan", "firewall", "edr", "mail", "pcap", "vuln", "attack", "timeline",
-         "directory", "tickets")
+         "directory", "tickets", "netconfig", "backup")
 DEFAULT_TOOLS = ("siem", "response")  # exercises written before there was a choice
 NETWORK_TOOLS = ("scan", "firewall")
 FLOW_CHECKS = ("exposure_closed", "needed_connections_kept")
 # The part of the world file each tool reads, and the tool that can change what each state check looks at.
 TOOL_SECTIONS = {"scan": "network", "firewall": "network", "edr": "edr", "mail": "mail", "pcap": "capture", "vuln": "vulns",
-                 "attack": "attack", "timeline": "timeline", "directory": "directory", "tickets": "tickets"}
+                 "attack": "attack", "timeline": "timeline", "directory": "directory", "tickets": "tickets",
+                 "netconfig": "netconfig", "backup": "backup"}
 # The student's own record rather than the organisation's systems: open from the first step, not only from Defend or Fix.
 NOTEBOOK_TOOLS = ("attack", "timeline", "tickets")
 CHECK_TOOLS = {
@@ -46,6 +47,10 @@ CHECK_TOOLS = {
                                       "dir_not_expired")},
     **{name: "tickets" for name in ("tickets_priority", "tickets_category", "tickets_assigned", "tickets_grouped", "tickets_resolved",
                                     "tickets_not_resolved", "tickets_noted", "tickets_replied", "tickets_not_replied")},
+    **{name: "netconfig" for name in ("net_reaches", "net_resolves", "net_addressed", "net_keeps_address", "net_no_conflicts",
+                                      "net_unchanged")},
+    **{name: "backup" for name in ("backup_restored", "backup_not_overwritten", "backup_verified", "backup_protects", "backup_fresh",
+                                   "backup_points_kept", "backup_jobs_unchanged")},
 }
 
 

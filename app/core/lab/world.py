@@ -15,12 +15,16 @@ import json
 
 from core.lab.attack import CHECKS as ATTACK_CHECKS
 from core.lab.attack import AttackBoard
+from core.lab.backup import CHECKS as BACKUP_CHECKS
+from core.lab.backup import Backups
 from core.lab.directory import CHECKS as DIRECTORY_CHECKS
 from core.lab.directory import Directory
 from core.lab.edr import CHECKS as EDR_CHECKS
 from core.lab.edr import Endpoints
 from core.lab.mail import CHECKS as MAIL_CHECKS
 from core.lab.mail import Mailbox
+from core.lab.netconfig import CHECKS as NETCONFIG_CHECKS
+from core.lab.netconfig import NetConfig
 from core.lab.network import Network, _net, port_range
 from core.lab.pcap import Capture
 from core.lab.tickets import CHECKS as TICKET_CHECKS
@@ -83,7 +87,10 @@ class World:
                  edr: Optional[Endpoints] = None, mail: Optional[Mailbox] = None,
                  capture: Optional[Capture] = None, vulns: Optional[VulnReport] = None,
                  attack: Optional[AttackBoard] = None, timeline: Optional[Timeline] = None,
-                 directory: Optional[Directory] = None, tickets: Optional[TicketQueue] = None):
+                 directory: Optional[Directory] = None, tickets: Optional[TicketQueue] = None,
+                 netconfig: Optional[NetConfig] = None, backup: Optional[Backups] = None):
+        self.netconfig = netconfig  # only worlds for the network configuration console have one
+        self.backup = backup  # only worlds for the backup console have one
         self.directory = directory  # only worlds for the directory console have one
         self.tickets = tickets  # only worlds for the ticket queue have one
         self.attack = attack  # only worlds for the ATT&CK mapping board have one
@@ -122,6 +129,8 @@ class World:
             timeline=Timeline.from_spec(spec["timeline"]) if "timeline" in spec else None,
             directory=Directory.from_spec(spec["directory"]) if "directory" in spec else None,
             tickets=TicketQueue.from_spec(spec["tickets"]) if "tickets" in spec else None,
+            netconfig=NetConfig.from_spec(spec["netconfig"]) if "netconfig" in spec else None,
+            backup=Backups.from_spec(spec["backup"]) if "backup" in spec else None,
         )
         # A reply on a ticket can depend on any tool's state, so the whole world has to be able to read its conditions.
         for name, value in (world.tickets.conditions() if world.tickets is not None else []):
@@ -193,7 +202,8 @@ class World:
         # Replies on tickets are decided first, on the state the student left, before any other tool moves on.
         extra = self.tickets.reveal_followups(self._holds) if self.tickets is not None else 0
         extra += sum(section.reveal_followups()
-                     for section in (self.edr, self.mail, self.vulns, self.attack, self.timeline, self.directory)
+                     for section in (self.edr, self.mail, self.vulns, self.attack, self.timeline, self.directory,
+                                     self.netconfig, self.backup)
                      if section is not None)
         if self.followups_revealed:
             return extra
@@ -216,7 +226,8 @@ class World:
 
     def _sections(self):
         return ((EDR_CHECKS, self.edr), (MAIL_CHECKS, self.mail), (VULN_CHECKS, self.vulns), (ATTACK_CHECKS, self.attack),
-                (TIMELINE_CHECKS, self.timeline), (DIRECTORY_CHECKS, self.directory), (TICKET_CHECKS, self.tickets))
+                (TIMELINE_CHECKS, self.timeline), (DIRECTORY_CHECKS, self.directory), (TICKET_CHECKS, self.tickets),
+                (NETCONFIG_CHECKS, self.netconfig), (BACKUP_CHECKS, self.backup))
 
     def can_check(self, name, value) -> bool:
         """Whether this world can read the check: it knows the name, and the value names only things the world has."""
@@ -285,4 +296,8 @@ class World:
             snap["directory_changes"] = self.directory.snapshot()
         if self.tickets is not None:
             snap["ticket_state"] = self.tickets.snapshot()
+        if self.netconfig is not None:
+            snap["network_changes"] = self.netconfig.snapshot()
+        if self.backup is not None:
+            snap["backup_changes"] = self.backup.snapshot()
         return snap
