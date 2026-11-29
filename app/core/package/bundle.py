@@ -24,7 +24,7 @@ import tempfile
 import uuid
 import zipfile
 
-from core.lab.exercise import load_exercise
+from core.lab.exercise import exercise_fits_world, load_exercise
 from core.lab.world import World
 from core.package.rubric_edit import HISTORY_DIR
 from core.package.settings import SETTINGS_FILE, LabSettings, from_dict, load_settings, to_dict
@@ -259,9 +259,12 @@ def _check_contents(files: Dict[str, bytes], exercise_ids: List[str], settings: 
         for exercise_id in sorted(available):
             try:
                 exercise = load_exercise(scratch_dir / "exercises" / f"{exercise_id}.json")
-                World.load(scratch_dir / "worlds" / exercise.world)
+                world = World.load(scratch_dir / "worlds" / exercise.world)
             except Exception as exc:
                 raise ValueError(f"exercise '{exercise_id}' or its data cannot be loaded") from exc
+            misfit = exercise_fits_world(exercise, world)
+            if misfit:
+                raise ValueError(misfit)
             tracks.append(exercise.track)
     if not _offers_something(tracks, settings):
         raise ValueError("the class settings in the package would offer no exercise at all")

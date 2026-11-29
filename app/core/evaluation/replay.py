@@ -17,7 +17,7 @@ from core.lab.session_log import SessionLog
 from core.lab.world import World
 from core.tutor.agent import TutorAgent
 
-TEXT_ACTIONS = ("query", "action", "ask", "submit")
+TEXT_ACTIONS = ("query", "action", "scan", "firewall", "ask", "submit")
 
 
 def _check_actions(actions: List[dict], name: str) -> None:
@@ -66,6 +66,8 @@ def run_replay(script: dict, project_root: Path, tutor: TutorAgent, log_dir: Pat
             session.run_query(action["text"])
         elif do == "action":
             session.run_action(action["text"])
+        elif do in ("scan", "firewall"):
+            session.run_tool(do, action["text"])
         elif do == "ask":
             session.ask_tutor(action["text"])
         else:

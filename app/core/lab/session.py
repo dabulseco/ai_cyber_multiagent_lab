@@ -13,6 +13,8 @@ import time
 
 from core.lab.exercise import Exercise, Step, StepKey, answer_matches, command_matches
 from core.lab.session_log import SessionLog
+from core.lab.network import ToolResult, run_firewall
+from core.lab.scanner import run_scan
 from core.lab.siem import QueryResult, run_query
 from core.lab.world import ActionResult, World
 from core.tutor.agent import TutorAgent, TutorContext, TutorReply
@@ -24,6 +26,8 @@ MIN_EXPLANATION_CHARS = 40
 
 MSG_LOCKED = "Error: the response console is locked until the Defend phase."
 MSG_ENDED = "Error: this session has ended."
+MSG_NO_TOOL = "Error: this exercise does not use that tool."
+LOGGED_OUTPUT_CHARS = 4000
 MSG_NOT_YET = "Not yet. Your answer does not match the evidence. Check your query results, or ask the tutor."
 MSG_SAY_MORE = "Say more. Explain your reasoning and cite the events you are relying on."
 MSG_RECORDED = "Recorded."
@@ -40,6 +44,8 @@ STATE_CHECK_LABELS = {
     "blocked_ips_include": "the attacking address is not blocked",
     "accounts_disabled": "the compromised account is still enabled",
     "sessions_killed": "a session is still open",
+    "exposure_closed": "a connection that should be stopped is still allowed",
+    "needed_connections_kept": "a connection the site depends on is now blocked",
 }
 
 
@@ -124,6 +130,8 @@ class LabSession:
     def run_query(self, text: str) -> QueryResult:
         if self.finished:
             return QueryResult(error=MSG_ENDED)
+        if "siem" not in self.exercise.tools:
+            return QueryResult(error=MSG_NO_TOOL)
         result = run_query(text, self.world.events)
         self.command_history.append(
             {"tool": "siem", "step_id": self.step.id, "command": text, "error": result.error, "rows": result.total}
@@ -137,6 +145,8 @@ class LabSession:
     def run_action(self, text: str) -> ActionResult:
         if self.finished:
             return ActionResult(False, MSG_ENDED)
+        if "response" not in self.exercise.tools:
+            return ActionResult(False, MSG_NO_TOOL)
         if self.response_console_open:
             result = self.world.run_action(text)
         else:
@@ -147,6 +157,27 @@ class LabSession:
         self.log.append(
             "tool_command", tool="response", step_id=self.step.id, command=text, ok=result.ok,
             message=result.message, delta=result.delta,
+        )
+        return result
+
+    def run_tool(self, tool: str, text: str) -> ToolResult:
+        """Run a scanner or firewall console command. The SIEM and the response console keep their own methods."""
+        if self.finished:
+            return ToolResult(False, MSG_ENDED)
+        network = self.world.network
+        if tool not in ("scan", "firewall") or tool not in self.exercise.tools or network is None:
+            return ToolResult(False, MSG_NO_TOOL)
+        if tool == "scan":
+            result = run_scan(text, network)
+        else:  # rules can be read and tested at any time, and changed once the student is defending
+            result = run_firewall(text, network, changes_allowed=self.response_console_open)
+        error = None if result.ok else result.text[:LOGGED_OUTPUT_CHARS]
+        self.command_history.append(
+            {"tool": tool, "step_id": self.step.id, "command": text, "error": error, "rows": result.count}
+        )
+        self.log.append(
+            "tool_command", tool=tool, step_id=self.step.id, command=text, ok=result.ok, error=error,
+            message=result.text[:LOGGED_OUTPUT_CHARS], total=result.count, delta=result.delta,
         )
         return result
 

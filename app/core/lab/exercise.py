@@ -15,6 +15,10 @@ import json
 PHASES = ("setup", "detect", "investigate", "defend", "verify")
 RESPONSE_TYPES = ("fact", "explain", "action", "run")
 MODES = ("graded", "practice")
+TOOLS = ("siem", "response", "scan", "firewall")
+DEFAULT_TOOLS = ("siem", "response")  # exercises written before there was a choice
+NETWORK_TOOLS = ("scan", "firewall")
+FLOW_CHECKS = ("exposure_closed", "needed_connections_kept")
 
 
 @dataclass(frozen=True)
@@ -54,6 +58,7 @@ class Exercise:
     mode: str = "graded"  # "graded" | "practice"
     prerequisite: Optional[str] = None  # id of the practice exercise to do first
     prerequisite_required: bool = False
+    tools: List[str] = field(default_factory=lambda: list(DEFAULT_TOOLS))  # the consoles this exercise shows
 
 
 def load_exercise(path: Path) -> Exercise:
@@ -94,6 +99,11 @@ def load_exercise(path: Path) -> Exercise:
     if not steps:
         raise ValueError(f"{path.name}: exercise has no steps")
 
+    tools = data.get("tools", list(DEFAULT_TOOLS))
+    if (not isinstance(tools, list) or not tools or len(set(map(str, tools))) != len(tools)
+            or any(tool not in TOOLS for tool in tools)):
+        raise ValueError(f"{path.name}: tools must be a list, without repeats, from: {', '.join(TOOLS)}")
+
     required = data.get("prerequisite_required", False)
     if not isinstance(required, bool):
         raise ValueError(f"{path.name}: prerequisite_required must be true or false")
@@ -123,7 +133,29 @@ def load_exercise(path: Path) -> Exercise:
         mode=mode,
         prerequisite=data.get("prerequisite") or None,
         prerequisite_required=required,
+        tools=list(tools),
     )
+
+
+def exercise_fits_world(exercise: Exercise, world) -> Optional[str]:
+    """A plain reason why this exercise cannot run on this world, or None when it can."""
+    from core.lab.world import valid_flow
+
+    needs_network = any(tool in NETWORK_TOOLS for tool in exercise.tools)
+    if needs_network and world.network is None:
+        return f"exercise '{exercise.id}' uses the scanner or the firewall, but its world has no network section"
+    for step in exercise.steps:
+        check = exercise.answer_key[step.id].state_check or {}
+        if not isinstance(check, dict):
+            return f"exercise '{exercise.id}', step {step.id}: the state check must be a set of named checks"
+        for name in FLOW_CHECKS:
+            if name not in check:
+                continue
+            flows = check[name]
+            if world.network is None or not isinstance(flows, list) or not flows or not all(valid_flow(f) for f in flows):
+                return (f"exercise '{exercise.id}', step {step.id}: every '{name}' entry must be "
+                        "[tcp or udp, source address, destination address, port], on a world with a network")
+    return None
 
 
 def list_exercises(exercise_dir: Path) -> List[Exercise]:

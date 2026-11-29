@@ -8,10 +8,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, List, Set
+from typing import Any, Dict, List, Optional, Set
 import csv
 import ipaddress
 import json
+
+from core.lab.network import Network
 
 EVENT_COLUMNS = ["timestamp", "index", "src_ip", "user", "host", "uri", "action", "status", "bytes", "user_agent"]
 
@@ -41,8 +43,18 @@ def _is_ipv4(text: str) -> bool:
         return False
 
 
+def valid_flow(flow) -> bool:
+    """One connection to check: [protocol, source address, destination address, port]."""
+    return (
+        isinstance(flow, (list, tuple)) and len(flow) == 4 and flow[0] in ("tcp", "udp")
+        and isinstance(flow[1], str) and _is_ipv4(flow[1]) and isinstance(flow[2], str) and _is_ipv4(flow[2])
+        and type(flow[3]) is int and 1 <= flow[3] <= 65535
+    )
+
+
 class World:
-    def __init__(self, events, accounts, sessions, blocked_ips, followups):
+    def __init__(self, events, accounts, sessions, blocked_ips, followups, network: Optional[Network] = None):
+        self.network = network  # only worlds for the scanner and the firewall console have one
         self.events: List[Dict[str, str]] = events
         self.accounts: Dict[str, Dict[str, bool]] = accounts
         self.sessions: List[Dict[str, Any]] = sessions
@@ -63,6 +75,7 @@ class World:
             sessions=[dict(s) for s in spec.get("sessions", [])],
             blocked_ips=spec.get("blocked_ips", []),
             followups=[dict(e) for e in spec.get("followups", [])],
+            network=Network.from_spec(spec["network"]) if "network" in spec else None,
         )
 
     # ---- response actions -------------------------------------------------
@@ -156,13 +169,28 @@ class World:
             )
         if "sessions_killed" in check:
             result["sessions_killed"] = all(not self._has_active_session(u) for u in check["sessions_killed"])
+        # Firewall exercises: each entry is one connection, [protocol, source, destination, port].
+        if "exposure_closed" in check:
+            result["exposure_closed"] = all(self._flow_allowed(f) is False for f in check["exposure_closed"])
+        if "needed_connections_kept" in check:
+            result["needed_connections_kept"] = all(self._flow_allowed(f) is True for f in check["needed_connections_kept"])
         return result
 
+    def _flow_allowed(self, flow) -> Optional[bool]:
+        """Whether the firewall allows one connection. None when the entry cannot be read."""
+        if self.network is None or not valid_flow(flow):
+            return None
+        proto, src, dst, port = flow
+        return self.network.decide(proto, src, dst, port).allowed
+
     def snapshot(self) -> Dict[str, Any]:
-        return {
+        snap = {
             "blocked_ips": sorted(self.blocked_ips),
             "disabled_accounts": sorted(u for u, info in self.accounts.items() if not info.get("enabled", True)),
             "active_sessions": [
                 {"user": s["user"], "src_ip": s["src_ip"]} for s in self.sessions if s.get("active")
             ],
         }
+        if self.network is not None:
+            snap["firewall_rules"] = self.network.snapshot()
+        return snap
