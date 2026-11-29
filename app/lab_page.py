@@ -12,7 +12,7 @@ from typing import Optional
 import pandas as pd
 import streamlit as st
 
-from core.lab.exercise import PHASES, list_exercises
+from core.lab.exercise import PHASE_LABELS, list_exercises, phases_used
 from core.lab.session import LabSession
 from core.lab.session_log import SessionLog, completed_exercise_ids, export_bundle, find_sessions
 from core.lab.world import World
@@ -25,7 +25,8 @@ from core.tutor.agent import TutorAgent
 from core.tutor.retrieval import make_search_fn
 
 AUDIENCES = {"College": "college", "High school": "high_school"}
-PHASE_LABELS = {"setup": "Set up", "detect": "Detect", "investigate": "Investigate", "defend": "Defend", "verify": "Verify"}
+DONE_LABELS = {"defend": "I'm done containing", "fix": "I'm done fixing", "document": "I'm done documenting"}
+DONE_LABEL = "I'm done with this step"
 SOURCE_LABELS = {
     "instructor_kb": "from instructor material",
     "model": "from the model",
@@ -224,8 +225,9 @@ def _start_form(project_root: Path, db_dir: str, model: str, log_dir: Path) -> N
 
 
 def _phase_strip(session: LabSession) -> None:
-    current = PHASES.index(session.step.phase)
-    for col, (i, phase) in zip(st.columns(len(PHASES)), enumerate(PHASES)):
+    phases = phases_used(session.exercise)
+    current = phases.index(session.step.phase)
+    for col, (i, phase) in zip(st.columns(len(phases)), enumerate(phases)):
         label = PHASE_LABELS[phase]
         if session.finished or i < current:
             col.markdown(f"✅ {label}")
@@ -351,7 +353,7 @@ def _answer_box(session: LabSession) -> None:
         st.button("I ran it. Next step", type="primary", key=f"lab_next_{step.id}", on_click=next_step)
         return
     if step.response_type == "action":
-        st.button("I'm done containing", type="primary", key=f"lab_done_{step.id}", on_click=done_containing)
+        st.button(DONE_LABELS.get(step.phase, DONE_LABEL), type="primary", key=f"lab_done_{step.id}", on_click=done_containing)
         return
     with st.form("lab_answer_form"):
         st.text_area("Your answer", key="lab_answer")

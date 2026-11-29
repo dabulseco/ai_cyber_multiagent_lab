@@ -13,7 +13,12 @@ from typing import Dict, List, Optional, Union
 import json
 import re
 
-PHASES = ("setup", "detect", "investigate", "defend", "verify")
+PHASES = ("setup", "detect", "investigate", "defend", "verify")  # the Cyber track
+IT_PHASES = ("setup", "diagnose", "fix", "verify", "document")
+TRACK_PHASES = {"cyber": PHASES, "it": IT_PHASES}
+PHASE_LABELS = {"setup": "Set up", "detect": "Detect", "investigate": "Investigate", "defend": "Defend", "verify": "Verify",
+                "diagnose": "Diagnose", "fix": "Fix", "document": "Document"}
+CHANGE_PHASES = ("defend", "verify", "fix")  # when a student may change the organisation's systems
 RESPONSE_TYPES = ("fact", "explain", "action", "run")
 MODES = ("graded", "practice")
 TOOLS = ("siem", "response", "scan", "firewall", "edr", "mail", "pcap", "vuln", "attack", "timeline")
@@ -88,6 +93,10 @@ def load_exercise(path: Path) -> Exercise:
     if mode not in MODES:
         raise ValueError(f"{path.name}: unknown mode '{mode}'")
 
+    track = data.get("track")
+    if track not in TRACK_PHASES:
+        raise ValueError(f"{path.name}: the track must be one of: {', '.join(TRACK_PHASES)}")
+
     steps: List[Step] = []
     seen = set()
     for raw in data.get("steps", []):
@@ -95,8 +104,9 @@ def load_exercise(path: Path) -> Exercise:
         if step_id in seen:
             raise ValueError(f"{path.name}: duplicate step id '{step_id}'")
         seen.add(step_id)
-        if raw["phase"] not in PHASES:
-            raise ValueError(f"{path.name}: step '{step_id}' has unknown phase '{raw['phase']}'")
+        if raw["phase"] not in TRACK_PHASES[track]:
+            raise ValueError(f"{path.name}: step '{step_id}' has the phase '{raw['phase']}', which the {track} track "
+                             f"does not have. Its phases are: {', '.join(TRACK_PHASES[track])}")
         if raw["response_type"] not in RESPONSE_TYPES:
             raise ValueError(f"{path.name}: step '{step_id}' has unknown response_type '{raw['response_type']}'")
         criterion = raw.get("criterion_id")
@@ -152,6 +162,12 @@ def load_exercise(path: Path) -> Exercise:
         prerequisite_required=required,
         tools=list(tools),
     )
+
+
+def phases_used(exercise: Exercise) -> tuple:
+    """The phases this exercise has, in its track's order. An IT exercise may have no Fix phase."""
+    used = {step.phase for step in exercise.steps}
+    return tuple(phase for phase in TRACK_PHASES[exercise.track] if phase in used)
 
 
 def exercise_fits_world(exercise: Exercise, world) -> Optional[str]:

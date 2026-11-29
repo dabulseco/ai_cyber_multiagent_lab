@@ -13,7 +13,7 @@ import time
 
 from core.lab.attack import run_attack
 from core.lab.edr import run_edr
-from core.lab.exercise import NOTEBOOK_TOOLS, TOOL_SECTIONS, Exercise, Step, StepKey, answer_matches, command_matches
+from core.lab.exercise import CHANGE_PHASES, NOTEBOOK_TOOLS, TOOL_SECTIONS, Exercise, Step, StepKey, answer_matches, command_matches
 from core.lab.mail import run_mail
 from core.lab.pcap import run_pcap
 from core.lab.timeline import run_timeline
@@ -26,7 +26,7 @@ from core.lab.world import ActionResult, World
 from core.tutor.agent import TutorAgent, TutorContext, TutorReply
 from core.tutor.ladder import PRESETS, LadderConfig, StepProgress
 
-RESPONSE_PHASES = ("defend", "verify")
+RESPONSE_PHASES = CHANGE_PHASES
 LOGGED_OUTPUT_ROWS = 20
 MIN_EXPLANATION_CHARS = 40
 
@@ -90,7 +90,7 @@ class LabSession:
         self.exercise = exercise
         self.main_model = main_model
         self._accepted_answers: List[str] = []
-        self._state_check: Optional[dict] = None  # the containment checks, once the student has said they are done
+        self._state_check: dict = {}  # the checks of every action step the student has said they are done with
         self.world = world
         self.log = log
         self.step_index = 0
@@ -281,7 +281,7 @@ class LabSession:
             accepted = len((answer or "").strip()) >= MIN_EXPLANATION_CHARS
             message = MSG_RECORDED if accepted else MSG_SAY_MORE
         else:  # "action": the world state is the evidence
-            self._state_check = key.state_check
+            self._state_check = {**self._state_check, **(key.state_check or {})}
             evidence = self.world.check_state(key.state_check)
             missing = [STATE_CHECK_LABELS.get(name, name) for name, met in evidence.items() if not met]
             if self.is_practice and missing:
