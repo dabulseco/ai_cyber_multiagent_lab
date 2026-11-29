@@ -21,15 +21,16 @@ PHASE_LABELS = {"setup": "Set up", "detect": "Detect", "investigate": "Investiga
 CHANGE_PHASES = ("defend", "verify", "fix")  # when a student may change the organisation's systems
 RESPONSE_TYPES = ("fact", "explain", "action", "run")
 MODES = ("graded", "practice")
-TOOLS = ("siem", "response", "scan", "firewall", "edr", "mail", "pcap", "vuln", "attack", "timeline")
+TOOLS = ("siem", "response", "scan", "firewall", "edr", "mail", "pcap", "vuln", "attack", "timeline",
+         "directory", "tickets")
 DEFAULT_TOOLS = ("siem", "response")  # exercises written before there was a choice
 NETWORK_TOOLS = ("scan", "firewall")
 FLOW_CHECKS = ("exposure_closed", "needed_connections_kept")
 # The part of the world file each tool reads, and the tool that can change what each state check looks at.
 TOOL_SECTIONS = {"scan": "network", "firewall": "network", "edr": "edr", "mail": "mail", "pcap": "capture", "vuln": "vulns",
-                 "attack": "attack", "timeline": "timeline"}
-# The analyst's own notes rather than the organisation's systems: open from the first step, not only from Defend.
-NOTEBOOK_TOOLS = ("attack", "timeline")
+                 "attack": "attack", "timeline": "timeline", "directory": "directory", "tickets": "tickets"}
+# The student's own record rather than the organisation's systems: open from the first step, not only from Defend or Fix.
+NOTEBOOK_TOOLS = ("attack", "timeline", "tickets")
 CHECK_TOOLS = {
     "exposure_closed": "firewall", "needed_connections_kept": "firewall",
     "hosts_isolated": "edr", "hosts_kept_online": "edr", "processes_stopped": "edr",
@@ -40,6 +41,10 @@ CHECK_TOOLS = {
     "observations_mapped": "attack", "tactics_mapped": "attack", "observations_not_attack": "attack",
     "observations_not_dismissed": "attack",
     "clocks_corrected": "timeline", "timeline_includes": "timeline", "timeline_excludes": "timeline", "timeline_order": "timeline",
+    **{name: "directory" for name in ("dir_unlocked", "dir_enabled", "dir_disabled", "dir_password_reset", "dir_password_not_reset",
+                                      "dir_must_change", "dir_unchanged", "dir_members", "dir_not_members", "dir_expiry")},
+    **{name: "tickets" for name in ("tickets_priority", "tickets_category", "tickets_assigned", "tickets_grouped", "tickets_resolved",
+                                    "tickets_not_resolved", "tickets_noted", "tickets_replied")},
 }
 
 

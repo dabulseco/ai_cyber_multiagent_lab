@@ -45,7 +45,7 @@ PRACTICE_NOTE = "Practice walk-through. Not graded. Your instructor can see that
 STATE_KEYS = (
     "lab_session", "lab_chat", "lab_last_query", "lab_last_action", "lab_last_scan", "lab_last_firewall",
     "lab_last_edr", "lab_last_mail", "lab_last_pcap", "lab_last_vuln", "lab_last_attack", "lab_last_timeline",
-    "lab_feedback", "lab_model_answer",
+    "lab_last_directory", "lab_last_tickets", "lab_feedback", "lab_model_answer",
 )
 # The consoles that print plain text: heading, hint, prompt and button for each.
 TEXT_CONSOLES = {
@@ -95,12 +95,25 @@ TEXT_CONSOLES = {
         "commands. You can build the timeline until the Verify step begins.",
         "timeline>", "Run timeline command",
     ),
+    "tickets": (
+        "Ticket queue",
+        "The help desk's tickets, support groups and knowledge articles. Start with `show queue` and `show kb`. Type `help` to "
+        "list the commands. You can update tickets at any time.",
+        "tickets>", "Run ticket command",
+    ),
+    "directory": (
+        "Directory console",
+        "Accounts, computers and groups, read and changed with a set of the Active Directory PowerShell commands. Type `help` "
+        "to list them. Example: `Get-ADUser j.smith -Properties *`.",
+        "PS>", "Run directory command",
+    ),
 }
 LOCKED_NOTES = {
     "firewall": "The rules are read-only until the Defend phase.",
     "edr": "Isolating machines and killing processes are locked until the Defend phase.",
     "mail": "Blocking senders and quarantining messages are locked until the Defend phase.",
     "vuln": "Triage is locked until the Defend phase.",
+    "directory": "Changes to accounts and groups are locked until the Fix phase.",
 }
 
 
@@ -343,7 +356,7 @@ def _answer_box(session: LabSession) -> None:
     def done_containing() -> None:
         if record(session.submit("done")):
             for key in ("lab_last_action", "lab_last_firewall", "lab_last_edr", "lab_last_mail", "lab_last_vuln", "lab_last_attack",
-                        "lab_last_timeline"):
+                        "lab_last_timeline", "lab_last_directory", "lab_last_tickets"):
                 st.session_state.pop(key, None)
 
     def next_step() -> None:
@@ -416,7 +429,7 @@ def hands_on_lab_page(
     session: Optional[LabSession] = st.session_state.get("lab_session")
     if session is None:
         st.markdown(
-            "Work an incident yourself with simulated tools. You run the searches, you decide what to do, "
+            "Work an incident or a support problem yourself with simulated tools. You run the commands, you decide what to do, "
             "and a tutor coaches you with questions along the way."
         )
         _load_package(project_root, db_dir)

@@ -12,10 +12,12 @@ from typing import Callable, Dict, List, Optional
 import time
 
 from core.lab.attack import run_attack
+from core.lab.directory import run_directory
 from core.lab.edr import run_edr
 from core.lab.exercise import CHANGE_PHASES, NOTEBOOK_TOOLS, TOOL_SECTIONS, Exercise, Step, StepKey, answer_matches, command_matches
 from core.lab.mail import run_mail
 from core.lab.pcap import run_pcap
+from core.lab.tickets import run_tickets
 from core.lab.timeline import run_timeline
 from core.lab.vuln import run_vuln
 from core.lab.session_log import SessionLog
@@ -73,6 +75,24 @@ STATE_CHECK_LABELS = {
     "timeline_includes": "a record the account of the incident depends on is missing from the timeline",
     "timeline_excludes": "the timeline holds a record that is not part of this incident",
     "timeline_order": "the records are not in the order things happened",
+    "dir_unlocked": "an account that should work is still locked out",
+    "dir_enabled": "an account that should be usable is disabled",
+    "dir_disabled": "an account that should be disabled is still enabled",
+    "dir_password_reset": "a password that needed resetting has not been reset",
+    "dir_password_not_reset": "a password was reset for an account that did not need a new password",
+    "dir_must_change": "an account with a new password is not set to change it at the next sign-in",
+    "dir_unchanged": "something that needed no change was changed",
+    "dir_members": "someone who needs a group's access has not been added to the group",
+    "dir_not_members": "someone is in a group they should not be in",
+    "dir_expiry": "an account's expiry date is not the one that was approved",
+    "tickets_priority": "a ticket does not have a priority that fits its impact and urgency",
+    "tickets_category": "a ticket is in the wrong category, or has none",
+    "tickets_assigned": "a ticket is not with the group that should handle it",
+    "tickets_grouped": "tickets about the same problem are not linked together",
+    "tickets_resolved": "a ticket whose work is finished is still open",
+    "tickets_not_resolved": "a ticket was resolved although its problem is not fixed, or it is not yours to close",
+    "tickets_noted": "a ticket has no work note that says what was found and what was done",
+    "tickets_replied": "a requester has not been sent a reply",
 }
 
 
@@ -199,7 +219,7 @@ class LabSession:
             result = run_scan(text, section)
         else:  # everything can be read at any time, and changed once the student is defending
             run = {"firewall": run_firewall, "edr": run_edr, "mail": run_mail, "pcap": run_pcap, "vuln": run_vuln,
-                   "attack": run_attack, "timeline": run_timeline}[tool]
+                   "attack": run_attack, "timeline": run_timeline, "directory": run_directory, "tickets": run_tickets}[tool]
             result = run(text, section, changes_allowed=tool in NOTEBOOK_TOOLS or self.response_console_open)
         text = (text or "")[:LOGGED_COMMAND_CHARS]
         error = None if result.ok else result.text[:LOGGED_OUTPUT_CHARS]

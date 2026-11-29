@@ -15,16 +15,23 @@ import json
 
 from core.lab.attack import CHECKS as ATTACK_CHECKS
 from core.lab.attack import AttackBoard
+from core.lab.directory import CHECKS as DIRECTORY_CHECKS
+from core.lab.directory import Directory
 from core.lab.edr import CHECKS as EDR_CHECKS
 from core.lab.edr import Endpoints
 from core.lab.mail import CHECKS as MAIL_CHECKS
 from core.lab.mail import Mailbox
 from core.lab.network import Network, _net, port_range
 from core.lab.pcap import Capture
+from core.lab.tickets import CHECKS as TICKET_CHECKS
+from core.lab.tickets import TicketQueue
 from core.lab.timeline import CHECKS as TIMELINE_CHECKS
 from core.lab.timeline import Timeline
 from core.lab.vuln import CHECKS as VULN_CHECKS
 from core.lab.vuln import VulnReport
+
+LEGACY_CHECKS = ("blocked_ips_include", "accounts_disabled", "sessions_killed")  # the response console's
+FLOW_CHECKS = ("exposure_closed", "needed_connections_kept")
 
 EVENT_COLUMNS = ["timestamp", "index", "src_ip", "user", "host", "uri", "action", "status", "bytes", "user_agent"]
 
@@ -75,7 +82,10 @@ class World:
     def __init__(self, events, accounts, sessions, blocked_ips, followups, network: Optional[Network] = None,
                  edr: Optional[Endpoints] = None, mail: Optional[Mailbox] = None,
                  capture: Optional[Capture] = None, vulns: Optional[VulnReport] = None,
-                 attack: Optional[AttackBoard] = None, timeline: Optional[Timeline] = None):
+                 attack: Optional[AttackBoard] = None, timeline: Optional[Timeline] = None,
+                 directory: Optional[Directory] = None, tickets: Optional[TicketQueue] = None):
+        self.directory = directory  # only worlds for the directory console have one
+        self.tickets = tickets  # only worlds for the ticket queue have one
         self.attack = attack  # only worlds for the ATT&CK mapping board have one
         self.timeline = timeline  # only worlds for the timeline builder have one
         self.capture = capture  # only worlds for the packet viewer have one
@@ -97,7 +107,7 @@ class World:
         with (world_dir / spec["events_file"]).open(newline="", encoding="utf-8") as f:
             events = [{col: str(row.get(col, "") or "") for col in EVENT_COLUMNS} for row in csv.DictReader(f)]
         events.sort(key=lambda e: e["timestamp"])
-        return cls(
+        world = cls(
             events=events,
             accounts={name: dict(info) for name, info in spec.get("accounts", {}).items()},
             sessions=[dict(s) for s in spec.get("sessions", [])],
@@ -110,7 +120,14 @@ class World:
             vulns=VulnReport.from_spec(spec["vulns"]) if "vulns" in spec else None,
             attack=AttackBoard.from_spec(spec["attack"]) if "attack" in spec else None,
             timeline=Timeline.from_spec(spec["timeline"]) if "timeline" in spec else None,
+            directory=Directory.from_spec(spec["directory"]) if "directory" in spec else None,
+            tickets=TicketQueue.from_spec(spec["tickets"]) if "tickets" in spec else None,
         )
+        # A reply on a ticket can depend on any tool's state, so the whole world has to be able to read its conditions.
+        for name, value in (world.tickets.conditions() if world.tickets is not None else []):
+            if not world.can_check(name, value):
+                raise ValueError(f"tickets: a follow-up depends on the check '{name[:40]}', which this world cannot read")
+        return world
 
     # ---- response actions -------------------------------------------------
 
@@ -173,8 +190,11 @@ class World:
 
     def reveal_followups(self) -> int:
         """Append the attacker's next moves once. Their outcome depends on the current state."""
-        extra = sum(section.reveal_followups() for section in (self.edr, self.mail, self.vulns, self.attack, self.timeline)
-                    if section is not None)
+        # Replies on tickets are decided first, on the state the student left, before any other tool moves on.
+        extra = self.tickets.reveal_followups(self._holds) if self.tickets is not None else 0
+        extra += sum(section.reveal_followups()
+                     for section in (self.edr, self.mail, self.vulns, self.attack, self.timeline, self.directory)
+                     if section is not None)
         if self.followups_revealed:
             return extra
         self.followups_revealed = True
@@ -194,6 +214,21 @@ class World:
     def _has_active_session(self, user: str) -> bool:
         return any(s["user"] == user and s.get("active") for s in self.sessions)
 
+    def _sections(self):
+        return ((EDR_CHECKS, self.edr), (MAIL_CHECKS, self.mail), (VULN_CHECKS, self.vulns), (ATTACK_CHECKS, self.attack),
+                (TIMELINE_CHECKS, self.timeline), (DIRECTORY_CHECKS, self.directory), (TICKET_CHECKS, self.tickets))
+
+    def can_check(self, name, value) -> bool:
+        """Whether this world can read the check: it knows the name, and the value names only things the world has."""
+        if name in LEGACY_CHECKS:
+            return isinstance(value, list) and bool(value) and all(isinstance(entry, str) for entry in value)
+        if name in FLOW_CHECKS:
+            return self.network is not None and isinstance(value, list) and bool(value) and all(valid_flow(f) for f in value)
+        return any(name in names and section is not None and section.valid_check(name, value) for names, section in self._sections())
+
+    def _holds(self, name, value) -> bool:
+        return self.check_state({name: value}).get(name) is True
+
     def check_state(self, check: Dict[str, List[str]] | None) -> Dict[str, bool]:
         check = check or {}
         result: Dict[str, bool] = {}
@@ -212,8 +247,7 @@ class World:
         if "needed_connections_kept" in check:
             result["needed_connections_kept"] = all(self._flow_allowed(f) is True for f in check["needed_connections_kept"])
         # EDR and mail exercises: the section that holds the state answers. A check it cannot read is not met.
-        for names, section in ((EDR_CHECKS, self.edr), (MAIL_CHECKS, self.mail), (VULN_CHECKS, self.vulns),
-                               (ATTACK_CHECKS, self.attack), (TIMELINE_CHECKS, self.timeline)):
+        for names, section in self._sections():
             for name in names:
                 if name in check:
                     result[name] = section is not None and section.check(name, check[name]) is True
@@ -247,4 +281,8 @@ class World:
         if self.timeline is not None:
             built = self.timeline.snapshot()
             snap["timeline_entries"], snap["timeline_clocks"] = built["entries"], built["clocks"]
+        if self.directory is not None:
+            snap["directory_changes"] = self.directory.snapshot()
+        if self.tickets is not None:
+            snap["ticket_state"] = self.tickets.snapshot()
         return snap

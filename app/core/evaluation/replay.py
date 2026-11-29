@@ -17,7 +17,7 @@ from core.lab.session_log import SessionLog
 from core.lab.world import World
 from core.tutor.agent import TutorAgent
 
-TOOL_ACTIONS = ("scan", "firewall", "edr", "mail", "pcap", "vuln", "attack", "timeline")
+TOOL_ACTIONS = ("scan", "firewall", "edr", "mail", "pcap", "vuln", "attack", "timeline", "directory", "tickets")
 TEXT_ACTIONS = ("query", "action", "ask", "submit") + TOOL_ACTIONS
 
 
