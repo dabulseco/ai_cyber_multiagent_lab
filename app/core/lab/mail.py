@@ -36,7 +36,7 @@ HELP_TEXT = (
     "  show <id>                  a message as the person who received it saw it\n"
     "  headers <id>               the full headers, exactly as delivered (the newest Received line is on top)\n"
     "  analyze <id>               the headers taken apart: addresses, path and checks\n"
-    "  lookup <domain or address> when a domain was registered and by whom; who owns an IP address\n"
+    "  lookup <domain or IP address>   when a domain was registered and by whom; who owns an IP address\n"
     "  show blocked               the senders this mail system rejects\n"
     "  block sender <address or domain>      unblock sender <address or domain>\n"
     "  quarantine <id>            take a delivered message out of its mailbox      release <id>\n"
@@ -133,7 +133,8 @@ def _message(raw, seen: set) -> Message:
     attachments = raw.get("attachments", [])
     return Message(
         id=mid, time=_text(raw.get("time"), 30), mailbox=_address(raw.get("mailbox")) or _text(raw.get("mailbox"), 80),
-        to=_text(raw.get("to"), 120), sender=sender, from_name=_text(raw.get("from_name"), 80),
+        to=_text(raw.get("to"), 120), sender=sender,
+        from_name="".join(ch for ch in _text(raw.get("from_name"), 80) if ch not in '"<>'),
         subject=_text(raw.get("subject"), 150), body=_lines(raw.get("body")), reply_to=_address(raw.get("reply_to")),
         return_path=_address(raw.get("return_path")), message_id=_text(raw.get("message_id"), 120),
         mailer=_text(raw.get("mailer"), 80),
@@ -341,9 +342,9 @@ def _lookup(mailbox: Mailbox, text: str) -> ToolResult:
             f"Address {text}", f"  Reverse name:   {info['rdns'] or '(none)'}", f"  Network owner:  {info['org'] or '(not recorded)'}",
             f"  Country:        {info['country'] or '(not recorded)'}",
         ]), count=1)
-    domain = _domain(text)
+    domain = _domain(text.split("@")[-1])  # an email address is looked up by its domain
     if not domain:
-        raise _Mistake(f"Error: '{text[:60]}' is not a domain or an address. Example: lookup example.org")
+        raise _Mistake(f"Error: '{text[:60]}' is not a domain or an IP address. Example: lookup example.org")
     info = mailbox.domains.get(domain)
     if info is None:
         raise _Mistake(f"Error: no record found for {domain}")
@@ -355,6 +356,9 @@ def _lookup(mailbox: Mailbox, text: str) -> ToolResult:
 
 
 def _sender(mailbox: Mailbox, text: str) -> str:
+    if _ip(text) is not None:
+        raise _Mistake("Error: this mail system blocks by sender address or domain, not by IP address. "
+                       "Examples: someone@example.org, example.org")
     entry = _address(text) or _domain(text)
     if not entry:
         raise _Mistake(f"Error: '{text[:60]}' is not an address or a domain. Examples: someone@example.org, example.org")
@@ -374,7 +378,9 @@ def _block(mailbox: Mailbox, entry: str, block: bool) -> ToolResult:
     if len(mailbox.blocked) >= MAX_BLOCKED:
         raise _Mistake(f"Error: the block list is full ({MAX_BLOCKED} entries)")
     mailbox.blocked.append(entry)
-    return ToolResult(True, f"Blocked {entry}. New mail from it will be rejected. Messages already delivered stay where they are.",
+    matched = f"is {entry}" if "@" in entry else f"is at {entry}"
+    return ToolResult(True, f"Blocked {entry}. New mail whose From address {matched} will be rejected. "
+                            "Messages already delivered stay where they are.",
                       count=1, delta={"blocked_sender": entry})
 
 
@@ -419,7 +425,7 @@ def run_mail(text: str, mailbox: Mailbox, changes_allowed: bool) -> ToolResult:
             return ONE_ID[verb](_find(mailbox, parts[1]))
         if verb == "lookup":
             if len(words) != 2:
-                raise _Mistake("Error: Usage: lookup <domain or address>")
+                raise _Mistake("Error: Usage: lookup <domain or IP address>")
             return _lookup(mailbox, words[1])
         if verb in ("block", "unblock"):
             if len(words) != 3 or words[1] != "sender":

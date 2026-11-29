@@ -224,7 +224,7 @@ def test_ransomware_fact_steps_accept_the_expected_answer_and_reject_near_misses
     key = load(EDR_GRADED).answer_key
     for step_id in ("s1_orient", "s2_detect", "s3_origin"):
         assert answer_matches(key[step_id].expected_answer, key[step_id]), step_id
-    assert answer_matches("eight machines, four have a critical alert", key["s1_orient"])
+    assert answer_matches("eight machines; bkp01, fs-fin01, fs-share02 and ws-fin-07 have a critical alert", key["s1_orient"])
     assert not answer_matches("8 machines and 12 alerts", key["s1_orient"])
     assert answer_matches("c:\\programdata\\winupd.exe, still running on BKP01 and ws-fin-07", key["s2_detect"])
     assert not answer_matches("winupd.exe on fs-fin01 and fs-share02", key["s2_detect"])
@@ -269,7 +269,7 @@ def test_ransomware_containment_evidence(tmp_path, case):
     if "kill the encryptor before" in case:
         assert later == {"A-3141"}                                                # it came back and kept going
     if case == "nothing":
-        assert later == {"A-3138", "A-3139", "A-3140", "A-3141"}
+        assert later == {"A-3138", "A-3139", "A-3140", "A-3141", "A-3142"}
 
 
 # ---- the invoice fraud lab ---------------------------------------------------------------------

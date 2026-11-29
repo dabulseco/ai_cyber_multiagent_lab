@@ -15,7 +15,7 @@
     },
     {
       "do": "submit",
-      "text": "8 machines report in, and 4 of them have a critical alert."
+      "text": "8 machines report in. bkp01, fs-fin01, fs-share02 and ws-fin-07 each have a critical alert."
     },
     {
       "do": "edr",

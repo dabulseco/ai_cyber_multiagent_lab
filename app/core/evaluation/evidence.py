@@ -107,7 +107,7 @@ def step_evidence(events: List[dict], exercise: Exercise) -> Dict[str, StepEvide
             snapshot = event.get("world_snapshot")
             snapshot = snapshot if isinstance(snapshot, dict) else {}
             item.firewall_rules = _rows(snapshot.get("firewall_rules"), MAX_RULES_SHOWN, 120)
-            tables = {title: _rows(snapshot.get(key), MAX_STATE_ROWS, 200)
+            tables = {title: _rows(snapshot.get(key), MAX_STATE_ROWS, 1000)
                       for key, (tool, title) in STATE_TABLES.items() if tool in exercise.tools}
             # A machine table with nothing isolated and nothing killed tells the marker nothing, so it is left out.
             item.state_tables = {

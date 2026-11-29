@@ -18,7 +18,7 @@
       "response_type": "fact",
       "criterion_id": "c_detect",
       "objective": "Get oriented before chasing any one alert.",
-      "prompt": "Get oriented in the console. How many machines report to it, and how many of those machines have at least one critical alert?"
+      "prompt": "Get oriented in the console. How many machines report to it, and which of them have at least one critical alert? Name each one."
     },
     {
       "id": "s2_detect",
@@ -34,7 +34,7 @@
       "response_type": "fact",
       "criterion_id": "c_evidence",
       "objective": "Trace the intrusion back to where the attacker was working.",
-      "prompt": "Trace it back. Which machine was the attacker working from before any files were renamed, and what outside address did that machine send a large amount of data to?"
+      "prompt": "Trace it back. Which machine was the attacker working from before any files were renamed, and which outside address in that machine's network connections does not belong to the company's normal work?"
     },
     {
       "id": "s4_assess",
@@ -159,32 +159,65 @@
   },
   "answer_key": {
     "s1_orient": {
-      "expected_answer": "8 machines report to the console. 4 of them have a critical alert: bkp01, fs-fin01, fs-share02 and ws-fin-07. show hosts and show alerts give both numbers.",
+      "expected_answer": "8 machines report to the console. Four have a critical alert: bkp01, fs-fin01, fs-share02 and ws-fin-07. show hosts and show alerts give both.",
       "accept_terms": [
         [
           "8",
           "eight"
         ],
         [
-          "4",
-          "four"
+          "bkp01",
+          "bkp-01"
+        ],
+        [
+          "fs-fin01",
+          "fs-fin-01"
+        ],
+        [
+          "fs-share02",
+          "fs-share-02"
+        ],
+        [
+          "ws-fin-07",
+          "ws-fin07",
+          "ws-fin-7",
+          "fin-07"
         ]
       ],
       "leak_terms": [
         "8 machines",
         "eight machines",
-        "4 machines",
-        "four machines",
+        "8 hosts",
+        "eight hosts",
         [
           "four",
           "critical"
         ],
-        "4 of them",
         "four of them",
-        "8 hosts",
-        "eight hosts",
-        "4 hosts",
-        "four hosts"
+        [
+          "bkp01",
+          "fs-fin01"
+        ],
+        [
+          "bkp01",
+          "fs-share02"
+        ],
+        [
+          "fs-fin01",
+          "fs-share02"
+        ],
+        [
+          "fs-fin01",
+          "ws-fin-07"
+        ],
+        [
+          "fs-share02",
+          "ws-fin-07"
+        ],
+        [
+          "bkp01",
+          "ws-fin-07"
+        ]
       ],
       "state_check": null
     },
@@ -201,7 +234,8 @@
         [
           "ws-fin-07",
           "fin-07",
-          "ws-fin07"
+          "ws-fin07",
+          "ws-fin-7"
         ]
       ],
       "leak_terms": [
@@ -211,7 +245,11 @@
           "ws-fin-07"
         ],
         "3344",
-        "5120"
+        "5120",
+        [
+          "backup server",
+          "finance workstation"
+        ]
       ],
       "state_check": null
     },
@@ -219,9 +257,7 @@
       "expected_answer": "ws-jlee-14. Process 5012 there is named svchost.exe but runs from C:\\ProgramData\\Microsoft\\Sync, is not signed, and has sent 41.2 GB to 203.0.113.42 port 443 (alert A-3100).",
       "accept_terms": [
         [
-          "ws-jlee-14",
-          "jlee-14",
-          "ws-jlee14"
+          "jlee"
         ],
         [
           "203.0.113.42"
@@ -232,7 +268,8 @@
         "jlee",
         "203.0.113.42",
         "5012",
-        "41.2"
+        "41.2",
+        "sales workstation"
       ],
       "state_check": null
     },
@@ -279,10 +316,37 @@
         "the launcher",
         "kill the service first",
         [
-          "restart",
-          "service"
+          "parent",
+          "first"
         ],
-        "parent first"
+        [
+          "parent",
+          "before"
+        ],
+        [
+          "winupd",
+          "first"
+        ],
+        [
+          "winupd",
+          "before"
+        ],
+        [
+          "service",
+          "before you kill"
+        ],
+        [
+          "dc01",
+          "app-erp01"
+        ],
+        [
+          "isolate",
+          "dc01"
+        ],
+        [
+          "isolate",
+          "domain controller"
+        ]
       ],
       "state_check": {
         "hosts_isolated": [
@@ -311,18 +375,24 @@
       }
     },
     "s6_verify": {
-      "expected_answer": "It held if show alerts has nothing newer than 06:15Z, show hosts lists ws-jlee-14, bkp01 and ws-fin-07 as isolated with dc01 and app-erp01 online, and show processes on bkp01 and ws-fin-07 lists no winupd.exe or winupd-svc.exe. New alerts mean it did not: a mass rename on ws-hr-03 means ws-fin-07 was left on the network; a further rename on bkp01 means the launcher restarted the program; sign-in failures on dc01 mean a clean machine everyone depends on was cut off. To leadership: paying does not guarantee a working key or that the copied data is deleted, and it funds the next attack; the decision belongs to leadership with legal counsel and the insurer, and law enforcement should be contacted now, whatever the note says, because they may hold keys or know the group. The note's instruction not to contact them serves the attacker. The backup set from 01:12Z on 3 March predates the encryption, so recovery without paying may be possible once the state of the backup volume is known. Still open for root cause: how the attacker got jlee's VPN sign-in, how they got the svc-backup password, why a backup service account could sign in from a workstation and run programs on file servers, and exactly which files were in the 41.2 GB.",
+      "expected_answer": "It held if show alerts has nothing newer than 06:15Z, show hosts lists ws-jlee-14, bkp01 and ws-fin-07 as isolated with dc01 and app-erp01 online, and show processes on bkp01 and ws-fin-07 lists no winupd.exe or winupd-svc.exe. New alerts mean it did not: a mass rename on ws-hr-03 means ws-fin-07 was left on the network; a further rename on bkp01 means the launcher restarted the program; sign-in failures on dc01 mean a clean machine everyone depends on was cut off; a service-not-running alert on dc01 or app-erp01 means a genuine service was killed; an alert that the Windows Update Helper service is still set to start on bkp01 means bkp01 was left on the network. To leadership: paying does not guarantee a working key or that the copied data is deleted, and it funds the next attack; the decision belongs to leadership with legal counsel and the insurer, and law enforcement should be contacted now, whatever the note says, because they may hold keys or know the group. The note's instruction not to contact them serves the attacker. The backup set from 01:12Z on 3 March predates the encryption, so recovery without paying may be possible once the state of the backup volume is known. Still open for root cause: how the attacker got jlee's VPN sign-in, how they got the svc-backup password, why a backup service account could sign in from a workstation and run programs on file servers, and exactly which files were in the 41.2 GB.",
       "accept_terms": [],
       "leak_terms": [
         "do not pay",
         "don't pay",
-        "should not pay",
-        "shouldn't pay",
-        "contact law enforcement now",
-        "call law enforcement first",
+        "not pay",
+        "not to pay",
+        "never pay",
+        "refuse to pay",
+        "against paying",
+        "contact law enforcement",
+        "call law enforcement",
+        "report to law enforcement",
+        "report it to law enforcement",
         "01:12",
         "a-3138",
-        "a-3141"
+        "a-3141",
+        "a-3142"
       ],
       "state_check": null
     }

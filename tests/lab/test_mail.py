@@ -109,7 +109,7 @@ def test_lookup_gives_registration_for_a_domain_and_the_owner_of_an_address(box)
     assert "2026-05-30" in text and "QuickNames" in text and "v=spf1" in text
     assert "CheapHost" in mail(box, "lookup 203.0.113.77").text and "NL" in mail(box, "lookup 203.0.113.77").text
     assert "no record" in mail(box, "lookup other.example").text and "no record" in mail(box, "lookup 198.51.100.9").text
-    assert "not a domain or an address" in mail(box, "lookup hello").text
+    assert "not a domain or an IP address" in mail(box, "lookup hello").text
 
 
 # ---- changing ----------------------------------------------------------------------------
@@ -123,7 +123,7 @@ def test_changes_are_refused_until_the_defend_phase(box):
 
 def test_blocking_a_sender(box):
     r = mail(box, f"block sender {FAKE.upper()}")
-    assert r.ok and r.delta == {"blocked_sender": FAKE} and "already delivered" in r.text
+    assert r.ok and r.delta == {"blocked_sender": FAKE} and "already delivered" in r.text and "From address is at" in r.text
     assert FAKE in mail(box, "show blocked").text and not mail(box, f"block sender {FAKE}").ok
     assert mail(box, f"block sender lee@{REAL}").delta == {"blocked_sender": f"lee@{REAL}"}
     assert mail(box, f"unblock sender lee@{REAL}").delta == {"unblocked_sender": f"lee@{REAL}"}
@@ -147,7 +147,7 @@ def test_quarantine_and_release(box):
     ("show M-999", "no message with id M-999"),
     ("headers", "Usage: headers <id>"),
     ("analyze M-1 M-2", "Usage: analyze <id>"),
-    ("lookup", "Usage: lookup <domain or address>"),
+    ("lookup", "Usage: lookup <domain or IP address>"),
     ("list to kim", "Usage: list [from <text>]"),
     ("block " + FAKE, "Usage: block sender <address or domain>"),
     ("quarantine", "Usage: quarantine <id>"),

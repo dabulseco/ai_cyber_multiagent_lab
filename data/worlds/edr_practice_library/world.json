@@ -281,7 +281,8 @@
       "started": "2026-05-10T03:00:40Z",
       "path": "D:\\Shelfmark\\shelfmark-server.exe",
       "signer": "Shelfmark Software Ltd",
-      "cmdline": "shelfmark-server.exe"
+      "cmdline": "shelfmark-server.exe",
+      "needed": true
      },
      {
       "pid": 1750,
@@ -291,7 +292,8 @@
       "started": "2026-05-10T03:00:31Z",
       "path": "C:\\Program Files\\Microsoft SQL Server\\MSSQL16.MSSQLSERVER\\MSSQL\\Binn\\sqlservr.exe",
       "signer": "Microsoft Corporation",
-      "cmdline": "sqlservr.exe"
+      "cmdline": "sqlservr.exe",
+      "needed": true
      },
      {
       "pid": 5210,

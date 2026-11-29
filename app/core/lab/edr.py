@@ -20,11 +20,11 @@ MAX_ALERTS = 300
 MAX_FOLLOWUPS = 20
 MAX_CONNECTIONS = 20  # per process
 MAX_COMMAND_CHARS = 400
-MAX_PID = 9_999_999
+MAX_PID = 9_000_000  # in a world file; a restarted process gets a higher one, and seven digits can still be typed
 SEVERITIES = ("critical", "high", "medium", "low", "info")
 ALERT_ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,19}")
 CHECKS = ("hosts_isolated", "hosts_kept_online", "processes_stopped")
-CONDITIONS = ("host_online", "host_isolated", "process_running")
+CONDITIONS = ("host_online", "host_isolated", "process_running", "process_stopped")
 
 HELP_TEXT = (
     "EDR console commands:\n"
@@ -65,6 +65,7 @@ class Process:
     ended: str = ""
     restarted_by: Optional[int] = None
     protected: bool = False
+    needed: bool = False  # the service this machine exists to run
 
     def label(self) -> str:
         return f"{self.name} ({self.pid})"
@@ -136,8 +137,9 @@ class Endpoints:
             raise ValueError(f"the edr follow-up list must hold at most {MAX_FOLLOWUPS} entries")
         for raw in raw_followups:
             when = raw.get("when") if isinstance(raw, dict) else None
-            if not isinstance(when, dict) or len(when) != 1 or not self._condition_ok(*next(iter(when.items()))):
-                raise ValueError("an edr follow-up needs one condition this section can check")
+            if not isinstance(when, dict) or not 1 <= len(when) <= len(CONDITIONS) \
+                    or not all(self._condition_ok(kind, value) for kind, value in when.items()):
+                raise ValueError("an edr follow-up needs conditions this section can check")
             self._followups.append({"when": dict(when), "alert": self._alert(raw.get("alert"), seen)})
         return self
 
@@ -180,7 +182,7 @@ class Endpoints:
                 signer=_text(item.get("signer"), 80), cmdline=_text(item.get("cmdline"), 400),
                 sha256=_text(item.get("sha256"), 64), connections=links, files=_text(item.get("files"), 400),
                 running=item.get("running", True) is not False, ended=_text(item.get("ended"), 30),
-                restarted_by=restarted_by, protected=item.get("protected") is True,
+                restarted_by=restarted_by, protected=item.get("protected") is True, needed=item.get("needed") is True,
             ))
         pids = {p.pid for p in processes}
         if any(p.restarted_by is not None and p.restarted_by not in pids for p in processes):
@@ -211,9 +213,16 @@ class Endpoints:
         return next((h for h in self.hosts if h.name.lower() == name.lower()), None)
 
     def _condition_ok(self, kind, value) -> bool:
+        if kind in ("host_online", "host_isolated"):  # one machine, or a list of machines that must all be so
+            names = value if isinstance(value, list) else [value]
+            return bool(names) and all(self.host(name) is not None for name in names)
+        return kind in ("process_running", "process_stopped") and self._program_ok(value)
+
+    def _holds(self, kind, value) -> bool:
         if kind in ("host_online", "host_isolated"):
-            return self.host(value) is not None
-        return kind == "process_running" and self._program_ok(value)
+            names = value if isinstance(value, list) else [value]
+            return all(self.host(name).isolated == (kind == "host_isolated") for name in names)
+        return self.host(value[0]).runs(value[1]) == (kind == "process_running")
 
     def _program_ok(self, entry) -> bool:
         if not isinstance(entry, (list, tuple)) or len(entry) != 2 or not isinstance(entry[1], str):
@@ -236,8 +245,8 @@ class Endpoints:
             return None
         if name == "hosts_isolated":
             return all(self.host(entry).isolated for entry in value)
-        if name == "hosts_kept_online":
-            return not any(self.host(entry).isolated for entry in value)
+        if name == "hosts_kept_online":  # on the network, and still running what the machine is there to run
+            return not any(m.isolated or any(p.needed and not p.running for p in m.processes) for m in map(self.host, value))
         return not any(self.host(machine).runs(path) for machine, path in value)
 
     def reveal_followups(self) -> int:
@@ -247,14 +256,7 @@ class Endpoints:
         self.followups_revealed = True
         added = 0
         for item in self._followups:
-            kind, value = next(iter(item["when"].items()))
-            if kind == "host_online":
-                holds = not self.host(value).isolated
-            elif kind == "host_isolated":
-                holds = self.host(value).isolated
-            else:
-                holds = self.host(value[0]).runs(value[1])
-            if holds:
+            if all(self._holds(kind, value) for kind, value in item["when"].items()):
                 self.alerts.append(item["alert"])
                 added += 1
         return added

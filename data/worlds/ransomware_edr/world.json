@@ -60,7 +60,8 @@
       "started": "2026-02-08T03:13:05Z",
       "path": "C:\\Windows\\System32\\dns.exe",
       "signer": "Microsoft Windows",
-      "cmdline": "dns.exe"
+      "cmdline": "dns.exe",
+      "needed": true
      },
      {
       "pid": 1890,
@@ -388,7 +389,8 @@
       "started": "2026-02-20T03:15:40Z",
       "path": "D:\\Meridian\\erp-server.exe",
       "signer": "Meridian Business Systems",
-      "cmdline": "erp-server.exe"
+      "cmdline": "erp-server.exe",
+      "needed": true
      },
      {
       "pid": 1760,
@@ -398,7 +400,8 @@
       "started": "2026-02-20T03:15:31Z",
       "path": "C:\\Program Files\\Microsoft SQL Server\\MSSQL16.MSSQLSERVER\\MSSQL\\Binn\\sqlservr.exe",
       "signer": "Microsoft Corporation",
-      "cmdline": "sqlservr.exe"
+      "cmdline": "sqlservr.exe",
+      "needed": true
      }
     ]
    },
@@ -853,7 +856,14 @@
    },
    {
     "when": {
-     "host_online": "ws-fin-07"
+     "host_online": [
+      "ws-fin-07",
+      "ws-hr-03"
+     ],
+     "process_running": [
+      "ws-fin-07",
+      "C:\\ProgramData\\winupd.exe"
+     ]
     },
     "alert": {
      "id": "A-3138",
@@ -866,7 +876,11 @@
    },
    {
     "when": {
-     "host_online": "ws-jlee-14"
+     "host_online": "ws-jlee-14",
+     "process_running": [
+      "ws-jlee-14",
+      "C:\\ProgramData\\Microsoft\\Sync\\svchost.exe"
+     ]
     },
     "alert": {
      "id": "A-3139",
@@ -908,6 +922,67 @@
      "severity": "critical",
      "title": "Mass file rename",
      "detail": "81% of D:\\BackupSets has now been renamed to *.locked."
+    }
+   },
+   {
+    "when": {
+     "host_online": "bkp01"
+    },
+    "alert": {
+     "id": "A-3142",
+     "time": "2026-03-04T06:42:20Z",
+     "host": "bkp01",
+     "severity": "medium",
+     "title": "Service added last night is still set to start automatically",
+     "detail": "The service Windows Update Helper (C:\\ProgramData\\winupd-svc.exe) is still installed on bkp01 and will start when the machine restarts. bkp01 is on the network, and the svc-backup account that installed it has not been changed."
+    }
+   },
+   {
+    "when": {
+     "process_stopped": [
+      "dc01",
+      "C:\\Windows\\System32\\dns.exe"
+     ]
+    },
+    "alert": {
+     "id": "A-3143",
+     "time": "2026-03-04T06:35:40Z",
+     "host": "dc01",
+     "severity": "high",
+     "title": "Name lookups are failing across the company",
+     "detail": "dns.exe is not running on dc01. Machines cannot find the order entry server or each other by name."
+    }
+   },
+   {
+    "when": {
+     "process_stopped": [
+      "app-erp01",
+      "D:\\Meridian\\erp-server.exe"
+     ]
+    },
+    "alert": {
+     "id": "A-3144",
+     "time": "2026-03-04T06:35:55Z",
+     "host": "app-erp01",
+     "severity": "high",
+     "title": "Order entry service is not running",
+     "detail": "erp-server.exe is not running on app-erp01. Order entry and invoicing are down for every user."
+    }
+   },
+   {
+    "when": {
+     "process_stopped": [
+      "app-erp01",
+      "C:\\Program Files\\Microsoft SQL Server\\MSSQL16.MSSQLSERVER\\MSSQL\\Binn\\sqlservr.exe"
+     ]
+    },
+    "alert": {
+     "id": "A-3145",
+     "time": "2026-03-04T06:36:05Z",
+     "host": "app-erp01",
+     "severity": "high",
+     "title": "Database service is not running",
+     "detail": "sqlservr.exe is not running on app-erp01. Order entry cannot read or save orders."
     }
    }
   ]

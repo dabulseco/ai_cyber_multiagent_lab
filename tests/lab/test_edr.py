@@ -233,6 +233,7 @@ def _spec(change):
     (lambda s: s["alerts"][0].update(severity="scary"), "severity"),
     (lambda s: s["followups"][0].update(when={"host_online": "nosuch"}), "follow-up"),
     (lambda s: s["followups"][0].update(when={"moon": "full"}), "follow-up"),
+    (lambda s: s["followups"][0].update(when={}), "follow-up"),
     (lambda s: s["followups"][0]["alert"].update(id="A-100"), "more than once"),
     (lambda s: s.update(alerts="x"), "alerts"),
 ])

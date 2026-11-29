@@ -245,7 +245,7 @@ def test_state_tables_from_a_tampered_file_are_cut_down_to_plain_values(project)
         "edr_hosts": [{"host": "h" * 500, "isolated": True, "killed": {"a": 1}}, "junk"] + [{"host": "x"}] * 500, "mail_state": "junk"}})
     tables = step_evidence(log, s.exercise)["s1"].state_tables
     assert list(tables) == ["Machines"] and len(tables["Machines"]) <= 100
-    assert len(tables["Machines"][0]["host"]) <= 200 and isinstance(tables["Machines"][0]["killed"], str)
+    assert len(tables["Machines"][0]["host"]) <= 1000 and isinstance(tables["Machines"][0]["killed"], str)
 
 
 def test_a_replay_can_drive_both_tools(project, tmp_path):

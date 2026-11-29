@@ -190,6 +190,14 @@
           "digit",
           "1"
         ],
+        "with a 1",
+        "a 1 instead",
+        "1 instead of",
+        "one instead of",
+        "number 1",
+        "numeral",
+        "for a 1",
+        "to a 1",
         "lookalike",
         "look-alike",
         "look alike",
@@ -214,6 +222,8 @@
           "6th april",
           "04/06",
           "06/04",
+          "4/6/",
+          "6/4/",
           "6 apr",
           "apr 6",
           "apr. 6"
@@ -226,7 +236,17 @@
         "6th of april",
         "three days before",
         "3 days before",
-        "rentahost"
+        "rentahost",
+        "all pass",
+        "all three pass",
+        "all passed",
+        "all three passed",
+        "each pass",
+        "4/6/2026",
+        "4/6/26",
+        "sixth of april",
+        "april 6th",
+        "april sixth"
       ],
       "state_check": null
     },
@@ -249,19 +269,21 @@
       "expected_answer": "block sender northf1eld-partners.com, and quarantine M-2211 (unread in r.chen's mailbox). Block the domain, not one address: the attacker owns the whole domain and has already used two addresses at it, so an address block is stepped around at once. Quarantining M-2207 and M-2209 as well is sound and keeps them as evidence. northfield-partners.com and d.reyes@northfield-partners.com must not be blocked, and the genuine messages (M-2188, M-2196, M-2213) should stay where they are. Blocking by the name David Reyes is not possible and would be wrong: the genuine contact has the same name.",
       "accept_terms": [],
       "leak_terms": [
-        [
-          "block",
-          "domain"
-        ],
+        "block the domain",
+        "block the whole",
+        "block the entire",
         "whole domain",
         "entire domain",
+        "after the @",
+        "domain, not",
+        "domain instead of",
+        "domain rather than",
         "m-2211",
-        "r.chen",
+        "chen",
         [
           "quarantine",
           "unread"
         ],
-        "block sender northf1eld",
         "northf1eld"
       ],
       "state_check": {
@@ -293,7 +315,15 @@
         "call back",
         "callback",
         "call-back",
-        "recall",
+        "recall the wire",
+        "recall of the wire",
+        "wire recall",
+        "recall the payment",
+        "reverse",
+        "phone the bank",
+        "call the bank",
+        "contact the bank",
+        "ring the bank",
         "number on file",
         "known number",
         "second approver",

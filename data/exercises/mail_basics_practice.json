@@ -44,7 +44,7 @@
       "phase": "detect",
       "response_type": "run",
       "objective": "Read the raw headers.",
-      "teach": "Every message carries headers: lines added by the sender's program and by each mail server it passed through. The From header holds the name in quotes and then the real address in angle brackets. `headers` prints them all, exactly as delivered.",
+      "teach": "Every message carries headers: lines added by the sender's program and by each mail server it passed through. The From header holds the name in quotes and then, in angle brackets, the address the message was sent as. `headers` prints them all, exactly as delivered.",
       "example_command": "headers P-14",
       "prompt": "Run the command below and find the line that starts with From:.",
       "criterion_id": null
@@ -54,7 +54,7 @@
       "phase": "detect",
       "response_type": "fact",
       "objective": "Find the address behind a display name.",
-      "prompt": "What address did P-14 really come from? Copy it from the From header.",
+      "prompt": "What address was P-14 sent as? Copy it from the From header.",
       "criterion_id": null
     },
     {
