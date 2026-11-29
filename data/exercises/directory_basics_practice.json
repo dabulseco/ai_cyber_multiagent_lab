@@ -144,7 +144,7 @@
       "phase": "fix",
       "response_type": "action",
       "objective": "Unlock an account and reset a forgotten password.",
-      "teach": "Now the changes. They are open in the Fix phase. As in PowerShell, a change that works prints nothing, so check it afterwards with a Get- command.\n\n`Unlock-ADAccount m.haddad` removes the lock.\n\n`Set-ADAccountPassword m.haddad -Reset` gives the account a new temporary password. Mona has said she has forgotten hers, and you can see her at the desk, so a reset is right here.\n\n`Set-ADUser m.haddad -ChangePasswordAtLogon $true` makes her choose her own password at the next sign-in, so nobody else knows it. Do this after the reset: a reset clears it.",
+      "teach": "Now the changes. They are open in the Fix phase. As in PowerShell, a change that works prints nothing, so check it afterwards with a Get- command.\n\n`Unlock-ADAccount m.haddad` removes the lock.\n\n`Set-ADAccountPassword m.haddad -Reset` sets a new temporary password. The real command asks you to type the password; this console makes one up. Mona has said she has forgotten hers, and you can see her at the desk, so a reset is right here.\n\n`Set-ADUser m.haddad -ChangePasswordAtLogon $true` makes her choose her own password at the next sign-in, so nobody else knows it. Do this after the reset: a reset clears it.",
       "prompt": "Unlock Mona's account, reset her password, then set her account to change its password at the next sign-in. When you have checked it, press the button.",
       "criterion_id": null
     },

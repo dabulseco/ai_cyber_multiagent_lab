@@ -42,9 +42,10 @@ CHECK_TOOLS = {
     "observations_not_dismissed": "attack",
     "clocks_corrected": "timeline", "timeline_includes": "timeline", "timeline_excludes": "timeline", "timeline_order": "timeline",
     **{name: "directory" for name in ("dir_unlocked", "dir_enabled", "dir_disabled", "dir_password_reset", "dir_password_not_reset",
-                                      "dir_must_change", "dir_unchanged", "dir_members", "dir_not_members", "dir_expiry")},
+                                      "dir_must_change", "dir_unchanged", "dir_members", "dir_not_members", "dir_expiry",
+                                      "dir_not_expired")},
     **{name: "tickets" for name in ("tickets_priority", "tickets_category", "tickets_assigned", "tickets_grouped", "tickets_resolved",
-                                    "tickets_not_resolved", "tickets_noted", "tickets_replied")},
+                                    "tickets_not_resolved", "tickets_noted", "tickets_replied", "tickets_not_replied")},
 }
 
 

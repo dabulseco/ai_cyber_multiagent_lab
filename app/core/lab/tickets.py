@@ -35,7 +35,7 @@ PRIORITIES = ("p1", "p2", "p3", "p4")
 STATUSES = ("new", "open", "pending", "resolved")
 CHANNELS = ("phone", "email", "portal", "walk-up", "chat", "")
 VALUE_CHECKS = ("tickets_priority", "tickets_category", "tickets_assigned")
-LIST_CHECKS = ("tickets_resolved", "tickets_not_resolved", "tickets_noted", "tickets_replied")
+LIST_CHECKS = ("tickets_resolved", "tickets_not_resolved", "tickets_noted", "tickets_replied", "tickets_not_replied")
 CHECKS = VALUE_CHECKS + ("tickets_grouped",) + LIST_CHECKS
 
 HELP_TEXT = (
@@ -235,6 +235,9 @@ class TicketQueue:
     def article(self, aid) -> Optional[dict]:
         return next((a for a in self.articles if isinstance(aid, str) and a["id"] == aid.upper()), None)
 
+    def _root(self, t: Ticket) -> Ticket:
+        return self.ticket(t.linked_to) or t if t.linked_to else t
+
     def children(self, t: Ticket) -> List[Ticket]:
         return [c for c in self.tickets if c.linked_to == t.id]
 
@@ -258,15 +261,20 @@ class TicketQueue:
         """Whether a check is met. None when the check cannot be read."""
         if not self.valid_check(name, value):
             return None
-        if name == "tickets_grouped":
-            return all(len({self.ticket(t).linked_to or self.ticket(t).id for t in entry}) == 1 for entry in value)
+        if name == "tickets_grouped":  # the listed tickets, and no others, are linked around one parent
+            def exact(entry) -> bool:
+                roots = {self._root(self.ticket(t)).id for t in entry}
+                together = {t.id for t in self.tickets if self._root(t).id in roots}
+                return len(roots) == 1 and together == {self.ticket(t).id for t in entry}
+            return all(exact(entry) for entry in value)
         if name in VALUE_CHECKS:
             read = {"tickets_priority": lambda t: t.priority, "tickets_category": lambda t: t.category,
                     "tickets_assigned": lambda t: t.group}[name]
-            return all(read(self.ticket(tid)).lower() in [v.strip().lower() for v in allowed] for tid, allowed in value)
+            # A linked ticket follows its parent: the parent is where priority, category and group are set.
+            return all(read(self._root(self.ticket(tid))).lower() in [v.strip().lower() for v in allowed] for tid, allowed in value)
         test = {"tickets_resolved": lambda t: t.status == "resolved", "tickets_not_resolved": lambda t: t.status != "resolved",
                 "tickets_noted": lambda t: sum(len(n) for n in t.my_notes) >= MIN_NOTED,
-                "tickets_replied": lambda t: bool(t.my_replies)}[name]
+                "tickets_replied": lambda t: bool(t.my_replies), "tickets_not_replied": lambda t: not t.my_replies}[name]
         return all(test(self.ticket(tid)) for tid in value)
 
     def reveal_followups(self, holds: Callable[[str, object], bool]) -> int:
@@ -372,7 +380,7 @@ def _write(queue: TicketQueue, t: Ticket, text: str, usage: str, least: int = 1)
     text = _text(text, MAX_TEXT).strip()
     if len(text) < least:
         raise _Mistake(f"Error: Usage: {usage}" + (f"   The text must be at least {least} characters." if least > 1 else ""))
-    if len(t.my_notes) + len(t.my_replies) >= MAX_ENTRIES:
+    if least == 1 and len(t.my_notes) + len(t.my_replies) >= MAX_ENTRIES:  # a full ticket can still be resolved
         raise _Mistake(f"Error: ticket {t.id} already has {MAX_ENTRIES} notes and replies from you, which is the most it can hold.")
     return text
 
@@ -513,6 +521,6 @@ def run_tickets(text: str, queue: TicketQueue, changes_allowed: bool = True) -> 
             return _record(queue, words, rest)
         return ToolResult(False, UNKNOWN_COMMAND)
     except _Mistake as exc:
-        return ToolResult(False, str(exc))
+        return ToolResult(False, _text(str(exc), 400))
     except Exception:  # a simulator bug must never surface as a traceback to a student
         return ToolResult(False, "Error: the command could not be run. Check it and try again.")

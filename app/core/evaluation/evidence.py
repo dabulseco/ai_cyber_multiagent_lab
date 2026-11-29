@@ -11,7 +11,7 @@ from typing import Dict, List, Optional
 
 from core.lab.exercise import Exercise
 
-MAX_COMMANDS = 30
+MAX_COMMANDS = 80
 MAX_ANSWER_CHARS = 2000
 MAX_OUTPUT_CHARS = 2000
 MAX_RULES_SHOWN = 60

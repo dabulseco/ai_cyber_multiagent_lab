@@ -36,7 +36,7 @@ DOMAIN_RE = re.compile(r"[a-z0-9-]{1,40}(\.[a-z0-9-]{1,40}){1,4}")
 PARAM_RE = re.compile(r"-[A-Za-z]")
 FILTER_RE = re.compile(r"\s*(\w+)\s+-(eq|ne|like)\s+(.*?)\s*")
 LIST_CHECKS = ("dir_unlocked", "dir_enabled", "dir_disabled", "dir_password_reset", "dir_password_not_reset", "dir_must_change",
-               "dir_unchanged")
+               "dir_unchanged", "dir_not_expired")
 CHECKS = LIST_CHECKS + ("dir_members", "dir_not_members", "dir_expiry")
 NEVER = "never"
 
@@ -49,17 +49,21 @@ HELP_TEXT = (
     "  Get-ADGroup <name> [-Properties *]        Get-ADGroup -Filter *\n"
     "  Get-ADGroupMember <group> [-Recursive]    who is in a group; -Recursive opens the groups inside it\n"
     "  Get-ADPrincipalGroupMembership <name>     the groups a user is in\n"
-    "  Search-ADAccount -LockedOut | -AccountDisabled | -AccountExpired | -PasswordExpired  [-UsersOnly | -ComputersOnly]\n"
+    "  Search-ADAccount -LockedOut               accounts in one state. In place of -LockedOut: -AccountDisabled,\n"
+    "                                            -AccountExpired or -PasswordExpired. Add -UsersOnly or -ComputersOnly to narrow it\n"
     "  Get-EventLog -LogName Security [-InstanceId <n>] [-Newest <n>]\n"
     "After one | you can shape the output:\n"
     "  Format-List (fl)   Format-Table (ft)   Select-Object (select)   each with property names: | ft Name,Enabled\n"
     "  Measure-Object (measure)                  counts the results\n"
     "Change:\n"
     "  Unlock-ADAccount <name>    Enable-ADAccount <name>    Disable-ADAccount <name>\n"
-    "  Set-ADAccountPassword <name> -Reset       Set-ADUser <name> -ChangePasswordAtLogon $true\n"
+    "  Set-ADAccountPassword <name> -Reset       sets a new temporary password. The real command asks you to type one;\n"
+    "                                            this console makes one up\n"
+    "  Set-ADUser <name> -ChangePasswordAtLogon $true\n"
     "  Add-ADGroupMember <group> -Members <name>[,<name>]     Remove-ADGroupMember <group> -Members <name>\n"
     "  Set-ADAccountExpiration <name> -DateTime 2027-01-31    Clear-ADAccountExpiration <name>\n"
-    "Put a name that has a space in quotes. A computer's account name ends in $. Dates and times are year-month-day.\n"
+    "Identify a user by the account name (SamAccountName), not the display name. Put a group name that has a space in quotes.\n"
+    "A computer's account name ends in $. Dates and times are year-month-day.\n"
     "As in PowerShell, a change that works prints nothing. The console shows what the directory holds. What to change is your decision."
 )
 EMPTY = "Error: type a command. Type 'help' for the commands this console accepts."
@@ -242,6 +246,7 @@ class Directory:
         for item, raw in zip(load_followups(raw_followups, self, "directory"), raw_followups):
             _time(item["event"]["time"], "a follow-up event's time", required=True)
             number, lock = raw["event"].get("id", 4740), raw.get("lock")
+            item["event"]["type"] = "FailureAudit" if raw["event"].get("type") == "FailureAudit" else "SuccessAudit"
             if type(number) is not int or not 0 < number < 10 ** 6:
                 raise ValueError("directory: a follow-up event's id must be a whole number")
             if lock is not None and not (isinstance(lock, str) and isinstance(self.objects.get(lock.lower()), User)):
@@ -281,10 +286,7 @@ class Directory:
         return obj if isinstance(obj, kind) else None
 
     def user(self, text) -> Optional[User]:
-        found = self._typed(text, User)
-        if found is None and isinstance(text, str):  # a display name also identifies a user
-            found = next((o for o in self.objects.values() if isinstance(o, User) and o.name.lower() == text.lower()), None)
-        return found
+        return self._typed(text, User)  # by account name only, as in the real directory: a display name is not an identity
 
     def computer(self, text) -> Optional[Computer]:
         return self._typed(text[:-1] if isinstance(text, str) and text.endswith("$") else text, Computer)
@@ -409,7 +411,7 @@ class Directory:
 
     def _checked(self, name: str, entry):
         """The object a check entry names, or None when this check cannot be about it."""
-        if name in ("dir_unlocked", "dir_password_reset", "dir_password_not_reset", "dir_must_change", "dir_expiry"):
+        if name in ("dir_unlocked", "dir_password_reset", "dir_password_not_reset", "dir_must_change", "dir_expiry", "dir_not_expired"):
             return self.user(entry) if isinstance(entry, str) else None
         if name in ("dir_enabled", "dir_disabled"):
             return (self.user(entry) or self.computer(entry)) if isinstance(entry, str) else None
@@ -443,7 +445,7 @@ class Directory:
             return not any(o.key in self.touched for o in objs)
         test = {"dir_unlocked": lambda o: not o.locked, "dir_enabled": lambda o: o.enabled, "dir_disabled": lambda o: not o.enabled,
                 "dir_password_reset": lambda o: o.password_reset, "dir_password_not_reset": lambda o: not o.password_reset,
-                "dir_must_change": lambda o: o.must_change}[name]
+                "dir_must_change": lambda o: o.must_change, "dir_not_expired": lambda o: not self.expired(o)}[name]
         return all(test(o) for o in objs)
 
     def reveal_followups(self) -> int:
@@ -455,7 +457,7 @@ class Directory:
                if all((self.check(name, value) is True) == wanted for wanted, name, value in item["when"])]
         for item in due:
             self.events.append({"index": max([e["index"] for e in self.events] or [9000]) + 1, "time": item["event"]["time"],
-                                "id": item["id"], "type": "SuccessAudit", "message": item["event"]["text"]})
+                                "id": item["id"], "type": item["event"]["type"], "message": item["event"]["text"]})
             if item["lock"]:
                 user = self.objects[item["lock"]]
                 user.locked, user.bad_logons, user.last_bad = True, max(user.bad_logons, 5), item["event"]["time"]
@@ -544,16 +546,16 @@ def _tokens(text: str) -> List[Tuple[str, bool]]:
         elif ch == "|":
             out.append(("|", False))
             i += 1
-        elif ch in "'\"{":
-            close = "}" if ch == "{" else ch
-            end = text.find(close, i + 1)
+        elif ch in "'\"{(":
+            close = {"{": "}", "(": ")"}.get(ch, ch)
+            end = text.rfind(close, i + 1) if ch == "(" else text.find(close, i + 1)
             if end < 0:
                 raise _Mistake(f"The string is missing the terminator: {close}.")
             out.append((text[i + 1:end], True))
             i = end + 1
         else:
             j = i
-            while j < n and not text[j].isspace() and text[j] not in "|'\"{":
+            while j < n and not text[j].isspace() and text[j] not in "|'\"{(":
                 j += 1
             out.append((text[i:j], False))
             i = j
@@ -653,7 +655,7 @@ def _filter(text: str) -> Optional[Tuple[str, str, str]]:
     if text.strip() == "*":
         return None
     match = FILTER_RE.fullmatch(text)
-    if match is None:
+    if match is None or re.search(r"\s-(and|or|not)\b", match.group(3), re.I) or match.group(3).count("'") > 2:
         raise _Mistake(f"Error parsing query: '{text[:80]}'. This console reads * or one test such as \"Department -eq 'Finance'\".")
     value = match.group(3).strip("'\"")
     return match.group(1), match.group(2), {"$true": "True", "$false": "False"}.get(value.lower(), value)
@@ -802,6 +804,10 @@ def _view(words: List[Tuple[str, bool]]) -> Tuple[str, List[str]]:
     if kind is None:
         raise _Mistake(f"{words[0][0][:40]} : {PIPE_HELP}.")
     rest = [w for w, quoted in words[1:] if quoted or w.lower() != "-property"]
+    extra = next((w for w, quoted in words[1:] if not quoted and PARAM_RE.match(w) and w.lower() != "-property"), None)
+    if extra is not None:
+        raise _Mistake(f"{words[0][0][:40]} : A parameter cannot be found that matches parameter name '{extra[1:41]}'. "
+                       "In this console it takes property names only.")
     wanted = [name.strip() for name in ",".join(rest).split(",") if name.strip() and name.strip() != "*"]
     if kind == "select" and not wanted:
         raise _Mistake("Select-Object : name the properties to keep, for example: | Select-Object Name,Enabled")
@@ -814,7 +820,7 @@ def run_directory(text: str, directory: Directory, changes_allowed: bool) -> Too
     try:
         if not isinstance(text, str) or not text.strip() or len(text) > MAX_COMMAND_CHARS:
             return ToolResult(False, EMPTY)
-        if text.strip().lower() in ("help", "get-help", "?"):
+        if text.strip().lower().split()[0] in ("help", "get-help", "?"):
             return ToolResult(True, HELP_TEXT, count=1)
         stages = _stages(_tokens(text))
         if any(not stage for stage in stages):

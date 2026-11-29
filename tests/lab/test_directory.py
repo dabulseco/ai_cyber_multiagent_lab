@@ -95,7 +95,7 @@ def test_help_lists_the_commands(d):
 
 
 @pytest.mark.parametrize("command", ["Get-ADUser ann.lee", "get-aduser -identity ANN.LEE", "GET-ADUSER -Identity:'ann.lee'",
-                                     'Get-ADUser "Ann Lee"'])
+                                     'Get-ADUser "ann.lee"'])
 def test_a_user_is_shown_in_powershell_list_layout_with_the_default_properties(d, command):
     out = run(d, command)
     got = fields(out.text)

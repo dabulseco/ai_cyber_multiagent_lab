@@ -494,36 +494,60 @@
    },
    {
     "when": {
-     "met": {
-      "dir_expiry": [
-       [
-        "v.petrov",
-        [
-         "2026-11-14"
-        ]
-       ]
+     "not_met": {
+      "dir_not_expired": [
+       "v.petrov"
       ]
      }
     },
     "event": {
      "time": "2026-11-16 08:58:20",
      "id": 4625,
+     "type": "FailureAudit",
      "text": "An account failed to log on. Account Name: v.petrov. Failure Reason: User account has expired. Workstation Name: WH-LT-031."
     }
    },
    {
-    "when": {
-     "not_met": {
-      "dir_expiry": [
-       [
-        "v.petrov",
-        [
-         "2026-11-14"
-        ]
+    "when": [
+     {
+      "met": {
+       "dir_not_expired": [
+        "v.petrov"
        ]
-      ]
+      }
+     },
+     {
+      "not_met": {
+       "dir_enabled": [
+        "v.petrov"
+       ]
+      }
      }
-    },
+    ],
+    "event": {
+     "time": "2026-11-16 08:58:20",
+     "id": 4625,
+     "type": "FailureAudit",
+     "text": "An account failed to log on. Account Name: v.petrov. Failure Reason: Account currently disabled. Workstation Name: WH-LT-031."
+    }
+   },
+   {
+    "when": [
+     {
+      "met": {
+       "dir_not_expired": [
+        "v.petrov"
+       ]
+      }
+     },
+     {
+      "met": {
+       "dir_enabled": [
+        "v.petrov"
+       ]
+      }
+     }
+    ],
     "event": {
      "time": "2026-11-16 08:58:20",
      "id": 4624,
@@ -768,6 +792,13 @@
         "r.alvarez"
        ]
       }
+     },
+     {
+      "met": {
+       "dir_enabled": [
+        "r.alvarez"
+       ]
+      }
      }
     ],
     "ticket": "H-2210",
@@ -787,6 +818,13 @@
      {
       "met": {
        "dir_unlocked": [
+        "r.alvarez"
+       ]
+      }
+     },
+     {
+      "met": {
+       "dir_enabled": [
         "r.alvarez"
        ]
       }
@@ -810,8 +848,24 @@
     ],
     "ticket": "H-2210",
     "from": "Rafael Alvarez",
-    "time": "2026-11-16 09:15:00",
-    "text": "I still cannot sign in. The drivers are phoning me because the board is not being updated.",
+    "time": "2026-11-16 08:55:00",
+    "text": "I am still locked out. The drivers are phoning me because the board is not being updated.",
+    "reopen": true
+   },
+   {
+    "when": [
+     {
+      "not_met": {
+       "dir_enabled": [
+        "r.alvarez"
+       ]
+      }
+     }
+    ],
+    "ticket": "H-2210",
+    "from": "Rafael Alvarez",
+    "time": "2026-11-16 09:06:00",
+    "text": "Now it says my account has been disabled. I cannot sign in at all.",
     "reopen": true
    },
    {
@@ -843,6 +897,13 @@
         ]
        ]
       }
+     },
+     {
+      "met": {
+       "dir_enabled": [
+        "v.petrov"
+       ]
+      }
      }
     ],
     "ticket": "H-2204",
@@ -853,14 +914,25 @@
    {
     "when": [
      {
-      "met": {
-       "dir_expiry": [
-        [
-         "v.petrov",
-         [
-          "2026-11-14"
-         ]
-        ]
+      "not_met": {
+       "dir_enabled": [
+        "v.petrov"
+       ]
+      }
+     }
+    ],
+    "ticket": "H-2204",
+    "from": "Viktor Petrov",
+    "time": "2026-11-16 09:02:00",
+    "text": "Now the laptop says my account has been disabled. The rollout is at 10:00.",
+    "reopen": true
+   },
+   {
+    "when": [
+     {
+      "not_met": {
+       "dir_not_expired": [
+        "v.petrov"
        ]
       }
      }
@@ -912,21 +984,16 @@
         [
          "v.petrov",
          [
-          "2026-11-14"
+          "never"
          ]
         ]
        ]
       }
      },
      {
-      "not_met": {
-       "dir_expiry": [
-        [
-         "v.petrov",
-         [
-          "never"
-         ]
-        ]
+      "met": {
+       "dir_not_expired": [
+        "v.petrov"
        ]
       }
      }
@@ -957,12 +1024,35 @@
         ]
        ]
       }
+     },
+     {
+      "met": {
+       "dir_enabled": [
+        "p.nair"
+       ]
+      }
      }
     ],
     "ticket": "H-2209",
     "from": "Priya Nair",
     "time": "2026-11-16 09:10:00",
     "text": "I can open the AP invoices folder now. Thank you!"
+   },
+   {
+    "when": [
+     {
+      "not_met": {
+       "dir_enabled": [
+        "p.nair"
+       ]
+      }
+     }
+    ],
+    "ticket": "H-2209",
+    "from": "Daniel Osei",
+    "time": "2026-11-16 09:15:00",
+    "text": "Priya has just been signed out and cannot sign in at all. It says her account is disabled.",
+    "reopen": true
    },
    {
     "when": [

@@ -12,7 +12,7 @@ from typing import Optional
 import pandas as pd
 import streamlit as st
 
-from core.lab.exercise import PHASE_LABELS, list_exercises, phases_used
+from core.lab.exercise import CHANGE_PHASES, PHASE_LABELS, list_exercises, phases_used
 from core.lab.session import LabSession
 from core.lab.session_log import SessionLog, completed_exercise_ids, export_bundle, find_sessions
 from core.lab.world import World
@@ -27,6 +27,7 @@ from core.tutor.retrieval import make_search_fn
 AUDIENCES = {"College": "college", "High school": "high_school"}
 DONE_LABELS = {"defend": "I'm done containing", "fix": "I'm done fixing", "document": "I'm done documenting"}
 DONE_LABEL = "I'm done with this step"
+CLOSED_NOTE = "Your changes have taken effect. This console is now read-only."
 SOURCE_LABELS = {
     "instructor_kb": "from instructor material",
     "model": "from the model",
@@ -98,7 +99,8 @@ TEXT_CONSOLES = {
     "tickets": (
         "Ticket queue",
         "The help desk's tickets, support groups and knowledge articles. Start with `show queue` and `show kb`. Type `help` to "
-        "list the commands. You can update tickets at any time.",
+        "list the commands. Notes, replies and resolving are open to the end; priority, category, group and links until the "
+        "Verify step begins.",
         "tickets>", "Run ticket command",
     ),
     "directory": (
@@ -284,7 +286,9 @@ def _text_console(session: LabSession, tool: str) -> None:
     st.markdown(f"#### {heading}")
     st.caption(hint)
     if tool in LOCKED_NOTES and not session.response_console_open:
-        st.caption(LOCKED_NOTES[tool])
+        phases = phases_used(session.exercise)
+        opens = min((phases.index(p) for p in CHANGE_PHASES if p in phases), default=len(phases))
+        st.caption(LOCKED_NOTES[tool] if phases.index(session.step.phase) < opens else CLOSED_NOTE)
     with st.form(f"lab_{tool}_form"):
         command = st.text_input(prompt, key=f"lab_{tool}_command")
         run = st.form_submit_button(button)

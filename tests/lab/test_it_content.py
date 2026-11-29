@@ -230,7 +230,7 @@ def test_unlocking_without_removing_the_cause_does_not_hold(tmp_path):
     newest = max(session.world.directory.events, key=lambda e: e["time"])
     assert (newest["id"], newest["time"]) == (4740, "2026-11-16 09:02:36") and "LT-0147" in newest["message"]
     assert session.world.tickets.ticket("H-2210").status == "open"  # resolved too early, and reopened by the user's reply
-    assert documented["tickets_resolved"] is False
+    assert "tickets_resolved" not in documented  # whether the student's own tickets are closed is for the instructor to read
 
 
 def test_a_password_reset_fixes_neither_account_and_is_recorded(tmp_path):

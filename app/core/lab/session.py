@@ -93,6 +93,8 @@ STATE_CHECK_LABELS = {
     "tickets_not_resolved": "a ticket was resolved although its problem is not fixed, or it is not yours to close",
     "tickets_noted": "a ticket has no work note that says what was found and what was done",
     "tickets_replied": "a requester has not been sent a reply",
+    "tickets_not_replied": "a reply was sent on a ticket that should not have been answered",
+    "dir_not_expired": "an account is still past its end date",
 }
 
 
@@ -301,7 +303,10 @@ class LabSession:
             accepted = len((answer or "").strip()) >= MIN_EXPLANATION_CHARS
             message = MSG_RECORDED if accepted else MSG_SAY_MORE
         else:  # "action": the world state is the evidence
-            self._state_check = {**self._state_check, **(key.state_check or {})}
+            for name, value in (key.state_check or {}).items():
+                earlier = self._state_check.get(name)
+                both = isinstance(earlier, list) and isinstance(value, list)
+                self._state_check[name] = earlier + [v for v in value if v not in earlier] if both else value
             evidence = self.world.check_state(key.state_check)
             missing = [STATE_CHECK_LABELS.get(name, name) for name, met in evidence.items() if not met]
             if self.is_practice and missing:

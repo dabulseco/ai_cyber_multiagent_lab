@@ -200,7 +200,10 @@
       "leak_terms": [
         "2210",
         "14 drivers",
-        "fourteen drivers"
+        "fourteen drivers",
+        "rafael",
+        "alvarez",
+        "dispatch"
       ],
       "state_check": null,
       "feedback": ""
@@ -209,24 +212,42 @@
       "expected_answer": "AccountExpirationDate is 2026-11-14: the account expired at the weekend. LockedOut is False and the password is not expired. The Security log shows his two attempts this morning failing with 'User account has expired'. A password reset would change nothing.",
       "accept_terms": [
         [
-          "expir",
-          "end date"
+          "accountexpir",
+          "account expir",
+          "account has expired",
+          "account had expired",
+          "account is expired",
+          "account was expired",
+          "account has run out",
+          "end date",
+          "expiration date",
+          "expiry date",
+          "contract"
         ],
         [
           "2026-11-14",
           "14 nov",
           "nov 14",
+          "nov. 14",
           "november 14",
           "14th",
           "11/14",
-          "14/11"
+          "14/11",
+          "11-14-2026",
+          "14-11-2026",
+          "14.11.2026",
+          "saturday"
         ]
       ],
       "leak_terms": [
         "expir",
         "end date",
         "2026-11-14",
-        "14 nov"
+        "14 nov",
+        "lapsed",
+        "ran out",
+        "run out",
+        "contract"
       ],
       "state_check": null,
       "feedback": ""
@@ -245,7 +266,12 @@
         "0147",
         "old laptop",
         "replaced laptop",
-        "old computer"
+        "old computer",
+        "previous laptop",
+        "former laptop",
+        "old machine",
+        "other laptop",
+        "earlier laptop"
       ],
       "state_check": null,
       "feedback": ""
@@ -269,20 +295,53 @@
       "state_check": null
     },
     "s5_fix": {
-      "expected_answer": "H-2210: Disable-ADAccount 'LT-0147$' (KB-0102 allows the Service Desk to disable a computer account recorded as replaced), then Unlock-ADAccount r.alvarez. No password reset: he has not forgotten it, and KB-0101 warns that a reset makes his other devices out of date. H-2204: Set-ADAccountExpiration v.petrov -DateTime 2027-02-26, the date his sponsor Samira Akhtar approved on the ticket (the following day is also accepted, for a student who reasons that the account should last through the 26th). Not Clear-ADAccountExpiration, and no password reset. H-2209: Add-ADGroupMember AP-Invoices-RW -Members p.nair, and nothing else. The checks recorded for the instructor are: r.alvarez is not locked; the old laptop's account is disabled; neither r.alvarez nor v.petrov had a password reset; v.petrov's end date is the approved one; p.nair is in AP-Invoices-RW; she is not in Payroll-Export-RW, FIN-Payment-Approvers or VPN-Users; and b.kowalski (another technician's ticket, H-2207, waiting on an identity check), t.brooks and LT-0212 were not changed. Each check is all-or-nothing, so read the Directory changes table on Instructor Review to see what was done. The directory cannot be changed after this step.",
+      "expected_answer": "H-2210: Disable-ADAccount 'LT-0147$' (KB-0102 allows the Service Desk to disable a computer account recorded as replaced), then Unlock-ADAccount r.alvarez. No password reset: he has not forgotten it, and KB-0101 warns that a reset makes his other devices out of date. H-2204: Set-ADAccountExpiration v.petrov -DateTime 2027-02-26, the date his sponsor Samira Akhtar approved on the ticket (the following day is also accepted, for a student who reasons that the account should last through the 26th). Not Clear-ADAccountExpiration, and no password reset. H-2209: Add-ADGroupMember AP-Invoices-RW -Members p.nair, and nothing else. The checks recorded for the instructor are: r.alvarez, v.petrov and p.nair are still enabled, and r.alvarez is still on the dispatch board; r.alvarez is not locked; the old laptop's account is disabled; neither r.alvarez nor v.petrov had a password reset; v.petrov's end date is the approved one; p.nair is in AP-Invoices-RW; she is not in Payroll-Export-RW, FIN-Payment-Approvers or VPN-Users; and b.kowalski (another technician's ticket, H-2207, waiting on an identity check), t.brooks and LT-0212 were not changed. Each check is all-or-nothing, so read the Directory changes table on Instructor Review to see what was done. The directory cannot be changed after this step.",
       "accept_terms": [],
       "leak_terms": [
-        "disable-adaccount",
-        "unlock-adaccount",
-        "set-adaccountexpiration",
-        "add-adgroupmember",
         "2027-02-26",
-        "disable the old",
-        "disable lt",
+        [
+          "26",
+          "feb"
+        ],
+        [
+          "disable",
+          "lt-0147"
+        ],
+        [
+          "disable",
+          "laptop"
+        ],
+        [
+          "disable",
+          "old"
+        ],
+        [
+          "unlock",
+          "alvarez"
+        ],
+        [
+          "unlock",
+          "rafael"
+        ],
+        [
+          "just",
+          "invoice"
+        ],
+        [
+          "only",
+          "invoice"
+        ],
+        [
+          "add",
+          "ap-invoices"
+        ],
         "do not reset",
         "don't reset",
         "not reset the password",
-        "clear-adaccountexpiration"
+        [
+          "extend",
+          "end date"
+        ]
       ],
       "state_check": {
         "dir_unlocked": [
@@ -308,7 +367,16 @@
           [
             "AP-Invoices-RW",
             "p.nair"
+          ],
+          [
+            "Dispatch-Board-RW",
+            "r.alvarez"
           ]
+        ],
+        "dir_enabled": [
+          "r.alvarez",
+          "v.petrov",
+          "p.nair"
         ],
         "dir_not_members": [
           [
@@ -345,7 +413,7 @@
       "state_check": null
     },
     "s7_document": {
-      "expected_answer": "H-2210: note the cause (old laptop LT-0147 still enabled and offering the old password; 4740 events name it), the change (computer account disabled under KB-0102, user unlocked, password not reset), the check (no new lockout; Rafael's reply), and that the laptop is in his desk drawer for Desktop Support (H-2201). Resolve. H-2204: cause (account expired 2026-11-14, not a password problem), change (end date set to the date the sponsor approved on the ticket), check (sign-in at 08:58). Resolve. H-2209: note which group was added and on whose approval; reply to Daniel Osei that Priya has the invoices folder, that Tom's other groups were not copied, and who owns each. The checks recorded are: a work note of some length on each of the three tickets; a reply on H-2209; H-2210 and H-2204 resolved; H-2207 and H-2201 not resolved. A student whose fix did not hold is right to leave that ticket open, and the 'resolved' check will then show as not met: read the tickets themselves on Instructor Review. The note's content is for you to judge.",
+      "expected_answer": "H-2210: note the cause (old laptop LT-0147 still enabled and offering the old password; 4740 events name it), the change (computer account disabled under KB-0102, user unlocked, password not reset), the check (no new lockout; Rafael's reply), and that the laptop is in his desk drawer for Desktop Support (H-2201). Resolve. H-2204: cause (account expired 2026-11-14, not a password problem), change (end date set to the date the sponsor approved on the ticket), check (sign-in at 08:58). Resolve. H-2209: note which group was added and on whose approval; reply to Daniel Osei that Priya has the invoices folder, that Tom's other groups were not copied, and who owns each. The checks recorded are: a work note of some length on each of the three tickets; a reply on H-2209; and H-2207 and H-2201, which belong to others, not resolved. Whether the student's own tickets are resolved is not checked: a student whose fix did not hold is right to leave that ticket open. Read the Tickets table on Instructor Review for the status, the notes and the replies. Their content is for you to judge.",
       "accept_terms": [],
       "leak_terms": [],
       "state_check": {
@@ -356,10 +424,6 @@
         ],
         "tickets_replied": [
           "H-2209"
-        ],
-        "tickets_resolved": [
-          "H-2210",
-          "H-2204"
         ],
         "tickets_not_resolved": [
           "H-2207",

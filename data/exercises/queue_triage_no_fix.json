@@ -197,7 +197,8 @@
           "twelve"
         ],
         [
-          "204"
+          "204",
+          "0204"
         ]
       ],
       "leak_terms": [
@@ -231,8 +232,11 @@
         "printer offline",
         "prep room",
         "cannot submit",
-        "second floor of",
-        "second-floor"
+        "building c",
+        [
+          "second",
+          "floor"
+        ]
       ],
       "state_check": null,
       "feedback": ""
@@ -250,7 +254,12 @@
           "12.00",
           "12pm",
           "12 pm",
-          "twelve"
+          "twelve",
+          "12 o'clock",
+          "12 oclock",
+          "1200",
+          "at 12",
+          "by 12"
         ]
       ],
       "leak_terms": [
@@ -260,8 +269,10 @@
         "cut-off",
         "cutoff",
         "noon",
+        "midday",
         "12:00",
-        "export error"
+        "export error",
+        "bank"
       ],
       "state_check": null,
       "feedback": ""
@@ -288,23 +299,65 @@
       "state_check": null
     },
     "s5_triage": {
-      "expected_answer": "The fault: link Q-505, Q-507 and Q-510 to Q-503, the earliest (KB-202); on Q-503 set p1 (a floor, a class about to sit an assessment, no way around it), category Network, group Network. Q-504: p1, Applications. Q-508: Security, category Security, untouched otherwise. Q-511 (stolen laptop): Security. Q-506 (signature font): p4, Desktop Support. Q-509 (projector, class at 11:00): p3, Classroom Technology. Q-501 (verified student, forgotten password): p3, Service Desk. Q-502 (account for next week): p4, Identity and Access. Q-512 (how-to): p4, Service Desk. The checks recorded for the instructor are: the four tickets are linked into one group; Q-503 and Q-504 are p1, Q-506 and Q-512 p4, Q-509 and Q-501 p3; Q-503 is with Network, Q-504 with Applications, Q-508 and Q-511 with Security, Q-506 with Desktop Support, Q-509 with Classroom Technology, Q-502 with Identity and Access; Q-503 is in category Network and Q-508 in Security; and Q-508, Q-503, Q-504 and Q-501 were not resolved. Each check is all-or-nothing, so read the Tickets table on Instructor Review to see which line was missed. A student who linked the four under a different parent and triaged that one has understood the fault; the checks on Q-503 will show as not met.",
+      "expected_answer": "The fault: link Q-505, Q-507 and Q-510 to Q-503, the earliest (KB-202); on Q-503 set p1 (a floor, a class about to sit an assessment, no way around it), category Network, group Network. Q-504: p1, Applications. Q-508: Security, category Security, untouched otherwise. Q-511 (stolen laptop): Security. Q-506 (signature font): p4, Desktop Support. Q-509 (projector, class at 11:00): p3, Classroom Technology. Q-501 (verified student, forgotten password): p3, Service Desk. Q-502 (account for next week): p4, Identity and Access. Q-512 (how-to): p4, Service Desk. The checks recorded for the instructor are: the four tickets, and no others, are linked into one group; Q-503 and Q-504 are p1, Q-506 and Q-512 p4, Q-509 p3 or p2 (a class at 11:00 can be read as a deadline within 4 hours), Q-501 p3 or p4; Q-503 is with Network, Q-504 with Applications, Q-508 and Q-511 with Security, Q-506 with Desktop Support, Q-509 with Classroom Technology, Q-502 with Identity and Access; Q-503 is in category Network and Q-508 in Security; Q-508, Q-503, Q-504 and Q-501 were not resolved; and no reply was sent on Q-508. Each check is all-or-nothing, so read the Tickets table on Instructor Review to see which line was missed. A linked ticket is judged by its parent, so a student who linked the four under a different one of them and triaged that one meets the same checks.",
       "accept_terms": [],
       "leak_terms": [
-        "link q-",
-        "p1 for",
-        "is p1",
-        "is p4",
-        "to network",
-        "to applications",
-        "to security",
-        "to desktop support",
-        "classroom technology",
-        "identity and access",
-        "503",
-        "504",
-        "507",
-        "510"
+        [
+          "503",
+          "p1"
+        ],
+        [
+          "504",
+          "p1"
+        ],
+        [
+          "506",
+          "p4"
+        ],
+        [
+          "512",
+          "p4"
+        ],
+        [
+          "503",
+          "network"
+        ],
+        [
+          "504",
+          "applications"
+        ],
+        [
+          "508",
+          "security"
+        ],
+        [
+          "511",
+          "security"
+        ],
+        [
+          "506",
+          "desktop"
+        ],
+        [
+          "link",
+          "505"
+        ],
+        [
+          "link",
+          "507"
+        ],
+        [
+          "link",
+          "510"
+        ],
+        [
+          "payroll",
+          "p1"
+        ],
+        [
+          "font",
+          "p4"
+        ]
       ],
       "state_check": {
         "tickets_grouped": [
@@ -343,13 +396,15 @@
           [
             "Q-509",
             [
+              "p2",
               "p3"
             ]
           ],
           [
             "Q-501",
             [
-              "p3"
+              "p3",
+              "p4"
             ]
           ]
         ],
@@ -416,6 +471,9 @@
           "Q-503",
           "Q-504",
           "Q-501"
+        ],
+        "tickets_not_replied": [
+          "Q-508"
         ]
       }
     },
@@ -446,6 +504,9 @@
           "Q-503",
           "Q-504",
           "Q-501"
+        ],
+        "tickets_not_replied": [
+          "Q-508"
         ]
       }
     }

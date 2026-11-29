@@ -158,7 +158,7 @@
     "department": "Student",
     "site": "Building C",
     "subject": "Cannot submit assignment",
-    "description": "I can't get online on the second floor of C to upload my assignment and it is due at 09:00. It works downstairs in the cafe.",
+    "description": "I can't get online on the second floor of C to upload my assignment and it is due at 09:15. It works downstairs in the cafe.",
     "contact": ""
    },
    {
@@ -247,7 +247,7 @@
     "ticket": "Q-503",
     "from": "Joel Abara (Network)",
     "time": "2026-10-19 09:26:00",
-    "text": "These reached us one at a time. The Wi-Fi report sent us to check access points for twenty minutes. Only when a 'printer' ticket arrived by another route did anyone mention the dead switch. The floor was back at 09:24. A student's 09:00 deadline had passed by then."
+    "text": "These reached us one at a time. The Wi-Fi report sent us to check access points for twenty minutes. Only when a 'printer' ticket arrived by another route did anyone mention the dead switch. The floor was back at 09:24. A student's 09:15 deadline had passed by then."
    },
    {
     "when": [
@@ -429,12 +429,34 @@
         "Q-508"
        ]
       }
+     },
+     {
+      "met": {
+       "tickets_not_replied": [
+        "Q-508"
+       ]
+      }
      }
     ],
     "ticket": "Q-508",
     "from": "Imogen Clarke (Security)",
     "time": "2026-10-19 09:05:00",
     "text": "Thank you for leaving this untouched. Dr Whitcombe is in his office and his account is fine. The message came from an outside address, and three other colleges have had the same one this week."
+   },
+   {
+    "when": [
+     {
+      "not_met": {
+       "tickets_not_replied": [
+        "Q-508"
+       ]
+      }
+     }
+    ],
+    "ticket": "Q-508",
+    "from": "Imogen Clarke (Security)",
+    "time": "2026-10-19 09:12:00",
+    "text": "A reply went from the service desk to the outside address on this ticket. Whoever sent that message now knows the desk answers, and has whatever the reply said. KB-203 is plain: do not reply."
    },
    {
     "when": [
@@ -488,9 +510,9 @@
      }
     ],
     "ticket": "Q-506",
-    "from": "Kemal Yildiz (Desktop Support)",
+    "from": "Kemal Yildiz (service desk duty lead)",
     "time": "2026-10-19 09:30:00",
-    "text": "We sent a technician to the signature-font ticket first because of the priority it arrived with. That was twenty minutes not spent on anything that was stopping someone from working."
+    "text": "A technician went to the signature-font ticket first because of the priority it arrived with. That was twenty minutes not spent on anything that was stopping someone from working."
    }
   ]
  }

@@ -9,7 +9,7 @@
   ],
   "scenario_id": "tickets_practice_makerspace",
   "world": "tickets_practice_makerspace",
-  "briefing": "This is a practice walk-through. It is not graded. It is Monday 5 October at Tidewater Makerspace, a community workshop run largely by volunteers. You are taking over the help desk for the morning from another volunteer. You will learn to read a ticket queue, triage it and document your work, one command at a time. This walk-through has no Fix phase: on a help desk a great deal of the work is deciding who should fix something.",
+  "briefing": "This is a practice walk-through. It is not graded. It is Monday 5 October at Tidewater Makerspace, a community workshop run largely by volunteers. You are taking over the help desk for the morning from another volunteer. You will learn to read a ticket queue, triage it (decide how urgent each ticket is and who should handle it) and document your work, one command at a time. This walk-through has no Fix phase: on a help desk a great deal of the work is deciding who should fix something.",
   "steps": [
     {
       "id": "t01_queue",
