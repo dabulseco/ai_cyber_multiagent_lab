@@ -259,3 +259,24 @@ def test_a_long_listing_is_cut_short():
     spec = _spec(lambda s: s.update(messages=[dict(s["messages"][0], id=f"L-{i}", subject="s" * 150) for i in range(MAX_MESSAGES)]))
     r = run_mail("list", Mailbox.from_spec(spec), True)
     assert r.ok and len(r.text) <= 20000
+
+
+# ---- a shared mail service: block the address, not the domain ------------------------------
+
+def test_a_sender_check_can_name_one_address(box):
+    address, neighbour = f"lee@{FAKE}", f"accounts@{FAKE}"
+    assert box.valid_check("senders_blocked", [address]) and box.valid_check("senders_not_blocked", [neighbour])
+    assert box.check("senders_blocked", [address]) is False and box.check("senders_not_blocked", [neighbour]) is True
+    mail(box, f"block sender {address}")
+    assert box.check("senders_blocked", [address]) is True and box.check("senders_not_blocked", [neighbour]) is True
+    assert box.check("senders_blocked", [FAKE]) is False                               # the domain itself is still open
+    mail(box, f"unblock sender {address}"), mail(box, f"block sender {FAKE}")
+    assert box.check("senders_blocked", [address]) is True                             # a domain block covers the address
+    assert box.check("senders_not_blocked", [neighbour]) is False                      # and everyone else at that domain
+
+
+def test_a_lookup_can_carry_a_note():
+    spec = _spec(lambda s: s["domains"][FAKE].update(note="Free mail service: anyone can open an address.\x1b"))
+    text = run_mail(f"lookup {FAKE}", Mailbox.from_spec(spec), True).text
+    assert "Note:" in text and "anyone can open an address." in text and "\x1b" not in text
+    assert "Note:" not in run_mail(f"lookup {REAL}", Mailbox.from_spec(spec), True).text

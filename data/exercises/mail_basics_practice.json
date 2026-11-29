@@ -1,0 +1,399 @@
+{
+  "id": "mail_basics_practice",
+  "title": "Practice: Mail Console and Email Header Basics",
+  "mode": "practice",
+  "track": "cyber",
+  "tool": "mail",
+  "tools": [
+    "mail"
+  ],
+  "scenario_id": "mail_practice_club",
+  "world": "mail_practice_club",
+  "briefing": "This is a practice walk-through. It is not graded. It is the morning of 14 September at a youth soccer club. Sam, the treasurer, has an email that appears to be from the club president, Dana Whitfield, asking for gift cards before Saturday's tournament. Sam was about to leave for the shop and asked you to look first. You will learn the mail console one step at a time. Type every command yourself: reading it is not the same as running it.",
+  "steps": [
+    {
+      "id": "m01_list",
+      "phase": "setup",
+      "response_type": "run",
+      "objective": "List the messages under review.",
+      "teach": "A mail console lets an administrator see messages across the organisation's mailboxes: who each one was delivered to, whether it has been read, and everything the mail system recorded about how it arrived. Start by listing what is there.",
+      "example_command": "list",
+      "prompt": "Type the command below into the mail console and run it. Read the STATE, TO and FROM columns.",
+      "criterion_id": null
+    },
+    {
+      "id": "m02_unread",
+      "phase": "setup",
+      "response_type": "fact",
+      "objective": "Read the message list.",
+      "prompt": "One message has not been read yet. What is its ID, and whose mailbox is it in?",
+      "criterion_id": null
+    },
+    {
+      "id": "m03_show",
+      "phase": "detect",
+      "response_type": "run",
+      "objective": "See a message as its reader saw it.",
+      "teach": "`show` followed by an ID displays a message the way the person who received it saw it. Notice what the From line holds: a name. Most mail programs show the sender's name and hide the address, and the sender types that name themselves. Anyone can type any name.",
+      "example_command": "show P-14",
+      "prompt": "Sam, the treasurer, received P-14 this morning. Run the command below and read it as Sam did.",
+      "criterion_id": null
+    },
+    {
+      "id": "m04_headers",
+      "phase": "detect",
+      "response_type": "run",
+      "objective": "Read the raw headers.",
+      "teach": "Every message carries headers: lines added by the sender's program and by each mail server it passed through. The From header holds the name in quotes and then the real address in angle brackets. `headers` prints them all, exactly as delivered.",
+      "example_command": "headers P-14",
+      "prompt": "Run the command below and find the line that starts with From:.",
+      "criterion_id": null
+    },
+    {
+      "id": "m05_address",
+      "phase": "detect",
+      "response_type": "fact",
+      "objective": "Find the address behind a display name.",
+      "prompt": "What address did P-14 really come from? Copy it from the From header.",
+      "criterion_id": null
+    },
+    {
+      "id": "m06_compare",
+      "phase": "detect",
+      "response_type": "run",
+      "objective": "Compare against a message known to be genuine.",
+      "teach": "The quickest test of a sender is to compare with a message you know is genuine. P-11, about the autumn budget, really is from Dana.",
+      "example_command": "",
+      "prompt": "Print the headers of P-11 and compare its From address with the one you just copied.",
+      "criterion_id": null
+    },
+    {
+      "id": "m07_analyze",
+      "phase": "investigate",
+      "response_type": "run",
+      "objective": "Take the headers apart.",
+      "teach": "`analyze` sorts the same headers into three groups. Addresses: the name shown, the From address, the Reply-To (where an answer goes if it is different from the From address) and the Return-Path (where bounces go). Path: the servers the message passed through, oldest first. Checks: the results of SPF, DKIM and DMARC.",
+      "example_command": "analyze P-14",
+      "prompt": "Run the command below. Read the Addresses group first.",
+      "criterion_id": null
+    },
+    {
+      "id": "m08_reply",
+      "phase": "investigate",
+      "response_type": "fact",
+      "objective": "Read the Reply-To address.",
+      "prompt": "If Sam had pressed Reply, which address would the answer have gone to?",
+      "criterion_id": null
+    },
+    {
+      "id": "m09_checks",
+      "phase": "investigate",
+      "response_type": "fact",
+      "objective": "Read SPF, DKIM and DMARC and know what they cover.",
+      "teach": "SPF asks whether the sending server is allowed to send for a domain. DKIM asks whether the message was signed by a domain and not changed on the way. DMARC asks whether those results agree with the domain in the From address. All three are about a domain. A pass for quickmail.example means the message really came through quickmail.example. It says nothing about who opened the address.",
+      "prompt": "What result did SPF, DKIM and DMARC each give for P-14?",
+      "criterion_id": null
+    },
+    {
+      "id": "m10_falsefail",
+      "phase": "investigate",
+      "response_type": "fact",
+      "objective": "Know that a failed check is not proof either.",
+      "teach": "A fail is not proof of fraud, just as a pass is not proof of honesty. Newsletters are often re-sent by a mailing-list company, which breaks the original signature. P-12 is the league's genuine newsletter.",
+      "prompt": "Run `analyze P-12`. What did DKIM report for it?",
+      "criterion_id": null
+    },
+    {
+      "id": "m11_lookup",
+      "phase": "investigate",
+      "response_type": "run",
+      "objective": "Look up a domain.",
+      "teach": "`lookup` followed by a domain shows when it was registered and by which registrar. A domain registered a few days ago that is already being used for requests about money is a strong sign. `lookup` also takes an IP address from the Path group and shows who owns it.",
+      "example_command": "",
+      "prompt": "Look up the domain of the Reply-To address in P-14.",
+      "criterion_id": null
+    },
+    {
+      "id": "m12_age",
+      "phase": "investigate",
+      "response_type": "fact",
+      "objective": "Read a domain's registration date.",
+      "prompt": "On what date was that domain registered?",
+      "criterion_id": null
+    },
+    {
+      "id": "m13_search",
+      "phase": "investigate",
+      "response_type": "run",
+      "objective": "Find every message from one sender.",
+      "teach": "Before you act, find out who else received mail from this sender. `list from` followed by some text keeps only the messages whose sender name or address holds that text.",
+      "example_command": "",
+      "prompt": "List every message sent from the free mail service's domain, quickmail.example.",
+      "criterion_id": null
+    },
+    {
+      "id": "m14_contain",
+      "phase": "defend",
+      "response_type": "action",
+      "objective": "Block a sender narrowly and remove what was already delivered.",
+      "teach": "You have two tools. `block sender` followed by an address or a domain makes the mail system reject new mail from it. `quarantine` followed by an ID takes a message that was already delivered out of its mailbox. Blocking does not touch delivered mail, so you usually need both. Choose what to block with care: quickmail.example is a free service that genuine people use too. Amir, a coach, sent P-13 from it. Block the one address, not the whole service. When a sender owns the whole domain, the opposite is true.",
+      "prompt": "Block the sender of P-14 without blocking anyone genuine, and take the unread copy out of the registrar's mailbox. Run `show blocked` and `list` to check your work before you say you are done.",
+      "criterion_id": null
+    },
+    {
+      "id": "m15_list",
+      "phase": "verify",
+      "response_type": "run",
+      "objective": "Check what happened to later mail.",
+      "teach": "Some time has passed and more mail has arrived. Verifying means looking at what the mail system did with it.",
+      "example_command": "",
+      "prompt": "List the messages again and find the two new ones at the bottom.",
+      "criterion_id": null
+    },
+    {
+      "id": "m16_result",
+      "phase": "verify",
+      "response_type": "fact",
+      "objective": "Read the result of a block.",
+      "prompt": "What STATE does the list show for P-21, the new message from the address you blocked?",
+      "criterion_id": null
+    },
+    {
+      "id": "m17_explain",
+      "phase": "verify",
+      "response_type": "explain",
+      "objective": "Explain what the checks can and cannot do.",
+      "prompt": "In two or three sentences: why did SPF, DKIM and DMARC not catch this message, and what should Sam do the next time a request for money or gift cards arrives by email?",
+      "criterion_id": null
+    }
+  ],
+  "rubric": {
+    "criteria": []
+  },
+  "answer_key": {
+    "m01_list": {
+      "expected_answer": "The command is on screen. It lists five messages, oldest first.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "list"
+        ]
+      ],
+      "feedback": "Type list into the mail console and run it."
+    },
+    "m02_unread": {
+      "expected_answer": "P-15, in the registrar's mailbox (registrar@riversidesoccer.example). The same subject was sent to the treasurer three minutes earlier and has been read.",
+      "accept_terms": [
+        [
+          "p-15",
+          "p15"
+        ],
+        [
+          "registrar"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Find the line whose STATE says unread. The ID is in the first column and the mailbox is in the TO column."
+    },
+    "m03_show": {
+      "expected_answer": "The command is on screen. The message asks Sam to buy six $100 gift cards and send photos of the codes.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showp-14"
+        ]
+      ],
+      "feedback": "Type show P-14, with the ID exactly as it appears in the list."
+    },
+    "m04_headers": {
+      "expected_answer": "The command is on screen. The From header shows the address behind the name.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "headersp-14"
+        ]
+      ],
+      "feedback": "Type headers P-14 into the mail console and run it."
+    },
+    "m05_address": {
+      "expected_answer": "dana.whitfield.president@quickmail.example. The name says Dana Whitfield, but the address is at a free mail service, not at the club's own domain.",
+      "accept_terms": [
+        [
+          "dana.whitfield.president@quickmail.example"
+        ]
+      ],
+      "leak_terms": [
+        "dana.whitfield.president@quickmail.example",
+        "dana.whitfield.president"
+      ],
+      "state_check": null,
+      "feedback": "In the From header the address is the part inside the angle brackets < >. Copy all of it, including what comes after the @ sign."
+    },
+    "m06_compare": {
+      "expected_answer": "headers P-11",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "headersp-11",
+          "analyzep-11"
+        ]
+      ],
+      "feedback": "Not quite. Use the same command as the last step with the other message's ID: headers P-11."
+    },
+    "m07_analyze": {
+      "expected_answer": "The command is on screen. The Reply-To address is at a different domain from the From address.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "analyzep-14"
+        ]
+      ],
+      "feedback": "Type analyze P-14 into the mail console and run it."
+    },
+    "m08_reply": {
+      "expected_answer": "dwhitfield.office@postbox-mail.example. A Reply-To at a different domain from the From address means the sender wants answers to go somewhere else, and is worth a look every time.",
+      "accept_terms": [
+        [
+          "postbox-mail"
+        ]
+      ],
+      "leak_terms": [
+        "postbox-mail",
+        "dwhitfield.office"
+      ],
+      "state_check": null,
+      "feedback": "Read the Reply-To line in the Addresses group. When it is set, a reply goes there and not to the From address."
+    },
+    "m09_checks": {
+      "expected_answer": "pass, all three. The message really was sent through quickmail.example, and that is all a pass says. The checks cannot tell that the person behind the address is not Dana.",
+      "accept_terms": [
+        [
+          "pass"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the RESULT column in the Checks group of analyze P-14. All three lines hold the same word."
+    },
+    "m10_falsefail": {
+      "expected_answer": "fail. The newsletter was re-sent by bulk-relay.example, a mailing-list company, so the league's signature no longer matched. A genuine message failed and the gift card request passed: the checks alone decide nothing.",
+      "accept_terms": [
+        [
+          "fail"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Run analyze P-12 and read the DKIM line in the Checks group."
+    },
+    "m11_lookup": {
+      "expected_answer": "lookup postbox-mail.example",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "lookuppostbox-mail.example"
+        ]
+      ],
+      "feedback": "Not quite. Type lookup, a space, then only the part of the Reply-To address after the @ sign: postbox-mail.example."
+    },
+    "m12_age": {
+      "expected_answer": "2026-09-13, the day before the message was sent.",
+      "accept_terms": [
+        [
+          "2026-09-13",
+          "13 sep",
+          "sep 13",
+          "september 13",
+          "13th of sep",
+          "13/09",
+          "09/13",
+          "sept 13",
+          "13 sept"
+        ]
+      ],
+      "leak_terms": [
+        "2026-09-13",
+        "13 september",
+        "september 13"
+      ],
+      "state_check": null,
+      "feedback": "Read the Registered line of the lookup. The date is written year, month, day."
+    },
+    "m13_search": {
+      "expected_answer": "list from quickmail.example",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "listfromquickmail"
+        ]
+      ],
+      "feedback": "Not quite. Type list from quickmail.example. It will show three messages: two from the address behind P-14 and one from someone else."
+    },
+    "m14_contain": {
+      "expected_answer": "block sender dana.whitfield.president@quickmail.example then quarantine P-15. Blocking quickmail.example itself would also reject Amir's mail. P-14 has been read already; quarantining it as well does no harm.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "senders_blocked": [
+          "dana.whitfield.president@quickmail.example"
+        ],
+        "senders_not_blocked": [
+          "coach.amir@quickmail.example",
+          "league-mail.example"
+        ],
+        "messages_quarantined": [
+          "P-15"
+        ],
+        "messages_not_quarantined": [
+          "P-11",
+          "P-12",
+          "P-13"
+        ]
+      }
+    },
+    "m15_list": {
+      "expected_answer": "list",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "list"
+        ]
+      ],
+      "feedback": "Type list into the mail console and run it."
+    },
+    "m16_result": {
+      "expected_answer": "rejected. The mail system refused it. P-22, from Amir at the same free mail service, arrived and is unread, because only the one address was blocked.",
+      "accept_terms": [
+        [
+          "rejected"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Find P-21 in the list and read its STATE column."
+    },
+    "m17_explain": {
+      "expected_answer": "The checks only confirm that a message really came through the domain in its address. The sender opened a genuine address at a free mail service and typed Dana's name, so every check passed. When an email asks for money, gift cards or a change of payment details, Sam should look at the address and not the name, and confirm with the person on a phone number the club already has, never one given in the message.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null
+    }
+  }
+}

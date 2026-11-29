@@ -1,0 +1,330 @@
+{
+  "id": "ransomware_edr_contain",
+  "title": "Ransomware: Contain a Spreading Infection with the EDR Console",
+  "track": "cyber",
+  "tool": "edr",
+  "tools": [
+    "edr"
+  ],
+  "scenario_id": "ransomware_deployment_extortion",
+  "world": "ransomware_edr",
+  "prerequisite": "edr_basics_practice",
+  "prerequisite_required": false,
+  "briefing": "It is 06:20 UTC on 4 March. At 06:10 the overnight operations team found several file servers unresponsive and a note named README_RESTORE.txt on the finance and shared drives. The note says files have been encrypted, that data was copied out first, and that the company must not contact law enforcement. IT reports that last night's backup job failed. The company's order entry system is still working and the morning shift starts signing in at 07:00. You have the EDR console, which covers the company's servers and several workstations. Times in the console are UTC. Nothing here touches a real machine.",
+  "steps": [
+    {
+      "id": "s1_orient",
+      "phase": "setup",
+      "response_type": "fact",
+      "criterion_id": "c_detect",
+      "objective": "Get oriented before chasing any one alert.",
+      "prompt": "Get oriented in the console. How many machines report to it, and how many of those machines have at least one critical alert?"
+    },
+    {
+      "id": "s2_detect",
+      "phase": "detect",
+      "response_type": "fact",
+      "criterion_id": "c_detect",
+      "objective": "Identify the program doing the damage and tell where it is finished from where it is still running.",
+      "prompt": "One program is renaming files on several machines. What is the name of its file, and on which machines is it still running right now? Name every machine where it is still running."
+    },
+    {
+      "id": "s3_origin",
+      "phase": "investigate",
+      "response_type": "fact",
+      "criterion_id": "c_evidence",
+      "objective": "Trace the intrusion back to where the attacker was working.",
+      "prompt": "Trace it back. Which machine was the attacker working from before any files were renamed, and what outside address did that machine send a large amount of data to?"
+    },
+    {
+      "id": "s4_assess",
+      "phase": "investigate",
+      "response_type": "explain",
+      "criterion_id": "c_evidence",
+      "objective": "Separate what the evidence confirms from what is only claimed or suspected.",
+      "prompt": "The ransom note claims data was copied out before the files were encrypted. Using what the console shows, say what is confirmed and what is only claimed or suspected. Cover three things: whether data left the company, how the program got from machine to machine, and which alerts are not part of the attack. Cite process IDs, alert IDs or times."
+    },
+    {
+      "id": "s5_contain",
+      "phase": "defend",
+      "response_type": "action",
+      "criterion_id": "c_contain",
+      "objective": "Stop the damage and the spread without cutting off what the company needs.",
+      "prompt": "Contain it with the EDR console. Stop the encryption that is still running and stop it spreading, without cutting off machines that are clean and that the company needs in order to keep working. Check your own work in the console before you say you are done."
+    },
+    {
+      "id": "s6_verify",
+      "phase": "verify",
+      "response_type": "explain",
+      "criterion_id": "c_verify",
+      "objective": "Prove containment with evidence, advise leadership, and separate containment from root cause.",
+      "prompt": "Twenty minutes have passed. Check the console again: did your containment hold? Give the evidence, including any new alerts. Leadership is asking whether to pay and whether to contact law enforcement first: say what you would tell them and why. Then name one question that is still open for the root-cause investigation."
+    }
+  ],
+  "rubric": {
+    "criteria": [
+      {
+        "id": "c_detect",
+        "description": "Finds what is running where, and tells finished damage from damage in progress",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Does not use the console, or guesses."
+          },
+          {
+            "score": 1,
+            "descriptor": "Names the program only after a reveal, or lists only the machines with alerts without checking their processes."
+          },
+          {
+            "score": 2,
+            "descriptor": "Identifies the program and most of the affected machines, with help or without separating finished from running."
+          },
+          {
+            "score": 3,
+            "descriptor": "Identifies the program by its file, finds every machine it ran on including those where it has exited, and states where it is still running."
+          }
+        ]
+      },
+      {
+        "id": "c_evidence",
+        "description": "Traces the intrusion with specific evidence; separates confirmed from claimed or suspected",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Makes claims with no reference to processes, alerts or times."
+          },
+          {
+            "score": 1,
+            "descriptor": "Repeats the ransom note's claims as fact, or treats every alert as part of the attack."
+          },
+          {
+            "score": 2,
+            "descriptor": "Cites processes and alerts for most claims; the confirmed-versus-suspected distinction or the false alarms are partly handled."
+          },
+          {
+            "score": 3,
+            "descriptor": "Cites the upload, the misuse of the service account and the copying tool with IDs and times; identifies the false alarms; states clearly what is confirmed and what is only suspected."
+          }
+        ]
+      },
+      {
+        "id": "c_contain",
+        "description": "Stops the encryption and the spread without cutting off what the company needs",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Makes no change, or isolates a clean machine the company depends on."
+          },
+          {
+            "score": 1,
+            "descriptor": "Acts only where the damage is already finished, or kills a program that comes straight back and does not notice."
+          },
+          {
+            "score": 2,
+            "descriptor": "Stops the encryption but leaves an affected machine on the network, or isolates the machines but leaves the encryption running."
+          },
+          {
+            "score": 3,
+            "descriptor": "Isolates every affected machine, stops the encrypting program and what restarts it, and leaves the clean machines the company needs online."
+          }
+        ]
+      },
+      {
+        "id": "c_verify",
+        "description": "Proves the containment with evidence and gives leadership a reasoned answer",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Does not check whether the containment worked."
+          },
+          {
+            "score": 1,
+            "descriptor": "States that it worked or failed without evidence from the console."
+          },
+          {
+            "score": 2,
+            "descriptor": "Shows from the console whether it held; the advice to leadership is generic or the open questions are missing."
+          },
+          {
+            "score": 3,
+            "descriptor": "Shows from hosts, processes and alerts whether it held, gives leadership a reasoned answer on payment and law enforcement, and separates containment from the open root-cause questions."
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": {
+    "s1_orient": {
+      "expected_answer": "8 machines report to the console. 4 of them have a critical alert: bkp01, fs-fin01, fs-share02 and ws-fin-07. show hosts and show alerts give both numbers.",
+      "accept_terms": [
+        [
+          "8",
+          "eight"
+        ],
+        [
+          "4",
+          "four"
+        ]
+      ],
+      "leak_terms": [
+        "8 machines",
+        "eight machines",
+        "4 machines",
+        "four machines",
+        [
+          "four",
+          "critical"
+        ],
+        "4 of them",
+        "four of them",
+        "8 hosts",
+        "eight hosts",
+        "4 hosts",
+        "four hosts"
+      ],
+      "state_check": null
+    },
+    "s2_detect": {
+      "expected_answer": "C:\\ProgramData\\winupd.exe, not signed. It is still running on bkp01 (process 3344) and ws-fin-07 (process 5120). On fs-fin01 and fs-share02 it has finished and exited, which only show processes <host> all reveals.",
+      "accept_terms": [
+        [
+          "winupd"
+        ],
+        [
+          "bkp01",
+          "bkp-01"
+        ],
+        [
+          "ws-fin-07",
+          "fin-07",
+          "ws-fin07"
+        ]
+      ],
+      "leak_terms": [
+        "winupd",
+        [
+          "bkp01",
+          "ws-fin-07"
+        ],
+        "3344",
+        "5120"
+      ],
+      "state_check": null
+    },
+    "s3_origin": {
+      "expected_answer": "ws-jlee-14. Process 5012 there is named svchost.exe but runs from C:\\ProgramData\\Microsoft\\Sync, is not signed, and has sent 41.2 GB to 203.0.113.42 port 443 (alert A-3100).",
+      "accept_terms": [
+        [
+          "ws-jlee-14",
+          "jlee-14",
+          "ws-jlee14"
+        ],
+        [
+          "203.0.113.42"
+        ]
+      ],
+      "leak_terms": [
+        "ws-jlee-14",
+        "jlee",
+        "203.0.113.42",
+        "5012",
+        "41.2"
+      ],
+      "state_check": null
+    },
+    "s4_assess": {
+      "expected_answer": "Confirmed: on ws-jlee-14, process 5012 (a program named svchost.exe in C:\\ProgramData\\Microsoft\\Sync, not signed, started 22:47Z) read 18,640 files under the Finance and HR shares between 22:48Z and 01:55Z and sent 41.2 GB to 203.0.113.42:443 (alert A-3100). So a large transfer of files read from those shares is confirmed. Which files, and whether the attackers can use them, is not. Movement: PsExec64.exe on ws-jlee-14 (process 5388, exited, a genuine Microsoft-signed tool) copied winupd-svc.exe and winupd.exe to bkp01 at 02:04Z using the svc-backup account; dc01 recorded svc-backup signing in from ws-jlee-14 at 02:03Z, which it had never done before (A-3102). From bkp01, winupd-svc.exe (2260) connected to fs-fin01, fs-share02 and ws-fin-07, and on each of those PSEXESVC.exe is the parent of winupd.exe. Shadow copies on bkp01 were deleted (A-3103) and 62% of the backup sets are renamed. Encryption has finished on fs-fin01 and fs-share02 and is running on bkp01 and ws-fin-07; ws-fin-07 is now trying ws-hr-03 and app-erp01. Not part of the attack: A-3120 on dc01 (PowerShell started by the signed monitoring agent, raised every hour for 90 days), A-3085 (agent update). A-3118 on app-erp01 is a refused attempt from ws-fin-07: it shows the attack reached for that server, and app-erp01 has no winupd.exe process. Suspected only: how the attacker got jlee's sign-in and the svc-backup password. The remote desktop sign-in from the VPN pool at 22:41Z (A-3098) points to stolen VPN credentials, but the console cannot show that.",
+      "accept_terms": [],
+      "leak_terms": [
+        "41.2",
+        "18,640",
+        "a-3100",
+        "a-3102",
+        "5388",
+        "psexec",
+        "svc-backup",
+        [
+          "remote desktop",
+          "22:41"
+        ],
+        "a-3098"
+      ],
+      "state_check": null
+    },
+    "s5_contain": {
+      "expected_answer": "isolate host ws-jlee-14, isolate host bkp01, isolate host ws-fin-07; kill process bkp01 2260, then kill process bkp01 3344, then kill process ws-fin-07 5120. On bkp01 the service winupd-svc.exe (2260) restarts winupd.exe, so killing 3344 first brings it back under a new process ID: the launcher has to go first, and show processes bkp01 shows whether it worked. Isolation stops the spread and the upload; it does not stop a program that is already renaming local files, so both are needed. dc01 and app-erp01 are clean and must stay online: every sign-in goes through dc01, and its alert is a false alarm. Isolating fs-fin01, fs-share02 or ws-hr-03 as a precaution is reasonable and is not counted against the student. Whether to kill the upload program (5012) on ws-jlee-14 once that machine is isolated is a judgement call: killing ends it, leaving it preserves what is in memory for the investigation. It is not part of the check.",
+      "accept_terms": [],
+      "leak_terms": [
+        "winupd-svc",
+        "2260",
+        "3344",
+        "5120",
+        [
+          "isolate",
+          "bkp01"
+        ],
+        [
+          "isolate",
+          "ws-fin-07"
+        ],
+        [
+          "isolate",
+          "ws-jlee-14"
+        ],
+        "launcher first",
+        "the launcher",
+        "kill the service first",
+        [
+          "restart",
+          "service"
+        ],
+        "parent first"
+      ],
+      "state_check": {
+        "hosts_isolated": [
+          "ws-jlee-14",
+          "bkp01",
+          "ws-fin-07"
+        ],
+        "hosts_kept_online": [
+          "dc01",
+          "app-erp01"
+        ],
+        "processes_stopped": [
+          [
+            "bkp01",
+            "C:\\ProgramData\\winupd.exe"
+          ],
+          [
+            "bkp01",
+            "C:\\ProgramData\\winupd-svc.exe"
+          ],
+          [
+            "ws-fin-07",
+            "C:\\ProgramData\\winupd.exe"
+          ]
+        ]
+      }
+    },
+    "s6_verify": {
+      "expected_answer": "It held if show alerts has nothing newer than 06:15Z, show hosts lists ws-jlee-14, bkp01 and ws-fin-07 as isolated with dc01 and app-erp01 online, and show processes on bkp01 and ws-fin-07 lists no winupd.exe or winupd-svc.exe. New alerts mean it did not: a mass rename on ws-hr-03 means ws-fin-07 was left on the network; a further rename on bkp01 means the launcher restarted the program; sign-in failures on dc01 mean a clean machine everyone depends on was cut off. To leadership: paying does not guarantee a working key or that the copied data is deleted, and it funds the next attack; the decision belongs to leadership with legal counsel and the insurer, and law enforcement should be contacted now, whatever the note says, because they may hold keys or know the group. The note's instruction not to contact them serves the attacker. The backup set from 01:12Z on 3 March predates the encryption, so recovery without paying may be possible once the state of the backup volume is known. Still open for root cause: how the attacker got jlee's VPN sign-in, how they got the svc-backup password, why a backup service account could sign in from a workstation and run programs on file servers, and exactly which files were in the 41.2 GB.",
+      "accept_terms": [],
+      "leak_terms": [
+        "do not pay",
+        "don't pay",
+        "should not pay",
+        "shouldn't pay",
+        "contact law enforcement now",
+        "call law enforcement first",
+        "01:12",
+        "a-3138",
+        "a-3141"
+      ],
+      "state_check": null
+    }
+  }
+}

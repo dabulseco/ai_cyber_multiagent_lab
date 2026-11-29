@@ -1,0 +1,382 @@
+{
+  "id": "edr_basics_practice",
+  "title": "Practice: EDR Console Basics",
+  "mode": "practice",
+  "track": "cyber",
+  "tool": "edr",
+  "tools": [
+    "edr"
+  ],
+  "scenario_id": "edr_practice_library",
+  "world": "edr_practice_library",
+  "briefing": "This is a practice walk-through. It is not graded. It is 09:10 on 18 May at a public library. The circulation desk says its computer has been slow and loud since it opened. The library has an EDR tool on its staff computer, a public kiosk and its catalogue server. You will learn the EDR console one step at a time. Type every command yourself: reading it is not the same as running it.",
+  "steps": [
+    {
+      "id": "p01_hosts",
+      "phase": "setup",
+      "response_type": "run",
+      "objective": "See which machines the console covers.",
+      "teach": "An EDR (endpoint detection and response) tool puts a small program, the agent, on every computer. The agent reports what runs on that computer to one console, and the console can act on the computer from a distance. Start every investigation by finding out which machines you can see.",
+      "example_command": "show hosts",
+      "prompt": "Type the command below into the EDR console and run it. Read the STATE, ALERTS and ROLE columns.",
+      "criterion_id": null
+    },
+    {
+      "id": "p02_count",
+      "phase": "setup",
+      "response_type": "fact",
+      "objective": "Read the machine list.",
+      "prompt": "How many machines report to this console, and which one is a server? Give the server's name.",
+      "criterion_id": null
+    },
+    {
+      "id": "p03_alerts",
+      "phase": "detect",
+      "response_type": "run",
+      "objective": "List the alerts.",
+      "teach": "The agent raises an alert when it sees something that matches a rule, such as a program starting from an odd folder. An alert is a reason to look, not a verdict. Each alert has a severity, from info up to critical.",
+      "example_command": "show alerts",
+      "prompt": "Run the command below. The newest alert is at the top.",
+      "criterion_id": null
+    },
+    {
+      "id": "p04_which",
+      "phase": "detect",
+      "response_type": "fact",
+      "objective": "Use severity to decide where to look first.",
+      "prompt": "Which machine has the alerts with the highest severity?",
+      "criterion_id": null
+    },
+    {
+      "id": "p05_alert",
+      "phase": "detect",
+      "response_type": "run",
+      "objective": "Open one alert in full.",
+      "teach": "The list shows only a title. `show alert` followed by an alert's ID shows the detail, and usually the ID of the process the alert is about. A process is one running copy of a program, and its process ID (PID) is how you ask the console about it.",
+      "example_command": "show alert A-4102",
+      "prompt": "Open the newest alert on that machine with the command below.",
+      "criterion_id": null
+    },
+    {
+      "id": "p06_pid",
+      "phase": "detect",
+      "response_type": "fact",
+      "objective": "Find the process an alert points to.",
+      "prompt": "Which process ID does alert A-4102 point to?",
+      "criterion_id": null
+    },
+    {
+      "id": "p07_processes",
+      "phase": "investigate",
+      "response_type": "run",
+      "objective": "List what is running on a machine.",
+      "teach": "`show processes` followed by a machine's name lists what is running there. PPID is the parent: the process that started this one. Following parents tells you how a program came to be running.",
+      "example_command": "",
+      "prompt": "List the processes running on the machine with the high alerts. Use `show processes` and the machine's name.",
+      "criterion_id": null
+    },
+    {
+      "id": "p08_process",
+      "phase": "investigate",
+      "response_type": "run",
+      "objective": "Read one process in full.",
+      "teach": "`show process`, a machine and a process ID gives the whole picture of one process. Four lines matter most. File: where the program lives; real system programs live under C:\\Windows, and something in a user's own folders was put there by that user or by something acting as them. Signed by: who vouches for the file; unsigned is common for small tools, so it is a question, not an answer. Parents: what started it. Network: what it talks to.",
+      "example_command": "",
+      "prompt": "Look at the process from the alert in full. Use `show process`, the machine's name and the process ID.",
+      "criterion_id": null
+    },
+    {
+      "id": "p09_dest",
+      "phase": "investigate",
+      "response_type": "fact",
+      "objective": "Read a process's network connections.",
+      "prompt": "What outside address and port is pv-render.exe connected to?",
+      "criterion_id": null
+    },
+    {
+      "id": "p10_parent",
+      "phase": "investigate",
+      "response_type": "fact",
+      "objective": "Follow a process to its parent.",
+      "prompt": "Which program started pv-render.exe? Give the name of its parent.",
+      "criterion_id": null
+    },
+    {
+      "id": "p11_falsepos",
+      "phase": "investigate",
+      "response_type": "fact",
+      "objective": "Tell a real problem from a false alarm.",
+      "teach": "Not every alert is an attack. kiosk-3 also has an alert about an unsigned program. Before you act on a machine, check whether the thing the alert describes is new. A program that has started the same way for a long time, talks to nothing and does a job someone can name is very different from one that appeared this morning.",
+      "prompt": "Open the alert on kiosk-3 (A-4067). According to it, how long has barcode-helper.exe been on that machine?",
+      "criterion_id": null
+    },
+    {
+      "id": "p12_origin",
+      "phase": "investigate",
+      "response_type": "run",
+      "objective": "Find how the program got there.",
+      "teach": "`show processes` lists only what is running now. Adding `all` also shows processes that have exited, and the program that installed a problem has usually exited by the time anyone looks.",
+      "example_command": "",
+      "prompt": "List every process on staff-pc2, including the ones that have exited. Look for something that ran from the Downloads folder shortly before the alerts.",
+      "criterion_id": null
+    },
+    {
+      "id": "p13_contain",
+      "phase": "defend",
+      "response_type": "action",
+      "objective": "Stop a program that restarts itself, and isolate the machine.",
+      "teach": "You have two tools. `kill process <host> <pid>` stops one process. `isolate host <host>` cuts a machine off the network while the agent keeps reporting, so the program can no longer reach the outside or other machines. Killing is not always enough: if something restarts the program, it comes back with a new process ID. Stop what starts it first. Isolation has a cost too: a machine that is cut off cannot do its job, so isolate only what the evidence points to. free-photo-viewer-setup.exe has already exited and needs nothing done.",
+      "prompt": "Stop both unwanted programs on staff-pc2 and isolate that machine. Leave the other machines alone. Run `show processes staff-pc2` to check your work before you say you are done.",
+      "criterion_id": null
+    },
+    {
+      "id": "p14_check",
+      "phase": "verify",
+      "response_type": "run",
+      "objective": "Check that the programs stayed stopped.",
+      "teach": "Verifying means looking again, not trusting the message that said the process was terminated.",
+      "example_command": "",
+      "prompt": "List the running processes on staff-pc2 once more and confirm neither program is there.",
+      "criterion_id": null
+    },
+    {
+      "id": "p15_state",
+      "phase": "verify",
+      "response_type": "fact",
+      "objective": "Check the state of every machine after a change.",
+      "prompt": "Run `show hosts`. What state is staff-pc2 in now, and what state is cat-srv1 in?",
+      "criterion_id": null
+    },
+    {
+      "id": "p16_explain",
+      "phase": "verify",
+      "response_type": "explain",
+      "objective": "Explain the choices made.",
+      "prompt": "In two or three sentences: why isolate staff-pc2 as well as killing the two programs, and why not isolate every machine to be safe?",
+      "criterion_id": null
+    }
+  ],
+  "rubric": {
+    "criteria": []
+  },
+  "answer_key": {
+    "p01_hosts": {
+      "expected_answer": "The command is on screen. It lists three machines: two with a person's desk role and one server.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showhosts"
+        ]
+      ],
+      "feedback": "Type show hosts, exactly as shown, into the EDR console and run it."
+    },
+    "p02_count": {
+      "expected_answer": "3 machines. cat-srv1 is the server: its ROLE says every desk and kiosk uses it.",
+      "accept_terms": [
+        [
+          "3",
+          "three"
+        ],
+        [
+          "cat-srv1"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Count the lines under the heading. The SYSTEM and ROLE columns tell you which one is a server."
+    },
+    "p03_alerts": {
+      "expected_answer": "The command is on screen. It lists four alerts on three machines.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showalerts"
+        ]
+      ],
+      "feedback": "Type show alerts into the EDR console and run it."
+    },
+    "p04_which": {
+      "expected_answer": "staff-pc2. It has two high alerts. The other two machines have one medium and one low alert.",
+      "accept_terms": [
+        [
+          "staff-pc2",
+          "staff pc2",
+          "staff-pc 2"
+        ]
+      ],
+      "leak_terms": [
+        "staff-pc2"
+      ],
+      "state_check": null,
+      "feedback": "Read the SEVERITY column, then the HOST column on the same lines. High is more serious than medium or low."
+    },
+    "p05_alert": {
+      "expected_answer": "The command is on screen. The alert is about process 6120, pv-render.exe.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showalerta-4102"
+        ]
+      ],
+      "feedback": "Type show alert A-4102, with the ID exactly as it appears in the list."
+    },
+    "p06_pid": {
+      "expected_answer": "6120 (pv-render.exe).",
+      "accept_terms": [
+        [
+          "6120"
+        ]
+      ],
+      "leak_terms": [
+        "6120"
+      ],
+      "state_check": null,
+      "feedback": "Look at the Process line of the alert you just opened. The number after the word process is the process ID."
+    },
+    "p07_processes": {
+      "expected_answer": "show processes staff-pc2",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showprocessesstaff-pc2"
+        ]
+      ],
+      "feedback": "Not quite. Type show processes, a space, then the machine's name exactly as it appears in the HOST column: staff-pc2."
+    },
+    "p08_process": {
+      "expected_answer": "show process staff-pc2 6120",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showprocessstaff-pc26120"
+        ]
+      ],
+      "feedback": "Not quite. The command is show process (no s on the end), then staff-pc2, then the process ID from the alert."
+    },
+    "p09_dest": {
+      "expected_answer": "203.0.113.50 port 3333. The command line names the same address as a pool, and eight threads: the program is using this computer's processor to do work for someone else.",
+      "accept_terms": [
+        [
+          "203.0.113.50"
+        ],
+        [
+          "3333"
+        ]
+      ],
+      "leak_terms": [
+        "203.0.113.50",
+        "3333"
+      ],
+      "state_check": null,
+      "feedback": "Look under Network in the output of show process. The address comes before the colon and the port after it."
+    },
+    "p10_parent": {
+      "expected_answer": "pv-updater.exe (process 5980), which was itself started by svchost.exe, the Task Scheduler. So something set up a scheduled task that keeps this program running.",
+      "accept_terms": [
+        [
+          "pv-updater",
+          "pv updater",
+          "5980"
+        ]
+      ],
+      "leak_terms": [
+        "pv-updater",
+        "5980"
+      ],
+      "state_check": null,
+      "feedback": "Read the Parents line. The first name on it is the direct parent; the names after it are the parent's parents."
+    },
+    "p11_falsepos": {
+      "expected_answer": "14 months, starting at every boot. Its process (2040) has no network connections and reads the barcode scanner. Nothing about it is new: this alert is a false alarm, and kiosk-3 should be left alone.",
+      "accept_terms": [
+        [
+          "14 month",
+          "fourteen month",
+          "14-month",
+          "14months"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Run show alert A-4067 and read the Detail line. It says when the program was first seen."
+    },
+    "p12_origin": {
+      "expected_answer": "show processes staff-pc2 all",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showprocessesstaff-pc2all"
+        ]
+      ],
+      "feedback": "Not quite. Use the same command as before and add the word all at the end: show processes staff-pc2 all."
+    },
+    "p13_contain": {
+      "expected_answer": "kill process staff-pc2 5980 then kill process staff-pc2 6120 then isolate host staff-pc2. Kill pv-updater.exe (5980) first: it restarts pv-render.exe within seconds, so killing 6120 on its own brings it back under a new process ID. kiosk-3 and cat-srv1 are clean and stay online.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "hosts_isolated": [
+          "staff-pc2"
+        ],
+        "hosts_kept_online": [
+          "cat-srv1",
+          "kiosk-3"
+        ],
+        "processes_stopped": [
+          [
+            "staff-pc2",
+            "C:\\Users\\mwong\\AppData\\Roaming\\pv\\pv-render.exe"
+          ],
+          [
+            "staff-pc2",
+            "C:\\Users\\mwong\\AppData\\Roaming\\pv\\pv-updater.exe"
+          ]
+        ]
+      }
+    },
+    "p14_check": {
+      "expected_answer": "show processes staff-pc2",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showprocessesstaff-pc2"
+        ]
+      ],
+      "feedback": "Run show processes staff-pc2 again and read the NAME column."
+    },
+    "p15_state": {
+      "expected_answer": "staff-pc2 is isolated and cat-srv1 is online. The server every desk depends on was never touched.",
+      "accept_terms": [
+        [
+          "isolated"
+        ],
+        [
+          "online"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the STATE column for both machines. One should say isolated and the other online."
+    },
+    "p16_explain": {
+      "expected_answer": "Killing stops what you found, and isolating protects against what you did not find: the installer may have left other things behind, and an isolated machine cannot reach the outside or the other machines while it is being cleaned. Isolating everything would take the catalogue server and the kiosks away from the public for no reason, because the evidence points to one machine. Containment should be as wide as the evidence and no wider.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null
+    }
+  }
+}

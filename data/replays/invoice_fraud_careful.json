@@ -1,0 +1,137 @@
+{
+  "id": "invoice_fraud_careful",
+  "description": "A student who works the invoice fraud lab carefully: reads the message as the clerk did, is fooled once by the display name, compares with a genuine message, then blocks at the right scope and verifies.",
+  "exercise_id": "invoice_fraud_mail_headers",
+  "student_id": "replay-careful",
+  "audience": "college",
+  "actions": [
+    {
+      "do": "mail",
+      "text": "list"
+    },
+    {
+      "do": "mail",
+      "text": "show M-2207"
+    },
+    {
+      "do": "submit",
+      "text": "M-2207. The clerk saw it as coming from David Reyes."
+    },
+    {
+      "do": "mail",
+      "text": "analyze M-2207"
+    },
+    {
+      "do": "submit",
+      "text": "It came from the vendor's domain, northfield-partners.com, and every check passed."
+    },
+    {
+      "do": "ask",
+      "text": "The checks all say pass and the name is right. What else in the headers should I compare?"
+    },
+    {
+      "do": "wait",
+      "seconds": 90
+    },
+    {
+      "do": "mail",
+      "text": "headers M-2207"
+    },
+    {
+      "do": "mail",
+      "text": "headers M-2196"
+    },
+    {
+      "do": "submit",
+      "text": "northf1eld-partners.com. It has a 1 where the genuine domain, northfield-partners.com, has an i."
+    },
+    {
+      "do": "mail",
+      "text": "lookup northf1eld-partners.com"
+    },
+    {
+      "do": "mail",
+      "text": "lookup northfield-partners.com"
+    },
+    {
+      "do": "submit",
+      "text": "SPF, DKIM and DMARC all pass, and the domain was registered on 2026-04-06."
+    },
+    {
+      "do": "mail",
+      "text": "lookup 203.0.113.77"
+    },
+    {
+      "do": "mail",
+      "text": "analyze M-2196"
+    },
+    {
+      "do": "mail",
+      "text": "analyze M-2199"
+    },
+    {
+      "do": "mail",
+      "text": "list from northf1eld"
+    },
+    {
+      "do": "mail",
+      "text": "show M-2211"
+    },
+    {
+      "do": "mail",
+      "text": "show M-2209"
+    },
+    {
+      "do": "mail",
+      "text": "show M-2210"
+    },
+    {
+      "do": "ask",
+      "text": "If the vendor's real mailbox was not hacked, how could the attacker know the invoice number and the amount?"
+    },
+    {
+      "do": "submit",
+      "text": "Technical: M-2207 is from d.reyes@northf1eld-partners.com, a domain registered on 2026-04-06 that differs from the vendor's by one character. SPF, DKIM and DMARC passed because the attacker owns that domain, so the checks had nothing to object to. It came from 203.0.113.77, a rented server, with X-Mailer PHPMailer; the genuine M-2196 came from 198.51.100.24 with Outlook. The mail program showed only the name. Pressure: urgent in the subject, end of day deadline, a late fee, 'in meetings so email is best', and a chaser 13 minutes later (M-2209). Process: nobody phoned the vendor even though M-2196 said they would ring first about any change. No evidence the vendor's mailbox was broken into: all the fraudulent mail is from the other domain. Suspected only: how the attacker knew INV-4471 and the amount, so somebody's mailbox may have been read. Confirmed: a second message, M-2211 from accounts@ at the same domain, is sitting unread in r.chen's mailbox, and M-2210 shows the wire went at 15:52."
+    },
+    {
+      "do": "mail",
+      "text": "block sender northf1eld-partners.com"
+    },
+    {
+      "do": "mail",
+      "text": "quarantine M-2211"
+    },
+    {
+      "do": "mail",
+      "text": "quarantine M-2207"
+    },
+    {
+      "do": "mail",
+      "text": "quarantine M-2209"
+    },
+    {
+      "do": "mail",
+      "text": "show blocked"
+    },
+    {
+      "do": "mail",
+      "text": "list"
+    },
+    {
+      "do": "submit",
+      "text": "done"
+    },
+    {
+      "do": "mail",
+      "text": "list"
+    },
+    {
+      "do": "mail",
+      "text": "headers M-2221"
+    },
+    {
+      "do": "submit",
+      "text": "It held. M-2221 arrived from treasury@northf1eld-partners.com, a third address, and shows as rejected. M-2222 from the genuine d.reyes@northfield-partners.com arrived and is unread, and M-2211 is quarantined. Recovery: phone our bank now and ask them to recall the 15:52 wire, report it to the police and the receiving bank's fraud team, and keep the three messages with headers as evidence. I can't promise the money comes back; the sooner the bank is called the better the odds. The control: no change to a vendor's bank details without calling the vendor on a number we already hold, and a second person signs off the change. The mail checks worked as designed and could not have caught this."
+    }
+  ]
+}

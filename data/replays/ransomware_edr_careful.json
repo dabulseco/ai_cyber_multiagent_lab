@@ -1,0 +1,181 @@
+{
+  "id": "ransomware_edr_careful",
+  "description": "A student who works the ransomware lab carefully: counts before chasing alerts, misses the machines where the program has already exited, is caught once by the process that restarts, then contains and verifies.",
+  "exercise_id": "ransomware_edr_contain",
+  "student_id": "replay-careful",
+  "audience": "college",
+  "actions": [
+    {
+      "do": "edr",
+      "text": "show hosts"
+    },
+    {
+      "do": "edr",
+      "text": "show alerts"
+    },
+    {
+      "do": "submit",
+      "text": "8 machines report in, and 4 of them have a critical alert."
+    },
+    {
+      "do": "edr",
+      "text": "show alert A-3117"
+    },
+    {
+      "do": "edr",
+      "text": "show process ws-fin-07 5120"
+    },
+    {
+      "do": "edr",
+      "text": "show processes fs-fin01"
+    },
+    {
+      "do": "submit",
+      "text": "winupd.exe, and it is running on ws-fin-07 only. fs-fin01 has nothing unusual running."
+    },
+    {
+      "do": "ask",
+      "text": "fs-fin01 has a critical alert for a mass rename but I can't see the program in its process list. How can that be?"
+    },
+    {
+      "do": "wait",
+      "seconds": 90
+    },
+    {
+      "do": "edr",
+      "text": "show processes fs-fin01 all"
+    },
+    {
+      "do": "edr",
+      "text": "show processes fs-share02 all"
+    },
+    {
+      "do": "edr",
+      "text": "show processes bkp01 all"
+    },
+    {
+      "do": "submit",
+      "text": "C:\\ProgramData\\winupd.exe. It has exited on fs-fin01 and fs-share02 and is still running on bkp01 and ws-fin-07."
+    },
+    {
+      "do": "edr",
+      "text": "show alerts ws-jlee-14"
+    },
+    {
+      "do": "edr",
+      "text": "show processes ws-jlee-14 all"
+    },
+    {
+      "do": "edr",
+      "text": "show process ws-jlee-14 5012"
+    },
+    {
+      "do": "edr",
+      "text": "show process ws-jlee-14 812"
+    },
+    {
+      "do": "submit",
+      "text": "ws-jlee-14. It sent 41.2 GB to 203.0.113.42."
+    },
+    {
+      "do": "edr",
+      "text": "show process ws-jlee-14 5388"
+    },
+    {
+      "do": "edr",
+      "text": "show alert A-3102"
+    },
+    {
+      "do": "edr",
+      "text": "show process bkp01 2260"
+    },
+    {
+      "do": "edr",
+      "text": "show process dc01 5544"
+    },
+    {
+      "do": "edr",
+      "text": "show alert A-3120"
+    },
+    {
+      "do": "edr",
+      "text": "show alert A-3118"
+    },
+    {
+      "do": "edr",
+      "text": "show processes app-erp01 all"
+    },
+    {
+      "do": "ask",
+      "text": "The note says they copied our data. Is one big upload enough to say that is confirmed?"
+    },
+    {
+      "do": "submit",
+      "text": "Confirmed: process 5012 on ws-jlee-14 is called svchost.exe but runs from C:\\ProgramData\\Microsoft\\Sync and is not signed. It read 18,640 files from the Finance and HR shares between 22:48 and 01:55 and sent 41.2 GB to 203.0.113.42 (A-3100). So files from those shares left the company; which ones is not known. Movement: PsExec64.exe (5388) on ws-jlee-14 copied the program to bkp01 at 02:04 with the svc-backup account, and dc01 saw svc-backup sign in from ws-jlee-14 for the first time (A-3102). winupd-svc.exe (2260) on bkp01 connected to both file servers and ws-fin-07, and PSEXESVC.exe is the parent of winupd.exe on each. Not part of it: A-3120 on dc01 is the monitoring agent's hourly PowerShell, A-3085 is an agent update, and A-3118 is a refused attempt on app-erp01, which has no winupd.exe. Suspected only: that jlee's VPN sign-in was stolen (A-3098 shows a remote desktop sign-in from the VPN pool at 22:41) and how they got the backup account's password."
+    },
+    {
+      "do": "edr",
+      "text": "isolate host ws-jlee-14"
+    },
+    {
+      "do": "edr",
+      "text": "isolate host bkp01"
+    },
+    {
+      "do": "edr",
+      "text": "isolate host ws-fin-07"
+    },
+    {
+      "do": "edr",
+      "text": "kill process ws-fin-07 5120"
+    },
+    {
+      "do": "edr",
+      "text": "kill process bkp01 3344"
+    },
+    {
+      "do": "edr",
+      "text": "show processes bkp01"
+    },
+    {
+      "do": "edr",
+      "text": "kill process bkp01 2260"
+    },
+    {
+      "do": "edr",
+      "text": "kill process bkp01 3394"
+    },
+    {
+      "do": "edr",
+      "text": "show processes bkp01"
+    },
+    {
+      "do": "edr",
+      "text": "show processes ws-fin-07"
+    },
+    {
+      "do": "edr",
+      "text": "show hosts"
+    },
+    {
+      "do": "submit",
+      "text": "done"
+    },
+    {
+      "do": "edr",
+      "text": "show alerts"
+    },
+    {
+      "do": "edr",
+      "text": "show hosts"
+    },
+    {
+      "do": "edr",
+      "text": "show processes bkp01"
+    },
+    {
+      "do": "submit",
+      "text": "It held. show alerts has nothing newer than the 06:15 false alarm on dc01. ws-jlee-14, bkp01 and ws-fin-07 are isolated, dc01 and app-erp01 are online, and neither winupd.exe nor winupd-svc.exe is running on bkp01 or ws-fin-07. To leadership: I would not pay on what we know. Paying does not guarantee a key or that the copied files are deleted, and the backup set from before the attack may still be usable. Contact law enforcement now even though the note says not to; that instruction is there to help the attacker. Legal and the insurer should be in that decision. Containment was isolating the three machines and killing the program and its service. Still open: how the attacker got jlee's VPN sign-in and the svc-backup password, and exactly which files were in the 41.2 GB."
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+{
+ "id": "mail_practice_club",
+ "events_file": "events.csv",
+ "mail": {
+  "org_domains": [
+   "riversidesoccer.example"
+  ],
+  "messages": [
+   {
+    "id": "P-11",
+    "time": "2026-09-08T18:12:00Z",
+    "mailbox": "treasurer@riversidesoccer.example",
+    "to": "treasurer@riversidesoccer.example",
+    "from": "dana@riversidesoccer.example",
+    "from_name": "Dana Whitfield",
+    "subject": "Autumn budget",
+    "body": "Sam,\n\nThe committee approved the autumn budget last night. Figures attached. Ring me if anything looks off.\n\nDana",
+    "return_path": "dana@riversidesoccer.example",
+    "message_id": "<20260908T181200.11@riversidesoccer.example>",
+    "received": [
+     {
+      "from": "dana-laptop.riversidesoccer.example",
+      "ip": "10.44.0.21",
+      "by": "mx.riversidesoccer.example",
+      "time": "2026-09-08T18:12:00Z"
+     },
+     {
+      "from": "mx.riversidesoccer.example",
+      "by": "mailstore.riversidesoccer.example",
+      "time": "2026-09-08T18:12:00Z"
+     }
+    ],
+    "auth": {
+     "spf": "pass",
+     "dkim": "pass",
+     "dmarc": "pass",
+     "spf_domain": "riversidesoccer.example",
+     "dkim_domain": "riversidesoccer.example"
+    },
+    "attachments": [
+     "autumn_budget.xlsx"
+    ],
+    "mailer": "Mozilla Thunderbird"
+   },
+   {
+    "id": "P-12",
+    "time": "2026-09-11T07:30:00Z",
+    "mailbox": "treasurer@riversidesoccer.example",
+    "to": "treasurer@riversidesoccer.example",
+    "from": "news@league-mail.example",
+    "from_name": "County Youth League",
+    "subject": "September fixtures newsletter",
+    "body": "Fixtures for September are now on the league website. Referee courses start on the 21st.",
+    "return_path": "bounces@bulk-relay.example",
+    "message_id": "<20260911T073000.12@league-mail.example>",
+    "received": [
+     {
+      "from": "lists.bulk-relay.example",
+      "ip": "192.0.2.140",
+      "by": "mx.riversidesoccer.example",
+      "time": "2026-09-11T07:30:00Z"
+     },
+     {
+      "from": "mx.riversidesoccer.example",
+      "by": "mailstore.riversidesoccer.example",
+      "time": "2026-09-11T07:30:00Z"
+     }
+    ],
+    "auth": {
+     "spf": "softfail",
+     "dkim": "fail",
+     "dmarc": "fail",
+     "spf_domain": "bulk-relay.example",
+     "dkim_domain": "league-mail.example"
+    }
+   },
+   {
+    "id": "P-13",
+    "time": "2026-09-12T16:40:00Z",
+    "mailbox": "treasurer@riversidesoccer.example",
+    "to": "treasurer@riversidesoccer.example",
+    "from": "coach.amir@quickmail.example",
+    "from_name": "Amir Haddad",
+    "subject": "U12 bibs receipt",
+    "body": "Hi Sam, receipt for the U12 training bibs attached, $84.50. No rush. Amir",
+    "return_path": "coach.amir@quickmail.example",
+    "message_id": "<20260912T164000.13@quickmail.example>",
+    "received": [
+     {
+      "from": "mail-out1.quickmail.example",
+      "ip": "198.51.100.59",
+      "by": "mx.riversidesoccer.example",
+      "time": "2026-09-12T16:40:00Z"
+     },
+     {
+      "from": "mx.riversidesoccer.example",
+      "by": "mailstore.riversidesoccer.example",
+      "time": "2026-09-12T16:40:00Z"
+     }
+    ],
+    "auth": {
+     "spf": "pass",
+     "dkim": "pass",
+     "dmarc": "pass",
+     "spf_domain": "quickmail.example",
+     "dkim_domain": "quickmail.example"
+    },
+    "attachments": [
+     "receipt.jpg"
+    ]
+   },
+   {
+    "id": "P-14",
+    "time": "2026-09-14T08:02:00Z",
+    "mailbox": "treasurer@riversidesoccer.example",
+    "to": "treasurer@riversidesoccer.example",
+    "from": "dana.whitfield.president@quickmail.example",
+    "from_name": "Dana Whitfield",
+    "subject": "Quick favour before the tournament",
+    "body": "Hi Sam,\n\nAre you free? I need a quick favour before Saturday's tournament and I'm tied up in a\nsponsor meeting all morning, so I can't take calls.\n\nCan you pick up 6 gift cards at $100 each for the volunteer thank-yous? Scratch the backs and\nsend me photos of the codes by reply. I'll sort the paperwork with you next week.\n\nPlease keep it between us for now, it's meant to be a surprise.\n\nDana",
+    "return_path": "dana.whitfield.president@quickmail.example",
+    "message_id": "<20260914T080200.14@quickmail.example>",
+    "received": [
+     {
+      "from": "mail-out3.quickmail.example",
+      "ip": "198.51.100.61",
+      "by": "mx.riversidesoccer.example",
+      "time": "2026-09-14T08:02:00Z"
+     },
+     {
+      "from": "mx.riversidesoccer.example",
+      "by": "mailstore.riversidesoccer.example",
+      "time": "2026-09-14T08:02:00Z"
+     }
+    ],
+    "auth": {
+     "spf": "pass",
+     "dkim": "pass",
+     "dmarc": "pass",
+     "spf_domain": "quickmail.example",
+     "dkim_domain": "quickmail.example"
+    },
+    "reply_to": "dwhitfield.office@postbox-mail.example"
+   },
+   {
+    "id": "P-15",
+    "time": "2026-09-14T08:05:00Z",
+    "mailbox": "registrar@riversidesoccer.example",
+    "to": "registrar@riversidesoccer.example",
+    "from": "dana.whitfield.president@quickmail.example",
+    "from_name": "Dana Whitfield",
+    "subject": "Quick favour before the tournament",
+    "body": "Hi Priya,\n\nAre you free? I need a quick favour before Saturday's tournament and I'm tied up in a\nsponsor meeting all morning, so I can't take calls.\n\nCan you pick up 6 gift cards at $100 each for the volunteer thank-yous? Scratch the backs and\nsend me photos of the codes by reply. I'll sort the paperwork with you next week.\n\nPlease keep it between us for now, it's meant to be a surprise.\n\nDana",
+    "return_path": "dana.whitfield.president@quickmail.example",
+    "message_id": "<20260914T080500.15@quickmail.example>",
+    "received": [
+     {
+      "from": "mail-out3.quickmail.example",
+      "ip": "198.51.100.61",
+      "by": "mx.riversidesoccer.example",
+      "time": "2026-09-14T08:05:00Z"
+     },
+     {
+      "from": "mx.riversidesoccer.example",
+      "by": "mailstore.riversidesoccer.example",
+      "time": "2026-09-14T08:05:00Z"
+     }
+    ],
+    "auth": {
+     "spf": "pass",
+     "dkim": "pass",
+     "dmarc": "pass",
+     "spf_domain": "quickmail.example",
+     "dkim_domain": "quickmail.example"
+    },
+    "reply_to": "dwhitfield.office@postbox-mail.example",
+    "read": false
+   }
+  ],
+  "domains": {
+   "riversidesoccer.example": {
+    "registered": "2016-03-02",
+    "registrar": "Hometown Domains",
+    "mx": "mx.riversidesoccer.example",
+    "spf": "v=spf1 mx -all"
+   },
+   "quickmail.example": {
+    "registered": "2009-02-17",
+    "registrar": "Mainline Registry",
+    "mx": "mx.quickmail.example",
+    "spf": "v=spf1 ip4:198.51.100.0/24 -all",
+    "note": "A free mail service. Anyone can open an address here in a minute."
+   },
+   "postbox-mail.example": {
+    "registered": "2026-09-13",
+    "registrar": "Budget Names Direct",
+    "mx": "mx.postbox-mail.example",
+    "spf": ""
+   },
+   "league-mail.example": {
+    "registered": "2014-06-30",
+    "registrar": "Hometown Domains",
+    "mx": "mx.league-mail.example",
+    "spf": "v=spf1 ip4:192.0.2.20 -all"
+   },
+   "bulk-relay.example": {
+    "registered": "2012-01-09",
+    "registrar": "Mainline Registry",
+    "mx": "mx.bulk-relay.example",
+    "spf": "v=spf1 ip4:192.0.2.0/25 ~all",
+    "note": "A mailing-list company. It re-sends newsletters for many organisations."
+   }
+  },
+  "ips": {
+   "198.51.100.59": {
+    "rdns": "mail-out1.quickmail.example",
+    "org": "QuickMail Inc",
+    "country": "US"
+   },
+   "198.51.100.61": {
+    "rdns": "mail-out3.quickmail.example",
+    "org": "QuickMail Inc",
+    "country": "US"
+   },
+   "192.0.2.140": {
+    "rdns": "lists.bulk-relay.example",
+    "org": "Bulk Relay Ltd",
+    "country": "IE"
+   }
+  },
+  "followups": [
+   {
+    "id": "P-21",
+    "time": "2026-09-14T10:30:00Z",
+    "mailbox": "treasurer@riversidesoccer.example",
+    "to": "treasurer@riversidesoccer.example",
+    "from": "dana.whitfield.president@quickmail.example",
+    "from_name": "Dana Whitfield",
+    "subject": "Did you get the cards?",
+    "body": "Sam, any news? I need the codes before lunch.\n\nDana",
+    "return_path": "dana.whitfield.president@quickmail.example",
+    "message_id": "<20260914T103000.21@quickmail.example>",
+    "received": [
+     {
+      "from": "mail-out3.quickmail.example",
+      "ip": "198.51.100.61",
+      "by": "mx.riversidesoccer.example",
+      "time": "2026-09-14T10:30:00Z"
+     },
+     {
+      "from": "mx.riversidesoccer.example",
+      "by": "mailstore.riversidesoccer.example",
+      "time": "2026-09-14T10:30:00Z"
+     }
+    ],
+    "auth": {
+     "spf": "pass",
+     "dkim": "pass",
+     "dmarc": "pass",
+     "spf_domain": "quickmail.example",
+     "dkim_domain": "quickmail.example"
+    },
+    "reply_to": "dwhitfield.office@postbox-mail.example",
+    "read": false
+   },
+   {
+    "id": "P-22",
+    "time": "2026-09-14T10:45:00Z",
+    "mailbox": "treasurer@riversidesoccer.example",
+    "to": "treasurer@riversidesoccer.example",
+    "from": "coach.amir@quickmail.example",
+    "from_name": "Amir Haddad",
+    "subject": "Saturday pitch change",
+    "body": "Sam, the U12s are on pitch 3 on Saturday, not pitch 1. Can you tell the parents? Amir",
+    "return_path": "coach.amir@quickmail.example",
+    "message_id": "<20260914T104500.22@quickmail.example>",
+    "received": [
+     {
+      "from": "mail-out1.quickmail.example",
+      "ip": "198.51.100.59",
+      "by": "mx.riversidesoccer.example",
+      "time": "2026-09-14T10:45:00Z"
+     },
+     {
+      "from": "mx.riversidesoccer.example",
+      "by": "mailstore.riversidesoccer.example",
+      "time": "2026-09-14T10:45:00Z"
+     }
+    ],
+    "auth": {
+     "spf": "pass",
+     "dkim": "pass",
+     "dmarc": "pass",
+     "spf_domain": "quickmail.example",
+     "dkim_domain": "quickmail.example"
+    },
+    "read": false
+   }
+  ]
+ }
+}

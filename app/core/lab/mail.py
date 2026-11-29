@@ -91,6 +91,10 @@ def _domain(value) -> str:
     return text if len(text) <= 253 and DOMAIN_RE.fullmatch(text) else ""
 
 
+def _sender_entry(value) -> str:
+    return _address(value) or _domain(value)
+
+
 def _lines(value) -> str:
     """Body text: line breaks are kept, everything else that is not printable is dropped."""
     if not isinstance(value, str):
@@ -175,7 +179,7 @@ class Mailbox:
                 or not all(_domain(name) and isinstance(info, dict) for name, info in raw_domains.items()) \
                 or not all(_ip(name) is not None and isinstance(info, dict) for name, info in raw_ips.items()):
             raise ValueError(f"the mail lookup tables must map valid domains and addresses to details (at most {MAX_LOOKUPS})")
-        domains = {_domain(name): {key: _text(info.get(key), 160) for key in ("registered", "registrar", "mx", "spf")}
+        domains = {_domain(name): {key: _text(info.get(key), 160) for key in ("registered", "registrar", "mx", "spf", "note")}
                    for name, info in raw_domains.items()}
         ips = {name: {key: _text(info.get(key), 120) for key in ("rdns", "org", "country")} for name, info in raw_ips.items()}
         return cls([_domain(d) for d in raw_org], messages, domains, ips, followups)
@@ -196,19 +200,31 @@ class Mailbox:
         if name not in CHECKS or not isinstance(value, list) or not value:
             return False
         if name.startswith("senders"):
-            return all(bool(_domain(entry)) for entry in value)
+            return all(bool(_sender_entry(entry)) for entry in value)
         return all(self.message(entry) is not None and self.message(entry) not in self._arrived for entry in value)
 
     def check(self, name: str, value) -> Optional[bool]:
         """Whether a containment check is met. None when the check cannot be read."""
         if not self.valid_check(name, value):
             return None
-        if name == "senders_blocked":  # the whole domain: an attacker has more than one address at it
-            return all(_domain(entry) in self.blocked for entry in value)
-        if name == "senders_not_blocked":
-            return not any(b == _domain(entry) or b.endswith("@" + _domain(entry)) for entry in value for b in self.blocked)
+        if name.startswith("senders"):
+            # An entry is a domain or one address. Blocking a domain blocks every address at it; blocking one
+            # address does not block its domain, because an attacker can have more than one address there.
+            entries = [_sender_entry(entry) for entry in value]
+            if name == "senders_blocked":
+                return all(self._stops(entry) for entry in entries)
+            return not any(self._touches(entry) for entry in entries)
         quarantined = [self.message(entry).status == "quarantined" for entry in value]
         return all(quarantined) if name == "messages_quarantined" else not any(quarantined)
+
+    def _stops(self, entry: str) -> bool:
+        """For "blocked": is this sender fully stopped. For "not blocked": is any of its mail stopped."""
+        if "@" in entry:
+            return entry in self.blocked or entry.split("@", 1)[1] in self.blocked
+        return entry in self.blocked
+
+    def _touches(self, entry: str) -> bool:
+        return self._stops(entry) or ("@" not in entry and any(b.endswith("@" + entry) for b in self.blocked))
 
     def reveal_followups(self) -> int:
         """Later mail arrives once. The block list decides whether each message is delivered."""
@@ -293,6 +309,7 @@ def _headers(message: Message) -> ToolResult:
 
 def _analyze(message: Message) -> ToolResult:
     auth = message.auth
+    width = max(len(auth["spf_domain"]), len(auth["dkim_domain"]), len(message.domain), 14)
     lines = [
         f"Message {message.id}",
         "Addresses",
@@ -306,9 +323,10 @@ def _analyze(message: Message) -> ToolResult:
     lines += [f"  {i}  {_hop(hop)} -> {hop['by']}   {hop['time']}" for i, hop in enumerate(message.received, start=1)]
     lines += [
         f"Checks made by {message.received[0]['by']}",
-        f"  SPF    {auth['spf']:<9} is the sending server allowed to send for {auth['spf_domain']} (the Return-Path domain)",
-        f"  DKIM   {auth['dkim']:<9} is the message signed by {auth['dkim_domain']}",
-        f"  DMARC  {auth['dmarc']:<9} do those results line up with {message.domain} (the From domain)",
+        "  CHECK  RESULT    DOMAIN CHECKED" + " " * max(2, width - 12) + "WHAT IT ASKS",
+        f"  SPF    {auth['spf']:<9} {auth['spf_domain']:<{width}}  May this server send mail for the Return-Path domain?",
+        f"  DKIM   {auth['dkim']:<9} {auth['dkim_domain']:<{width}}  Was the message signed by this domain and left unchanged?",
+        f"  DMARC  {auth['dmarc']:<9} {message.domain:<{width}}  Do SPF or DKIM agree with the domain in the From address?",
         "Each check is about the domain it names. None of them says who owns that domain.",
     ]
     return ToolResult(True, "\n".join(lines), count=1)
@@ -333,7 +351,7 @@ def _lookup(mailbox: Mailbox, text: str) -> ToolResult:
         f"Domain {domain}", f"  Registered:   {info['registered'] or '(not recorded)'}",
         f"  Registrar:    {info['registrar'] or '(not recorded)'}", f"  Mail server:  {info['mx'] or '(none)'}",
         f"  SPF record:   {info['spf'] or '(none)'}",
-    ]), count=1)
+    ] + ([f"  Note:         {info['note']}"] if info["note"] else [])), count=1)
 
 
 def _sender(mailbox: Mailbox, text: str) -> str:

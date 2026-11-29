@@ -257,3 +257,13 @@ def test_a_replay_can_drive_both_tools(project, tmp_path):
         log = read_session(run_replay(script, project, TutorAgent(lambda m: "Hm?", lambda q: []), tmp_path / tool))
         assert log[-1]["type"] == "session_end"
         assert [e["ok"] for e in log if e["type"] == "tool_command"] == [True] * len(GOOD[tool])
+
+
+def test_a_step_where_nothing_had_been_changed_shows_no_table(project):
+    s = start(project, _exercise("edr"))
+    s.submit("yes")                                                     # answered before touching any machine
+    s.run_tool("edr", "isolate host pc-1")
+    s.submit("done")
+    steps = step_evidence(read_session(s.log.path), s.exercise)
+    assert steps["s1"].state_tables == {}
+    assert [row["host"] for row in steps["s2"].state_tables["Machines"]] == ["pc-1", "srv-1"]    # every machine, once one changed

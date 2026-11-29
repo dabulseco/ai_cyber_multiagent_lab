@@ -1,0 +1,52 @@
+"""Instructor Review shows what the text consoles printed and the state the student left."""
+from pathlib import Path
+
+import pytest
+from streamlit.testing.v1 import AppTest
+
+from core.evaluation.replay import load_script, run_replay
+from core.lab.session_log import export_bundle
+from core.tutor.agent import TutorAgent
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _src(tmp_path: Path) -> str:
+    return f"""
+from pathlib import Path
+import sys
+ROOT = Path(r'{ROOT}')
+sys.path.insert(0, str(ROOT / 'app'))
+from instructor_review_page import instructor_review_page
+T = Path(r'{tmp_path}')
+instructor_review_page(ROOT, inbox_dir=T / 'inbox', review_dir=T / 'reviews', grade_dir=T / 'grades')
+"""
+
+
+def _page(tmp_path, script_name):
+    script = load_script(ROOT / "data" / "replays" / f"{script_name}.json")
+    log = run_replay(script, ROOT, TutorAgent(lambda m: "What does the output tell you?", lambda q: []), tmp_path / "logs")
+    export_bundle(log, tmp_path / "inbox")
+    at = AppTest.from_string(_src(tmp_path)).run(timeout=60)
+    assert not at.exception
+    parts = [e.value for group in (at.markdown, at.caption, at.text) for e in group]
+    return "\n".join(str(p) for p in parts), [df.value for df in at.dataframe]
+
+
+@pytest.mark.parametrize("script_name, heading, column, printed", [
+    ("ot_exposure_careful", "Firewall rules at the student's last answer", "action", "firewall> show rule 60"),
+    ("ransomware_edr_careful", "Machines: what the student had changed", "isolated", "edr> kill process bkp01 3344"),
+    ("invoice_fraud_careful", "Mail: what the student had changed", "kind", "mail> block sender northf1eld-partners.com"),
+])
+def test_the_review_page_shows_tool_output_and_the_state_left(tmp_path, script_name, heading, column, printed):
+    text, tables = _page(tmp_path, script_name)
+    assert heading in text and printed in text
+    assert any(column in table.columns for table in tables)
+    assert "0 rows" not in "\n".join(table.to_string() for table in tables)
+
+
+def test_the_ransomware_review_shows_which_machines_were_isolated_and_what_was_killed(tmp_path):
+    _, tables = _page(tmp_path, "ransomware_edr_careful")
+    machines = next(t for t in tables if "isolated" in t.columns).set_index("host")
+    assert bool(machines.loc["bkp01", "isolated"]) and not bool(machines.loc["dc01", "isolated"])
+    assert "winupd-svc.exe (2260)" in machines.loc["bkp01", "killed"]

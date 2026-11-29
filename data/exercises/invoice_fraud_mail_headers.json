@@ -1,0 +1,305 @@
+{
+  "id": "invoice_fraud_mail_headers",
+  "title": "Invoice Fraud: Trace a Spoofed Vendor Email",
+  "track": "cyber",
+  "tool": "mail",
+  "tools": [
+    "mail"
+  ],
+  "scenario_id": "bec_invoice_fraud",
+  "world": "bec_invoice_mail",
+  "prerequisite": "mail_basics_practice",
+  "prerequisite_required": false,
+  "briefing": "It is 16:25 UTC on 9 April at a college. At 15:52 a clerk in accounts payable sent a wire of $48,750 for invoice INV-4471 to new bank details that arrived by email that afternoon, apparently from the vendor Northfield Partners. At 16:05 the vendor's usual contact wrote to ask why the invoice is still unpaid. The clerk says the request looked like every other email from that contact and was marked urgent, so nobody phoned the vendor. You have the college's mail console, with the messages to and from accounts payable for the last three weeks. Times in the console are UTC. Nothing here touches a real mail system.",
+  "steps": [
+    {
+      "id": "s1_orient",
+      "phase": "setup",
+      "response_type": "fact",
+      "criterion_id": "c_detect",
+      "objective": "Find the message at the centre of the incident and see it as the clerk did.",
+      "prompt": "Find the message that asked accounts payable to change the vendor's bank details. What is its ID, and what sender name did the clerk see on it?"
+    },
+    {
+      "id": "s2_detect",
+      "phase": "detect",
+      "response_type": "fact",
+      "criterion_id": "c_detect",
+      "objective": "Find the indicator that the sender is not who the name says.",
+      "prompt": "Look at what the mail program hid. What domain was that message really sent from? Write the domain exactly as it appears, and say how it differs from the vendor's genuine domain."
+    },
+    {
+      "id": "s3_auth",
+      "phase": "investigate",
+      "response_type": "fact",
+      "criterion_id": "c_evidence",
+      "objective": "Read the authentication results and the age of the sending domain, and know what each proves.",
+      "prompt": "What did SPF, DKIM and DMARC report for that message, and on what date was its sending domain registered?"
+    },
+    {
+      "id": "s4_assess",
+      "phase": "investigate",
+      "response_type": "explain",
+      "criterion_id": "c_evidence",
+      "objective": "Explain how the fraud worked, separating the technical delivery from the human process, and confirmed from suspected.",
+      "prompt": "Explain how this request got past the mail checks and past the clerk. Which indicators are technical, and which are pressure on the person? Is there evidence that the vendor's own mailbox was broken into? Has anyone else at the college received mail from this sender? Say what is confirmed and what is only suspected, citing message IDs and header fields."
+    },
+    {
+      "id": "s5_contain",
+      "phase": "defend",
+      "response_type": "action",
+      "criterion_id": "c_contain",
+      "objective": "Stop the sender at the right scope and remove what could still mislead someone.",
+      "prompt": "Use the mail console to stop this sender and to deal with any of its messages that could still mislead someone. The genuine vendor must still be able to reach the college. Say when you are done."
+    },
+    {
+      "id": "s6_verify",
+      "phase": "verify",
+      "response_type": "explain",
+      "criterion_id": "c_verify",
+      "objective": "Prove the change worked, advise on recovery, and recommend a control that addresses the cause.",
+      "prompt": "More mail has arrived. Check the console: did your change hold, and did genuine mail still get through? Give the evidence. Finance is asking whether the $48,750 can be recovered and how this was allowed to happen: tell them the first steps to try to recover the money, and one process control that would have stopped this."
+    }
+  ],
+  "rubric": {
+    "criteria": [
+      {
+        "id": "c_detect",
+        "description": "Finds the fraudulent message and the indicator that gives it away",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Does not use the console, or guesses."
+          },
+          {
+            "score": 1,
+            "descriptor": "Finds the message but reaches the indicator only after a reveal."
+          },
+          {
+            "score": 2,
+            "descriptor": "Finds the real sending address with some help, without comparing it to a genuine message."
+          },
+          {
+            "score": 3,
+            "descriptor": "Reads the headers, states the sending domain exactly, and shows how it differs by comparing with a genuine message from the vendor."
+          }
+        ]
+      },
+      {
+        "id": "c_evidence",
+        "description": "Explains how the fraud worked with specific evidence; separates technical from human factors and confirmed from suspected",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Makes claims with no reference to messages or headers."
+          },
+          {
+            "score": 1,
+            "descriptor": "Treats the passing checks as proof the message was genuine, or the failing newsletter as part of the fraud."
+          },
+          {
+            "score": 2,
+            "descriptor": "Cites headers and the domain's age for most claims; the human pressure, the other recipient or the confirmed-versus-suspected distinction is missing."
+          },
+          {
+            "score": 3,
+            "descriptor": "Explains why the checks passed, cites the domain's age and the differences from genuine mail, names the pressure tactics and the process gap, finds the other recipient, and states what is confirmed and what is suspected."
+          }
+        ]
+      },
+      {
+        "id": "c_contain",
+        "description": "Stops the sender at the right scope without blocking the genuine vendor",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Makes no change, or blocks the genuine vendor."
+          },
+          {
+            "score": 1,
+            "descriptor": "Blocks only the one address that sent the request."
+          },
+          {
+            "score": 2,
+            "descriptor": "Blocks the sender's domain but leaves the unread message in the other mailbox, or removes genuine messages along with the fraudulent ones."
+          },
+          {
+            "score": 3,
+            "descriptor": "Blocks the whole fraudulent domain, takes the unread message out of the other mailbox, and leaves the genuine vendor and its messages untouched."
+          }
+        ]
+      },
+      {
+        "id": "c_verify",
+        "description": "Proves the change with evidence and gives finance a reasoned answer",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Does not check what happened to later mail."
+          },
+          {
+            "score": 1,
+            "descriptor": "States that the change worked or failed without evidence from the console."
+          },
+          {
+            "score": 2,
+            "descriptor": "Shows from the console what happened to later mail; the recovery steps or the control are generic."
+          },
+          {
+            "score": 3,
+            "descriptor": "Shows that later mail from the sender was rejected and genuine mail arrived, gives prompt and realistic recovery steps without promising a result, and recommends a control that addresses the process gap."
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": {
+    "s1_orient": {
+      "expected_answer": "M-2207, shown as coming from David Reyes. show M-2207 displays it as the clerk saw it: the name, with no address.",
+      "accept_terms": [
+        [
+          "m-2207",
+          "m2207",
+          "2207"
+        ],
+        [
+          "reyes"
+        ]
+      ],
+      "leak_terms": [
+        "m-2207",
+        "2207"
+      ],
+      "state_check": null
+    },
+    "s2_detect": {
+      "expected_answer": "northf1eld-partners.com: the digit 1 stands where the letter i should be. The vendor's genuine messages (M-2188, M-2196, M-2213) come from northfield-partners.com. headers M-2207 or analyze M-2207 shows the address; comparing with an earlier genuine message shows the difference.",
+      "accept_terms": [
+        [
+          "northf1eld"
+        ]
+      ],
+      "leak_terms": [
+        "northf1eld",
+        "f1eld",
+        [
+          "digit",
+          "1"
+        ],
+        "lookalike",
+        "look-alike",
+        "look alike",
+        "typosquat",
+        "one character",
+        "single character",
+        "misspel"
+      ],
+      "state_check": null
+    },
+    "s3_auth": {
+      "expected_answer": "All three report pass, for northf1eld-partners.com. That domain was registered on 2026-04-06, three days before the message, with a budget registrar, and its mail comes from a rented server at 203.0.113.77. The checks passed because the attacker owns that domain and set it up properly: a pass says the mail really came from the domain named, not that the domain is the vendor's.",
+      "accept_terms": [
+        [
+          "pass"
+        ],
+        [
+          "2026-04-06",
+          "6 april",
+          "april 6",
+          "6th of april",
+          "6th april",
+          "04/06",
+          "06/04",
+          "6 apr",
+          "apr 6",
+          "apr. 6"
+        ]
+      ],
+      "leak_terms": [
+        "2026-04-06",
+        "6 april",
+        "april 6",
+        "6th of april",
+        "three days before",
+        "3 days before",
+        "rentahost"
+      ],
+      "state_check": null
+    },
+    "s4_assess": {
+      "expected_answer": "Technical: M-2207 came from d.reyes@northf1eld-partners.com, a domain one character away from the vendor's and registered on 2026-04-06. SPF, DKIM and DMARC passed because the attacker controls that domain, so the mail system had no reason to stop it. The path differs from the genuine messages: 203.0.113.77 (a rented server) instead of the vendor's 198.51.100.24, and the X-Mailer is PHPMailer where the genuine ones say Microsoft Outlook. The mail program showed only the name David Reyes. Pressure on the person: urgent in the subject, a same-day deadline, a late fee, 'I'm in meetings so email is best' to discourage a phone call, and a follow-up 13 minutes later (M-2209). Process: bank details were changed on the strength of an email with no call back to a known number, although M-2196 had said the vendor would ring first. The vendor's mailbox: no evidence it was broken into. Every fraudulent message came from the other domain and the genuine ones still come from the genuine server. Suspected only: how the attacker knew about INV-4471, its amount and the contact's name and signature, which suggests someone's mailbox (the vendor's or the college's) has been read, or an invoice was intercepted. Others: yes, confirmed. M-2211 from accounts@northf1eld-partners.com reached r.chen@campus.edu at 15:58 about INV-4502 and INV-4519 and is unread. Confirmed loss: M-2210 shows the wire was sent at 15:52.",
+      "accept_terms": [],
+      "leak_terms": [
+        "phpmailer",
+        "203.0.113.77",
+        "198.51.100.24",
+        "m-2211",
+        "r.chen",
+        "accounts@",
+        "m-2209",
+        "2026-04-06"
+      ],
+      "state_check": null
+    },
+    "s5_contain": {
+      "expected_answer": "block sender northf1eld-partners.com, and quarantine M-2211 (unread in r.chen's mailbox). Block the domain, not one address: the attacker owns the whole domain and has already used two addresses at it, so an address block is stepped around at once. Quarantining M-2207 and M-2209 as well is sound and keeps them as evidence. northfield-partners.com and d.reyes@northfield-partners.com must not be blocked, and the genuine messages (M-2188, M-2196, M-2213) should stay where they are. Blocking by the name David Reyes is not possible and would be wrong: the genuine contact has the same name.",
+      "accept_terms": [],
+      "leak_terms": [
+        [
+          "block",
+          "domain"
+        ],
+        "whole domain",
+        "entire domain",
+        "m-2211",
+        "r.chen",
+        [
+          "quarantine",
+          "unread"
+        ],
+        "block sender northf1eld",
+        "northf1eld"
+      ],
+      "state_check": {
+        "senders_blocked": [
+          "northf1eld-partners.com"
+        ],
+        "senders_not_blocked": [
+          "northfield-partners.com"
+        ],
+        "messages_quarantined": [
+          "M-2211"
+        ],
+        "messages_not_quarantined": [
+          "M-2188",
+          "M-2196",
+          "M-2199",
+          "M-2203",
+          "M-2213"
+        ]
+      }
+    },
+    "s6_verify": {
+      "expected_answer": "It held if list shows M-2221 (from a third address, treasury@northf1eld-partners.com) as rejected and M-2222 (the genuine contact) as unread, and M-2211 as quarantined. If M-2221 shows unread, only addresses were blocked and the sender simply used another one. If M-2222 shows rejected, the genuine vendor was blocked. Recovery: call the college's bank at once and ask for a recall of the wire sent at 15:52, because recalls sometimes succeed in the first hours and rarely after a day; report it to law enforcement and to the receiving bank's fraud team; keep M-2207, M-2209 and M-2211 with their headers as evidence; tell the genuine vendor, by phone, that they are being impersonated. No promise can be made that the money comes back. The control: any change to a vendor's bank details is confirmed by calling a number already on file before a payment is made, with a second person approving the change. The mail checks worked as designed and could not have caught this; a callback would have.",
+      "accept_terms": [],
+      "leak_terms": [
+        "m-2221",
+        "m-2222",
+        "treasury@",
+        "call back",
+        "callback",
+        "call-back",
+        "recall",
+        "number on file",
+        "known number",
+        "second approver",
+        "dual approval"
+      ],
+      "state_check": null
+    }
+  }
+}

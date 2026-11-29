@@ -109,7 +109,11 @@ def step_evidence(events: List[dict], exercise: Exercise) -> Dict[str, StepEvide
             item.firewall_rules = _rows(snapshot.get("firewall_rules"), MAX_RULES_SHOWN, 120)
             tables = {title: _rows(snapshot.get(key), MAX_STATE_ROWS, 200)
                       for key, (tool, title) in STATE_TABLES.items() if tool in exercise.tools}
-            item.state_tables = {title: rows for title, rows in tables.items() if rows}
+            # A machine table with nothing isolated and nothing killed tells the marker nothing, so it is left out.
+            item.state_tables = {
+                title: rows for title, rows in tables.items()
+                if rows and (title != "Machines" or any(row.get("isolated") is True or row.get("killed") for row in rows))
+            }
             if accepted and item.seconds is None:
                 item.seconds = _seconds_between(posed_at.get(item.step_id), event.get("ts"))
     for item in steps.values():

@@ -1,0 +1,915 @@
+{
+ "id": "ransomware_edr",
+ "events_file": "events.csv",
+ "edr": {
+  "now": "2026-03-04T06:20:00Z",
+  "hosts": [
+   {
+    "name": "dc01",
+    "ip": "10.5.10.2",
+    "os": "Windows Server 2022",
+    "role": "Domain controller (every sign-in goes through it)",
+    "user": "",
+    "processes": [
+     {
+      "pid": 4,
+      "ppid": 0,
+      "name": "System",
+      "user": "SYSTEM",
+      "started": "2026-02-08T03:12:44Z",
+      "signer": "Microsoft Windows",
+      "protected": true
+     },
+     {
+      "pid": 620,
+      "ppid": 4,
+      "name": "services.exe",
+      "user": "SYSTEM",
+      "started": "2026-02-08T03:12:44Z",
+      "path": "C:\\Windows\\System32\\services.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "services.exe",
+      "protected": true
+     },
+     {
+      "pid": 812,
+      "ppid": 620,
+      "name": "svchost.exe",
+      "user": "SYSTEM",
+      "started": "2026-02-08T03:12:44Z",
+      "path": "C:\\Windows\\System32\\svchost.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "svchost.exe -k netsvcs -p -s Schedule"
+     },
+     {
+      "pid": 700,
+      "ppid": 4,
+      "name": "lsass.exe",
+      "user": "SYSTEM",
+      "started": "2026-02-08T03:12:50Z",
+      "path": "C:\\Windows\\System32\\lsass.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "lsass.exe",
+      "protected": true
+     },
+     {
+      "pid": 1510,
+      "ppid": 620,
+      "name": "dns.exe",
+      "user": "SYSTEM",
+      "started": "2026-02-08T03:13:05Z",
+      "path": "C:\\Windows\\System32\\dns.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "dns.exe"
+     },
+     {
+      "pid": 1890,
+      "ppid": 620,
+      "name": "monitor-agent.exe",
+      "user": "SYSTEM",
+      "started": "2026-02-08T03:13:20Z",
+      "path": "C:\\Program Files\\Northwatch\\monitor-agent.exe",
+      "signer": "Northwatch Monitoring LLC",
+      "cmdline": "monitor-agent.exe",
+      "connections": [
+       {
+        "dst": "10.5.10.60",
+        "port": 8443,
+        "sent": "48 MB",
+        "received": "2 MB"
+       }
+      ]
+     },
+     {
+      "pid": 5544,
+      "ppid": 1890,
+      "name": "powershell.exe",
+      "user": "svc-monitor",
+      "started": "2026-03-04T06:15:00Z",
+      "path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "powershell.exe -NoProfile -EncodedCommand RwBlAHQALQBDAG8AdQBuAHQAZQByACAAJwBcAFAAcgBvAGMAZQBzAHMAbwByACcA",
+      "files": "Read performance counters. No files written."
+     }
+    ]
+   },
+   {
+    "name": "bkp01",
+    "ip": "10.5.10.7",
+    "os": "Windows Server 2019",
+    "role": "Backup server",
+    "user": "svc-backup",
+    "processes": [
+     {
+      "pid": 4,
+      "ppid": 0,
+      "name": "System",
+      "user": "SYSTEM",
+      "started": "2026-02-22T03:10:40Z",
+      "signer": "Microsoft Windows",
+      "protected": true
+     },
+     {
+      "pid": 620,
+      "ppid": 4,
+      "name": "services.exe",
+      "user": "SYSTEM",
+      "started": "2026-02-22T03:10:40Z",
+      "path": "C:\\Windows\\System32\\services.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "services.exe",
+      "protected": true
+     },
+     {
+      "pid": 812,
+      "ppid": 620,
+      "name": "svchost.exe",
+      "user": "SYSTEM",
+      "started": "2026-02-22T03:10:40Z",
+      "path": "C:\\Windows\\System32\\svchost.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "svchost.exe -k netsvcs -p -s Schedule"
+     },
+     {
+      "pid": 1920,
+      "ppid": 620,
+      "name": "backup-agent.exe",
+      "user": "SYSTEM",
+      "started": "2026-02-22T03:11:02Z",
+      "path": "C:\\Program Files\\VaultKeep\\backup-agent.exe",
+      "signer": "VaultKeep Software Inc",
+      "cmdline": "backup-agent.exe",
+      "files": "Last complete backup set written at 2026-03-03T01:12Z. The job that started at 2026-03-04T01:00Z failed at 02:05Z: files changed while they were being read."
+     },
+     {
+      "pid": 2208,
+      "ppid": 620,
+      "name": "PSEXESVC.exe",
+      "user": "SYSTEM",
+      "started": "2026-03-04T02:04:12Z",
+      "path": "C:\\Windows\\PSEXESVC.exe",
+      "signer": "Microsoft Corporation",
+      "cmdline": "PSEXESVC.exe",
+      "running": false,
+      "ended": "2026-03-04T02:04:20Z",
+      "files": "Started one program sent from another machine, then stopped."
+     },
+     {
+      "pid": 2260,
+      "ppid": 620,
+      "name": "winupd-svc.exe",
+      "user": "SYSTEM",
+      "started": "2026-03-04T02:04:15Z",
+      "path": "C:\\ProgramData\\winupd-svc.exe",
+      "signer": "",
+      "cmdline": "winupd-svc.exe --service \"Windows Update Helper\" --keep winupd.exe",
+      "sha256": "0e7d41a9c3b85f2610d9a47e8c3b5f02a16d7e90b4c82f5a3916e0d7b4a8c25f",
+      "connections": [
+       {
+        "dst": "10.5.10.22",
+        "port": 445,
+        "sent": "3 MB"
+       },
+       {
+        "dst": "10.5.10.23",
+        "port": 445,
+        "sent": "3 MB"
+       },
+       {
+        "dst": "10.5.20.31",
+        "port": 445,
+        "sent": "3 MB"
+       }
+      ],
+      "files": "Installed itself as a service named Windows Update Helper that starts with the machine. Copied winupd.exe to three other machines."
+     },
+     {
+      "pid": 3344,
+      "ppid": 2260,
+      "name": "winupd.exe",
+      "user": "SYSTEM",
+      "started": "2026-03-04T02:04:18Z",
+      "path": "C:\\ProgramData\\winupd.exe",
+      "signer": "",
+      "cmdline": "winupd.exe --paths D:\\ E:\\ --ext .locked --note README_RESTORE.txt",
+      "sha256": "b3f8a1d04c7e92561fa0d83b47c26e19d5087a3c1e64f92b0d7a5c8e3f16042a",
+      "files": "Renamed 212,480 files to *.locked under D:\\BackupSets (62% of the volume). Still writing.",
+      "restarted_by": 2260
+     },
+     {
+      "pid": 3390,
+      "ppid": 3344,
+      "name": "vssadmin.exe",
+      "user": "SYSTEM",
+      "started": "2026-03-04T02:04:19Z",
+      "path": "C:\\Windows\\System32\\vssadmin.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "vssadmin.exe delete shadows /all /quiet",
+      "running": false,
+      "ended": "2026-03-04T02:04:21Z",
+      "files": "Deleted every shadow copy on this machine."
+     }
+    ]
+   },
+   {
+    "name": "fs-fin01",
+    "ip": "10.5.10.22",
+    "os": "Windows Server 2019",
+    "role": "Finance file server",
+    "user": "",
+    "processes": [
+     {
+      "pid": 4,
+      "ppid": 0,
+      "name": "System",
+      "user": "SYSTEM",
+      "started": "2026-02-15T03:09:11Z",
+      "signer": "Microsoft Windows",
+      "protected": true
+     },
+     {
+      "pid": 620,
+      "ppid": 4,
+      "name": "services.exe",
+      "user": "SYSTEM",
+      "started": "2026-02-15T03:09:11Z",
+      "path": "C:\\Windows\\System32\\services.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "services.exe",
+      "protected": true
+     },
+     {
+      "pid": 812,
+      "ppid": 620,
+      "name": "svchost.exe",
+      "user": "SYSTEM",
+      "started": "2026-02-15T03:09:11Z",
+      "path": "C:\\Windows\\System32\\svchost.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "svchost.exe -k netsvcs -p -s Schedule"
+     },
+     {
+      "pid": 2100,
+      "ppid": 620,
+      "name": "PSEXESVC.exe",
+      "user": "SYSTEM",
+      "started": "2026-03-04T02:31:20Z",
+      "path": "C:\\Windows\\PSEXESVC.exe",
+      "signer": "Microsoft Corporation",
+      "cmdline": "PSEXESVC.exe",
+      "running": false,
+      "ended": "2026-03-04T02:31:28Z",
+      "files": "Started one program sent from another machine, then stopped."
+     },
+     {
+      "pid": 3008,
+      "ppid": 2100,
+      "name": "winupd.exe",
+      "user": "SYSTEM",
+      "started": "2026-03-04T02:31:25Z",
+      "path": "C:\\ProgramData\\winupd.exe",
+      "signer": "",
+      "cmdline": "winupd.exe --paths F:\\ --ext .locked --note README_RESTORE.txt",
+      "sha256": "b3f8a1d04c7e92561fa0d83b47c26e19d5087a3c1e64f92b0d7a5c8e3f16042a",
+      "files": "Renamed 388,112 files to *.locked under F:\\Finance. Wrote README_RESTORE.txt to 1,204 folders. Finished.",
+      "running": false,
+      "ended": "2026-03-04T04:37:02Z"
+     }
+    ]
+   },
+   {
+    "name": "fs-share02",
+    "ip": "10.5.10.23",
+    "os": "Windows Server 2019",
+    "role": "Shared drives file server",
+    "user": "",
+    "processes": [
+     {
+      "pid": 4,
+      "ppid": 0,
+      "name": "System",
+      "user": "SYSTEM",
+      "started": "2026-02-15T03:20:37Z",
+      "signer": "Microsoft Windows",
+      "protected": true
+     },
+     {
+      "pid": 620,
+      "ppid": 4,
+      "name": "services.exe",
+      "user": "SYSTEM",
+      "started": "2026-02-15T03:20:37Z",
+      "path": "C:\\Windows\\System32\\services.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "services.exe",
+      "protected": true
+     },
+     {
+      "pid": 812,
+      "ppid": 620,
+      "name": "svchost.exe",
+      "user": "SYSTEM",
+      "started": "2026-02-15T03:20:37Z",
+      "path": "C:\\Windows\\System32\\svchost.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "svchost.exe -k netsvcs -p -s Schedule"
+     },
+     {
+      "pid": 2050,
+      "ppid": 620,
+      "name": "PSEXESVC.exe",
+      "user": "SYSTEM",
+      "started": "2026-03-04T03:01:58Z",
+      "path": "C:\\Windows\\PSEXESVC.exe",
+      "signer": "Microsoft Corporation",
+      "cmdline": "PSEXESVC.exe",
+      "running": false,
+      "ended": "2026-03-04T03:02:06Z",
+      "files": "Started one program sent from another machine, then stopped."
+     },
+     {
+      "pid": 2876,
+      "ppid": 2050,
+      "name": "winupd.exe",
+      "user": "SYSTEM",
+      "started": "2026-03-04T03:02:03Z",
+      "path": "C:\\ProgramData\\winupd.exe",
+      "signer": "",
+      "cmdline": "winupd.exe --paths G:\\ --ext .locked --note README_RESTORE.txt",
+      "sha256": "b3f8a1d04c7e92561fa0d83b47c26e19d5087a3c1e64f92b0d7a5c8e3f16042a",
+      "files": "Renamed 501,877 files to *.locked under G:\\Shared. Wrote README_RESTORE.txt to 2,310 folders. Finished.",
+      "running": false,
+      "ended": "2026-03-04T05:44:19Z"
+     }
+    ]
+   },
+   {
+    "name": "app-erp01",
+    "ip": "10.5.10.40",
+    "os": "Windows Server 2022",
+    "role": "Order entry and invoicing server",
+    "user": "",
+    "processes": [
+     {
+      "pid": 4,
+      "ppid": 0,
+      "name": "System",
+      "user": "SYSTEM",
+      "started": "2026-02-20T03:15:08Z",
+      "signer": "Microsoft Windows",
+      "protected": true
+     },
+     {
+      "pid": 620,
+      "ppid": 4,
+      "name": "services.exe",
+      "user": "SYSTEM",
+      "started": "2026-02-20T03:15:08Z",
+      "path": "C:\\Windows\\System32\\services.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "services.exe",
+      "protected": true
+     },
+     {
+      "pid": 812,
+      "ppid": 620,
+      "name": "svchost.exe",
+      "user": "SYSTEM",
+      "started": "2026-02-20T03:15:08Z",
+      "path": "C:\\Windows\\System32\\svchost.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "svchost.exe -k netsvcs -p -s Schedule"
+     },
+     {
+      "pid": 1700,
+      "ppid": 620,
+      "name": "erp-server.exe",
+      "user": "svc-erp",
+      "started": "2026-02-20T03:15:40Z",
+      "path": "D:\\Meridian\\erp-server.exe",
+      "signer": "Meridian Business Systems",
+      "cmdline": "erp-server.exe"
+     },
+     {
+      "pid": 1760,
+      "ppid": 620,
+      "name": "sqlservr.exe",
+      "user": "svc-sql",
+      "started": "2026-02-20T03:15:31Z",
+      "path": "C:\\Program Files\\Microsoft SQL Server\\MSSQL16.MSSQLSERVER\\MSSQL\\Binn\\sqlservr.exe",
+      "signer": "Microsoft Corporation",
+      "cmdline": "sqlservr.exe"
+     }
+    ]
+   },
+   {
+    "name": "ws-jlee-14",
+    "ip": "10.5.20.14",
+    "os": "Windows 11",
+    "role": "Sales workstation",
+    "user": "jlee",
+    "processes": [
+     {
+      "pid": 4,
+      "ppid": 0,
+      "name": "System",
+      "user": "SYSTEM",
+      "started": "2026-03-03T08:02:11Z",
+      "signer": "Microsoft Windows",
+      "protected": true
+     },
+     {
+      "pid": 620,
+      "ppid": 4,
+      "name": "services.exe",
+      "user": "SYSTEM",
+      "started": "2026-03-03T08:02:11Z",
+      "path": "C:\\Windows\\System32\\services.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "services.exe",
+      "protected": true
+     },
+     {
+      "pid": 812,
+      "ppid": 620,
+      "name": "svchost.exe",
+      "user": "SYSTEM",
+      "started": "2026-03-03T08:02:11Z",
+      "path": "C:\\Windows\\System32\\svchost.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "svchost.exe -k netsvcs -p -s Schedule"
+     },
+     {
+      "pid": 760,
+      "ppid": 4,
+      "name": "winlogon.exe",
+      "user": "SYSTEM",
+      "started": "2026-03-03T08:02:11Z",
+      "path": "C:\\Windows\\System32\\winlogon.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "winlogon.exe",
+      "protected": true
+     },
+     {
+      "pid": 3180,
+      "ppid": 760,
+      "name": "explorer.exe",
+      "user": "jlee",
+      "started": "2026-03-03T08:03:40Z",
+      "path": "C:\\Windows\\explorer.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "explorer.exe"
+     },
+     {
+      "pid": 4460,
+      "ppid": 3180,
+      "name": "OUTLOOK.EXE",
+      "user": "jlee",
+      "started": "2026-03-03T08:05:12Z",
+      "path": "C:\\Program Files\\Microsoft Office\\root\\Office16\\OUTLOOK.EXE",
+      "signer": "Microsoft Corporation",
+      "cmdline": "OUTLOOK.EXE",
+      "connections": [
+       {
+        "dst": "198.51.100.25",
+        "port": 443,
+        "sent": "4 MB",
+        "received": "22 MB"
+       }
+      ]
+     },
+     {
+      "pid": 4988,
+      "ppid": 3180,
+      "name": "cmd.exe",
+      "user": "jlee",
+      "started": "2026-03-03T22:44:02Z",
+      "path": "C:\\Windows\\System32\\cmd.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "cmd.exe",
+      "running": false,
+      "ended": "2026-03-04T02:05:30Z"
+     },
+     {
+      "pid": 5012,
+      "ppid": 4988,
+      "name": "svchost.exe",
+      "user": "jlee",
+      "started": "2026-03-03T22:47:31Z",
+      "path": "C:\\ProgramData\\Microsoft\\Sync\\svchost.exe",
+      "signer": "",
+      "cmdline": "svchost.exe copy \\\\fs-fin01\\Finance \\\\fs-share02\\HR remote:in --transfers 16",
+      "sha256": "a92c5e07d1b4836f0e2d79c4a15b8f63d07e2a94c1b5f8306d9e4a7c2b10f5d8",
+      "connections": [
+       {
+        "dst": "203.0.113.42",
+        "port": 443,
+        "sent": "41.2 GB",
+        "received": "310 MB"
+       }
+      ],
+      "files": "Read 18,640 files under \\\\fs-fin01\\Finance and \\\\fs-share02\\HR between 22:48Z and 01:55Z. Wrote none."
+     },
+     {
+      "pid": 5388,
+      "ppid": 4988,
+      "name": "PsExec64.exe",
+      "user": "jlee",
+      "started": "2026-03-04T02:04:05Z",
+      "path": "C:\\ProgramData\\Microsoft\\Sync\\PsExec64.exe",
+      "signer": "Microsoft Corporation",
+      "cmdline": "PsExec64.exe \\\\bkp01 -u CORP\\svc-backup -p ******** -s -d -c winupd-svc.exe",
+      "running": false,
+      "ended": "2026-03-04T02:04:25Z",
+      "connections": [
+       {
+        "dst": "10.5.10.7",
+        "port": 445,
+        "sent": "3 MB"
+       }
+      ],
+      "files": "Copied winupd-svc.exe and winupd.exe to \\\\bkp01\\ADMIN$ and started winupd-svc.exe there."
+     }
+    ]
+   },
+   {
+    "name": "ws-fin-07",
+    "ip": "10.5.20.31",
+    "os": "Windows 11",
+    "role": "Finance workstation",
+    "user": "rgomez",
+    "processes": [
+     {
+      "pid": 4,
+      "ppid": 0,
+      "name": "System",
+      "user": "SYSTEM",
+      "started": "2026-03-03T07:51:29Z",
+      "signer": "Microsoft Windows",
+      "protected": true
+     },
+     {
+      "pid": 620,
+      "ppid": 4,
+      "name": "services.exe",
+      "user": "SYSTEM",
+      "started": "2026-03-03T07:51:29Z",
+      "path": "C:\\Windows\\System32\\services.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "services.exe",
+      "protected": true
+     },
+     {
+      "pid": 812,
+      "ppid": 620,
+      "name": "svchost.exe",
+      "user": "SYSTEM",
+      "started": "2026-03-03T07:51:29Z",
+      "path": "C:\\Windows\\System32\\svchost.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "svchost.exe -k netsvcs -p -s Schedule"
+     },
+     {
+      "pid": 760,
+      "ppid": 4,
+      "name": "winlogon.exe",
+      "user": "SYSTEM",
+      "started": "2026-03-03T07:51:29Z",
+      "path": "C:\\Windows\\System32\\winlogon.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "winlogon.exe",
+      "protected": true
+     },
+     {
+      "pid": 2990,
+      "ppid": 760,
+      "name": "explorer.exe",
+      "user": "rgomez",
+      "started": "2026-03-03T07:52:55Z",
+      "path": "C:\\Windows\\explorer.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "explorer.exe"
+     },
+     {
+      "pid": 4100,
+      "ppid": 2990,
+      "name": "EXCEL.EXE",
+      "user": "rgomez",
+      "started": "2026-03-03T16:20:09Z",
+      "path": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE",
+      "signer": "Microsoft Corporation",
+      "cmdline": "EXCEL.EXE"
+     },
+     {
+      "pid": 2452,
+      "ppid": 620,
+      "name": "PSEXESVC.exe",
+      "user": "SYSTEM",
+      "started": "2026-03-04T05:52:40Z",
+      "path": "C:\\Windows\\PSEXESVC.exe",
+      "signer": "Microsoft Corporation",
+      "cmdline": "PSEXESVC.exe",
+      "running": false,
+      "ended": "2026-03-04T05:52:47Z",
+      "files": "Started one program sent from another machine, then stopped."
+     },
+     {
+      "pid": 5120,
+      "ppid": 2452,
+      "name": "winupd.exe",
+      "user": "SYSTEM",
+      "started": "2026-03-04T05:52:44Z",
+      "path": "C:\\ProgramData\\winupd.exe",
+      "signer": "",
+      "cmdline": "winupd.exe --paths C:\\Users --ext .locked --note README_RESTORE.txt --spread",
+      "sha256": "b3f8a1d04c7e92561fa0d83b47c26e19d5087a3c1e64f92b0d7a5c8e3f16042a",
+      "files": "Renamed 9,318 files to *.locked under C:\\Users\\rgomez. Still writing.",
+      "connections": [
+       {
+        "dst": "10.5.10.40",
+        "port": 445,
+        "sent": "2 KB"
+       },
+       {
+        "dst": "10.5.20.52",
+        "port": 445,
+        "sent": "2 KB"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "ws-hr-03",
+    "ip": "10.5.20.52",
+    "os": "Windows 11",
+    "role": "HR workstation",
+    "user": "tnguyen",
+    "processes": [
+     {
+      "pid": 4,
+      "ppid": 0,
+      "name": "System",
+      "user": "SYSTEM",
+      "started": "2026-03-04T05:58:14Z",
+      "signer": "Microsoft Windows",
+      "protected": true
+     },
+     {
+      "pid": 620,
+      "ppid": 4,
+      "name": "services.exe",
+      "user": "SYSTEM",
+      "started": "2026-03-04T05:58:14Z",
+      "path": "C:\\Windows\\System32\\services.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "services.exe",
+      "protected": true
+     },
+     {
+      "pid": 812,
+      "ppid": 620,
+      "name": "svchost.exe",
+      "user": "SYSTEM",
+      "started": "2026-03-04T05:58:14Z",
+      "path": "C:\\Windows\\System32\\svchost.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "svchost.exe -k netsvcs -p -s Schedule"
+     },
+     {
+      "pid": 760,
+      "ppid": 4,
+      "name": "winlogon.exe",
+      "user": "SYSTEM",
+      "started": "2026-03-04T05:58:14Z",
+      "path": "C:\\Windows\\System32\\winlogon.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "winlogon.exe",
+      "protected": true
+     },
+     {
+      "pid": 3050,
+      "ppid": 760,
+      "name": "explorer.exe",
+      "user": "tnguyen",
+      "started": "2026-03-04T05:59:30Z",
+      "path": "C:\\Windows\\explorer.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "explorer.exe"
+     },
+     {
+      "pid": 4302,
+      "ppid": 3050,
+      "name": "OUTLOOK.EXE",
+      "user": "tnguyen",
+      "started": "2026-03-04T06:01:44Z",
+      "path": "C:\\Program Files\\Microsoft Office\\root\\Office16\\OUTLOOK.EXE",
+      "signer": "Microsoft Corporation",
+      "cmdline": "OUTLOOK.EXE",
+      "connections": [
+       {
+        "dst": "198.51.100.25",
+        "port": 443,
+        "sent": "1 MB",
+        "received": "9 MB"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "alerts": [
+   {
+    "id": "A-3085",
+    "time": "2026-03-03T18:00:04Z",
+    "host": "app-erp01",
+    "severity": "info",
+    "title": "Agent updated",
+    "detail": "The agent on this machine updated itself to version 7.4.2."
+   },
+   {
+    "id": "A-3098",
+    "time": "2026-03-03T22:41:09Z",
+    "host": "ws-jlee-14",
+    "severity": "low",
+    "title": "Remote desktop sign-in",
+    "detail": "jlee signed in by remote desktop from 10.5.250.19, an address in the VPN pool. This is the first remote desktop sign-in to this machine in 90 days."
+   },
+   {
+    "id": "A-3100",
+    "time": "2026-03-04T01:55:12Z",
+    "host": "ws-jlee-14",
+    "severity": "medium",
+    "title": "Large upload to an outside address",
+    "pid": 5012,
+    "detail": "One process has sent 41.2 GB to a single outside address since 22:48Z."
+   },
+   {
+    "id": "A-3102",
+    "time": "2026-03-04T02:03:51Z",
+    "host": "dc01",
+    "severity": "low",
+    "title": "Service account sign-in from a workstation",
+    "detail": "CORP\\svc-backup signed in from ws-jlee-14 (10.5.20.14). In the last 90 days this account has signed in only from bkp01."
+   },
+   {
+    "id": "A-3103",
+    "time": "2026-03-04T02:04:21Z",
+    "host": "bkp01",
+    "severity": "high",
+    "title": "Shadow copies deleted",
+    "pid": 3390,
+    "detail": "vssadmin.exe deleted every shadow copy on this machine."
+   },
+   {
+    "id": "A-3104",
+    "time": "2026-03-04T02:04:58Z",
+    "host": "bkp01",
+    "severity": "critical",
+    "title": "Mass file rename",
+    "pid": 3344,
+    "detail": "More than 1,000 files were renamed to *.locked in 30 seconds under D:\\BackupSets."
+   },
+   {
+    "id": "A-3106",
+    "time": "2026-03-04T02:31:40Z",
+    "host": "fs-fin01",
+    "severity": "critical",
+    "title": "Mass file rename",
+    "pid": 3008,
+    "detail": "More than 1,000 files were renamed to *.locked in 30 seconds under F:\\Finance."
+   },
+   {
+    "id": "A-3109",
+    "time": "2026-03-04T03:02:31Z",
+    "host": "fs-share02",
+    "severity": "critical",
+    "title": "Mass file rename",
+    "pid": 2876,
+    "detail": "More than 1,000 files were renamed to *.locked in 30 seconds under G:\\Shared."
+   },
+   {
+    "id": "A-3112",
+    "time": "2026-03-04T04:37:02Z",
+    "host": "fs-fin01",
+    "severity": "high",
+    "title": "Same text file written to many folders",
+    "pid": 3008,
+    "detail": "README_RESTORE.txt was written to 1,204 folders."
+   },
+   {
+    "id": "A-3117",
+    "time": "2026-03-04T05:52:58Z",
+    "host": "ws-fin-07",
+    "severity": "critical",
+    "title": "Mass file rename",
+    "pid": 5120,
+    "detail": "More than 1,000 files were renamed to *.locked in 30 seconds under C:\\Users\\rgomez."
+   },
+   {
+    "id": "A-3118",
+    "time": "2026-03-04T05:53:05Z",
+    "host": "app-erp01",
+    "severity": "medium",
+    "title": "Inbound file-share connection refused",
+    "detail": "A connection from ws-fin-07 (10.5.20.31) to the administrative share was refused: the account used has no rights on this server."
+   },
+   {
+    "id": "A-3120",
+    "time": "2026-03-04T06:15:00Z",
+    "host": "dc01",
+    "severity": "medium",
+    "title": "PowerShell started with an encoded command",
+    "pid": 5544,
+    "detail": "powershell.exe was started with -EncodedCommand. This alert has been raised on dc01 at a quarter past every hour for 90 days."
+   }
+  ],
+  "followups": [
+   {
+    "when": {
+     "host_isolated": "dc01"
+    },
+    "alert": {
+     "id": "A-3136",
+     "time": "2026-03-04T06:36:10Z",
+     "host": "dc01",
+     "severity": "high",
+     "title": "Sign-in requests are not reaching this machine",
+     "detail": "412 sign-in requests failed in 10 minutes. Order entry and the warehouse scanners report that nobody can sign in."
+    }
+   },
+   {
+    "when": {
+     "host_isolated": "app-erp01"
+    },
+    "alert": {
+     "id": "A-3137",
+     "time": "2026-03-04T06:37:25Z",
+     "host": "app-erp01",
+     "severity": "high",
+     "title": "No client has connected for 15 minutes",
+     "detail": "Order entry and invoicing are unreachable for every user."
+    }
+   },
+   {
+    "when": {
+     "host_online": "ws-fin-07"
+    },
+    "alert": {
+     "id": "A-3138",
+     "time": "2026-03-04T06:38:02Z",
+     "host": "ws-hr-03",
+     "severity": "critical",
+     "title": "Mass file rename",
+     "detail": "winupd.exe was copied from ws-fin-07 (10.5.20.31) and started by PSEXESVC.exe. 2,150 files have been renamed to *.locked so far."
+    }
+   },
+   {
+    "when": {
+     "host_online": "ws-jlee-14"
+    },
+    "alert": {
+     "id": "A-3139",
+     "time": "2026-03-04T06:39:30Z",
+     "host": "ws-jlee-14",
+     "severity": "medium",
+     "title": "Large upload to an outside address",
+     "pid": 5012,
+     "detail": "The same process has sent a further 1.3 GB to the same outside address since 06:20Z."
+    }
+   },
+   {
+    "when": {
+     "process_running": [
+      "ws-fin-07",
+      "C:\\ProgramData\\winupd.exe"
+     ]
+    },
+    "alert": {
+     "id": "A-3140",
+     "time": "2026-03-04T06:40:11Z",
+     "host": "ws-fin-07",
+     "severity": "critical",
+     "title": "Mass file rename",
+     "detail": "A further 6,200 files have been renamed to *.locked under C:\\Users since 06:20Z."
+    }
+   },
+   {
+    "when": {
+     "process_running": [
+      "bkp01",
+      "C:\\ProgramData\\winupd.exe"
+     ]
+    },
+    "alert": {
+     "id": "A-3141",
+     "time": "2026-03-04T06:41:47Z",
+     "host": "bkp01",
+     "severity": "critical",
+     "title": "Mass file rename",
+     "detail": "81% of D:\\BackupSets has now been renamed to *.locked."
+    }
+   }
+  ]
+ }
+}
