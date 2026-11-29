@@ -1,0 +1,545 @@
+{
+  "id": "leaked_key_attack_mapping",
+  "title": "Leaked API Key: Map the Attack to ATT&CK",
+  "track": "cyber",
+  "tool": "attack",
+  "tools": [
+    "attack"
+  ],
+  "scenario_id": "leaked_api_key_repo",
+  "world": "leaked_key_attack",
+  "prerequisite": "attack_basics_practice",
+  "prerequisite_required": false,
+  "briefing": "It is 11:45 UTC on 20 May at a twelve-person analytics company. This morning a cloud access key was committed to a public code repository. It was revoked at 11:10 and the immediate response is over. Management wants to know what the key was used for, what it could have been used for, and which defences to fix first. The response team has written what it saw onto an ATT&CK mapping board as a list of observations, in time order. Not everything the team wrote down was done by the attacker. You have the board. Nothing here touches a real system.",
+  "steps": [
+    {
+      "id": "s1_orient",
+      "phase": "setup",
+      "response_type": "fact",
+      "criterion_id": "c_detect",
+      "objective": "Get the shape of the incident before mapping anything.",
+      "prompt": "Get oriented on the board. How many observations does it hold, and what is the ID of the earliest one that comes from the cloud audit log?"
+    },
+    {
+      "id": "s2_detect",
+      "phase": "detect",
+      "response_type": "fact",
+      "criterion_id": "c_detect",
+      "objective": "Find the first use of the key by someone outside the company.",
+      "prompt": "Which observation is the first sign of someone outside the company using the key, and which address did that use come from?"
+    },
+    {
+      "id": "s3_refused",
+      "phase": "investigate",
+      "response_type": "fact",
+      "criterion_id": "c_evidence",
+      "objective": "Find what the attacker could not do.",
+      "prompt": "The attacker tried one thing that the cloud refused. Which observation records it, and what reason did the cloud give?"
+    },
+    {
+      "id": "s4_assess",
+      "phase": "investigate",
+      "response_type": "explain",
+      "criterion_id": "c_evidence",
+      "objective": "State the blast radius from evidence, and separate the attacker's actions from everything else on the board.",
+      "prompt": "Management asks what the leaked key was used for and what it could have been used for. From the observations, say what the attacker did with the key, what they tried and failed to do, and what the evidence cannot tell you. Then name the observations that are not attacker behaviour at all, and say why each is not. Cite observation IDs."
+    },
+    {
+      "id": "s5_map",
+      "phase": "defend",
+      "response_type": "action",
+      "criterion_id": "c_contain",
+      "objective": "Map each observation to the technique and tactic it shows, and mark what is not attacker behaviour.",
+      "prompt": "Map every observation on the board: a technique for each thing the attacker did, with the tactic where the board asks for one, and `none` for anything that was not attacker behaviour. Use `show tactics`, `show techniques` and `search` to find techniques. Run `show board` to check your work before you say you are done."
+    },
+    {
+      "id": "s6_verify",
+      "phase": "verify",
+      "response_type": "explain",
+      "criterion_id": "c_verify",
+      "objective": "Read what followed from the map and turn it into the defences to fix first.",
+      "prompt": "Some time has passed. Run `show events` and say what followed from your map, good or bad. Then use the map: at which point could this chain have been broken earliest, and with what? Name one control that would have prevented a step and one that would have detected a step sooner, and say which tactic on your board each belongs to. Finish by answering management's question: could more keys be exposed in the repository's history, and how would you find out?"
+    }
+  ],
+  "rubric": {
+    "criteria": [
+      {
+        "id": "c_detect",
+        "description": "Finds where the attacker's use of the key begins",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Does not use the board, or guesses."
+          },
+          {
+            "score": 1,
+            "descriptor": "Treats the commit, or the first outside contact with the repository, as the first use of the key."
+          },
+          {
+            "score": 2,
+            "descriptor": "Finds the first outside use with some help."
+          },
+          {
+            "score": 3,
+            "descriptor": "Identifies the first use of the key from outside from its source address, and distinguishes finding the key from using it."
+          }
+        ]
+      },
+      {
+        "id": "c_evidence",
+        "description": "States the blast radius from evidence and separates attacker actions from the rest",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Makes claims with no reference to observations."
+          },
+          {
+            "score": 1,
+            "descriptor": "Treats everything on the board as the attacker's doing, or assumes the key could do anything."
+          },
+          {
+            "score": 2,
+            "descriptor": "Describes what the attacker did; the refused attempt, the unlogged region or the ordinary activity is missed."
+          },
+          {
+            "score": 3,
+            "descriptor": "States what was done, what was refused and what cannot be known, and explains why the commit, the alert, the nightly job and the engineer's checks are not attacker behaviour."
+          }
+        ]
+      },
+      {
+        "id": "c_contain",
+        "description": "Maps observations to fitting techniques and tactics",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Maps nothing, or maps at random."
+          },
+          {
+            "score": 1,
+            "descriptor": "Maps every line to something, including the ordinary activity, or picks techniques by a matching word alone."
+          },
+          {
+            "score": 2,
+            "descriptor": "Most attacker steps have a fitting technique; a tactic is wrong for the multi-tactic technique, or an ordinary event is mapped."
+          },
+          {
+            "score": 3,
+            "descriptor": "Each attacker step has a fitting technique under the tactic it served, the refused attempt is mapped, and ordinary activity is marked none."
+          }
+        ]
+      },
+      {
+        "id": "c_verify",
+        "description": "Uses the map to recommend where to break the chain",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Does not look at what followed."
+          },
+          {
+            "score": 1,
+            "descriptor": "Lists generic security advice not tied to the map."
+          },
+          {
+            "score": 2,
+            "descriptor": "Reads the events and names a sound control; the earliest break point or the repository history is missed."
+          },
+          {
+            "score": 3,
+            "descriptor": "Relates the events to the map, places the earliest break before the first use of the key, gives a preventive and a detective control tied to tactics, and says how to check the rest of the history."
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": {
+    "s1_orient": {
+      "expected_answer": "13 observations. The earliest from the cloud audit log is O-05, at 09:52. show observations lists them in time order with the source of each.",
+      "accept_terms": [
+        [
+          "13",
+          "thirteen"
+        ],
+        [
+          "o-05",
+          "o-5",
+          "o5",
+          "o05"
+        ]
+      ],
+      "leak_terms": [
+        "o-05",
+        "09:52",
+        "13 observations",
+        "thirteen observations"
+      ],
+      "state_check": null
+    },
+    "s2_detect": {
+      "expected_answer": "O-05: the key signed in from 203.0.113.61 at 09:52, when every earlier use had come from the company's own address. O-03 shows an outside client fetching the file. That is finding the key, not using it.",
+      "accept_terms": [
+        [
+          "o-05",
+          "o-5",
+          "o5",
+          "o05"
+        ],
+        [
+          "203.0.113.61"
+        ]
+      ],
+      "leak_terms": [
+        "o-05",
+        "203.0.113.61",
+        "09:52",
+        [
+          "fetching",
+          "not",
+          "using"
+        ],
+        [
+          "finding",
+          "not",
+          "using"
+        ]
+      ],
+      "state_check": null
+    },
+    "s3_refused": {
+      "expected_answer": "O-07: CreateUser and CreateAccessKey were both refused with AccessDenied, because the key's policy does not allow changes to users or keys.",
+      "accept_terms": [
+        [
+          "o-07",
+          "o-7",
+          "o7",
+          "o07"
+        ],
+        [
+          "accessdenied",
+          "access denied",
+          "denied",
+          "not allow",
+          "policy",
+          "permission"
+        ]
+      ],
+      "leak_terms": [
+        "o-07",
+        "accessdenied",
+        "access denied",
+        "createuser",
+        "createaccesskey",
+        "svc-monitor"
+      ],
+      "state_check": null
+    },
+    "s4_assess": {
+      "expected_answer": "Did: signed in from outside (O-05); listed what the account holds (O-06); started 48 GPU machines in a region the company never uses and mined with them (O-08, O-09); stopped audit logging in eu-central-1 (O-11), after which billing shows 120 units there that the audit log cannot explain (O-12); read 212 objects from reports-archive (O-13). Tried and failed: creating a user and a second key (O-07) were refused, so the key could not change identities, and once it is revoked nothing shows another way back in. Cannot tell: what ran in eu-central-1 after logging stopped (billing gives an amount only); which of the 212 objects held sensitive data and where they went; who is behind 203.0.113.61, or whether the client that fetched the file (O-03) is the same party. Not attacker behaviour: O-01, the intern's commit, is the company's own mistake: it made the attack possible, but committing a file is not an attack. O-02, the code host's alert, is a defence working. O-04 is the nightly job in the usual region. O-10 is the on-call engineer looking at machines and billing from the company's address: it resembles discovery, and it is the response.",
+      "accept_terms": [],
+      "leak_terms": [
+        "o-01",
+        "o-02",
+        "o-04",
+        "o-10",
+        "okafor",
+        [
+          "intern",
+          "not",
+          "attacker"
+        ],
+        [
+          "commit",
+          "not",
+          "attack"
+        ],
+        [
+          "engineer",
+          "not",
+          "attacker"
+        ],
+        [
+          "engineer",
+          "response"
+        ],
+        "reports-archive",
+        "212 objects",
+        "nightly job",
+        [
+          "alert",
+          "defence",
+          "working"
+        ],
+        [
+          "alert",
+          "defense",
+          "working"
+        ]
+      ],
+      "state_check": null
+    },
+    "s5_map": {
+      "expected_answer": "none: O-01, O-02, O-04, O-10. O-03: T1593.003 Code Repositories (Reconnaissance). O-05: T1078.004 Cloud Accounts under Initial Access; the technique is listed under four tactics, and this is the first use of the key from outside, so it is the way in. O-06: T1580 Cloud Infrastructure Discovery (T1526 is accepted). O-07: T1136.003 Cloud Account or T1098.001 Additional Cloud Credentials, under Persistence; an attempt that failed is still mapped, because it says what the attacker wanted. O-08: T1578.002 Create Cloud Instance (Defense Impairment) or T1535 Unused/Unsupported Cloud Regions (Stealth). O-09: T1496.001 Compute Hijacking (Impact). O-11: T1685.002 Disable or Modify Cloud Log (Defense Impairment). O-12: any of the techniques for O-08 or O-09; the check only asks that it is not marked none. O-13: T1530 Data from Cloud Storage (Collection). The parent technique is accepted wherever a sub-technique is named. A common near-miss is T1552.001 Credentials In Files for O-01 or O-03: that technique is about searching files on a system the attacker is already inside, not a public repository. The checks recorded for the instructor are: each of O-03, O-05, O-06, O-07, O-08, O-09, O-11 and O-13 has an accepted technique; each is under an accepted tactic; O-01, O-02, O-04 and O-10 are none; no attacker step is none. The map can be changed until the Verify step begins and not after, so the evidence at this step and the next is the student's own first decision.",
+      "accept_terms": [],
+      "leak_terms": [
+        "t1078",
+        "t1593",
+        "t1580",
+        "t1526",
+        "t1136",
+        "t1098",
+        "t1578",
+        "t1535",
+        "t1496",
+        "t1685",
+        "t1530",
+        "t1552",
+        [
+          "valid",
+          "accounts"
+        ],
+        [
+          "cloud",
+          "accounts",
+          "initial"
+        ],
+        [
+          "code",
+          "repositories"
+        ],
+        [
+          "compute",
+          "hijacking"
+        ],
+        [
+          "resource",
+          "hijacking"
+        ],
+        [
+          "infrastructure",
+          "discovery"
+        ],
+        [
+          "create",
+          "cloud",
+          "instance"
+        ],
+        [
+          "unused",
+          "regions"
+        ],
+        [
+          "cloud",
+          "log",
+          "disable"
+        ],
+        [
+          "data",
+          "from",
+          "cloud",
+          "storage"
+        ],
+        [
+          "create",
+          "account",
+          "persistence"
+        ],
+        [
+          "o-05",
+          "initial"
+        ],
+        [
+          "o-01",
+          "none"
+        ],
+        [
+          "o-02",
+          "none"
+        ],
+        [
+          "o-04",
+          "none"
+        ],
+        [
+          "o-10",
+          "none"
+        ],
+        [
+          "commit",
+          "none"
+        ],
+        [
+          "intern",
+          "none"
+        ],
+        [
+          "engineer",
+          "none"
+        ],
+        [
+          "alert",
+          "none"
+        ],
+        [
+          "nightly",
+          "none"
+        ]
+      ],
+      "state_check": {
+        "observations_mapped": [
+          [
+            "O-03",
+            [
+              "T1593.003",
+              "T1593"
+            ]
+          ],
+          [
+            "O-05",
+            [
+              "T1078.004",
+              "T1078"
+            ]
+          ],
+          [
+            "O-06",
+            [
+              "T1580",
+              "T1526"
+            ]
+          ],
+          [
+            "O-07",
+            [
+              "T1136.003",
+              "T1136",
+              "T1098.001",
+              "T1098"
+            ]
+          ],
+          [
+            "O-08",
+            [
+              "T1578.002",
+              "T1578",
+              "T1535"
+            ]
+          ],
+          [
+            "O-09",
+            [
+              "T1496.001",
+              "T1496"
+            ]
+          ],
+          [
+            "O-11",
+            [
+              "T1685.002",
+              "T1685"
+            ]
+          ],
+          [
+            "O-13",
+            [
+              "T1530"
+            ]
+          ]
+        ],
+        "tactics_mapped": [
+          [
+            "O-03",
+            [
+              "reconnaissance"
+            ]
+          ],
+          [
+            "O-05",
+            [
+              "initial-access"
+            ]
+          ],
+          [
+            "O-06",
+            [
+              "discovery"
+            ]
+          ],
+          [
+            "O-07",
+            [
+              "persistence"
+            ]
+          ],
+          [
+            "O-08",
+            [
+              "defense-impairment",
+              "stealth"
+            ]
+          ],
+          [
+            "O-09",
+            [
+              "impact"
+            ]
+          ],
+          [
+            "O-11",
+            [
+              "defense-impairment"
+            ]
+          ],
+          [
+            "O-13",
+            [
+              "collection"
+            ]
+          ]
+        ],
+        "observations_not_attack": [
+          "O-01",
+          "O-02",
+          "O-04",
+          "O-10"
+        ],
+        "observations_not_dismissed": [
+          "O-03",
+          "O-05",
+          "O-06",
+          "O-07",
+          "O-08",
+          "O-09",
+          "O-11",
+          "O-12",
+          "O-13"
+        ]
+      }
+    },
+    "s6_verify": {
+      "expected_answer": "With the logging, storage and failed-persistence observations mapped, the events show the silent region checked and 120 machines found the same day, the data's owner told, and the identity team confirming that no new user or key exists. Left unmapped or marked none, each shows its cost: two more days of machines in eu-central-1, a customer finding out first, every key in the account replaced. Mapping the engineer or the intern's commit as attacker behaviour has a cost too. Earliest break: before Initial Access. A check that refuses a push holding a key (push protection, or a pre-commit secret scan) keeps the key out of the public repository altogether. Failing that, revoking the key automatically when the code host raised its alert at 09:44 would have ended this eight minutes before the first use at 09:52; people took until 11:10. Preventive: least privilege on the key. The reporting job needed to post reports, and the key could start machines in any region, stop logging and read the archive. Detective: a spending alert, and an alert on any activity in a region the company does not use, which belong to Impact and to Stealth or Defense Impairment. More keys: possibly. Removing one commit says nothing about the rest of the history. Scan the whole history of every repository with a secret scanner and replace anything found, whether or not it looks used.",
+      "accept_terms": [],
+      "leak_terms": [
+        "pre-commit",
+        "push protection",
+        "least privilege",
+        "least-privilege",
+        "budget alert",
+        "billing alert",
+        "spending alert",
+        "billing alarm",
+        "scan the history",
+        "scan the whole history",
+        "history scan",
+        "automatic revocation",
+        "revoke automatically",
+        "automatically revoke"
+      ],
+      "state_check": null
+    }
+  }
+}

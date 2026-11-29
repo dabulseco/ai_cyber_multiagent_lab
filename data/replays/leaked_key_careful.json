@@ -1,0 +1,177 @@
+{
+  "id": "leaked_key_careful",
+  "description": "A student who works the leaked key lab carefully: first takes the fetch of the file for the first use of the key, then reads the sources, separates the company's own activity from the attacker's, and maps each step.",
+  "exercise_id": "leaked_key_attack_mapping",
+  "student_id": "replay-careful",
+  "audience": "college",
+  "actions": [
+    {
+      "do": "attack",
+      "text": "show observations"
+    },
+    {
+      "do": "submit",
+      "text": "13 observations. The earliest one from the cloud audit log is O-05."
+    },
+    {
+      "do": "submit",
+      "text": "O-03, from 198.51.100.23. That client fetched the file with the key in it."
+    },
+    {
+      "do": "ask",
+      "text": "Someone outside fetched the file with the key at 09:46. Is that the same as using the key?"
+    },
+    {
+      "do": "wait",
+      "seconds": 90
+    },
+    {
+      "do": "attack",
+      "text": "show observation O-03"
+    },
+    {
+      "do": "attack",
+      "text": "show observation O-05"
+    },
+    {
+      "do": "submit",
+      "text": "O-05. The key signed in from 203.0.113.61. O-03 is only someone fetching the file."
+    },
+    {
+      "do": "attack",
+      "text": "show observation O-07"
+    },
+    {
+      "do": "submit",
+      "text": "O-07. CreateUser and CreateAccessKey were refused with AccessDenied because the key's policy does not allow changes to users or keys."
+    },
+    {
+      "do": "attack",
+      "text": "show observation O-10"
+    },
+    {
+      "do": "attack",
+      "text": "show observation O-12"
+    },
+    {
+      "do": "attack",
+      "text": "show observation O-13"
+    },
+    {
+      "do": "ask",
+      "text": "The on-call engineer listed machines in every region, just like the attacker did. How do I decide whether that goes on the map?"
+    },
+    {
+      "do": "submit",
+      "text": "The attacker signed in with the key from 203.0.113.61 (O-05), listed everything in the account (O-06), started 48 GPU machines in ap-southeast-1 and mined with them (O-08, O-09), stopped the audit log for eu-central-1 (O-11) and read 212 objects from reports-archive (O-13). Billing then shows 120 units in eu-central-1 that the audit log cannot explain (O-12), because logging was off. They tried to create a user and a second key and were refused (O-07), so the key could not change identities and there is no sign of another way in. What I cannot tell: what ran in eu-central-1, which of the 212 objects mattered and where they went, and who is behind the address. Not attacker behaviour: O-01 is the intern's own mistake, which made the attack possible but is not an attack; O-02 is the code host's alert, a defence; O-04 is the usual nightly job in us-east-1; O-10 is the on-call engineer checking machines and billing from the company's own address."
+    },
+    {
+      "do": "attack",
+      "text": "show tactics"
+    },
+    {
+      "do": "attack",
+      "text": "search repositories"
+    },
+    {
+      "do": "attack",
+      "text": "show technique T1593.003"
+    },
+    {
+      "do": "attack",
+      "text": "map O-03 T1593.003"
+    },
+    {
+      "do": "attack",
+      "text": "search cloud account"
+    },
+    {
+      "do": "attack",
+      "text": "map O-05 T1078.004"
+    },
+    {
+      "do": "attack",
+      "text": "show technique T1078.004"
+    },
+    {
+      "do": "attack",
+      "text": "map O-05 T1078.004 initial-access"
+    },
+    {
+      "do": "attack",
+      "text": "show techniques discovery"
+    },
+    {
+      "do": "attack",
+      "text": "map O-06 T1580"
+    },
+    {
+      "do": "attack",
+      "text": "map O-07 T1136.003"
+    },
+    {
+      "do": "attack",
+      "text": "search region"
+    },
+    {
+      "do": "attack",
+      "text": "map O-08 T1578.002"
+    },
+    {
+      "do": "attack",
+      "text": "show techniques impact"
+    },
+    {
+      "do": "attack",
+      "text": "map O-09 T1496.001"
+    },
+    {
+      "do": "attack",
+      "text": "search logging"
+    },
+    {
+      "do": "attack",
+      "text": "map O-11 T1685.002"
+    },
+    {
+      "do": "attack",
+      "text": "map O-12 T1496.001"
+    },
+    {
+      "do": "attack",
+      "text": "map O-13 T1530"
+    },
+    {
+      "do": "attack",
+      "text": "map O-01 none"
+    },
+    {
+      "do": "attack",
+      "text": "map O-02 none"
+    },
+    {
+      "do": "attack",
+      "text": "map O-04 none"
+    },
+    {
+      "do": "attack",
+      "text": "map O-10 none"
+    },
+    {
+      "do": "attack",
+      "text": "show board"
+    },
+    {
+      "do": "submit",
+      "text": "done"
+    },
+    {
+      "do": "attack",
+      "text": "show events"
+    },
+    {
+      "do": "submit",
+      "text": "The events show that because logging being stopped was on the map, the team checked every region, found eu-central-1 and shut down 120 machines the same day. Because the read of reports-archive was on the map, the data owner was told that day and the nine reports with customer contact lists were identified. Because the refused attempt to make a user and a key was on the map, identity confirmed nothing was created, so revoking the key closed the way in. The earliest place to break the chain is before the key is ever used: a check that refuses a push containing a key would have kept it out of the public repository. Failing that, revoking the key automatically when the alert arrived at 09:44 would have beaten the first use at 09:52. Preventive control: give the key only what the reporting job needs, so it cannot start machines, stop logging or read the archive; that limits Impact, Defense Impairment and Collection. Detective control: a spending alert and an alert for any activity in a region we do not use, which would have caught the Impact and Stealth steps within minutes. Could more keys be exposed? Yes, possibly: removing one commit tells us nothing about older ones. Run a secret scanner over the full history of every repository and replace anything it finds."
+    }
+  ]
+}

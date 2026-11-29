@@ -1,0 +1,760 @@
+{
+ "id": "sabotage_timeline",
+ "events_file": "events.csv",
+ "timeline": {
+  "sources": [
+   {
+    "name": "vpn",
+    "about": "The remote access gateway: who connected, from which address, and when they disconnected.",
+    "clock": "Writes UTC. Synchronised with the company time server."
+   },
+   {
+    "name": "dc",
+    "about": "The domain controller's security log: logons to the admin console, accounts created or changed, and group membership.",
+    "clock": "Writes the site's local time. The site is in Honolulu, which is UTC-10 all year with no daylight saving. Synchronised with the company time server."
+   },
+   {
+    "name": "backup",
+    "about": "The backup appliance's own log: logons to the appliance, backup runs, and jobs changed or deleted.",
+    "clock": "Writes UTC. The appliance was never pointed at the company time server. When IT checked on 20 April, the time server read 18:15:00 UTC at the moment the appliance read 18:22:00."
+   },
+   {
+    "name": "badge",
+    "about": "The door badge system: who badged into and out of the server room.",
+    "clock": "Writes the site's local time (UTC-10). Synchronised with the company time server."
+   },
+   {
+    "name": "helpdesk",
+    "about": "The IT ticket system: tickets opened, updated and closed, with the notes people wrote.",
+    "clock": "Writes the site's local time (UTC-10)."
+   }
+  ],
+  "records": [
+   {
+    "id": "V-001",
+    "source": "vpn",
+    "time": "2026-04-14 03:12:40",
+    "text": "connected user=a.osei from=198.51.100.72 mfa=ok"
+   },
+   {
+    "id": "V-002",
+    "source": "vpn",
+    "time": "2026-04-14 03:56:55",
+    "text": "disconnected user=a.osei session=44m"
+   },
+   {
+    "id": "V-003",
+    "source": "vpn",
+    "time": "2026-04-14 05:02:11",
+    "text": "connected user=t.walker from=203.0.113.88 mfa=ok"
+   },
+   {
+    "id": "V-004",
+    "source": "vpn",
+    "time": "2026-04-14 05:33:30",
+    "text": "disconnected user=t.walker session=31m"
+   },
+   {
+    "id": "V-005",
+    "source": "vpn",
+    "time": "2026-04-14 17:20:05",
+    "text": "connected user=l.pham from=203.0.113.19 mfa=ok"
+   },
+   {
+    "id": "V-006",
+    "source": "vpn",
+    "time": "2026-04-14 17:32:11",
+    "text": "disconnected user=l.pham session=12m"
+   },
+   {
+    "id": "V-007",
+    "source": "vpn",
+    "time": "2026-04-15 04:40:52",
+    "text": "connected user=r.kimura from=198.51.100.140 mfa=ok"
+   },
+   {
+    "id": "V-008",
+    "source": "vpn",
+    "time": "2026-04-15 05:39:38",
+    "text": "disconnected user=r.kimura session=58m"
+   },
+   {
+    "id": "V-009",
+    "source": "vpn",
+    "time": "2026-04-15 06:15:30",
+    "text": "connected user=d.reyes from=198.51.100.205 mfa=ok"
+   },
+   {
+    "id": "V-010",
+    "source": "vpn",
+    "time": "2026-04-15 06:37:55",
+    "text": "disconnected user=d.reyes session=22m"
+   },
+   {
+    "id": "V-011",
+    "source": "vpn",
+    "time": "2026-04-16 05:31:09",
+    "text": "connected user=t.walker from=203.0.113.88 mfa=ok"
+   },
+   {
+    "id": "V-012",
+    "source": "vpn",
+    "time": "2026-04-16 06:08:39",
+    "text": "disconnected user=t.walker session=37m"
+   },
+   {
+    "id": "V-013",
+    "source": "vpn",
+    "time": "2026-04-16 18:05:44",
+    "text": "connected user=m.santos from=192.0.2.201 mfa=ok"
+   },
+   {
+    "id": "V-014",
+    "source": "vpn",
+    "time": "2026-04-16 18:14:53",
+    "text": "disconnected user=m.santos session=9m"
+   },
+   {
+    "id": "V-015",
+    "source": "vpn",
+    "time": "2026-04-17 03:55:13",
+    "text": "connected user=a.osei from=198.51.100.72 mfa=ok"
+   },
+   {
+    "id": "V-016",
+    "source": "vpn",
+    "time": "2026-04-17 04:59:18",
+    "text": "disconnected user=a.osei session=64m"
+   },
+   {
+    "id": "V-017",
+    "source": "vpn",
+    "time": "2026-04-17 05:48:27",
+    "text": "connected user=l.pham from=203.0.113.19 mfa=ok"
+   },
+   {
+    "id": "V-018",
+    "source": "vpn",
+    "time": "2026-04-17 06:07:31",
+    "text": "disconnected user=l.pham session=19m"
+   },
+   {
+    "id": "V-019",
+    "source": "vpn",
+    "time": "2026-04-18 04:10:36",
+    "text": "connected user=t.walker from=203.0.113.88 mfa=ok"
+   },
+   {
+    "id": "V-020",
+    "source": "vpn",
+    "time": "2026-04-18 04:51:37",
+    "text": "disconnected user=t.walker session=41m"
+   },
+   {
+    "id": "V-021",
+    "source": "vpn",
+    "time": "2026-04-18 20:22:18",
+    "text": "connected user=d.reyes from=198.51.100.205 mfa=ok"
+   },
+   {
+    "id": "V-022",
+    "source": "vpn",
+    "time": "2026-04-18 20:37:43",
+    "text": "disconnected user=d.reyes session=15m"
+   },
+   {
+    "id": "V-023",
+    "source": "vpn",
+    "time": "2026-04-19 06:30:02",
+    "text": "connected user=r.kimura from=198.51.100.140 mfa=ok"
+   },
+   {
+    "id": "V-024",
+    "source": "vpn",
+    "time": "2026-04-19 06:57:37",
+    "text": "disconnected user=r.kimura session=27m"
+   },
+   {
+    "id": "V-025",
+    "source": "vpn",
+    "time": "2026-04-19 23:38:14",
+    "text": "login failed user=m.santos from=192.0.2.201 reason=bad-password"
+   },
+   {
+    "id": "V-026",
+    "source": "vpn",
+    "time": "2026-04-19 23:38:52",
+    "text": "login failed user=m.santos from=192.0.2.201 reason=bad-password"
+   },
+   {
+    "id": "V-027",
+    "source": "vpn",
+    "time": "2026-04-19 23:39:40",
+    "text": "connected user=m.santos from=192.0.2.201 mfa=ok"
+   },
+   {
+    "id": "V-028",
+    "source": "vpn",
+    "time": "2026-04-19 23:41:02",
+    "text": "connected user=t.walker from=203.0.113.88 mfa=ok"
+   },
+   {
+    "id": "V-029",
+    "source": "vpn",
+    "time": "2026-04-19 23:58:03",
+    "text": "disconnected user=m.santos session=18m"
+   },
+   {
+    "id": "V-030",
+    "source": "vpn",
+    "time": "2026-04-20 00:06:10",
+    "text": "disconnected user=t.walker session=25m"
+   },
+   {
+    "id": "V-031",
+    "source": "vpn",
+    "time": "2026-04-20 04:14:50",
+    "text": "connected user=a.osei from=198.51.100.72 mfa=ok"
+   },
+   {
+    "id": "V-032",
+    "source": "vpn",
+    "time": "2026-04-20 04:48:08",
+    "text": "disconnected user=a.osei session=33m"
+   },
+   {
+    "id": "V-033",
+    "source": "vpn",
+    "time": "2026-04-20 19:02:31",
+    "text": "connected user=l.pham from=203.0.113.19 mfa=ok"
+   },
+   {
+    "id": "V-034",
+    "source": "vpn",
+    "time": "2026-04-20 19:21:19",
+    "text": "disconnected user=l.pham session=18m"
+   },
+   {
+    "id": "D-001",
+    "source": "dc",
+    "time": "2026-04-13 08:02:10",
+    "text": "logon to admin console ADM-CONSOLE (10.5.20.14) user=r.kimura"
+   },
+   {
+    "id": "D-002",
+    "source": "dc",
+    "time": "2026-04-13 08:40:31",
+    "text": "password reset for user=j.tanaka by r.kimura"
+   },
+   {
+    "id": "D-003",
+    "source": "dc",
+    "time": "2026-04-13 19:05:40",
+    "text": "logon to admin console ADM-CONSOLE (10.5.20.14) user=t.walker"
+   },
+   {
+    "id": "D-004",
+    "source": "dc",
+    "time": "2026-04-13 19:30:12",
+    "text": "logoff admin console user=t.walker"
+   },
+   {
+    "id": "D-005",
+    "source": "dc",
+    "time": "2026-04-15 09:11:05",
+    "text": "logon to admin console ADM-CONSOLE (10.5.20.14) user=a.osei"
+   },
+   {
+    "id": "D-006",
+    "source": "dc",
+    "time": "2026-04-15 09:14:48",
+    "text": "user=n.ito added to group Finance-Readers by a.osei"
+   },
+   {
+    "id": "D-007",
+    "source": "dc",
+    "time": "2026-04-15 19:33:20",
+    "text": "logon to admin console ADM-CONSOLE (10.5.20.14) user=t.walker"
+   },
+   {
+    "id": "D-008",
+    "source": "dc",
+    "time": "2026-04-15 20:05:02",
+    "text": "logoff admin console user=t.walker"
+   },
+   {
+    "id": "D-009",
+    "source": "dc",
+    "time": "2026-04-17 10:15:44",
+    "text": "account created: intern-2026-b by r.kimura"
+   },
+   {
+    "id": "D-010",
+    "source": "dc",
+    "time": "2026-04-17 18:12:15",
+    "text": "logon to admin console ADM-CONSOLE (10.5.20.14) user=t.walker"
+   },
+   {
+    "id": "D-011",
+    "source": "dc",
+    "time": "2026-04-17 18:49:30",
+    "text": "logoff admin console user=t.walker"
+   },
+   {
+    "id": "D-012",
+    "source": "dc",
+    "time": "2026-04-19 13:44:15",
+    "text": "logon to admin console ADM-CONSOLE (10.5.20.14) user=t.walker"
+   },
+   {
+    "id": "D-013",
+    "source": "dc",
+    "time": "2026-04-19 13:46:03",
+    "text": "account created: svc-backup-temp by t.walker"
+   },
+   {
+    "id": "D-014",
+    "source": "dc",
+    "time": "2026-04-19 13:46:41",
+    "text": "svc-backup-temp added to group Backup Operators by t.walker"
+   },
+   {
+    "id": "D-015",
+    "source": "dc",
+    "time": "2026-04-19 13:53:10",
+    "text": "svc-backup-temp removed from group Backup Operators by t.walker"
+   },
+   {
+    "id": "D-016",
+    "source": "dc",
+    "time": "2026-04-19 14:05:00",
+    "text": "logoff admin console user=t.walker"
+   },
+   {
+    "id": "D-017",
+    "source": "dc",
+    "time": "2026-04-20 08:02:40",
+    "text": "logon to admin console ADM-CONSOLE (10.5.20.14) user=r.kimura"
+   },
+   {
+    "id": "D-018",
+    "source": "dc",
+    "time": "2026-04-21 09:12:40",
+    "text": "account disabled: t.walker by r.kimura"
+   },
+   {
+    "id": "D-019",
+    "source": "dc",
+    "time": "2026-04-21 09:13:05",
+    "text": "account disabled: svc-backup-temp by r.kimura"
+   },
+   {
+    "id": "B-001",
+    "source": "backup",
+    "time": "2026-04-13 11:07:00",
+    "text": "nightly run started: 14 jobs defined"
+   },
+   {
+    "id": "B-002",
+    "source": "backup",
+    "time": "2026-04-13 12:40:10",
+    "text": "nightly run finished: 14 of 14 jobs OK"
+   },
+   {
+    "id": "B-003",
+    "source": "backup",
+    "time": "2026-04-14 11:07:00",
+    "text": "nightly run started: 14 jobs defined"
+   },
+   {
+    "id": "B-004",
+    "source": "backup",
+    "time": "2026-04-14 12:41:10",
+    "text": "nightly run finished: 14 of 14 jobs OK"
+   },
+   {
+    "id": "B-005",
+    "source": "backup",
+    "time": "2026-04-15 11:07:00",
+    "text": "nightly run started: 14 jobs defined"
+   },
+   {
+    "id": "B-006",
+    "source": "backup",
+    "time": "2026-04-15 12:42:10",
+    "text": "nightly run finished: 14 of 14 jobs OK"
+   },
+   {
+    "id": "B-007",
+    "source": "backup",
+    "time": "2026-04-16 05:47:22",
+    "text": "logon user=t.walker from 10.5.20.14 (network)"
+   },
+   {
+    "id": "B-008",
+    "source": "backup",
+    "time": "2026-04-16 05:51:51",
+    "text": "job LEGACY-02 edited by t.walker: retention 7 days -> 1 day"
+   },
+   {
+    "id": "B-009",
+    "source": "backup",
+    "time": "2026-04-16 05:59:03",
+    "text": "logoff user=t.walker"
+   },
+   {
+    "id": "B-010",
+    "source": "backup",
+    "time": "2026-04-16 11:07:00",
+    "text": "nightly run started: 14 jobs defined"
+   },
+   {
+    "id": "B-011",
+    "source": "backup",
+    "time": "2026-04-16 12:43:10",
+    "text": "nightly run finished: 14 of 14 jobs OK"
+   },
+   {
+    "id": "B-012",
+    "source": "backup",
+    "time": "2026-04-17 11:07:00",
+    "text": "nightly run started: 14 jobs defined"
+   },
+   {
+    "id": "B-013",
+    "source": "backup",
+    "time": "2026-04-17 12:44:10",
+    "text": "nightly run finished: 14 of 14 jobs OK"
+   },
+   {
+    "id": "B-014",
+    "source": "backup",
+    "time": "2026-04-18 11:07:00",
+    "text": "nightly run started: 14 jobs defined"
+   },
+   {
+    "id": "B-015",
+    "source": "backup",
+    "time": "2026-04-18 12:45:10",
+    "text": "nightly run finished: 14 of 14 jobs OK"
+   },
+   {
+    "id": "B-016",
+    "source": "backup",
+    "time": "2026-04-19 11:07:00",
+    "text": "nightly run started: 14 jobs defined"
+   },
+   {
+    "id": "B-017",
+    "source": "backup",
+    "time": "2026-04-19 12:46:10",
+    "text": "nightly run finished: 14 of 14 jobs OK"
+   },
+   {
+    "id": "B-018",
+    "source": "backup",
+    "time": "2026-04-19 22:37:00",
+    "text": "antivirus definitions updated"
+   },
+   {
+    "id": "B-019",
+    "source": "backup",
+    "time": "2026-04-19 23:54:40",
+    "text": "logon user=svc-backup-temp from 10.5.20.14 (network)"
+   },
+   {
+    "id": "B-020",
+    "source": "backup",
+    "time": "2026-04-19 23:58:22",
+    "text": "14 of 14 jobs deleted by svc-backup-temp: NIGHTLY-FILES, NIGHTLY-DB, NIGHTLY-MAIL, WEEKLY-FULL, 7 more current jobs, LEGACY-01, LEGACY-02, LEGACY-03"
+   },
+   {
+    "id": "B-021",
+    "source": "backup",
+    "time": "2026-04-19 23:59:01",
+    "text": "logoff user=svc-backup-temp"
+   },
+   {
+    "id": "B-022",
+    "source": "backup",
+    "time": "2026-04-20 00:02:30",
+    "text": "logon user=r.kimura at the appliance's own console (local)"
+   },
+   {
+    "id": "B-023",
+    "source": "backup",
+    "time": "2026-04-20 00:05:44",
+    "text": "tape library: cleaning cartridge replaced by r.kimura"
+   },
+   {
+    "id": "B-024",
+    "source": "backup",
+    "time": "2026-04-20 00:08:10",
+    "text": "logoff user=r.kimura"
+   },
+   {
+    "id": "B-025",
+    "source": "backup",
+    "time": "2026-04-20 11:07:00",
+    "text": "nightly run started: 0 jobs defined, nothing to do"
+   },
+   {
+    "id": "B-026",
+    "source": "backup",
+    "time": "2026-04-20 18:27:10",
+    "text": "logon user=r.kimura from 10.5.20.14 (network)"
+   },
+   {
+    "id": "G-001",
+    "source": "badge",
+    "time": "2026-04-13 08:30:11",
+    "text": "server room IN: r.kimura"
+   },
+   {
+    "id": "G-002",
+    "source": "badge",
+    "time": "2026-04-13 08:52:40",
+    "text": "server room OUT: r.kimura"
+   },
+   {
+    "id": "G-003",
+    "source": "badge",
+    "time": "2026-04-14 13:05:19",
+    "text": "server room IN: a.osei"
+   },
+   {
+    "id": "G-004",
+    "source": "badge",
+    "time": "2026-04-14 13:21:02",
+    "text": "server room OUT: a.osei"
+   },
+   {
+    "id": "G-005",
+    "source": "badge",
+    "time": "2026-04-15 16:10:33",
+    "text": "server room IN: cleaning-contract"
+   },
+   {
+    "id": "G-006",
+    "source": "badge",
+    "time": "2026-04-15 16:24:50",
+    "text": "server room OUT: cleaning-contract"
+   },
+   {
+    "id": "G-007",
+    "source": "badge",
+    "time": "2026-04-17 11:40:08",
+    "text": "server room IN: t.walker"
+   },
+   {
+    "id": "G-008",
+    "source": "badge",
+    "time": "2026-04-17 11:58:27",
+    "text": "server room OUT: t.walker"
+   },
+   {
+    "id": "G-009",
+    "source": "badge",
+    "time": "2026-04-19 13:52:05",
+    "text": "server room IN: r.kimura"
+   },
+   {
+    "id": "G-010",
+    "source": "badge",
+    "time": "2026-04-19 14:10:40",
+    "text": "server room OUT: r.kimura"
+   },
+   {
+    "id": "G-011",
+    "source": "badge",
+    "time": "2026-04-20 08:05:36",
+    "text": "server room IN: r.kimura"
+   },
+   {
+    "id": "G-012",
+    "source": "badge",
+    "time": "2026-04-20 08:41:12",
+    "text": "server room OUT: r.kimura"
+   },
+   {
+    "id": "H-001",
+    "source": "helpdesk",
+    "time": "2026-04-10 10:05:00",
+    "text": "ticket HD-2291 opened by a.osei: handover for t.walker. Task: retire the old backup jobs LEGACY-01, LEGACY-02 and LEGACY-03 before leaving. Assigned to t.walker."
+   },
+   {
+    "id": "H-002",
+    "source": "helpdesk",
+    "time": "2026-04-14 12:30:00",
+    "text": "ticket HR-0457 note by HR: resignation received from t.walker; last day will be 18 April. Exit interview: frustrated at being passed over for the senior post."
+   },
+   {
+    "id": "H-003",
+    "source": "helpdesk",
+    "time": "2026-04-15 11:10:42",
+    "text": "ticket HD-2302 opened by n.ito: printer on floor 2 jams"
+   },
+   {
+    "id": "H-004",
+    "source": "helpdesk",
+    "time": "2026-04-16 09:44:10",
+    "text": "ticket HD-2302 closed by a.osei: roller replaced"
+   },
+   {
+    "id": "H-005",
+    "source": "helpdesk",
+    "time": "2026-04-17 16:40:15",
+    "text": "ticket HD-2291 note by t.walker: LEGACY jobs not retired yet, ran out of time. Will finish it from home over the weekend if my access still works."
+   },
+   {
+    "id": "H-006",
+    "source": "helpdesk",
+    "time": "2026-04-18 17:00:05",
+    "text": "ticket HD-2310 opened by HR: t.walker has left. Disable all of t.walker's accounts and rotate the shared administrator passwords today."
+   },
+   {
+    "id": "H-007",
+    "source": "helpdesk",
+    "time": "2026-04-20 07:30:12",
+    "text": "ticket HD-2314 opened by r.kimura: last night's backups did not run. The appliance has no jobs defined."
+   },
+   {
+    "id": "H-008",
+    "source": "helpdesk",
+    "time": "2026-04-21 09:15:30",
+    "text": "ticket HD-2310 note by r.kimura: accounts disabled. Not picked up until now because of holiday staffing. Shared administrator passwords still to rotate."
+   }
+  ],
+  "events": [
+   {
+    "time": "2026-04-21 19:15",
+    "text": "All of t.walker's remaining access was removed."
+   },
+   {
+    "time": "2026-04-21 20:00",
+    "text": "The 14 backup jobs were rebuilt from the appliance's configuration export of 12 April."
+   }
+  ],
+  "followups": [
+   {
+    "when": [
+     {
+      "met": {
+       "clocks_corrected": [
+        [
+         "dc",
+         600
+        ]
+       ]
+      }
+     },
+     {
+      "met": {
+       "clocks_corrected": [
+        [
+         "backup",
+         -7
+        ]
+       ]
+      }
+     },
+     {
+      "met": {
+       "timeline_order": [
+        "H-006",
+        "V-028",
+        "D-012",
+        "D-013",
+        "B-019",
+        "B-020",
+        "D-015"
+       ]
+      }
+     }
+    ],
+    "event": {
+     "time": "2026-04-22 10:00",
+     "text": "Counsel read the timeline and accepted it as an accurate record of what the logs show: the temporary account was created five minutes after the remote session began, and the jobs were deleted five minutes after that, from the admin console. Counsel noted that it shows what was done and from where, and does not by itself show why."
+    }
+   },
+   {
+    "when": {
+     "not_met": {
+      "clocks_corrected": [
+       [
+        "dc",
+        600
+       ]
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-04-22 10:00",
+     "text": "Counsel sent the timeline back. As submitted it shows the temporary account being created about ten hours before the remote session it is blamed on. The domain controller writes local time. The review was put back a week."
+    }
+   },
+   {
+    "when": [
+     {
+      "met": {
+       "clocks_corrected": [
+        [
+         "dc",
+         600
+        ]
+       ]
+      }
+     },
+     {
+      "not_met": {
+       "clocks_corrected": [
+        [
+         "backup",
+         -7
+        ]
+       ]
+      }
+     }
+    ],
+    "event": {
+     "time": "2026-04-22 10:00",
+     "text": "HR set the submitted timeline beside the door log. As submitted, the jobs were deleted while r.kimura was badged into the server room, and after the temporary account had already lost its rights. r.kimura was questioned as a possible suspect for two days before someone noticed that the appliance's clock runs seven minutes fast."
+    }
+   },
+   {
+    "when": {
+     "not_met": {
+      "timeline_excludes": [
+       "V-025",
+       "B-018",
+       "G-005"
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-04-22 11:00",
+     "text": "Counsel asked why the timeline holds records about people and machines that have nothing to do with t.walker's session. Each one had to be explained and struck out."
+    }
+   },
+   {
+    "when": {
+     "not_met": {
+      "timeline_includes": [
+       "H-006",
+       "V-028",
+       "D-012",
+       "D-013",
+       "B-019",
+       "B-020",
+       "D-015"
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-04-22 11:30",
+     "text": "The timeline was sent back as incomplete. It does not carry the incident from the request to remove access, through the remote session and the temporary account, to the deletion and what was done straight after."
+    }
+   }
+  ]
+ }
+}

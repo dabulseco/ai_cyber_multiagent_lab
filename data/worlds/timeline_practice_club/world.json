@@ -1,0 +1,248 @@
+{
+ "id": "timeline_practice_club",
+ "events_file": "events.csv",
+ "timeline": {
+  "sources": [
+   {
+    "name": "door",
+    "about": "The keypad lock on the club room door: which door code was used, and when.",
+    "clock": "Writes local time. The school is on Central time, which is UTC-6 in early March. Its clock is set by the school network."
+   },
+   {
+    "name": "printer",
+    "about": "The 3D printer's own job log: jobs started, progress, and jobs stopped.",
+    "clock": "Writes UTC. Its clock is set by the school network."
+   },
+   {
+    "name": "laptop",
+    "about": "The club laptop's sign-in log: who signed in and which programs were opened.",
+    "clock": "Writes UTC. Its clock battery is failing, so the clock drifts. When a teacher checked on Monday the laptop read 14:04:00 at the moment the network clock read 14:00:00."
+   }
+  ],
+  "records": [
+   {
+    "id": "DR-001",
+    "source": "door",
+    "time": "2026-03-06 15:40:10",
+    "text": "code accepted: coach"
+   },
+   {
+    "id": "DR-002",
+    "source": "door",
+    "time": "2026-03-06 15:42:30",
+    "text": "code accepted: team-a"
+   },
+   {
+    "id": "DR-003",
+    "source": "door",
+    "time": "2026-03-06 16:31:05",
+    "text": "door locked from inside panel: coach"
+   },
+   {
+    "id": "DR-004",
+    "source": "door",
+    "time": "2026-03-07 08:55:20",
+    "text": "code accepted: coach"
+   },
+   {
+    "id": "DR-005",
+    "source": "door",
+    "time": "2026-03-07 09:20:45",
+    "text": "door locked from inside panel: coach"
+   },
+   {
+    "id": "DR-006",
+    "source": "door",
+    "time": "2026-03-07 10:02:10",
+    "text": "code accepted: team-b"
+   },
+   {
+    "id": "DR-007",
+    "source": "door",
+    "time": "2026-03-07 10:10:00",
+    "text": "code accepted: team-a"
+   },
+   {
+    "id": "DR-008",
+    "source": "door",
+    "time": "2026-03-07 10:31:15",
+    "text": "door locked from inside panel: team-a"
+   },
+   {
+    "id": "PR-001",
+    "source": "printer",
+    "time": "2026-03-06 22:10:00",
+    "text": "job bracket_v3 started from client club-laptop, estimated 21h 30m"
+   },
+   {
+    "id": "PR-002",
+    "source": "printer",
+    "time": "2026-03-07 00:10:00",
+    "text": "job bracket_v3 progress 9%"
+   },
+   {
+    "id": "PR-003",
+    "source": "printer",
+    "time": "2026-03-07 02:10:00",
+    "text": "job bracket_v3 progress 18%"
+   },
+   {
+    "id": "PR-004",
+    "source": "printer",
+    "time": "2026-03-07 04:10:00",
+    "text": "job bracket_v3 progress 27%"
+   },
+   {
+    "id": "PR-005",
+    "source": "printer",
+    "time": "2026-03-07 06:10:00",
+    "text": "job bracket_v3 progress 36%"
+   },
+   {
+    "id": "PR-006",
+    "source": "printer",
+    "time": "2026-03-07 08:10:00",
+    "text": "job bracket_v3 progress 46%"
+   },
+   {
+    "id": "PR-007",
+    "source": "printer",
+    "time": "2026-03-07 10:10:00",
+    "text": "job bracket_v3 progress 55%"
+   },
+   {
+    "id": "PR-008",
+    "source": "printer",
+    "time": "2026-03-07 12:10:00",
+    "text": "job bracket_v3 progress 64%"
+   },
+   {
+    "id": "PR-009",
+    "source": "printer",
+    "time": "2026-03-07 14:10:00",
+    "text": "job bracket_v3 progress 73%"
+   },
+   {
+    "id": "PR-010",
+    "source": "printer",
+    "time": "2026-03-07 16:08:15",
+    "text": "job bracket_v3 cancelled from client club-laptop at 76%"
+   },
+   {
+    "id": "PR-011",
+    "source": "printer",
+    "time": "2026-03-07 16:30:00",
+    "text": "printer idle, bed cooling"
+   },
+   {
+    "id": "PR-012",
+    "source": "printer",
+    "time": "2026-03-08 02:00:00",
+    "text": "nightly self-check passed"
+   },
+   {
+    "id": "LT-001",
+    "source": "laptop",
+    "time": "2026-03-06 22:06:00",
+    "text": "sign-in: team-a shared account"
+   },
+   {
+    "id": "LT-002",
+    "source": "laptop",
+    "time": "2026-03-06 22:08:20",
+    "text": "program opened: PrintDeck"
+   },
+   {
+    "id": "LT-003",
+    "source": "laptop",
+    "time": "2026-03-06 22:16:10",
+    "text": "sign-out: team-a shared account"
+   },
+   {
+    "id": "LT-004",
+    "source": "laptop",
+    "time": "2026-03-07 16:09:00",
+    "text": "sign-in: team-b shared account"
+   },
+   {
+    "id": "LT-005",
+    "source": "laptop",
+    "time": "2026-03-07 16:11:30",
+    "text": "program opened: PrintDeck"
+   },
+   {
+    "id": "LT-006",
+    "source": "laptop",
+    "time": "2026-03-07 16:16:40",
+    "text": "program opened: web browser"
+   },
+   {
+    "id": "LT-007",
+    "source": "laptop",
+    "time": "2026-03-07 16:24:00",
+    "text": "sign-out: team-b shared account"
+   }
+  ],
+  "events": [
+   {
+    "time": "2026-03-07 16:45",
+    "text": "Team A messaged the coach: the bracket print has stopped at 76%."
+   }
+  ],
+  "followups": [
+   {
+    "when": [
+     {
+      "met": {
+       "clocks_corrected": [
+        [
+         "door",
+         360
+        ],
+        [
+         "laptop",
+         -4
+        ]
+       ]
+      }
+     },
+     {
+      "met": {
+       "timeline_order": [
+        "DR-006",
+        "LT-004",
+        "LT-005",
+        "PR-010",
+        "DR-007"
+       ]
+      }
+     }
+    ],
+    "event": {
+     "time": "2026-03-09 15:40",
+     "text": "The coach read the timeline with both teams. Team B had opened PrintDeck to check progress and pressed Cancel when they meant Pause. Nobody had realised. The bracket was printed again on Monday."
+    }
+   },
+   {
+    "when": {
+     "not_met": {
+      "clocks_corrected": [
+       [
+        "door",
+        360
+       ],
+       [
+        "laptop",
+        -4
+       ]
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-03-09 15:40",
+     "text": "The coach could not make the timeline fit what both teams remembered, and the meeting ended in an argument about who was in the room."
+    }
+   }
+  ]
+ }
+}

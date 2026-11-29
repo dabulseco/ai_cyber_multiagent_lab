@@ -1,0 +1,424 @@
+{
+  "id": "insider_sabotage_timeline",
+  "title": "Insider Sabotage: Rebuild the Timeline",
+  "track": "cyber",
+  "tool": "timeline",
+  "tools": [
+    "timeline"
+  ],
+  "scenario_id": "insider_sabotage",
+  "world": "sabotage_timeline",
+  "prerequisite": "timeline_basics_practice",
+  "prerequisite_required": false,
+  "briefing": "It is the afternoon of 21 April at a company in Honolulu. On Monday morning the overnight backups were found not to have run: the backup appliance had no jobs left on it. A systems administrator, t.walker, left the company last week. HR and the company's counsel have asked IT for a timeline of what the logs show, and they have asked whether this was deliberate. You have the timeline builder, loaded with the records IT has gathered from several systems. Their clocks do not agree. Nothing here touches a real system.",
+  "steps": [
+    {
+      "id": "s1_orient",
+      "phase": "setup",
+      "response_type": "fact",
+      "criterion_id": "c_detect",
+      "objective": "Know the sources and their clocks before reading any record.",
+      "prompt": "Get oriented in the builder. How many sources does it hold? One of them has a clock that is known to be wrong: which one, by how much, and is it fast or slow?"
+    },
+    {
+      "id": "s2_detect",
+      "phase": "detect",
+      "response_type": "fact",
+      "criterion_id": "c_detect",
+      "objective": "Find the record of the deletion.",
+      "prompt": "Find the record of the backup jobs being deleted. Which account deleted them, and what time does the appliance's own log give for it?"
+    },
+    {
+      "id": "s3_utc",
+      "phase": "investigate",
+      "response_type": "fact",
+      "criterion_id": "c_evidence",
+      "objective": "Put two sources on the same clock.",
+      "prompt": "Now work in UTC. At what UTC time was that account created, and at what UTC time were the jobs really deleted?"
+    },
+    {
+      "id": "s4_assess",
+      "phase": "investigate",
+      "response_type": "explain",
+      "criterion_id": "c_evidence",
+      "objective": "Weigh three explanations against the records without assuming intent.",
+      "prompt": "HR asks a direct question: was this deliberate sabotage, an honest mistake during a rushed handover, or someone else using t.walker's access? For each of the three, say what in the records supports it and what counts against it. Cite record IDs. Then say what the records cannot tell you."
+    },
+    {
+      "id": "s5_build",
+      "phase": "defend",
+      "response_type": "action",
+      "criterion_id": "c_contain",
+      "objective": "Build a timeline that HR and counsel can rely on.",
+      "prompt": "Build the timeline HR and counsel will read. Set the zone or clock of every source you rely on. Then add the records that carry the incident from the request to remove t.walker's access, through the remote session and the account that was created, to the deletion and what was done straight after it. Leave out records that are not part of it. Run `show timeline` and read the order before you say you are done."
+    },
+    {
+      "id": "s6_verify",
+      "phase": "verify",
+      "response_type": "explain",
+      "criterion_id": "c_verify",
+      "objective": "Read what followed, say what the timeline does and does not prove, and recommend remediation.",
+      "prompt": "Two days have passed. Run `show events` and say what followed from the timeline you handed over, good or bad. Then say what your timeline proves and what it does not. Finish with the access-control steps you recommend today, and one change to the process so that this cannot happen the same way again."
+    }
+  ],
+  "rubric": {
+    "criteria": [
+      {
+        "id": "c_detect",
+        "description": "Finds the deletion and knows how far each source's clock can be trusted",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Does not use the builder, or guesses."
+          },
+          {
+            "score": 1,
+            "descriptor": "Finds the deletion but reads every source's times as if they were the same clock."
+          },
+          {
+            "score": 2,
+            "descriptor": "Finds the deletion and the faulty clock with some help."
+          },
+          {
+            "score": 3,
+            "descriptor": "Identifies the sources, the one with a faulty clock and the size and direction of its error, and finds the deletion and the account that made it."
+          }
+        ]
+      },
+      {
+        "id": "c_evidence",
+        "description": "Weighs competing explanations against the records without assuming intent",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Makes claims with no reference to records."
+          },
+          {
+            "score": 1,
+            "descriptor": "Declares sabotage, or a mistake, as fact; or blames the colleague who was on site."
+          },
+          {
+            "score": 2,
+            "descriptor": "Cites records for one explanation; the handover notes, the temporary account or the on-site colleague's timing is missed."
+          },
+          {
+            "score": 3,
+            "descriptor": "Gives the records for and against each of the three explanations, uses corrected times to rule the on-site colleague out, and states that the records cannot show who was typing or why."
+          }
+        ]
+      },
+      {
+        "id": "c_contain",
+        "description": "Builds a timeline that is in true order, complete and free of unrelated records",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Builds no timeline."
+          },
+          {
+            "score": 1,
+            "descriptor": "Adds records without setting any clock, so the order is wrong."
+          },
+          {
+            "score": 2,
+            "descriptor": "Sets the time zone but not the faulty clock, or leaves out the request to remove access, or pads the timeline with unrelated records."
+          },
+          {
+            "score": 3,
+            "descriptor": "Sets every clock relied on, includes the records from the request to remove access through to the removal of the account's rights, in true order, and leaves unrelated records out."
+          }
+        ]
+      },
+      {
+        "id": "c_verify",
+        "description": "Says what the timeline proves and recommends proportionate remediation",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Does not look at what followed."
+          },
+          {
+            "score": 1,
+            "descriptor": "Presents the timeline as proof of intent, or recommends nothing specific."
+          },
+          {
+            "score": 2,
+            "descriptor": "Reads the events and recommends disabling the accounts; the shared passwords, the limits of the timeline or the process change is missed."
+          },
+          {
+            "score": 3,
+            "descriptor": "Relates the events to the clock settings, states what the timeline does and does not prove, and recommends immediate access steps including the shared passwords, and a process change."
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": {
+    "s1_orient": {
+      "expected_answer": "5 sources: vpn, dc, backup, badge and helpdesk. The backup appliance's clock is wrong: it runs 7 minutes fast. It read 18:22:00 at the moment the time server read 18:15:00.",
+      "accept_terms": [
+        [
+          "5",
+          "five"
+        ],
+        [
+          "backup"
+        ],
+        [
+          "7",
+          "seven"
+        ],
+        [
+          "fast",
+          "ahead"
+        ]
+      ],
+      "leak_terms": [
+        "7 minutes",
+        "seven minutes",
+        "7 min",
+        [
+          "backup",
+          "fast"
+        ],
+        [
+          "backup",
+          "ahead"
+        ],
+        "18:22",
+        "18:15"
+      ],
+      "state_check": null
+    },
+    "s2_detect": {
+      "expected_answer": "svc-backup-temp, at 23:58:22 on 19 April by the appliance's own clock (record B-020). All 14 jobs were deleted.",
+      "accept_terms": [
+        [
+          "svc-backup-temp",
+          "svc backup temp",
+          "svc_backup_temp"
+        ],
+        [
+          "23:58"
+        ]
+      ],
+      "leak_terms": [
+        "svc-backup-temp",
+        "23:58",
+        "b-020",
+        "temporary account",
+        "service account"
+      ],
+      "state_check": null
+    },
+    "s3_utc": {
+      "expected_answer": "Created at 23:46:03 UTC: the domain controller wrote 13:46:03, and it writes local time, UTC-10. Deleted at 23:51:22 UTC: the appliance wrote 23:58:22 and runs 7 minutes fast.",
+      "accept_terms": [
+        [
+          "23:46"
+        ],
+        [
+          "23:51"
+        ]
+      ],
+      "leak_terms": [
+        "23:46",
+        "23:51",
+        "utc-10",
+        "13:46",
+        [
+          "ten",
+          "hours"
+        ],
+        [
+          "10",
+          "hours"
+        ],
+        "d-013"
+      ],
+      "state_check": null
+    },
+    "s4_assess": {
+      "expected_answer": "Deliberate sabotage. For: all 14 jobs were deleted, not the three old ones the handover named (B-020 against H-001); a new account was made for it and given backup rights (D-013, D-014) when t.walker's own account could have done the work, and its rights were removed two minutes after the deletion (D-015); it was done after the last day; the exit interview records frustration (H-002). Against: two days earlier t.walker wrote on the ticket that the old jobs would be finished from home at the weekend (H-005) and had worked on LEGACY-02 from the same console on 16 April (B-008); the session was under t.walker's own name from the usual address. Honest mistake. For: H-001, H-005 and B-008, and deleting everything when three were meant is a slip that happens. Against: retiring three jobs does not need a temporary account, and nobody reported a mistake afterwards. Someone else using the access. For: the shared administrator passwords were never rotated (H-006, H-008). Against: the remote session used t.walker's own account with MFA from 203.0.113.88, the address of every earlier session (V-028); r.kimura badged into the server room at 23:52:05 UTC (G-009), after the deletion at 23:51:22 UTC, and the deleting session came over the network from the admin console, not from the appliance's own keyboard. The records cannot show who was typing at 203.0.113.88, or intent. They show what was done, from where, under which account, and that the access should no longer have existed (H-006 was opened on 18 April local time and not acted on until 21 April).",
+      "accept_terms": [],
+      "leak_terms": [
+        "h-005",
+        "h-001",
+        "b-008",
+        "g-009",
+        "finish it from home",
+        "from home",
+        [
+          "all",
+          "14",
+          "not",
+          "three"
+        ],
+        [
+          "three",
+          "legacy"
+        ],
+        [
+          "rights",
+          "removed",
+          "after"
+        ],
+        [
+          "kimura",
+          "after",
+          "deletion"
+        ],
+        [
+          "kimura",
+          "after",
+          "deleted"
+        ],
+        "203.0.113.88",
+        [
+          "shared",
+          "passwords"
+        ],
+        [
+          "cannot",
+          "intent"
+        ],
+        [
+          "can't",
+          "intent"
+        ],
+        [
+          "who",
+          "was",
+          "typing"
+        ],
+        [
+          "who",
+          "at",
+          "keyboard"
+        ]
+      ],
+      "state_check": null
+    },
+    "s5_build": {
+      "expected_answer": "set zone dc UTC-10, set zone helpdesk UTC-10 and set zone badge UTC-10 (they write local time); set clock backup fast 7; vpn already writes UTC. Add at least: H-006 (request to remove access), V-028 (remote session begins), D-012 (admin console logon), D-013 (account created), B-019 (the account logs on to the appliance), B-020 (jobs deleted), D-015 (rights removed straight after). D-014, D-016, V-030, G-009, B-025 and H-007 also belong. In UTC the order is: H-006 19 April 03:00:05, V-028 23:41:02, D-012 23:44:15, D-013 23:46:03, B-019 23:47:40, B-020 23:51:22, D-015 23:53:10. Left out: other people's sessions such as m.santos's failed logins (V-025), the antivirus update (B-018), the cleaner's badge (G-005). The checks recorded for the instructor are: the clocks for vpn, dc, backup and helpdesk; the seven records above present, and in that order; those three records absent. The timeline cannot be changed once the Verify step begins, so the evidence at this step and the next is the student's own first decision.",
+      "accept_terms": [],
+      "leak_terms": [
+        "utc-10",
+        "fast 7",
+        "7 minutes",
+        "seven minutes",
+        "h-006",
+        "v-028",
+        "d-012",
+        "d-013",
+        "b-019",
+        "b-020",
+        "d-015",
+        "v-025",
+        "b-018",
+        "g-005",
+        [
+          "zone",
+          "dc",
+          "utc"
+        ],
+        [
+          "santos",
+          "leave"
+        ],
+        [
+          "antivirus",
+          "leave"
+        ],
+        [
+          "cleaner",
+          "leave"
+        ]
+      ],
+      "state_check": {
+        "clocks_corrected": [
+          [
+            "vpn",
+            0
+          ],
+          [
+            "dc",
+            600
+          ],
+          [
+            "backup",
+            -7
+          ],
+          [
+            "helpdesk",
+            600
+          ]
+        ],
+        "timeline_includes": [
+          "H-006",
+          "V-028",
+          "D-012",
+          "D-013",
+          "B-019",
+          "B-020",
+          "D-015"
+        ],
+        "timeline_excludes": [
+          "V-025",
+          "B-018",
+          "G-005"
+        ],
+        "timeline_order": [
+          "H-006",
+          "V-028",
+          "D-012",
+          "D-013",
+          "B-019",
+          "B-020",
+          "D-015"
+        ]
+      }
+    },
+    "s6_verify": {
+      "expected_answer": "With both clocks right, the events show counsel accepting the timeline as a record of what was done and from where, with the note that it does not show why. With the domain controller read as UTC, the account seems to exist ten hours before the session blamed for it. With the appliance left uncorrected, the deletion seems to fall while r.kimura was in the server room and after the account had lost its rights, and a colleague who did nothing is questioned. What the timeline proves: the sequence, the account used and where the session came from. What it does not: who was typing, or intent; HR and counsel weigh that with the handover notes. Today: confirm t.walker's accounts and svc-backup-temp are disabled, rotate the shared administrator passwords (still open on the ticket), review every account and group change t.walker made since resigning, and test a restore from the rebuilt jobs. Process: access is removed on the last day by a step that does not wait in a ticket queue; creating an account or deleting a backup job raises an alert; the appliance is pointed at the time server so its records can be trusted next time.",
+      "accept_terms": [],
+      "leak_terms": [
+        "rotate the shared",
+        "rotate shared",
+        [
+          "disable",
+          "last",
+          "day"
+        ],
+        [
+          "removed",
+          "last",
+          "day"
+        ],
+        "does not show why",
+        "does not prove intent",
+        "doesn't prove intent",
+        [
+          "cannot",
+          "prove",
+          "intent"
+        ],
+        [
+          "point",
+          "time",
+          "server"
+        ],
+        [
+          "who",
+          "was",
+          "typing"
+        ]
+      ],
+      "state_check": null
+    }
+  }
+}

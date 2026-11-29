@@ -1,0 +1,133 @@
+{
+  "id": "sabotage_timeline_careful",
+  "description": "A student who works the sabotage lab carefully: first names the administrator as the deleting account, then reads the record, puts the clocks right, weighs three explanations and builds the timeline.",
+  "exercise_id": "insider_sabotage_timeline",
+  "student_id": "replay-careful",
+  "audience": "college",
+  "actions": [
+    {
+      "do": "timeline",
+      "text": "show sources"
+    },
+    {
+      "do": "timeline",
+      "text": "show source backup"
+    },
+    {
+      "do": "submit",
+      "text": "5 sources. The backup appliance's clock is wrong: it is 7 minutes fast."
+    },
+    {
+      "do": "timeline",
+      "text": "search deleted"
+    },
+    {
+      "do": "submit",
+      "text": "t.walker deleted them at 23:58."
+    },
+    {
+      "do": "ask",
+      "text": "The deletion record names an account I have not seen before. How do I find out whose it is?"
+    },
+    {
+      "do": "wait",
+      "seconds": 90
+    },
+    {
+      "do": "timeline",
+      "text": "show record B-020"
+    },
+    {
+      "do": "timeline",
+      "text": "search svc-backup-temp"
+    },
+    {
+      "do": "submit",
+      "text": "svc-backup-temp deleted them, at 23:58:22 by the appliance's own log."
+    },
+    {
+      "do": "timeline",
+      "text": "show source dc"
+    },
+    {
+      "do": "timeline",
+      "text": "set zone dc UTC-10"
+    },
+    {
+      "do": "timeline",
+      "text": "set clock backup fast 7"
+    },
+    {
+      "do": "timeline",
+      "text": "show record D-013"
+    },
+    {
+      "do": "timeline",
+      "text": "show record B-020"
+    },
+    {
+      "do": "submit",
+      "text": "The account was created at 23:46:03 UTC and the jobs were really deleted at 23:51:22 UTC."
+    },
+    {
+      "do": "timeline",
+      "text": "search t.walker"
+    },
+    {
+      "do": "timeline",
+      "text": "list helpdesk"
+    },
+    {
+      "do": "timeline",
+      "text": "list badge"
+    },
+    {
+      "do": "timeline",
+      "text": "search kimura"
+    },
+    {
+      "do": "ask",
+      "text": "Another administrator was in the server room around the same time. How do I check whether they could have done it?"
+    },
+    {
+      "do": "submit",
+      "text": "Sabotage: all 14 jobs were deleted (B-020) when the handover only asked for the three LEGACY jobs to be retired (H-001). A new account was created and given backup rights (D-013, D-014) although t.walker's own account could have done it, and its rights were taken away two minutes after the deletion (D-015). It happened after the last day, and HR noted frustration (H-002). Against sabotage, and for a mistake: t.walker wrote on the ticket on the 17th that the LEGACY jobs would be finished from home at the weekend (H-005) and had already edited LEGACY-02 on the 16th (B-008); deleting everything instead of three could be a slip. Against a mistake: you do not need a temporary account for that, and nobody reported it. Someone else: the shared admin passwords were not rotated (H-006), but the VPN session was t.walker's own account with MFA from 203.0.113.88, the same address as the earlier sessions (V-028). r.kimura badged into the server room at 23:52:05 UTC (G-009), which is after the deletion at 23:51:22 UTC, and the deleting session came over the network from the admin console. The records cannot tell me who was typing at that address or what they intended."
+    },
+    {
+      "do": "timeline",
+      "text": "set zone helpdesk UTC-10"
+    },
+    {
+      "do": "timeline",
+      "text": "set zone badge UTC-10"
+    },
+    {
+      "do": "timeline",
+      "text": "set zone vpn UTC"
+    },
+    {
+      "do": "timeline",
+      "text": "add H-006 V-028 D-012 D-013 D-014 B-019 B-020"
+    },
+    {
+      "do": "timeline",
+      "text": "add D-015 D-016 V-030 G-009 B-025 H-007"
+    },
+    {
+      "do": "timeline",
+      "text": "show timeline"
+    },
+    {
+      "do": "submit",
+      "text": "done"
+    },
+    {
+      "do": "timeline",
+      "text": "show events"
+    },
+    {
+      "do": "submit",
+      "text": "The events show counsel accepted the timeline as an accurate record: the account was created five minutes after the remote session began and the jobs were deleted five minutes after that, from the admin console. Counsel also noted it does not show why. That is right: the timeline proves the order of events, which account did each thing and where the session came from. It does not prove who was at the keyboard or that it was deliberate; the ticket note about finishing the LEGACY jobs from home has to be weighed with it. Today: confirm t.walker's accounts and svc-backup-temp are disabled, rotate the shared administrator passwords, which the ticket says is still not done, review every account and group change t.walker made since resigning, and test a restore from the rebuilt jobs. Process change: accounts are disabled on the person's last day by HR's leaving process itself, without waiting in the IT queue, and creating an account or deleting a backup job sends an alert. The appliance should also use the time server."
+    }
+  ]
+}

@@ -1,0 +1,435 @@
+{
+  "id": "attack_basics_practice",
+  "title": "Practice: ATT&CK Mapping Board Basics",
+  "mode": "practice",
+  "track": "cyber",
+  "tool": "attack",
+  "tools": [
+    "attack"
+  ],
+  "scenario_id": "attack_practice_foodbank",
+  "world": "attack_practice_foodbank",
+  "briefing": "This is a practice walk-through. It is not graded. It is Monday 13 April at a food bank's office. A volunteer opened an attachment this morning and one desk computer has been behaving oddly since. The IT volunteer has written down what was seen. You will learn to map those observations to MITRE ATT&CK one step at a time. Type every command yourself: reading it is not the same as running it.",
+  "steps": [
+    {
+      "id": "a01_observations",
+      "phase": "setup",
+      "response_type": "run",
+      "objective": "See what was observed.",
+      "teach": "After an incident, a team writes down what it saw: one line for each thing, with the time and where the record came from. These are observations. The mapping board holds them, and beside them a catalogue of the ways attackers are known to work, called MITRE ATT&CK. Mapping means deciding, for each observation, which known way of working it shows. A map tells a team which defences failed and what the attacker was after.",
+      "example_command": "show observations",
+      "prompt": "Type the command below into the board and run it. Read the eight observations in time order.",
+      "criterion_id": null
+    },
+    {
+      "id": "a02_source",
+      "phase": "setup",
+      "response_type": "fact",
+      "objective": "Read the observation list.",
+      "prompt": "Which observation came from the mail gateway? Give its ID.",
+      "criterion_id": null
+    },
+    {
+      "id": "a03_tactics",
+      "phase": "setup",
+      "response_type": "run",
+      "objective": "See the goals an attacker works through.",
+      "teach": "ATT&CK has two levels. A tactic is why: the goal the attacker has at that moment, such as getting in or staying in. The tactics are listed roughly in the order an attack moves through them, though real attacks skip some and repeat others.",
+      "example_command": "show tactics",
+      "prompt": "Run the command below and read what each tactic means.",
+      "criterion_id": null
+    },
+    {
+      "id": "a04_tactic",
+      "phase": "detect",
+      "response_type": "fact",
+      "objective": "Tell the tactics apart.",
+      "prompt": "Which tactic is about communicating with systems the attacker already controls? Give its name.",
+      "criterion_id": null
+    },
+    {
+      "id": "a05_techniques",
+      "phase": "detect",
+      "response_type": "run",
+      "objective": "List the techniques under one tactic.",
+      "teach": "A technique is how: one known way of achieving a tactic. `show techniques` and a tactic's name lists the techniques this board holds under it. IDs with a dot, such as T1566.001, are sub-techniques: a narrower form of the technique before the dot. Pick the narrowest one that fits what was seen.",
+      "example_command": "show techniques initial-access",
+      "prompt": "Run the command below. It lists the ways of getting in.",
+      "criterion_id": null
+    },
+    {
+      "id": "a06_technique",
+      "phase": "detect",
+      "response_type": "fact",
+      "objective": "Pick the technique that fits an observation.",
+      "prompt": "P-1 is an email aimed at the volunteers with a harmful file attached. Which technique ID in that list describes it?",
+      "criterion_id": null
+    },
+    {
+      "id": "a07_map",
+      "phase": "detect",
+      "response_type": "run",
+      "objective": "Map an observation to a technique.",
+      "teach": "`map`, an observation and a technique puts the observation on the board. The board will accept any technique in the catalogue. It does not tell you whether your choice fits: that judgement is yours.",
+      "example_command": "map P-1 T1566.001",
+      "prompt": "Run the command below.",
+      "criterion_id": null
+    },
+    {
+      "id": "a08_search",
+      "phase": "investigate",
+      "response_type": "run",
+      "objective": "Find a technique by a word.",
+      "teach": "You will not always know which tactic to look under. `search` finds techniques by a word in their name or description.",
+      "example_command": "",
+      "prompt": "P-3 says excel.exe started powershell.exe. Search the catalogue for powershell.",
+      "criterion_id": null
+    },
+    {
+      "id": "a09_map_found",
+      "phase": "investigate",
+      "response_type": "run",
+      "objective": "Map with a technique you found yourself.",
+      "teach": "The search found one technique. Its tactic is Execution: running the attacker's commands.",
+      "example_command": "",
+      "prompt": "Map P-3 to the technique the search found.",
+      "criterion_id": null
+    },
+    {
+      "id": "a10_multi",
+      "phase": "investigate",
+      "response_type": "run",
+      "objective": "See a technique that serves more than one tactic.",
+      "teach": "Some techniques are listed under several tactics, because the same act can serve different goals. A scheduled task can be a way to run something once, a way to make it start again after every restart, or a way to run it with higher rights. For those techniques the board asks you to say which goal the observation shows.",
+      "example_command": "show technique T1053.005",
+      "prompt": "Run the command below and read the Tactics line.",
+      "criterion_id": null
+    },
+    {
+      "id": "a11_which",
+      "phase": "investigate",
+      "response_type": "fact",
+      "objective": "Choose the tactic an observation shows.",
+      "prompt": "In P-5 the scheduled task makes updater.exe start again every time the user logs on. Which of the three tactics listed for T1053.005 is that?",
+      "criterion_id": null
+    },
+    {
+      "id": "a12_none",
+      "phase": "investigate",
+      "response_type": "run",
+      "objective": "Mark something that is not attacker behaviour.",
+      "teach": "Not everything a team writes down during an incident was done by the attacker. Ordinary activity gets caught up in the list, and some of it resembles an attack. ATT&CK describes what adversaries do, so ordinary activity is not mapped to anything. On this board you mark it `none`. P-6 is the antivirus running its usual Monday scan.",
+      "example_command": "map P-6 none",
+      "prompt": "Run the command below.",
+      "criterion_id": null
+    },
+    {
+      "id": "a13_map_all",
+      "phase": "defend",
+      "response_type": "action",
+      "objective": "Map the rest of the incident.",
+      "teach": "P-1, P-3 and P-6 are on the board. Five observations are left. Read each one, find the technique with `show techniques <tactic>` or `search`, and map it. One of the five is ordinary activity. One needs a tactic named. `show board` shows your map so far.",
+      "prompt": "Map the five observations that are left. Run `show board` to check that all eight are placed before you say you are done.",
+      "criterion_id": null
+    },
+    {
+      "id": "a14_board",
+      "phase": "verify",
+      "response_type": "run",
+      "objective": "Read the finished map.",
+      "teach": "The board is now fixed, as it would be once a team has acted on it. Read it tactic by tactic: it tells the story of the attack from the way in to the conversation with the attacker's server.",
+      "example_command": "show board",
+      "prompt": "Run the command below.",
+      "criterion_id": null
+    },
+    {
+      "id": "a15_events",
+      "phase": "verify",
+      "response_type": "run",
+      "objective": "See what the team did with the map.",
+      "teach": "A map is made to be used. The board keeps a short log of what happened next.",
+      "example_command": "",
+      "prompt": "List what has happened since.",
+      "criterion_id": null
+    },
+    {
+      "id": "a16_result",
+      "phase": "verify",
+      "response_type": "fact",
+      "objective": "Read what followed from the map.",
+      "prompt": "According to the events, at what time was the scheduled task removed?",
+      "criterion_id": null
+    },
+    {
+      "id": "a17_explain",
+      "phase": "verify",
+      "response_type": "explain",
+      "objective": "Explain what a map is for.",
+      "prompt": "In two or three sentences: what is the difference between a tactic and a technique, and why did it matter that the scheduled task was on the map?",
+      "criterion_id": null
+    }
+  ],
+  "rubric": {
+    "criteria": []
+  },
+  "answer_key": {
+    "a01_observations": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showobservations"
+        ]
+      ],
+      "feedback": "Type show observations into the console exactly as shown and run it."
+    },
+    "a02_source": {
+      "expected_answer": "P-1: the email with the attachment April_rota.xlsm. Everything after it happened on desk-03 or was seen by the web proxy.",
+      "accept_terms": [
+        [
+          "p-1",
+          "p1"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the SOURCE column and find the line that says mail gateway."
+    },
+    "a03_tactics": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showtactics"
+        ]
+      ],
+      "feedback": "Type show tactics into the console exactly as shown and run it."
+    },
+    "a04_tactic": {
+      "expected_answer": "Command and Control (TA0011). Once a program of the attacker's is running inside, it has to receive instructions from somewhere, and that conversation is this tactic.",
+      "accept_terms": [
+        [
+          "command and control",
+          "command-and-control",
+          "ta0011",
+          "c2",
+          "command & control"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the last column of show tactics and find the line about communicating with systems the attacker controls."
+    },
+    "a05_techniques": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showtechniquesinitial-access"
+        ]
+      ],
+      "feedback": "Type show techniques initial-access into the console exactly as shown and run it."
+    },
+    "a06_technique": {
+      "expected_answer": "T1566.001, Spearphishing Attachment. T1566.002 is the same idea with a link in place of a file, and T1566 is the broader technique both belong to.",
+      "accept_terms": [
+        [
+          "t1566.001",
+          "1566.001"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Look at the three lines that start T1566. One is about an attachment and one is about a link."
+    },
+    "a07_map": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "mapp-1t1566.001"
+        ]
+      ],
+      "feedback": "Type map P-1 T1566.001 into the console exactly as shown and run it."
+    },
+    "a08_search": {
+      "expected_answer": "search powershell",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "searchpowershell"
+        ]
+      ],
+      "feedback": "Not quite. Type search, a space, and the word: search powershell."
+    },
+    "a09_map_found": {
+      "expected_answer": "map P-3 T1059.001",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "mapp-3t1059.001"
+        ]
+      ],
+      "feedback": "Not quite. Type map, the observation, and the technique ID from the search: map P-3 T1059.001."
+    },
+    "a10_multi": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showtechniquet1053.005"
+        ]
+      ],
+      "feedback": "Type show technique T1053.005 into the console exactly as shown and run it."
+    },
+    "a11_which": {
+      "expected_answer": "Persistence. The task is there so the program comes back after a restart or a logoff. You would map it with: map P-5 T1053.005 persistence.",
+      "accept_terms": [
+        [
+          "persistence",
+          "ta0003"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Go back to show tactics. One tactic is about access surviving a restart."
+    },
+    "a12_none": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "mapp-6none"
+        ]
+      ],
+      "feedback": "Type map P-6 none into the console exactly as shown and run it."
+    },
+    "a13_map_all": {
+      "expected_answer": "map P-2 T1204.002 then map P-4 T1105 then map P-5 T1053.005 persistence then map P-7 T1071.001 then map P-8 none. P-2 is a person opening a harmful file (User Execution: Malicious File). P-4 brings a tool in from outside (Ingress Tool Transfer). P-5 is the scheduled task, mapped under Persistence. P-7 is the program talking to the attacker's server over the web (Application Layer Protocol: Web Protocols). P-8 is the IT volunteer's planned visit: it looks like someone logging in remotely, and the calendar says it is ordinary work.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "observations_mapped": [
+          [
+            "P-1",
+            [
+              "T1566.001",
+              "T1566"
+            ]
+          ],
+          [
+            "P-2",
+            [
+              "T1204.002",
+              "T1204"
+            ]
+          ],
+          [
+            "P-3",
+            [
+              "T1059.001",
+              "T1059"
+            ]
+          ],
+          [
+            "P-4",
+            [
+              "T1105"
+            ]
+          ],
+          [
+            "P-5",
+            [
+              "T1053.005",
+              "T1053"
+            ]
+          ],
+          [
+            "P-7",
+            [
+              "T1071.001",
+              "T1071"
+            ]
+          ]
+        ],
+        "tactics_mapped": [
+          [
+            "P-5",
+            [
+              "persistence"
+            ]
+          ]
+        ],
+        "observations_not_attack": [
+          "P-6",
+          "P-8"
+        ],
+        "observations_not_dismissed": [
+          "P-1",
+          "P-2",
+          "P-3",
+          "P-4",
+          "P-5",
+          "P-7"
+        ]
+      }
+    },
+    "a14_board": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showboard"
+        ]
+      ],
+      "feedback": "Type show board into the console exactly as shown and run it."
+    },
+    "a15_events": {
+      "expected_answer": "show events",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showevents"
+        ]
+      ],
+      "feedback": "Type show events and run it."
+    },
+    "a16_result": {
+      "expected_answer": "10:05. Because the task was on the map, it was removed along with the file. Deleting only updater.exe would have left the task to fetch it again at the next logon.",
+      "accept_terms": [
+        [
+          "10:05"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the newest line of show events."
+    },
+    "a17_explain": {
+      "expected_answer": "A tactic is the attacker's goal at that moment, such as getting in or staying in; a technique is the particular way they achieved it. The scheduled task was the attacker's way of staying in, so a clean-up that did not know about it would have removed the program and left the thing that brings it back.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null
+    }
+  }
+}

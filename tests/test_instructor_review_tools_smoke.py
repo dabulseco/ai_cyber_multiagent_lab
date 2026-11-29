@@ -39,6 +39,9 @@ def _page(tmp_path, script_name):
     ("invoice_fraud_careful", "Mail: what the student had changed", "kind", "mail> block sender northf1eld-partners.com"),
     ("supply_chain_careful", "Triage: what the student had changed", "priority", "vuln> find package reportgen-utils"),
     ("insider_exfil_careful", "Firewall rules at the student's last answer", "action", "pcap> show 711"),
+    ("leaked_key_careful", "ATT&CK map: what the student had changed", "technique", "attack> map O-05 T1078.004 initial-access"),
+    ("sabotage_timeline_careful", "Timeline: what the student had changed", "utc", "timeline> set clock backup fast 7"),
+    ("sabotage_timeline_careful", "Clock settings: what the student had changed", "zone", "timeline> search svc-backup-temp"),
 ])
 def test_the_review_page_shows_tool_output_and_the_state_left(tmp_path, script_name, heading, column, printed):
     text, tables = _page(tmp_path, script_name)
@@ -52,3 +55,11 @@ def test_the_ransomware_review_shows_which_machines_were_isolated_and_what_was_k
     machines = next(t for t in tables if "isolated" in t.columns).set_index("host")
     assert bool(machines.loc["bkp01", "isolated"]) and not bool(machines.loc["dc01", "isolated"])
     assert "winupd-svc.exe (2260)" in machines.loc["bkp01", "killed"]
+
+
+def test_the_sabotage_review_shows_the_timeline_in_order_and_the_clock_settings(tmp_path):
+    _, tables = _page(tmp_path, "sabotage_timeline_careful")
+    timeline = [t for t in tables if "utc" in t.columns][-1]
+    assert list(timeline["record"])[:4] == ["H-006", "V-028", "D-012", "D-013"] and timeline["utc"].is_monotonic_increasing
+    clocks = [t for t in tables if "zone" in t.columns][-1].set_index("source")
+    assert clocks.loc["dc", "zone"] == "UTC-10:00" and clocks.loc["backup", "clock"] == "fast 7:00"

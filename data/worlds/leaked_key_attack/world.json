@@ -1,0 +1,936 @@
+{
+ "id": "leaked_key_attack",
+ "events_file": "events.csv",
+ "attack": {
+  "version": "A subset of MITRE ATT&CK(R) Enterprise. IDs and names as MITRE published them on 2026-07-31.",
+  "tactics": [
+   {
+    "id": "TA0043",
+    "short": "reconnaissance",
+    "name": "Reconnaissance",
+    "about": "Learning about the target before touching it: what it runs, who works there, what it has left in public view."
+   },
+   {
+    "id": "TA0042",
+    "short": "resource-development",
+    "name": "Resource Development",
+    "about": "Getting ready: renting servers, buying tools or stolen accounts to use later."
+   },
+   {
+    "id": "TA0001",
+    "short": "initial-access",
+    "name": "Initial Access",
+    "about": "Getting a first foothold inside the target's systems or accounts."
+   },
+   {
+    "id": "TA0002",
+    "short": "execution",
+    "name": "Execution",
+    "about": "Running the attacker's own commands or code on a system."
+   },
+   {
+    "id": "TA0003",
+    "short": "persistence",
+    "name": "Persistence",
+    "about": "Making sure access survives a password change, a restart, or being noticed once."
+   },
+   {
+    "id": "TA0004",
+    "short": "privilege-escalation",
+    "name": "Privilege Escalation",
+    "about": "Gaining more rights than the foothold came with."
+   },
+   {
+    "id": "TA0005",
+    "short": "stealth",
+    "name": "Stealth",
+    "about": "Avoiding notice: blending in, hiding, or working where nobody is looking."
+   },
+   {
+    "id": "TA0112",
+    "short": "defense-impairment",
+    "name": "Defense Impairment",
+    "about": "Weakening or switching off the things that would detect or stop the attack."
+   },
+   {
+    "id": "TA0006",
+    "short": "credential-access",
+    "name": "Credential Access",
+    "about": "Stealing passwords, keys and tokens."
+   },
+   {
+    "id": "TA0007",
+    "short": "discovery",
+    "name": "Discovery",
+    "about": "Looking around from the inside to learn what is there."
+   },
+   {
+    "id": "TA0008",
+    "short": "lateral-movement",
+    "name": "Lateral Movement",
+    "about": "Moving from the first system to others."
+   },
+   {
+    "id": "TA0009",
+    "short": "collection",
+    "name": "Collection",
+    "about": "Gathering the data the attacker came for."
+   },
+   {
+    "id": "TA0011",
+    "short": "command-and-control",
+    "name": "Command and Control",
+    "about": "Communicating with systems the attacker already controls."
+   },
+   {
+    "id": "TA0010",
+    "short": "exfiltration",
+    "name": "Exfiltration",
+    "about": "Taking data out."
+   },
+   {
+    "id": "TA0040",
+    "short": "impact",
+    "name": "Impact",
+    "about": "Damaging, destroying or disrupting, or using the victim's systems for the attacker's own gain."
+   }
+  ],
+  "techniques": [
+   {
+    "id": "T1595",
+    "name": "Active Scanning",
+    "tactics": [
+     "reconnaissance"
+    ],
+    "about": "Probing the target's internet-facing systems with network traffic to see what answers."
+   },
+   {
+    "id": "T1593",
+    "name": "Search Open Websites/Domains",
+    "tactics": [
+     "reconnaissance"
+    ],
+    "about": "Searching public websites and services for information about the target that someone left in view."
+   },
+   {
+    "id": "T1593.003",
+    "name": "Code Repositories",
+    "tactics": [
+     "reconnaissance"
+    ],
+    "about": "Searching public code repositories for things a target published by accident, such as passwords and access keys."
+   },
+   {
+    "id": "T1589",
+    "name": "Gather Victim Identity Information",
+    "tactics": [
+     "reconnaissance"
+    ],
+    "about": "Collecting names, email addresses and other details of the people at the target."
+   },
+   {
+    "id": "T1583",
+    "name": "Acquire Infrastructure",
+    "tactics": [
+     "resource-development"
+    ],
+    "about": "Renting or buying servers, domains or cloud accounts to attack from."
+   },
+   {
+    "id": "T1588",
+    "name": "Obtain Capabilities",
+    "tactics": [
+     "resource-development"
+    ],
+    "about": "Buying, downloading or stealing tools and malware rather than writing them."
+   },
+   {
+    "id": "T1566",
+    "name": "Phishing",
+    "tactics": [
+     "initial-access"
+    ],
+    "about": "Sending messages that trick a person into giving the attacker a way in."
+   },
+   {
+    "id": "T1566.001",
+    "name": "Spearphishing Attachment",
+    "tactics": [
+     "initial-access"
+    ],
+    "about": "An email aimed at particular people with a harmful file attached."
+   },
+   {
+    "id": "T1566.002",
+    "name": "Spearphishing Link",
+    "tactics": [
+     "initial-access"
+    ],
+    "about": "An email aimed at particular people with a link to a harmful page or download."
+   },
+   {
+    "id": "T1190",
+    "name": "Exploit Public-Facing Application",
+    "tactics": [
+     "initial-access"
+    ],
+    "about": "Using a flaw in a website or other internet-facing service to get in."
+   },
+   {
+    "id": "T1078",
+    "name": "Valid Accounts",
+    "tactics": [
+     "initial-access",
+     "persistence",
+     "privilege-escalation",
+     "stealth"
+    ],
+    "about": "Signing in with a real account, password or key that the attacker obtained. Nothing is broken: the system sees an ordinary sign-in. Depending on the moment, the same act can be the way in, a way of staying in, a way to more rights, or a way of blending in, which is why it is listed under several tactics."
+   },
+   {
+    "id": "T1078.004",
+    "name": "Cloud Accounts",
+    "tactics": [
+     "initial-access",
+     "persistence",
+     "privilege-escalation",
+     "stealth"
+    ],
+    "about": "Using a real cloud account or cloud access key that the attacker obtained."
+   },
+   {
+    "id": "T1133",
+    "name": "External Remote Services",
+    "tactics": [
+     "initial-access",
+     "persistence"
+    ],
+    "about": "Coming in through a remote-access service such as a VPN or a remote desktop gateway."
+   },
+   {
+    "id": "T1195",
+    "name": "Supply Chain Compromise",
+    "tactics": [
+     "initial-access"
+    ],
+    "about": "Tampering with software or hardware before it reaches the target."
+   },
+   {
+    "id": "T1059",
+    "name": "Command and Scripting Interpreter",
+    "tactics": [
+     "execution"
+    ],
+    "about": "Running commands or scripts through a shell or a scripting language."
+   },
+   {
+    "id": "T1059.001",
+    "name": "PowerShell",
+    "tactics": [
+     "execution"
+    ],
+    "about": "Running commands or scripts with Windows PowerShell."
+   },
+   {
+    "id": "T1059.009",
+    "name": "Cloud API",
+    "tactics": [
+     "execution"
+    ],
+    "about": "Running commands against a cloud provider's programming interface, with a command-line tool or a script."
+   },
+   {
+    "id": "T1204",
+    "name": "User Execution",
+    "tactics": [
+     "execution"
+    ],
+    "about": "Relying on a person to run something: open a file, click a link."
+   },
+   {
+    "id": "T1204.002",
+    "name": "Malicious File",
+    "tactics": [
+     "execution"
+    ],
+    "about": "A person opens a harmful file, for example a document that carries a macro."
+   },
+   {
+    "id": "T1053",
+    "name": "Scheduled Task/Job",
+    "tactics": [
+     "execution",
+     "persistence",
+     "privilege-escalation"
+    ],
+    "about": "Using the system's own scheduler to run a program at a set time or when something happens."
+   },
+   {
+    "id": "T1053.005",
+    "name": "Scheduled Task",
+    "tactics": [
+     "execution",
+     "persistence",
+     "privilege-escalation"
+    ],
+    "about": "Using the Windows Task Scheduler to run a program at a set time, at start-up or when a user logs on."
+   },
+   {
+    "id": "T1098",
+    "name": "Account Manipulation",
+    "tactics": [
+     "persistence",
+     "privilege-escalation"
+    ],
+    "about": "Changing an existing account to keep or widen access: new credentials, more rights."
+   },
+   {
+    "id": "T1098.001",
+    "name": "Additional Cloud Credentials",
+    "tactics": [
+     "persistence",
+     "privilege-escalation"
+    ],
+    "about": "Adding a new key or password to an existing cloud account, so access survives if the first one is revoked."
+   },
+   {
+    "id": "T1136",
+    "name": "Create Account",
+    "tactics": [
+     "persistence"
+    ],
+    "about": "Making a new account for the attacker to come back with."
+   },
+   {
+    "id": "T1136.003",
+    "name": "Cloud Account",
+    "tactics": [
+     "persistence"
+    ],
+    "about": "Making a new user or service account in a cloud environment."
+   },
+   {
+    "id": "T1547",
+    "name": "Boot or Logon Autostart Execution",
+    "tactics": [
+     "persistence",
+     "privilege-escalation"
+    ],
+    "about": "Setting a program to start by itself when the system starts or a user logs on."
+   },
+   {
+    "id": "T1547.001",
+    "name": "Registry Run Keys / Startup Folder",
+    "tactics": [
+     "persistence",
+     "privilege-escalation"
+    ],
+    "about": "Adding a program to the Windows registry Run keys or the Startup folder so it starts at logon."
+   },
+   {
+    "id": "T1068",
+    "name": "Exploitation for Privilege Escalation",
+    "tactics": [
+     "privilege-escalation"
+    ],
+    "about": "Using a software flaw to gain higher rights on a system."
+   },
+   {
+    "id": "T1548",
+    "name": "Abuse Elevation Control Mechanism",
+    "tactics": [
+     "privilege-escalation"
+    ],
+    "about": "Getting around the controls that limit when a program may run with higher rights."
+   },
+   {
+    "id": "T1070",
+    "name": "Indicator Removal",
+    "tactics": [
+     "stealth"
+    ],
+    "about": "Deleting or changing the traces an intrusion leaves behind."
+   },
+   {
+    "id": "T1070.004",
+    "name": "File Deletion",
+    "tactics": [
+     "stealth"
+    ],
+    "about": "Deleting files the attacker brought or created."
+   },
+   {
+    "id": "T1535",
+    "name": "Unused/Unsupported Cloud Regions",
+    "tactics": [
+     "stealth"
+    ],
+    "about": "Working in cloud regions the organisation does not use, where nobody is watching."
+   },
+   {
+    "id": "T1036",
+    "name": "Masquerading",
+    "tactics": [
+     "stealth"
+    ],
+    "about": "Giving a file, program or account a name or look that makes it seem legitimate."
+   },
+   {
+    "id": "T1578",
+    "name": "Modify Cloud Compute Infrastructure",
+    "tactics": [
+     "defense-impairment"
+    ],
+    "about": "Creating, changing or deleting cloud machines and their settings."
+   },
+   {
+    "id": "T1578.002",
+    "name": "Create Cloud Instance",
+    "tactics": [
+     "defense-impairment"
+    ],
+    "about": "Starting new virtual machines in the victim's cloud account."
+   },
+   {
+    "id": "T1685",
+    "name": "Disable or Modify Tools",
+    "tactics": [
+     "defense-impairment"
+    ],
+    "about": "Switching off or changing security tools and logging so that activity is not seen."
+   },
+   {
+    "id": "T1685.002",
+    "name": "Disable or Modify Cloud Log",
+    "tactics": [
+     "defense-impairment"
+    ],
+    "about": "Stopping or changing a cloud account's audit logging."
+   },
+   {
+    "id": "T1685.005",
+    "name": "Clear Windows Event Logs",
+    "tactics": [
+     "defense-impairment"
+    ],
+    "about": "Wiping the Windows event logs."
+   },
+   {
+    "id": "T1552",
+    "name": "Unsecured Credentials",
+    "tactics": [
+     "credential-access"
+    ],
+    "about": "Finding credentials that were stored carelessly on systems the attacker can already search."
+   },
+   {
+    "id": "T1552.001",
+    "name": "Credentials In Files",
+    "tactics": [
+     "credential-access"
+    ],
+    "about": "Searching the files on a compromised system or file share for stored passwords and keys."
+   },
+   {
+    "id": "T1552.005",
+    "name": "Cloud Instance Metadata API",
+    "tactics": [
+     "credential-access"
+    ],
+    "about": "Asking a cloud machine's metadata service for the credentials that machine runs with."
+   },
+   {
+    "id": "T1110",
+    "name": "Brute Force",
+    "tactics": [
+     "credential-access"
+    ],
+    "about": "Guessing passwords, many at a time."
+   },
+   {
+    "id": "T1110.003",
+    "name": "Password Spraying",
+    "tactics": [
+     "credential-access"
+    ],
+    "about": "Trying a few common passwords against many accounts."
+   },
+   {
+    "id": "T1528",
+    "name": "Steal Application Access Token",
+    "tactics": [
+     "credential-access"
+    ],
+    "about": "Stealing the token an application uses to act on a user's behalf."
+   },
+   {
+    "id": "T1580",
+    "name": "Cloud Infrastructure Discovery",
+    "tactics": [
+     "discovery"
+    ],
+    "about": "Listing what exists in a cloud account: machines, storage, networks, and the limits on creating more."
+   },
+   {
+    "id": "T1526",
+    "name": "Cloud Service Discovery",
+    "tactics": [
+     "discovery"
+    ],
+    "about": "Finding out which cloud services an account has switched on and uses."
+   },
+   {
+    "id": "T1087",
+    "name": "Account Discovery",
+    "tactics": [
+     "discovery"
+    ],
+    "about": "Listing the accounts that exist."
+   },
+   {
+    "id": "T1087.004",
+    "name": "Cloud Account",
+    "tactics": [
+     "discovery"
+    ],
+    "about": "Listing the users and roles in a cloud environment."
+   },
+   {
+    "id": "T1619",
+    "name": "Cloud Storage Object Discovery",
+    "tactics": [
+     "discovery"
+    ],
+    "about": "Listing the files held inside cloud storage."
+   },
+   {
+    "id": "T1046",
+    "name": "Network Service Discovery",
+    "tactics": [
+     "discovery"
+    ],
+    "about": "Scanning for services listening on other machines."
+   },
+   {
+    "id": "T1021",
+    "name": "Remote Services",
+    "tactics": [
+     "lateral-movement"
+    ],
+    "about": "Using remote desktop, SSH or similar services to log in to other machines."
+   },
+   {
+    "id": "T1021.001",
+    "name": "Remote Desktop Protocol",
+    "tactics": [
+     "lateral-movement"
+    ],
+    "about": "Logging in to another Windows machine with remote desktop."
+   },
+   {
+    "id": "T1530",
+    "name": "Data from Cloud Storage",
+    "tactics": [
+     "collection"
+    ],
+    "about": "Reading or downloading files from cloud storage."
+   },
+   {
+    "id": "T1005",
+    "name": "Data from Local System",
+    "tactics": [
+     "collection"
+    ],
+    "about": "Gathering files from the disk of a compromised machine."
+   },
+   {
+    "id": "T1213",
+    "name": "Data from Information Repositories",
+    "tactics": [
+     "collection"
+    ],
+    "about": "Taking data from the places an organisation keeps shared knowledge: wikis, document stores, code hosting."
+   },
+   {
+    "id": "T1213.003",
+    "name": "Code Repositories",
+    "tactics": [
+     "collection"
+    ],
+    "about": "Taking source code or secrets from the organisation's private code repositories, after getting access to them."
+   },
+   {
+    "id": "T1071",
+    "name": "Application Layer Protocol",
+    "tactics": [
+     "command-and-control"
+    ],
+    "about": "Hiding communication with the attacker's servers inside ordinary protocols."
+   },
+   {
+    "id": "T1071.001",
+    "name": "Web Protocols",
+    "tactics": [
+     "command-and-control"
+    ],
+    "about": "Talking to the attacker's servers over HTTP or HTTPS, so it looks like web browsing."
+   },
+   {
+    "id": "T1105",
+    "name": "Ingress Tool Transfer",
+    "tactics": [
+     "command-and-control"
+    ],
+    "about": "Bringing more tools or files in from outside onto a compromised system."
+   },
+   {
+    "id": "T1567",
+    "name": "Exfiltration Over Web Service",
+    "tactics": [
+     "exfiltration"
+    ],
+    "about": "Sending stolen data out to a legitimate web service, such as a file-sharing site."
+   },
+   {
+    "id": "T1537",
+    "name": "Transfer Data to Cloud Account",
+    "tactics": [
+     "exfiltration"
+    ],
+    "about": "Copying data to another cloud account that the attacker controls, inside the same provider."
+   },
+   {
+    "id": "T1041",
+    "name": "Exfiltration Over C2 Channel",
+    "tactics": [
+     "exfiltration"
+    ],
+    "about": "Sending stolen data out over the same channel used to control the compromised system."
+   },
+   {
+    "id": "T1496",
+    "name": "Resource Hijacking",
+    "tactics": [
+     "impact"
+    ],
+    "about": "Using the victim's computing resources for the attacker's own purposes."
+   },
+   {
+    "id": "T1496.001",
+    "name": "Compute Hijacking",
+    "tactics": [
+     "impact"
+    ],
+    "about": "Using the victim's processors for the attacker's own work, most often mining cryptocurrency, at the victim's expense."
+   },
+   {
+    "id": "T1485",
+    "name": "Data Destruction",
+    "tactics": [
+     "impact"
+    ],
+    "about": "Deleting or overwriting data so it cannot be recovered."
+   },
+   {
+    "id": "T1486",
+    "name": "Data Encrypted for Impact",
+    "tactics": [
+     "impact"
+    ],
+    "about": "Encrypting the victim's data to make it unusable, usually to demand a ransom."
+   },
+   {
+    "id": "T1490",
+    "name": "Inhibit System Recovery",
+    "tactics": [
+     "impact"
+    ],
+    "about": "Deleting backups or switching off recovery features so damage cannot be undone."
+   },
+   {
+    "id": "T1657",
+    "name": "Financial Theft",
+    "tactics": [
+     "impact"
+    ],
+    "about": "Stealing money, for example by fraud or by diverting payments."
+   }
+  ],
+  "observations": [
+   {
+    "id": "O-01",
+    "time": "2026-05-20 09:41",
+    "source": "repository",
+    "text": "intern-dwilson pushed commit 8f2e1a4 to the public repository reporting-tools. The new file scripts/push_report.py holds a live cloud access key, ending 4f6d, that belongs to the service account svc-reporting."
+   },
+   {
+    "id": "O-02",
+    "time": "2026-05-20 09:44",
+    "source": "repository",
+    "text": "The code host's secret scanning sent an alert to the security mailbox: a cloud access key was found in commit 8f2e1a4."
+   },
+   {
+    "id": "O-03",
+    "time": "2026-05-20 09:46",
+    "source": "repository",
+    "text": "Traffic log for reporting-tools: scripts/push_report.py was fetched by a client at 198.51.100.23. In the same minute that client fetched the newest commit of about 600 other public repositories. User agent: python-requests."
+   },
+   {
+    "id": "O-04",
+    "time": "2026-05-20 09:50",
+    "source": "billing",
+    "text": "2 compute units, $4.10, in us-east-1, the only region the company uses. The nightly reporting job runs there at this time every day."
+   },
+   {
+    "id": "O-05",
+    "time": "2026-05-20 09:52",
+    "source": "cloud audit",
+    "text": "The key ending 4f6d signed in from 203.0.113.61. Every earlier use of this key came from the company's own address, 192.0.2.10."
+   },
+   {
+    "id": "O-06",
+    "time": "2026-05-20 09:53",
+    "source": "cloud audit",
+    "text": "The key ending 4f6d, from 203.0.113.61: 41 calls in two minutes that list machines, storage buckets, networks and service limits in every region."
+   },
+   {
+    "id": "O-07",
+    "time": "2026-05-20 09:58",
+    "source": "cloud audit",
+    "text": "The key ending 4f6d, from 203.0.113.61: CreateUser 'svc-monitor', then CreateAccessKey for svc-reporting. Both were refused with AccessDenied: the key's policy does not allow changes to users or keys."
+   },
+   {
+    "id": "O-08",
+    "time": "2026-05-20 10:02",
+    "source": "cloud audit",
+    "text": "The key ending 4f6d, from 203.0.113.61: RunInstances. 48 GPU machines were started in ap-southeast-1. The company has never used that region."
+   },
+   {
+    "id": "O-09",
+    "time": "2026-05-20 10:05",
+    "source": "monitoring",
+    "text": "The 48 machines in ap-southeast-1 run at 100% processor load, and each holds a connection to pool.coinharbor.example on port 3333. Billing for the first 15 minutes: $196."
+   },
+   {
+    "id": "O-10",
+    "time": "2026-05-20 10:12",
+    "source": "cloud audit",
+    "text": "User j.okafor, the on-call engineer, from 192.0.2.10: listed the machines in every region, then opened the billing dashboard."
+   },
+   {
+    "id": "O-11",
+    "time": "2026-05-20 10:31",
+    "source": "cloud audit",
+    "text": "The key ending 4f6d, from 203.0.113.61: StopLogging on the audit trail for eu-central-1. It succeeded. The audit log holds nothing for that region after this."
+   },
+   {
+    "id": "O-12",
+    "time": "2026-05-20 10:35",
+    "source": "billing",
+    "text": "120 compute units, $490, in eu-central-1. The audit log has no record of machines being started there."
+   },
+   {
+    "id": "O-13",
+    "time": "2026-05-20 10:50",
+    "source": "cloud audit",
+    "text": "The key ending 4f6d, from 203.0.113.61: 212 objects were read from the storage bucket reports-archive. Billing shows 500 units of data transferred out of storage."
+   }
+  ],
+  "events": [
+   {
+    "time": "2026-05-20 11:10",
+    "text": "The key ending 4f6d was revoked and the reporting job was given a new one."
+   },
+   {
+    "time": "2026-05-20 11:15",
+    "text": "The 48 machines started with the leaked key in ap-southeast-1 were terminated."
+   },
+   {
+    "time": "2026-05-20 11:30",
+    "text": "The commit was removed from the repository's history and the repository was made private."
+   }
+  ],
+  "followups": [
+   {
+    "when": {
+     "met": {
+      "observations_mapped": [
+       [
+        "O-11",
+        [
+         "T1685.002",
+         "T1685"
+        ]
+       ]
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-05-20 12:05",
+     "text": "Because the map showed that logging had been stopped, the team checked every region for a stopped audit trail, found eu-central-1, and terminated 120 machines there that the audit log had never shown. Logging was switched back on."
+    }
+   },
+   {
+    "when": {
+     "not_met": {
+      "observations_mapped": [
+       [
+        "O-11",
+        [
+         "T1685.002",
+         "T1685"
+        ]
+       ]
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-05-22 10:40",
+     "text": "A spending limit stopped 120 machines in eu-central-1. They had run for two more days: nobody had looked in a region whose audit log was silent. Cost: about $94,000."
+    }
+   },
+   {
+    "when": {
+     "met": {
+      "observations_mapped": [
+       [
+        "O-13",
+        [
+         "T1530"
+        ]
+       ]
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-05-20 12:30",
+     "text": "Because the map showed data had been read from reports-archive, the owner of that data was told the same day. 9 of the 212 reports held customers' contact lists, and those customers were identified by the evening."
+    }
+   },
+   {
+    "when": {
+     "not_met": {
+      "observations_mapped": [
+       [
+        "O-13",
+        [
+         "T1530"
+        ]
+       ]
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-05-29 16:00",
+     "text": "A customer asked why a report holding their staff contact list was being passed around. Only then did anyone look at what had been read from reports-archive on 20 May. Nine days had gone by."
+    }
+   },
+   {
+    "when": {
+     "met": {
+      "observations_mapped": [
+       [
+        "O-07",
+        [
+         "T1136.003",
+         "T1136",
+         "T1098.001",
+         "T1098"
+        ]
+       ]
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-05-20 12:15",
+     "text": "Because the map showed an attempt to create a user and a second key, the identity team checked: both were refused and neither exists. With the key revoked, the attacker has no other way back in."
+    }
+   },
+   {
+    "when": {
+     "not_met": {
+      "observations_mapped": [
+       [
+        "O-07",
+        [
+         "T1136.003",
+         "T1136",
+         "T1098.001",
+         "T1098"
+        ]
+       ]
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-05-21 10:00",
+     "text": "Management asked whether the attacker could still get in. Nobody could say, because nobody had checked whether the attempt to make another key had worked. All 37 keys in the account were replaced to be safe, which stopped two production jobs for an afternoon."
+    }
+   },
+   {
+    "when": {
+     "met": {
+      "tactics_mapped": [
+       [
+        "O-10",
+        [
+         "reconnaissance",
+         "resource-development",
+         "initial-access",
+         "execution",
+         "persistence",
+         "privilege-escalation",
+         "stealth",
+         "defense-impairment",
+         "credential-access",
+         "discovery",
+         "lateral-movement",
+         "collection",
+         "command-and-control",
+         "exfiltration",
+         "impact"
+        ]
+       ]
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-05-20 11:50",
+     "text": "j.okafor's account was suspended as a suspected second attacker. The on-call engineer was locked out for 50 minutes in the middle of the response."
+    }
+   },
+   {
+    "when": {
+     "met": {
+      "tactics_mapped": [
+       [
+        "O-01",
+        [
+         "reconnaissance",
+         "resource-development",
+         "initial-access",
+         "execution",
+         "persistence",
+         "privilege-escalation",
+         "stealth",
+         "defense-impairment",
+         "credential-access",
+         "discovery",
+         "lateral-movement",
+         "collection",
+         "command-and-control",
+         "exfiltration",
+         "impact"
+        ]
+       ]
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-05-21 09:00",
+     "text": "The incident report listed the intern's commit as an attacker's action. The review that followed was about one person's blame. The missing safeguard, a check that stops a key being pushed at all, was not discussed for another month."
+    }
+   }
+  ]
+ }
+}

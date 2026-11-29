@@ -1,0 +1,453 @@
+{
+  "id": "timeline_basics_practice",
+  "title": "Practice: Timeline Builder Basics",
+  "mode": "practice",
+  "track": "cyber",
+  "tool": "timeline",
+  "tools": [
+    "timeline"
+  ],
+  "scenario_id": "timeline_practice_club",
+  "world": "timeline_practice_club",
+  "briefing": "This is a practice walk-through. It is not graded. A school robotics club left a 21-hour 3D print running over the weekend. On Saturday morning it stopped at 76%, and two teams each think the other did it. The coach has three logs: the door lock, the printer and the club laptop. You will learn to build one timeline from them one step at a time. Type every command yourself: reading it is not the same as running it.",
+  "steps": [
+    {
+      "id": "t01_sources",
+      "phase": "setup",
+      "response_type": "run",
+      "objective": "See which sources of records there are.",
+      "teach": "When something goes wrong, the records of it are scattered: a door lock keeps one log, a printer another, a laptop a third. A timeline puts records from all of them in one order, so you can see what happened first. The builder calls each log a source.",
+      "example_command": "show sources",
+      "prompt": "Type the command below into the timeline builder and run it.",
+      "criterion_id": null
+    },
+    {
+      "id": "t02_count",
+      "phase": "setup",
+      "response_type": "fact",
+      "objective": "Read the source list.",
+      "prompt": "How many records does the printer's log hold?",
+      "criterion_id": null
+    },
+    {
+      "id": "t03_source",
+      "phase": "setup",
+      "response_type": "run",
+      "objective": "Read what is known about one source's clock.",
+      "teach": "Every source stamps its records with its own clock, and the clocks do not agree. Some write local time and some write UTC, the world's reference time. `show source` says what is known about one source's clock.",
+      "example_command": "show source door",
+      "prompt": "Run the command below and read the line that starts 'Its clock'.",
+      "criterion_id": null
+    },
+    {
+      "id": "t04_zone",
+      "phase": "setup",
+      "response_type": "fact",
+      "objective": "Find a source's time zone.",
+      "prompt": "According to the notes, the door lock writes local time. What is that as an offset from UTC? Answer in the form UTC+3 or UTC-3.",
+      "criterion_id": null
+    },
+    {
+      "id": "t05_list",
+      "phase": "detect",
+      "response_type": "run",
+      "objective": "Read one source's records.",
+      "teach": "`list` and a source shows its records in that source's own order, with the times exactly as it wrote them.",
+      "example_command": "list printer",
+      "prompt": "Run the command below and find the record where the print stopped.",
+      "criterion_id": null
+    },
+    {
+      "id": "t06_record",
+      "phase": "detect",
+      "response_type": "fact",
+      "objective": "Find the record that matters.",
+      "prompt": "Which record shows the print job being cancelled? Give its ID.",
+      "criterion_id": null
+    },
+    {
+      "id": "t07_search",
+      "phase": "detect",
+      "response_type": "run",
+      "objective": "Search every source at once.",
+      "teach": "`search` looks in every source for a word. Each line it prints still carries the time as its own source wrote it, so lines from different sources cannot yet be compared.",
+      "example_command": "",
+      "prompt": "Search every source for team-b.",
+      "criterion_id": null
+    },
+    {
+      "id": "t08_zone",
+      "phase": "investigate",
+      "response_type": "run",
+      "objective": "Tell the builder which zone a source writes in.",
+      "teach": "To compare sources, the builder turns every time into UTC. For that it needs to know how each clock should be read. `set zone` gives the zone a source writes in. The printer and the laptop already write UTC. The door lock does not.",
+      "example_command": "set zone door UTC-6",
+      "prompt": "Run the command below.",
+      "criterion_id": null
+    },
+    {
+      "id": "t09_clock",
+      "phase": "investigate",
+      "response_type": "run",
+      "objective": "Read about a clock that is simply wrong.",
+      "teach": "A time zone is not the only way a clock can differ. A clock can also be wrong: a few minutes ahead of true time (fast) or behind it (slow). The only way to know is to compare it with a clock you trust at one moment.",
+      "example_command": "show source laptop",
+      "prompt": "Run the command below and read what the teacher found on Monday.",
+      "criterion_id": null
+    },
+    {
+      "id": "t10_skew",
+      "phase": "investigate",
+      "response_type": "fact",
+      "objective": "Work out how wrong a clock is.",
+      "prompt": "Is the laptop's clock fast or slow, and by how many minutes?",
+      "criterion_id": null
+    },
+    {
+      "id": "t11_set_clock",
+      "phase": "investigate",
+      "response_type": "run",
+      "objective": "Tell the builder about the wrong clock.",
+      "teach": "`set clock`, a source, `fast` or `slow`, and a number of minutes tells the builder how to put that right.",
+      "example_command": "",
+      "prompt": "Tell the builder that the laptop's clock is four minutes fast.",
+      "criterion_id": null
+    },
+    {
+      "id": "t12_add",
+      "phase": "investigate",
+      "response_type": "run",
+      "objective": "Put records on the timeline.",
+      "teach": "The timeline starts empty. You choose which records belong on it. Start with two: the printer's cancel, and the laptop record of the printer program being opened.",
+      "example_command": "add PR-010 LT-005",
+      "prompt": "Run the command below.",
+      "criterion_id": null
+    },
+    {
+      "id": "t13_timeline",
+      "phase": "investigate",
+      "response_type": "run",
+      "objective": "Read the timeline.",
+      "teach": "`show timeline` puts your records in one order, in UTC, using the clock settings you gave. GAP is the time since the record above.",
+      "example_command": "show timeline",
+      "prompt": "Run the command below. Read the two lines and the gap between them.",
+      "criterion_id": null
+    },
+    {
+      "id": "t14_gap",
+      "phase": "investigate",
+      "response_type": "fact",
+      "objective": "Read the gap between two records.",
+      "prompt": "On your timeline, how many seconds passed between PrintDeck being opened and the print being cancelled?",
+      "criterion_id": null
+    },
+    {
+      "id": "t15_build",
+      "phase": "defend",
+      "response_type": "action",
+      "objective": "Finish the timeline of the morning.",
+      "teach": "The coach wants to know who was in the room and at the laptop when the print stopped. Two records are on the timeline. Add the ones that complete the story of Saturday morning: Team B's door code, Team B signing in on the laptop, and Team A's door code. Leave out Friday's records and anything else that is not part of it: a timeline that holds everything explains nothing.",
+      "prompt": "Add the three records that complete Saturday morning, then run `show timeline` and check the order before you say you are done.",
+      "criterion_id": null
+    },
+    {
+      "id": "t16_events",
+      "phase": "verify",
+      "response_type": "run",
+      "objective": "See what the timeline was used for.",
+      "teach": "The timeline is now fixed, as it would be once it has been handed over. The builder keeps a short log of what happened next.",
+      "example_command": "show events",
+      "prompt": "Run the command below.",
+      "criterion_id": null
+    },
+    {
+      "id": "t17_result",
+      "phase": "verify",
+      "response_type": "fact",
+      "objective": "Read what followed.",
+      "prompt": "According to the events, which button did Team B mean to press?",
+      "criterion_id": null
+    },
+    {
+      "id": "t18_final",
+      "phase": "verify",
+      "response_type": "run",
+      "objective": "Read the finished timeline.",
+      "teach": "Finish by reading the timeline once more, with its clock settings underneath.",
+      "example_command": "",
+      "prompt": "Show the timeline.",
+      "criterion_id": null
+    },
+    {
+      "id": "t19_explain",
+      "phase": "verify",
+      "response_type": "explain",
+      "objective": "Explain why clocks have to be put right first.",
+      "prompt": "In two or three sentences: what two things can make one source's times differ from another's, and what would the timeline have shown if the laptop's clock had been left as it was?",
+      "criterion_id": null
+    }
+  ],
+  "rubric": {
+    "criteria": []
+  },
+  "answer_key": {
+    "t01_sources": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showsources"
+        ]
+      ],
+      "feedback": "Type show sources into the console exactly as shown and run it."
+    },
+    "t02_count": {
+      "expected_answer": "12. The door has 8 and the laptop has 7.",
+      "accept_terms": [
+        [
+          "12",
+          "twelve"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the RECORDS column on the printer line."
+    },
+    "t03_source": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showsourcedoor"
+        ]
+      ],
+      "feedback": "Type show source door into the console exactly as shown and run it."
+    },
+    "t04_zone": {
+      "expected_answer": "UTC-6. A time of 10:00 on the door lock is 16:00 UTC: local time is six hours behind, so you add six hours to get UTC.",
+      "accept_terms": [
+        [
+          "utc-6",
+          "utc -6",
+          "utc - 6",
+          "utc−6"
+        ]
+      ],
+      "leak_terms": [
+        "utc-6"
+      ],
+      "state_check": null,
+      "feedback": "Read 'Its clock' in show source door. It gives the offset in the form UTC-something."
+    },
+    "t05_list": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "listprinter"
+        ]
+      ],
+      "feedback": "Type list printer into the console exactly as shown and run it."
+    },
+    "t06_record": {
+      "expected_answer": "PR-010: job bracket_v3 cancelled from client club-laptop at 76%. The printer says the cancel came from the club laptop, so the laptop's log is the next place to look.",
+      "accept_terms": [
+        [
+          "pr-010",
+          "pr010"
+        ]
+      ],
+      "leak_terms": [
+        "pr-010"
+      ],
+      "state_check": null,
+      "feedback": "Read down list printer for the word cancelled, and give the ID at the start of that line."
+    },
+    "t07_search": {
+      "expected_answer": "search team-b",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "searchteam-b"
+        ]
+      ],
+      "feedback": "Not quite. Type search, a space, and the word: search team-b."
+    },
+    "t08_zone": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "setzonedoorutc-6"
+        ]
+      ],
+      "feedback": "Type set zone door UTC-6 into the console exactly as shown and run it."
+    },
+    "t09_clock": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showsourcelaptop"
+        ]
+      ],
+      "feedback": "Type show source laptop into the console exactly as shown and run it."
+    },
+    "t10_skew": {
+      "expected_answer": "Fast, by 4 minutes. It read 14:04:00 when the true time was 14:00:00, so everything it logged really happened 4 minutes earlier than it says.",
+      "accept_terms": [
+        [
+          "fast",
+          "ahead"
+        ],
+        [
+          "4",
+          "four"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "The laptop said 14:04 when the true time was 14:00. Is the laptop ahead of the true time or behind it?"
+    },
+    "t11_set_clock": {
+      "expected_answer": "set clock laptop fast 4",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "setclocklaptopfast4"
+        ]
+      ],
+      "feedback": "Not quite. Type set clock, the source, fast or slow, and the minutes: set clock laptop fast 4."
+    },
+    "t12_add": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "addpr-010lt-005"
+        ]
+      ],
+      "feedback": "Type add PR-010 LT-005 into the console exactly as shown and run it."
+    },
+    "t13_timeline": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showtimeline"
+        ]
+      ],
+      "feedback": "Type show timeline into the console exactly as shown and run it."
+    },
+    "t14_gap": {
+      "expected_answer": "45 seconds. The program was opened at 16:07:30 UTC and the cancel came at 16:08:15. Before the laptop's clock was put right, the laptop record said 16:11:30, which would have put the program being opened after the cancel it caused.",
+      "accept_terms": [
+        [
+          "45"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Run show timeline and read the GAP on the second line."
+    },
+    "t15_build": {
+      "expected_answer": "add DR-006 LT-004 DR-007. In UTC the timeline then reads: DR-006 Team B's door code 16:02:10, LT-004 Team B signs in 16:05:00, LT-005 PrintDeck opened 16:07:30, PR-010 print cancelled 16:08:15, DR-007 Team A's door code 16:10:00. Team A arrived after the print had already stopped.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "clocks_corrected": [
+          [
+            "door",
+            360
+          ],
+          [
+            "laptop",
+            -4
+          ],
+          [
+            "printer",
+            0
+          ]
+        ],
+        "timeline_includes": [
+          "DR-006",
+          "LT-004",
+          "LT-005",
+          "PR-010",
+          "DR-007"
+        ],
+        "timeline_excludes": [
+          "DR-001",
+          "LT-003",
+          "PR-012"
+        ],
+        "timeline_order": [
+          "DR-006",
+          "LT-004",
+          "LT-005",
+          "PR-010",
+          "DR-007"
+        ]
+      }
+    },
+    "t16_events": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showevents"
+        ]
+      ],
+      "feedback": "Type show events into the console exactly as shown and run it."
+    },
+    "t17_result": {
+      "expected_answer": "Pause. Nobody did anything on purpose. The timeline showed who was at the laptop, and a conversation did the rest.",
+      "accept_terms": [
+        [
+          "pause"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the newest line of show events."
+    },
+    "t18_final": {
+      "expected_answer": "show timeline",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showtimeline"
+        ]
+      ],
+      "feedback": "Type show timeline and run it."
+    },
+    "t19_explain": {
+      "expected_answer": "A source can write in a different time zone, and its clock can be wrong by some minutes. With the laptop left four minutes fast, the program would seem to have been opened after the print was cancelled, and Team A's arrival would fall before it, so the timeline would point at the wrong team.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null
+    }
+  }
+}
