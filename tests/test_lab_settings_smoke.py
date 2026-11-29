@@ -78,6 +78,10 @@ def test_practice_can_be_made_required_for_the_whole_class(project):
 def test_the_track_setting_limits_the_exercises_offered(project):
     save_settings(project / "data", LabSettings(track="it"))
     at = AppTest.from_string(_src(project)).run(timeout=30)
+    offered = next(b for b in at.selectbox if b.key == "lab_exercise_title").options
+    assert not at.exception and "Practice: Ticket Queue Basics" in offered and not any("SIEM" in title for title in offered)
+    save_settings(project / "data", LabSettings(track="it", exercise_ids=["credential_theft_vpn_siem"]))
+    at = AppTest.from_string(_src(project)).run(timeout=30)
     assert not at.exception and any("None of the installed exercises matches" in w.value for w in at.warning)
 
 

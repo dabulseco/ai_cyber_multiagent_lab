@@ -36,6 +36,15 @@ authoring_page(P, str(P / 'chroma'), export_dir=P / 'packages')
     return at
 
 
+def _rubric(project):
+    """The page, with the rubric editor on the exercise these tests change. The editor opens on the first title in the list."""
+    at = _run(project)
+    title = load_exercise(project / "data" / "exercises" / f"{GRADED}.json").title
+    _widget(at.selectbox, "au_rubric_exercise").select(title).run(timeout=60)
+    assert not at.exception
+    return at
+
+
 def _click(at, label):
     next(b for b in at.button if b.label == label).click().run(timeout=60)
     assert not at.exception
@@ -71,7 +80,7 @@ def test_hint_timing_that_goes_backwards_is_refused(project):
 
 def test_editing_a_rubric_descriptor_changes_the_exercise_and_keeps_the_old_file(project):
     before = (project / "data" / "exercises" / f"{GRADED}.json").read_bytes()
-    at = _run(project)
+    at = _rubric(project)
     _widget(at.text_input, f"au_level_{GRADED}_c_detect_3").input("Finds it alone from a baseline.")
     _widget(at.number_input, f"au_weight_{GRADED}_c_detect").set_value(2.0)
     _click(at, "Save rubric")
@@ -85,7 +94,7 @@ def test_editing_a_rubric_descriptor_changes_the_exercise_and_keeps_the_old_file
 
 def test_removing_a_criterion_that_steps_use_cannot_be_saved_until_fixed(project):
     before = (project / "data" / "exercises" / f"{GRADED}.json").read_bytes()
-    at = _run(project)
+    at = _rubric(project)
     _widget(at.button, f"au_remove_{GRADED}_c_verify").click().run(timeout=60)
     assert not at.exception
     _click(at, "Add a criterion")
