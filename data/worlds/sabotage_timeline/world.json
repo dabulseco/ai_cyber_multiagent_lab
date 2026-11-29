@@ -501,8 +501,8 @@
    {
     "id": "B-026",
     "source": "backup",
-    "time": "2026-04-20 18:27:10",
-    "text": "logon user=r.kimura from 10.5.20.14 (network)"
+    "time": "2026-04-20 18:17:10",
+    "text": "logon user=r.kimura at the appliance's own console (local)"
    },
    {
     "id": "G-001",
@@ -615,7 +615,7 @@
    {
     "id": "H-007",
     "source": "helpdesk",
-    "time": "2026-04-20 07:30:12",
+    "time": "2026-04-20 08:45:12",
     "text": "ticket HD-2314 opened by r.kimura: last night's backups did not run. The appliance has no jobs defined."
    },
    {
@@ -627,11 +627,11 @@
   ],
   "events": [
    {
-    "time": "2026-04-21 19:15",
-    "text": "All of t.walker's remaining access was removed."
+    "time": "2026-04-21 19:15 UTC",
+    "text": "t.walker's own accounts were disabled."
    },
    {
-    "time": "2026-04-21 20:00",
+    "time": "2026-04-21 20:00 UTC",
     "text": "The 14 backup jobs were rebuilt from the appliance's configuration export of 12 April."
    }
   ],
@@ -642,18 +642,20 @@
       "met": {
        "clocks_corrected": [
         [
+         "vpn",
+         0
+        ],
+        [
          "dc",
          600
-        ]
-       ]
-      }
-     },
-     {
-      "met": {
-       "clocks_corrected": [
+        ],
         [
          "backup",
          -7
+        ],
+        [
+         "helpdesk",
+         600
         ]
        ]
       }
@@ -673,67 +675,112 @@
      }
     ],
     "event": {
-     "time": "2026-04-22 10:00",
+     "time": "2026-04-23 20:00 UTC",
      "text": "Counsel read the timeline and accepted it as an accurate record of what the logs show: the temporary account was created five minutes after the remote session began, and the jobs were deleted five minutes after that, from the admin console. Counsel noted that it shows what was done and from where, and does not by itself show why."
-    }
-   },
-   {
-    "when": {
-     "not_met": {
-      "clocks_corrected": [
-       [
-        "dc",
-        600
-       ]
-      ]
-     }
-    },
-    "event": {
-     "time": "2026-04-22 10:00",
-     "text": "Counsel sent the timeline back. As submitted it shows the temporary account being created about ten hours before the remote session it is blamed on. The domain controller writes local time. The review was put back a week."
     }
    },
    {
     "when": [
      {
-      "met": {
+      "not_met": {
        "clocks_corrected": [
         [
+         "vpn",
+         0
+        ],
+        [
          "dc",
+         600
+        ],
+        [
+         "backup",
+         -7
+        ],
+        [
+         "helpdesk",
          600
         ]
        ]
       }
      },
      {
-      "not_met": {
-       "clocks_corrected": [
-        [
-         "backup",
-         -7
-        ]
+      "met": {
+       "timeline_includes": [
+        "H-006",
+        "V-028",
+        "D-012",
+        "D-013",
+        "B-019",
+        "B-020",
+        "D-015"
        ]
       }
      }
     ],
     "event": {
-     "time": "2026-04-22 10:00",
-     "text": "HR set the submitted timeline beside the door log. As submitted, the jobs were deleted while r.kimura was badged into the server room, and after the temporary account had already lost its rights. r.kimura was questioned as a possible suspect for two days before someone noticed that the appliance's clock runs seven minutes fast."
+     "time": "2026-04-23 20:00 UTC",
+     "text": "Before relying on the timeline, IT checked the clock settings behind it against the notes for each system. They did not match, so none of the times on it could be relied on, and the review was put back a week."
+    }
+   },
+   {
+    "when": {
+     "met": {
+      "timeline_order": [
+       "D-013",
+       "V-028"
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-04-23 20:10 UTC",
+     "text": "As submitted, the timeline shows the temporary account being created before the remote session it is blamed on had begun. Counsel asked how t.walker could have made an account without being connected."
+    }
+   },
+   {
+    "when": {
+     "met": {
+      "timeline_order": [
+       "D-015",
+       "B-020"
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-04-23 20:20 UTC",
+     "text": "As submitted, the timeline shows the jobs being deleted after the temporary account had already lost its rights on the appliance, which cannot have happened."
+    }
+   },
+   {
+    "when": {
+     "met": {
+      "timeline_order": [
+       "G-009",
+       "B-020",
+       "G-010"
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-04-23 20:30 UTC",
+     "text": "As submitted, the timeline shows the jobs being deleted while r.kimura was badged into the server room. r.kimura was questioned as a possible suspect before anyone checked the appliance's clock."
     }
    },
    {
     "when": {
      "not_met": {
       "timeline_excludes": [
-       "V-025",
+       "H-003",
+       "B-001",
+       "D-002",
+       "V-001",
        "B-018",
        "G-005"
       ]
      }
     },
     "event": {
-     "time": "2026-04-22 11:00",
-     "text": "Counsel asked why the timeline holds records about people and machines that have nothing to do with t.walker's session. Each one had to be explained and struck out."
+     "time": "2026-04-23 20:40 UTC",
+     "text": "Counsel asked why the timeline holds records from earlier in the week about people and machines that have nothing to do with the incident. Each one had to be explained and struck out."
     }
    },
    {
@@ -751,8 +798,8 @@
      }
     },
     "event": {
-     "time": "2026-04-22 11:30",
-     "text": "The timeline was sent back as incomplete. It does not carry the incident from the request to remove access, through the remote session and the temporary account, to the deletion and what was done straight after."
+     "time": "2026-04-23 20:50 UTC",
+     "text": "The timeline was sent back as incomplete. It does not carry the incident from the request to remove access, through the remote session, both logons and the temporary account, to the deletion and what was done straight after."
     }
    }
   ]

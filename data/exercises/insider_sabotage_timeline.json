@@ -50,7 +50,7 @@
       "response_type": "action",
       "criterion_id": "c_contain",
       "objective": "Build a timeline that HR and counsel can rely on.",
-      "prompt": "Build the timeline HR and counsel will read. Set the zone or clock of every source you rely on. Then add the records that carry the incident from the request to remove t.walker's access, through the remote session and the account that was created, to the deletion and what was done straight after it. Leave out records that are not part of it. Run `show timeline` and read the order before you say you are done."
+      "prompt": "Build the timeline HR and counsel will read. Set the zone or clock of every source you rely on. Then add the records that carry the incident, step by step: the request to remove t.walker's access, the start of the remote session, the logon to the admin console, the account that was created, that account's logon to the backup appliance, the deletion, and what was done to the account straight after. Leave out records from earlier in the week that are not part of it. Run `show timeline` and read the order before you say you are done."
     },
     {
       "id": "s6_verify",
@@ -174,19 +174,30 @@
         ],
         [
           "fast",
-          "ahead"
+          "ahead",
+          "gain"
         ]
       ],
       "leak_terms": [
         "7 minutes",
         "seven minutes",
         "7 min",
+        "420 seconds",
+        "420s",
         [
           "backup",
           "fast"
         ],
         [
           "backup",
+          "ahead"
+        ],
+        [
+          "appliance",
+          "fast"
+        ],
+        [
+          "appliance",
           "ahead"
         ],
         "18:22",
@@ -203,13 +214,17 @@
           "svc_backup_temp"
         ],
         [
-          "23:58"
+          "23:58",
+          "11:58",
+          "23.58",
+          "2358"
         ]
       ],
       "leak_terms": [
         "svc-backup-temp",
         "23:58",
         "b-020",
+        "b020",
         "temporary account",
         "service account"
       ],
@@ -219,10 +234,16 @@
       "expected_answer": "Created at 23:46:03 UTC: the domain controller wrote 13:46:03, and it writes local time, UTC-10. Deleted at 23:51:22 UTC: the appliance wrote 23:58:22 and runs 7 minutes fast.",
       "accept_terms": [
         [
-          "23:46"
+          "23:46",
+          "11:46",
+          "23.46",
+          "2346"
         ],
         [
-          "23:51"
+          "23:51",
+          "11:51",
+          "23.51",
+          "2351"
         ]
       ],
       "leak_terms": [
@@ -234,11 +255,16 @@
           "ten",
           "hours"
         ],
+        "10 hours",
+        "10 hrs",
+        "seven minutes",
+        "7 minutes",
         [
-          "10",
-          "hours"
+          "seven",
+          "off"
         ],
-        "d-013"
+        "d-013",
+        "d013"
       ],
       "state_check": null
     },
@@ -304,13 +330,22 @@
       "state_check": null
     },
     "s5_build": {
-      "expected_answer": "set zone dc UTC-10, set zone helpdesk UTC-10 and set zone badge UTC-10 (they write local time); set clock backup fast 7; vpn already writes UTC. Add at least: H-006 (request to remove access), V-028 (remote session begins), D-012 (admin console logon), D-013 (account created), B-019 (the account logs on to the appliance), B-020 (jobs deleted), D-015 (rights removed straight after). D-014, D-016, V-030, G-009, B-025 and H-007 also belong. In UTC the order is: H-006 19 April 03:00:05, V-028 23:41:02, D-012 23:44:15, D-013 23:46:03, B-019 23:47:40, B-020 23:51:22, D-015 23:53:10. Left out: other people's sessions such as m.santos's failed logins (V-025), the antivirus update (B-018), the cleaner's badge (G-005). The checks recorded for the instructor are: the clocks for vpn, dc, backup and helpdesk; the seven records above present, and in that order; those three records absent. The timeline cannot be changed once the Verify step begins, so the evidence at this step and the next is the student's own first decision.",
+      "expected_answer": "set zone dc UTC-10, set zone helpdesk UTC-10 and set zone badge UTC-10 (they write local time); set clock backup fast 7; vpn already writes UTC. Add at least: H-006 (request to remove access), V-028 (remote session begins), D-012 (admin console logon), D-013 (account created), B-019 (the account logs on to the appliance), B-020 (jobs deleted), D-015 (rights removed straight after). D-014, D-016, V-030, G-009, B-025 and H-007 also belong, and m.santos's logins that evening may be kept by a student weighing whether someone else was connected. In UTC the order is: H-006 19 April 03:00:05, V-028 23:41:02, D-012 23:44:15, D-013 23:46:03, B-019 23:47:40, B-020 23:51:22, D-015 23:53:10. The checks recorded for the instructor are: the clocks for vpn, dc, backup and helpdesk; the seven records above present, and in that order; and six records from earlier in the week absent (H-003, B-001, D-002, V-001, B-018, G-005). The last check catches a student who adds a whole source; it does not catch every unrelated record, so read the timeline itself on Instructor Review. The timeline cannot be changed once the Verify step begins, so the evidence at this step and the next is the student's own first decision.",
       "accept_terms": [],
       "leak_terms": [
         "utc-10",
         "fast 7",
         "7 minutes",
         "seven minutes",
+        [
+          "ten",
+          "hours"
+        ],
+        "10 hours",
+        [
+          "seven",
+          "off"
+        ],
         "h-006",
         "v-028",
         "d-012",
@@ -318,26 +353,13 @@
         "b-019",
         "b-020",
         "d-015",
-        "v-025",
-        "b-018",
-        "g-005",
-        [
-          "zone",
-          "dc",
-          "utc"
-        ],
-        [
-          "santos",
-          "leave"
-        ],
-        [
-          "antivirus",
-          "leave"
-        ],
-        [
-          "cleaner",
-          "leave"
-        ]
+        "h006",
+        "v028",
+        "d012",
+        "d013",
+        "b019",
+        "b020",
+        "d015"
       ],
       "state_check": {
         "clocks_corrected": [
@@ -368,7 +390,10 @@
           "D-015"
         ],
         "timeline_excludes": [
-          "V-025",
+          "H-003",
+          "B-001",
+          "D-002",
+          "V-001",
           "B-018",
           "G-005"
         ],
@@ -384,11 +409,18 @@
       }
     },
     "s6_verify": {
-      "expected_answer": "With both clocks right, the events show counsel accepting the timeline as a record of what was done and from where, with the note that it does not show why. With the domain controller read as UTC, the account seems to exist ten hours before the session blamed for it. With the appliance left uncorrected, the deletion seems to fall while r.kimura was in the server room and after the account had lost its rights, and a colleague who did nothing is questioned. What the timeline proves: the sequence, the account used and where the session came from. What it does not: who was typing, or intent; HR and counsel weigh that with the handover notes. Today: confirm t.walker's accounts and svc-backup-temp are disabled, rotate the shared administrator passwords (still open on the ticket), review every account and group change t.walker made since resigning, and test a restore from the rebuilt jobs. Process: access is removed on the last day by a step that does not wait in a ticket queue; creating an account or deleting a backup job raises an alert; the appliance is pointed at the time server so its records can be trusted next time.",
+      "expected_answer": "With every clock right, the events show counsel accepting the timeline as a record of what was done and from where, with the note that it does not show why. With the domain controller read as UTC, the account appears to be created before the session blamed for it. With the appliance left uncorrected, the deletion appears to come after the account had lost its rights, and, if the door log is on the timeline, while r.kimura was in the server room, so a colleague who did nothing is questioned. Any wrong clock setting sends the timeline back. What the timeline proves: the sequence, the account used and where the session came from. What it does not: who was typing, or intent; HR and counsel weigh that with the handover notes. Today: confirm t.walker's accounts and svc-backup-temp are disabled, rotate the shared administrator passwords (still open on the ticket), review every account and group change t.walker made since resigning, and test a restore from the rebuilt jobs. Process: access is removed on the last day by a step that does not wait in a ticket queue; creating an account or deleting a backup job raises an alert; the appliance is pointed at the time server so its records can be trusted next time.",
       "accept_terms": [],
       "leak_terms": [
         "rotate the shared",
         "rotate shared",
+        "shared admin",
+        [
+          "shared",
+          "password"
+        ],
+        "tell you why",
+        "doesn't show why",
         [
           "disable",
           "last",

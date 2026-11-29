@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional, Union
 import json
+import re
 
 PHASES = ("setup", "detect", "investigate", "defend", "verify")
 RESPONSE_TYPES = ("fact", "explain", "action", "run")
@@ -198,7 +199,14 @@ def list_exercises(exercise_dir: Path) -> List[Exercise]:
 def answer_matches(answer: str, key: StepKey) -> bool:
     """True when the answer contains at least one term from every accept group."""
     text = (answer or "").lower()
-    return all(any(term.lower() in text for term in group) for group in key.accept_terms)
+    return all(any(_term_in(term.lower(), text) for term in group) for group in key.accept_terms)
+
+
+def _term_in(term: str, text: str) -> bool:
+    """Whether the answer holds the term. A bare number must stand alone: 13 is not found inside 203.0.113.61 or 130."""
+    if not term.isdigit():
+        return term in text
+    return re.search(rf"(?<!\d)(?<!\d\.){re.escape(term)}(?!\d)(?!\.\d)", text) is not None
 
 
 def command_matches(command: str, key: StepKey) -> bool:

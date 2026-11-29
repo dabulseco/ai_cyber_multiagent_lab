@@ -126,7 +126,7 @@
     "id": "PR-010",
     "source": "printer",
     "time": "2026-03-07 16:08:15",
-    "text": "job bracket_v3 cancelled from client club-laptop at 76%"
+    "text": "job bracket_v3 cancelled from client club-laptop at 82%"
    },
    {
     "id": "PR-011",
@@ -186,7 +186,7 @@
   "events": [
    {
     "time": "2026-03-07 16:45",
-    "text": "Team A messaged the coach: the bracket print has stopped at 76%."
+    "text": "Team A messaged the coach: the bracket print has stopped at 82%."
    }
   ],
   "followups": [

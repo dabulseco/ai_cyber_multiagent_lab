@@ -60,7 +60,8 @@ class _Mistake(Exception):
 
 
 def _squash(text) -> str:
-    return re.sub(r"[^a-z0-9]", "", text.lower()) if isinstance(text, str) else ""
+    """Lower case, letters and digits only, with either spelling of defence."""
+    return re.sub(r"[^a-z0-9]", "", text.lower()).replace("defence", "defense") if isinstance(text, str) else ""
 
 
 @dataclass
@@ -127,7 +128,8 @@ class AttackBoard:
             if self.technique(tid) is not None:
                 raise ValueError(f"the attack technique id '{tid}' is used more than once")
             under = raw.get("tactics")
-            if not isinstance(under, list) or not under or len(set(map(str, under))) != len(under) or any(t not in shorts for t in under):
+            if (not isinstance(under, list) or not under or not all(isinstance(t, str) for t in under)
+                    or len(set(under)) != len(under) or any(t not in shorts for t in under)):
                 raise ValueError(f"attack technique '{tid}' must list at least one tactic, by short name, from the tactics above")
             order = [t.short for t in self.tactics]
             self.techniques.append(Technique(tid, _text(raw.get("name"), 80) or tid, sorted(under, key=order.index), _text(raw.get("about"), 400)))
@@ -138,6 +140,8 @@ class AttackBoard:
                 raise ValueError("every attack observation needs an id made of letters, digits and dashes")
             if self.observation(oid) is not None:
                 raise ValueError(f"the attack observation id '{oid.upper()}' is used more than once")
+            if not _text(raw.get("text"), 600).strip():
+                raise ValueError(f"attack observation '{oid.upper()}' needs text saying what was seen")
             self.observations.append(Observation(oid.upper(), _text(raw.get("time"), 30), _text(raw.get("source"), 40), _text(raw.get("text"), 600)))
         raw_events = spec.get("events", [])
         if not isinstance(raw_events, list) or len(raw_events) > MAX_EVENTS or not all(isinstance(e, dict) for e in raw_events):
@@ -247,7 +251,10 @@ def load_followups(raw_followups, section, label: str) -> List[dict]:
             if not section.valid_check(name, value):
                 raise ValueError(f"a {label} follow-up uses the check '{str(name)[:40]}' in a way this section cannot read")
             parsed.append((kind == "met", name, value))
-        loaded.append({"when": parsed, "event": _event(raw["event"])})
+        event = _event(raw["event"])
+        if not event["text"].strip():
+            raise ValueError(f"a {label} follow-up event needs text")
+        loaded.append({"when": parsed, "event": event})
     return loaded
 
 

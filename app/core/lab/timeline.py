@@ -28,9 +28,11 @@ MAX_IDS_PER_COMMAND = 20
 MAX_SKEW_MINUTES = 1440
 LIST_LIMIT = 40
 SNAPSHOT_TEXT_CHARS = 120
+MAX_SNAPSHOT_ENTRIES = 300
+YEARS = (1970, 2100)  # far enough from the ends of the calendar that no clock setting can push a time off it
 TIME_FORMAT = "%Y-%m-%d %H:%M:%S"
 ZONE_RE = re.compile(r"(?:utc|gmt|z)?(?:([+-])(\d{1,2})(?::(\d{2}))?)?")
-AMOUNT_RE = re.compile(r"(\d{1,4})(?::(\d{2}))?")
+AMOUNT_RE = re.compile(r"(\d{1,4})(?::(\d{2}))?(?:m|min|mins|minute|minutes)?")
 CHECKS = ("clocks_corrected", "timeline_includes", "timeline_excludes", "timeline_order")
 NOT_SET = "not set"
 
@@ -178,8 +180,11 @@ class Timeline:
                 raise ValueError(f"timeline record '{rid}' names a source that is not in the section")
             try:
                 logged = datetime.strptime(raw.get("time"), TIME_FORMAT)
+                if not YEARS[0] <= logged.year <= YEARS[1] or _stamp(logged) != raw["time"]:
+                    raise ValueError
             except (TypeError, ValueError):
-                raise ValueError(f"timeline record '{rid}': the time must look like 2026-04-19 23:41:02") from None
+                raise ValueError(f"timeline record '{rid}': the time must look like 2026-04-19 23:41:02, "
+                                 f"in a year from {YEARS[0]} to {YEARS[1]}") from None
             records.append(Record(rid, source, logged, _text(raw.get("text"), 400), position))
         self = cls(sources, records)
         raw_events = spec.get("events", [])
@@ -246,7 +251,7 @@ class Timeline:
     def snapshot(self) -> dict:
         return {
             "entries": [{"utc": _stamp(self.utc(r)), "source": r.source, "record": r.id, "logged": _stamp(r.logged),
-                         "text": r.text[:SNAPSHOT_TEXT_CHARS]} for r in self.ordered()],
+                         "text": r.text[:SNAPSHOT_TEXT_CHARS]} for r in self.ordered()[:MAX_SNAPSHOT_ENTRIES]],
             "clocks": [{"source": s.name, "zone": s.zone_label, "clock": s.clock_label} for s in self.sources],
         }
 
@@ -324,6 +329,8 @@ def _show_timeline(timeline: Timeline) -> ToolResult:
 
 
 def _parse_zone(text: str) -> Optional[int]:
+    for dash in "\u2212\u2013\u2014":  # a minus sign or dash typed by a phone or a word processor
+        text = text.replace(dash, "-")
     match = ZONE_RE.fullmatch(text.lower())
     if not text or match is None:
         return None
@@ -339,9 +346,9 @@ def _parse_zone(text: str) -> Optional[int]:
 def _parse_clock(words: List[str]) -> Optional[int]:
     if words == ["exact"]:
         return 0
-    if len(words) != 2 or words[0] not in ("fast", "slow"):
+    if len(words) not in (2, 3) or words[0] not in ("fast", "slow"):
         return None
-    match = AMOUNT_RE.fullmatch(words[1])
+    match = AMOUNT_RE.fullmatch("".join(words[1:]))
     if match is None or int(match.group(1)) > MAX_SKEW_MINUTES or int(match.group(2) or 0) >= 60:
         return None
     seconds = int(match.group(1)) * 60 + int(match.group(2) or 0)

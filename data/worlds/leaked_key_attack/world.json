@@ -709,7 +709,7 @@
     "id": "O-09",
     "time": "2026-05-20 10:05",
     "source": "monitoring",
-    "text": "The 48 machines in ap-southeast-1 run at 100% processor load, and each holds a connection to pool.coinharbor.example on port 3333. Billing for the first 15 minutes: $196."
+    "text": "The 48 machines in ap-southeast-1 run at 100% processor load, and each holds a connection to pool.coinharbor.example on port 3333. Billing for 10:05 to 10:20: $196."
    },
    {
     "id": "O-10",
@@ -727,7 +727,7 @@
     "id": "O-12",
     "time": "2026-05-20 10:35",
     "source": "billing",
-    "text": "120 compute units, $490, in eu-central-1. The audit log has no record of machines being started there."
+    "text": "Billing for 10:35 to 10:50: 120 compute units, $490, in eu-central-1. The audit log has no record of machines being started there."
    },
    {
     "id": "O-13",

@@ -9,7 +9,7 @@
   ],
   "scenario_id": "timeline_practice_club",
   "world": "timeline_practice_club",
-  "briefing": "This is a practice walk-through. It is not graded. A school robotics club left a 21-hour 3D print running over the weekend. On Saturday morning it stopped at 76%, and two teams each think the other did it. The coach has three logs: the door lock, the printer and the club laptop. You will learn to build one timeline from them one step at a time. Type every command yourself: reading it is not the same as running it.",
+  "briefing": "This is a practice walk-through. It is not graded. A school robotics club left a 21-hour 3D print running over the weekend. On Saturday morning it stopped at 82%, and two teams each think the other did it. The coach has three logs: the door lock, the printer and the club laptop. You will learn to build one timeline from them one step at a time. Type every command yourself: reading it is not the same as running it.",
   "steps": [
     {
       "id": "t01_sources",
@@ -256,7 +256,7 @@
       "feedback": "Type list printer into the console exactly as shown and run it."
     },
     "t06_record": {
-      "expected_answer": "PR-010: job bracket_v3 cancelled from client club-laptop at 76%. The printer says the cancel came from the club laptop, so the laptop's log is the next place to look.",
+      "expected_answer": "PR-010: job bracket_v3 cancelled from client club-laptop at 82%. The printer says the cancel came from the club laptop, so the laptop's log is the next place to look.",
       "accept_terms": [
         [
           "pr-010",
@@ -343,7 +343,7 @@
           "addpr-010lt-005"
         ]
       ],
-      "feedback": "Type add PR-010 LT-005 into the console exactly as shown and run it."
+      "feedback": "Type add PR-010 LT-005 into the console and run it. If the builder says a record is already on the timeline, take both off first with remove PR-010 LT-005, then add them again."
     },
     "t13_timeline": {
       "expected_answer": "The command is on screen.",
@@ -444,7 +444,7 @@
       "feedback": "Type show timeline and run it."
     },
     "t19_explain": {
-      "expected_answer": "A source can write in a different time zone, and its clock can be wrong by some minutes. With the laptop left four minutes fast, the program would seem to have been opened after the print was cancelled, and Team A's arrival would fall before it, so the timeline would point at the wrong team.",
+      "expected_answer": "A source can write in a different time zone, and its clock can be wrong by some minutes. With the laptop left four minutes fast, the timeline shows the print being cancelled before Team B had signed in or opened the program, which cannot be right, so nobody could say whose session the cancel came from.",
       "accept_terms": [],
       "leak_terms": [],
       "state_check": null

@@ -259,7 +259,7 @@ MAP_CASES = {
     "the key's first use put under persistence": (
         swap(GOOD_MAP, "map O-05 T1078.004 persistence"), (True, False, True, True), GOOD_OUTCOME, set()),
     "the near-miss for the public repository": (
-        swap(GOOD_MAP, "map O-03 T1552.001"), (False, False, True, True), GOOD_OUTCOME, set()),
+        swap(GOOD_MAP, "map O-03 T1552.001"), (True, True, True, True), GOOD_OUTCOME, set()),    # who fetched the file is not checked
     "everything on the board mapped as the attacker's": (
         swap(GOOD_MAP, "map O-01 T1552.001", "map O-02 T1593.003", "map O-04 T1496.001", "map O-10 T1580"),
         (True, True, False, True), GOOD_OUTCOME | {"locked out for 50 minutes", "one person's blame"}, set()),
@@ -325,11 +325,11 @@ ADD = [f"add {' '.join(CORE)}"]
 TIME_CASES = {
     "clocks set and the core records": (CLOCKS + ADD, (True, True, True, True), "accepted it as an accurate record"),
     "nothing": ([], (False, False, True, False), "sent back as incomplete"),
-    "records added with no clock set": (ADD, (False, True, True, False), "ten hours before"),
-    "zones set but not the fast clock": (CLOCKS[:3] + ADD, (False, True, True, False), "questioned as a possible suspect"),
-    "the fast clock set the wrong way": (CLOCKS[:3] + ["set clock backup slow 7"] + ADD, (False, True, True, False), "questioned as a possible suspect"),
+    "records added with no clock set": (ADD, (False, True, True, False), "created before the remote session"),
+    "zones set but not the fast clock": (CLOCKS[:3] + ADD, (False, True, True, False), "already lost its rights"),
+    "the fast clock set the wrong way": (CLOCKS[:3] + ["set clock backup slow 7"] + ADD, (False, True, True, False), "already lost its rights"),
     "the same correction written as a zone": (CLOCKS[:3] + ["set zone backup UTC+0:07"] + ADD, (True, True, True, True), "accepted it"),
-    "padded with unrelated records": (CLOCKS + ADD + [f"add {SANTOS} {ANTIVIRUS}"], (True, True, False, True), "struck out"),
+    "padded with unrelated records": (CLOCKS + ADD + [f"add H-003 {ANTIVIRUS}"], (True, True, False, True), "struck out"),
     "the request to remove access left off": (CLOCKS + [f"add {' '.join(CORE[1:])}"], (True, False, True, False), "sent back as incomplete"),
     "more of the story than the check asks for": (
         CLOCKS + ADD + [f"add {GROUP_ADD} {KIMURA_IN} V-030 D-016"], (True, True, True, True), "accepted it"),

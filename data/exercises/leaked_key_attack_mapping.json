@@ -41,7 +41,7 @@
       "phase": "investigate",
       "response_type": "explain",
       "criterion_id": "c_evidence",
-      "objective": "State the blast radius from evidence, and separate the attacker's actions from everything else on the board.",
+      "objective": "Say from evidence what the key was and was not used for, and separate the attacker's actions from everything else on the board.",
       "prompt": "Management asks what the leaked key was used for and what it could have been used for. From the observations, say what the attacker did with the key, what they tried and failed to do, and what the evidence cannot tell you. Then name the observations that are not attacker behaviour at all, and say why each is not. Cite observation IDs."
     },
     {
@@ -169,11 +169,19 @@
           "o-05",
           "o-5",
           "o5",
-          "o05"
+          "o05",
+          "o 05",
+          "o 5",
+          "observation 5",
+          "observation five",
+          "fifth"
         ]
       ],
       "leak_terms": [
         "o-05",
+        "o05",
+        "fifth observation",
+        "observation 5",
         "09:52",
         "13 observations",
         "thirteen observations"
@@ -187,7 +195,12 @@
           "o-05",
           "o-5",
           "o5",
-          "o05"
+          "o05",
+          "o 05",
+          "o 5",
+          "observation 5",
+          "observation five",
+          "fifth"
         ],
         [
           "203.0.113.61"
@@ -195,6 +208,9 @@
       ],
       "leak_terms": [
         "o-05",
+        "o05",
+        "fifth observation",
+        "observation 5",
         "203.0.113.61",
         "09:52",
         [
@@ -217,19 +233,30 @@
           "o-07",
           "o-7",
           "o7",
-          "o07"
+          "o07",
+          "o 07",
+          "o 7",
+          "observation 7",
+          "observation seven",
+          "seventh"
         ],
         [
           "accessdenied",
           "access denied",
           "denied",
           "not allow",
+          "n't allow",
+          "not permitted",
           "policy",
-          "permission"
+          "permission",
+          "refused"
         ]
       ],
       "leak_terms": [
         "o-07",
+        "o07",
+        "seventh observation",
+        "observation 7",
         "accessdenied",
         "access denied",
         "createuser",
@@ -246,26 +273,15 @@
         "o-02",
         "o-04",
         "o-10",
+        "o01",
+        "o02",
+        "o04",
+        "o10",
         "okafor",
-        [
-          "intern",
-          "not",
-          "attacker"
-        ],
-        [
-          "commit",
-          "not",
-          "attack"
-        ],
-        [
-          "engineer",
-          "not",
-          "attacker"
-        ],
-        [
-          "engineer",
-          "response"
-        ],
+        "not the attacker",
+        "not an attack",
+        "not attacker behaviour",
+        "is part of the response",
         "reports-archive",
         "212 objects",
         "nightly job",
@@ -283,7 +299,7 @@
       "state_check": null
     },
     "s5_map": {
-      "expected_answer": "none: O-01, O-02, O-04, O-10. O-03: T1593.003 Code Repositories (Reconnaissance). O-05: T1078.004 Cloud Accounts under Initial Access; the technique is listed under four tactics, and this is the first use of the key from outside, so it is the way in. O-06: T1580 Cloud Infrastructure Discovery (T1526 is accepted). O-07: T1136.003 Cloud Account or T1098.001 Additional Cloud Credentials, under Persistence; an attempt that failed is still mapped, because it says what the attacker wanted. O-08: T1578.002 Create Cloud Instance (Defense Impairment) or T1535 Unused/Unsupported Cloud Regions (Stealth). O-09: T1496.001 Compute Hijacking (Impact). O-11: T1685.002 Disable or Modify Cloud Log (Defense Impairment). O-12: any of the techniques for O-08 or O-09; the check only asks that it is not marked none. O-13: T1530 Data from Cloud Storage (Collection). The parent technique is accepted wherever a sub-technique is named. A common near-miss is T1552.001 Credentials In Files for O-01 or O-03: that technique is about searching files on a system the attacker is already inside, not a public repository. The checks recorded for the instructor are: each of O-03, O-05, O-06, O-07, O-08, O-09, O-11 and O-13 has an accepted technique; each is under an accepted tactic; O-01, O-02, O-04 and O-10 are none; no attacker step is none. The map can be changed until the Verify step begins and not after, so the evidence at this step and the next is the student's own first decision.",
+      "expected_answer": "none: O-01, O-02, O-04, O-10. O-03: T1593.003 Code Repositories (Reconnaissance) if the student judges it the attacker's search of public repositories; none is also defensible, because the client is at a different address and nothing ties it to the later use of the key, so O-03 is not checked. O-05: T1078.004 Cloud Accounts under Initial Access; the technique is listed under four tactics, and this is the first use of the key from outside, so it is the way in. O-06: T1580 Cloud Infrastructure Discovery (T1526 is accepted). O-07: T1136.003 Cloud Account or T1098.001 Additional Cloud Credentials, under Persistence; an attempt that failed is still mapped, because it says what the attacker wanted. O-08: T1578.002 Create Cloud Instance (Defense Impairment), T1535 Unused/Unsupported Cloud Regions (Stealth), or T1496.001 Compute Hijacking (Impact), since the machines were started in order to mine. O-09: T1496.001 Compute Hijacking (Impact). O-11: T1685.002 Disable or Modify Cloud Log (Defense Impairment). O-12: any of the techniques accepted for O-08. O-13: T1530 Data from Cloud Storage (Collection). The parent technique is accepted wherever a sub-technique is named. A common near-miss is T1552.001 Credentials In Files for O-01 or O-03: that technique is about searching files on a system the attacker is already inside, not a public repository. The checks recorded for the instructor are: each of O-05, O-06, O-07, O-08, O-09, O-11, O-12 and O-13 has an accepted technique; each is under an accepted tactic; O-01, O-02, O-04 and O-10 are none; none of those eight attacker steps is none. The checks are all-or-nothing, so read the map itself on Instructor Review to see which line was missed. The map can be changed until the Verify step begins and not after, so the evidence at this step and the next is the student's own first decision.",
       "accept_terms": [],
       "leak_terms": [
         "t1078",
@@ -298,106 +314,44 @@
         "t1685",
         "t1530",
         "t1552",
-        [
-          "valid",
-          "accounts"
-        ],
-        [
-          "cloud",
-          "accounts",
-          "initial"
-        ],
-        [
-          "code",
-          "repositories"
-        ],
-        [
-          "compute",
-          "hijacking"
-        ],
-        [
-          "resource",
-          "hijacking"
-        ],
-        [
-          "infrastructure",
-          "discovery"
-        ],
-        [
-          "create",
-          "cloud",
-          "instance"
-        ],
-        [
-          "unused",
-          "regions"
-        ],
-        [
-          "cloud",
-          "log",
-          "disable"
-        ],
-        [
-          "data",
-          "from",
-          "cloud",
-          "storage"
-        ],
-        [
-          "create",
-          "account",
-          "persistence"
-        ],
-        [
-          "o-05",
-          "initial"
-        ],
-        [
-          "o-01",
-          "none"
-        ],
-        [
-          "o-02",
-          "none"
-        ],
-        [
-          "o-04",
-          "none"
-        ],
-        [
-          "o-10",
-          "none"
-        ],
-        [
-          "commit",
-          "none"
-        ],
-        [
-          "intern",
-          "none"
-        ],
-        [
-          "engineer",
-          "none"
-        ],
-        [
-          "alert",
-          "none"
-        ],
-        [
-          "nightly",
-          "none"
-        ]
+        "valid account",
+        "cloud accounts",
+        "code repositor",
+        "compute hijack",
+        "resource hijack",
+        "infrastructure discovery",
+        "create cloud instance",
+        "cloud regions",
+        "cloud log",
+        "data from cloud storage",
+        "create account",
+        "additional cloud credential",
+        "as none",
+        "ta0001",
+        "ta0003",
+        "ta0005",
+        "ta0007",
+        "ta0009",
+        "ta0040",
+        "ta0043",
+        "ta0112",
+        "is collection",
+        "is persistence",
+        "is impact",
+        "is discovery",
+        "is reconnaissance",
+        "under initial access",
+        "under persistence",
+        "under collection",
+        "under impact",
+        "under discovery",
+        "under reconnaissance",
+        "under defense impairment",
+        "under defence impairment",
+        "under stealth"
       ],
       "state_check": {
         "observations_mapped": [
-          [
-            "O-03",
-            [
-              "T1593.003",
-              "T1593"
-            ]
-          ],
           [
             "O-05",
             [
@@ -426,7 +380,9 @@
             [
               "T1578.002",
               "T1578",
-              "T1535"
+              "T1535",
+              "T1496.001",
+              "T1496"
             ]
           ],
           [
@@ -444,6 +400,16 @@
             ]
           ],
           [
+            "O-12",
+            [
+              "T1578.002",
+              "T1578",
+              "T1535",
+              "T1496.001",
+              "T1496"
+            ]
+          ],
+          [
             "O-13",
             [
               "T1530"
@@ -451,12 +417,6 @@
           ]
         ],
         "tactics_mapped": [
-          [
-            "O-03",
-            [
-              "reconnaissance"
-            ]
-          ],
           [
             "O-05",
             [
@@ -479,7 +439,8 @@
             "O-08",
             [
               "defense-impairment",
-              "stealth"
+              "stealth",
+              "impact"
             ]
           ],
           [
@@ -492,6 +453,14 @@
             "O-11",
             [
               "defense-impairment"
+            ]
+          ],
+          [
+            "O-12",
+            [
+              "defense-impairment",
+              "stealth",
+              "impact"
             ]
           ],
           [
@@ -508,7 +477,6 @@
           "O-10"
         ],
         "observations_not_dismissed": [
-          "O-03",
           "O-05",
           "O-06",
           "O-07",
@@ -537,7 +505,11 @@
         "history scan",
         "automatic revocation",
         "revoke automatically",
-        "automatically revoke"
+        "automatically revoke",
+        "only the permissions",
+        "blocks the push",
+        "block the push",
+        "secret scanner"
       ],
       "state_check": null
     }
