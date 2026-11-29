@@ -204,7 +204,9 @@
     "helen",
     "marsh",
     "s: drive",
-    "file server ticket"
+    "file server",
+    "fee-earner",
+    "fee earner"
    ],
    "state_check": null,
    "feedback": ""
@@ -217,6 +219,8 @@
      "apipa",
      "autoconfig",
      "automatic private",
+     "link-local",
+     "link local",
      "self-assigned",
      "self assigned",
      "made up",
@@ -227,13 +231,27 @@
      "no real address"
     ],
     [
-     "full",
+     "scope is full",
+     "scope was full",
+     "pool is full",
+     "range is full",
+     "dhcp is full",
+     "it is full",
+     "scope full",
+     "pool full",
+     "full scope",
+     "full pool",
+     "full up",
+     "completely full",
+     "filled up",
      "no free",
      "30 of 30",
      "30/30",
      "all 30",
      "all thirty",
+     "30 leases",
      "exhaust",
+     "deplet",
      "run out",
      "ran out",
      "used up",
@@ -247,7 +265,14 @@
      "all taken",
      "no more addresses",
      "nothing left",
-     "out of addresses"
+     "out of addresses",
+     "no room",
+     "nothing free",
+     "none free",
+     "none to give",
+     "none available",
+     "0 addresses",
+     "no addresses"
     ]
    ],
    "leak_terms": [
@@ -260,6 +285,7 @@
     "scope full",
     "out of addresses",
     "exhaust",
+    "deplet",
     "seminar",
     "visitors'",
     "the visitors",
@@ -268,7 +294,18 @@
     [
      "leases",
      "phones"
-    ]
+    ],
+    "link-local",
+    "link local",
+    "no addresses left",
+    "no address left",
+    "pool is full",
+    "already leased",
+    "all leased",
+    "30 days",
+    "30-day",
+    "stale lease",
+    "old lease"
    ],
    "state_check": null,
    "feedback": ""
@@ -321,7 +358,13 @@
     ],
     "server is up",
     "server is not down",
-    "server isn't down"
+    "server isn't down",
+    "never updated",
+    "not updated",
+    "wasn't updated",
+    "after the move",
+    "since the move",
+    "before the move"
    ],
    "state_check": null,
    "feedback": ""
@@ -331,7 +374,8 @@
    "accept_terms": [],
    "leak_terms": [
     "10.40.10.254",
-    ".254",
+    "254",
+    "router is .1",
     [
      "gateway",
      "10.40.10.1"
@@ -381,7 +425,7 @@
    "state_check": null
   },
   "s5_fix": {
-   "expected_answer": "N-4101: make room in the Office scope, inside the address plan. Either widen the range into the unused block (for example `set scope Office range 10.40.10.100 10.40.10.199`), or remove leases that belong to the seminar visitors' devices (`remove lease Office 10.40.10.111` and so on; three are enough), or both. Setting the lease time to the 8-day standard (`set scope Office lease 8d`) stops it happening again; it is good practice and is not checked. Not a fixed address typed into the trainee PCs (KB-302), and not a range that reaches below .100, where the fixed addresses are. N-4102: `remove record castlegate.example files 10.40.10.15` and `add record castlegate.example files A 10.40.20.15` (a CNAME to cg-fs01 is accepted too). Not a second record beside the old one, and no change to CG-FS01 itself (KB-305). N-4103: `set host SCAN-PC gateway 10.40.10.1`. Not DHCP: the PC must keep 10.40.10.77. The checks recorded for the instructor are each read as the network will be once every DHCP machine has asked for its address again: the three trainee PCs and two staff PCs are set to DHCP and hold a lease; ACC-11 and ACC-01 reach `files`, and ACC-01 reaches `templates`; the name `files` leads to 10.40.20.15 and to nothing else; SCAN-PC reaches the document server and the internet and still has 10.40.10.77, and both scanners still reach it; no two devices on the Office or Servers network share an address and no fixed address lies inside what a scope can lease; CG-FS01, CG-DOCS, both printers and both scanners are as they were. Each check is all-or-nothing, so read the Network changes table on Instructor Review to see what was done. The network cannot be changed after this step.",
+   "expected_answer": "N-4101: make room in the Office scope, inside the address plan. Either widen the range into the unused block (for example `set scope Office range 10.40.10.100 10.40.10.199`), or remove leases that belong to the seminar visitors' devices (`remove lease Office 10.40.10.111` and so on; three are enough), or both. Setting the lease time to the 8-day standard (`set scope Office lease 8d`) stops it happening again; it is good practice and is not checked. Not a fixed address typed into the trainee PCs (KB-302), and not a range that reaches below .100, where the fixed addresses are. N-4102: `remove record castlegate.example files 10.40.10.15` and `add record castlegate.example files A 10.40.20.15` (a CNAME to cg-fs01 is accepted too). Not a second record beside the old one, and no change to CG-FS01 itself (KB-305). N-4103: `set host SCAN-PC gateway 10.40.10.1`. Not DHCP: the PC must keep 10.40.10.77. The checks recorded for the instructor are each read as the network will be once every DHCP machine has asked for its address again: the three trainee PCs and all eleven staff PCs are set to DHCP and hold a lease; ACC-11 and ACC-01 reach `files`, and ACC-01 reaches `templates`; the name `files` leads to 10.40.20.15 and to nothing else; SCAN-PC reaches the document server and the internet and still has 10.40.10.77, and both scanners still reach it; no two devices on the Office or Servers network share an address and no fixed address lies inside what a scope can lease; CG-FS01, CG-DOCS, both printers and both scanners are as they were. Each check is all-or-nothing, so read the Network changes table on Instructor Review to see what was done. The network cannot be changed after this step.",
    "accept_terms": [],
    "leak_terms": [
     "10.40.20.15",
@@ -440,15 +484,39 @@
     ],
     "unused block",
     "8 days",
-    "8d"
+    "8d",
+    "stale lease",
+    [
+     "lease",
+     "guest"
+    ],
+    "router address",
+    "router's address",
+    [
+     "scan-pc",
+     "gateway"
+    ],
+    [
+     "scanning",
+     "gateway"
+    ]
    ],
    "state_check": {
     "net_addressed": [
      "ACC-11",
      "ACC-12",
      "ACC-13",
+     "RECEP-01",
      "ACC-01",
-     "RECEP-01"
+     "ACC-02",
+     "ACC-03",
+     "ACC-04",
+     "ACC-05",
+     "ACC-06",
+     "PART-01",
+     "PART-02",
+     "MEET-01",
+     "OFFMGR-01"
     ],
     "net_reaches": [
      [

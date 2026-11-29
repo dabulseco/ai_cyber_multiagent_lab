@@ -423,6 +423,16 @@ def test_random_commands_never_raise_and_never_write_outside_the_shares_and_the_
     assert all(path.startswith(allowed) for path in b.live)
 
 
+def test_a_path_can_be_required_to_be_in_one_particular_job(b):
+    admin = r"\\FS01\Admin"
+    assert b.check("backup_protects", [[admin, "Files"], [admin, "offsite"]]) is True
+    out(b, f"remove source Files {admin}")
+    assert b.check("backup_protects", [admin]) is True  # the offsite job still lists it
+    assert b.check("backup_protects", [[admin, "Files"]]) is False and b.check("backup_protects", [[admin, "Offsite"]]) is True
+    for value in ([[admin, "Nobody"]], [[admin]], [["Admin", "Files"]], [[admin, "Files", "x"]]):
+        assert b.valid_check("backup_protects", value) is False and b.check("backup_protects", value) is None
+
+
 def test_back_in_its_place_does_not_count_a_copy_in_the_restore_area(b):
     wanted = [[FEE, ["P-2"]]]
     assert b.valid_check("backup_in_place", wanted) and b.check("backup_in_place", wanted) is False

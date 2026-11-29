@@ -232,6 +232,9 @@ def answer_matches(answer: str, key: StepKey) -> bool:
 def _term_in(term: str, text: str) -> bool:
     """Whether the answer holds the term. A bare number must stand alone: 13 is not found inside 203.0.113.61 or 130."""
     if not term.isdigit():
+        if term[:1].isdigit() or term[-1:].isdigit():  # 192.168.10.1 is not found inside 192.168.10.12, nor n-12 inside n-120
+            pattern = ("(?<![\\d.])" if term[:1].isdigit() else "") + re.escape(term) + ("(?!\\d)" if term[-1:].isdigit() else "")
+            return re.search(pattern, text) is not None
         return term in text
     return re.search(rf"(?<!\d)(?<!\d\.){re.escape(term)}(?!\d)(?!\.\d)", text) is not None
 

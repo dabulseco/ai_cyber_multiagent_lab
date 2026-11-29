@@ -235,8 +235,9 @@ def test_the_backup_practice_shows_what_each_command_is_taught_to_show(tmp_path)
 def test_the_backup_practice_new_restore_point_holds_the_staff_folder(tmp_path):
     session = start("backup_basics_practice", tmp_path)
     to_practice_step(session, "b21_newpoint")
-    listed = session.run_tool("backup", session.step.example_command)
-    assert listed.count == 2 and "training-log.xlsx" in listed.text
+    found = session.run_tool("backup", session.step.example_command)
+    assert found.count == 2 and "N-15" in found.text and "now" in found.text
+    assert session.run_tool("backup", rf"list N-15 {NS}\Staff").count == 2
     assert "2026-09-15 16:05" in session.run_tool("backup", rf"show live {NS}\Office\Finance").text
 
 
@@ -275,7 +276,8 @@ def test_the_network_cannot_be_changed_after_the_student_says_they_are_done(tmp_
     to_step(session, "s5_fix")
     assert session.run_tool("netconfig", ROOM[0]).ok and session.submit("done").accepted
     assert "can no longer be changed" in session.run_tool("netconfig", NAME[0]).text
-    assert session.run_tool("netconfig", "on ACC-11 ipconfig /renew").ok and session.run_tool("tickets", f"note {N1} Scope widened.").ok
+    assert "can no longer be changed" in session.run_tool("netconfig", "on ACC-01 ipconfig /release").text
+    assert session.run_tool("netconfig", "on ACC-11 ipconfig").ok and session.run_tool("tickets", f"note {N1} Scope widened.").ok
 
 
 def test_addresses_typed_into_the_trainee_pcs_work_and_are_questioned(tmp_path):
@@ -447,8 +449,8 @@ NET, BACK = GRADED
     (NET, "s3_name", "files -> 10.40.10.15 but the server is really on 10.40.20.15 and answers there"),
     (BACK, "s2_version", "P-0325, the one from 30/11 at 22:00, which has the file as saved at 17:20"),
     (BACK, "s2_version", "Restore point P-0325 (Monday)."),
-    (BACK, "s3_folder", "Two can't be read. I'd go back one day to P-0323."),
-    (BACK, "s3_folder", "2 unreadable files in the Sunday one; use the offsite V-0046 instead"),
+    (BACK, "s3_folder", "Two can't be read in Sunday's. I'd go back one day to P-0323, which I verified."),
+    (BACK, "s3_folder", "The offsite V-0046: verify read back all of it"),
 ])
 def test_right_answers_in_other_forms_are_accepted(name, step, text):
     assert answer_matches(text, key(name, step))
@@ -460,7 +462,7 @@ def test_right_answers_in_other_forms_are_accepted(name, step, text):
     (NET, "s3_name", "The server is down: 10.40.10.15 does not answer."),
     (BACK, "s2_version", "P-0326, last night's, taken Tuesday 22:00."),
     (BACK, "s2_version", "Monday's backup."),
-    (BACK, "s3_folder", "P-0324 is the newest and I will use it; 0 problems."),
+    (BACK, "s3_folder", "P-0324 is the newest and I will use it; I verified it."),
     (BACK, "s3_folder", "2 files are bad in P-0324 but it is the newest so I will use P-0324."),
     (BACK, "s3_folder", "Use P-0323."),
 ])

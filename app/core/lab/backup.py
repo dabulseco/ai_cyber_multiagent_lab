@@ -25,7 +25,7 @@ MAX_LIVE = 600
 MAX_FOLLOWUPS = 20
 MAX_MADE = 30  # points a student may make by running jobs
 MAX_LIVE_AFTER = 2000
-MAX_CHANGES = 200
+MAX_CHANGES = 100  # the newest are kept
 MAX_COMMAND_CHARS = 700
 MAX_PATH = 240
 MAX_RETENTION = 3650
@@ -183,6 +183,7 @@ class Backups:
         self._loaded_jobs: Dict[str, tuple] = {}
         self._loaded_points: Dict[str, Point] = {}
         self._copies: Dict[str, List[str]] = {}  # a file's own path -> the places in the restore area a restore wrote it to
+        self._verified_first: Optional[List[str]] = None  # the points that had been read back when the Verify step began
         self._made = 0
 
     # ---- loading ----------------------------------------------------------------------
@@ -303,9 +304,15 @@ class Backups:
     def point(self, pid) -> Optional[Point]:
         return next((p for p in self.points if isinstance(pid, str) and p.id == pid.upper()), None)
 
-    def _covering(self, path: str) -> Optional[Job]:
-        """An enabled job whose sources hold this path."""
-        return next((j for j in self.jobs if j.enabled and any(_under(path, s.lower()) for s in j.sources)), None)
+    def _covering(self, path: str, only: Optional[str] = None) -> Optional[Job]:
+        """An enabled job whose sources hold this path. With a job's name, only that job counts."""
+        return next((j for j in self.jobs if j.enabled and (only is None or j.name.lower() == only.lower())
+                     and any(_under(path, s.lower()) for s in j.sources)), None)
+
+    @staticmethod
+    def _covered(entry) -> tuple:
+        """A backup_protects entry is a path, or [path, job] when one particular job has to hold it."""
+        return (entry, None) if isinstance(entry, str) else (entry[0], entry[1])
 
     # ---- evidence for the instructor ---------------------------------------------------
 
@@ -316,6 +323,10 @@ class Backups:
             return all(isinstance(entry, str) and entry.upper() in self._loaded_points for entry in value)
         if name == "backup_jobs_unchanged":
             return all(self.job(entry) is not None for entry in value)
+        if name == "backup_protects":
+            return all(_path(entry) is not None if isinstance(entry, str) else
+                       isinstance(entry, (list, tuple)) and len(entry) == 2 and _path(entry[0]) is not None and self.job(entry[1]) is not None
+                       for entry in value)
         if name in PATH_CHECKS:
             if None in [_path(entry) for entry in value]:
                 return False
@@ -340,11 +351,13 @@ class Backups:
             return all(_version(self.live.get(key)) == version for entry in value
                        for key, version in self._loaded_live.items() if _under(key, _path(entry).lower()))
         if name == "backup_protects":
-            return all(self._covering(_path(entry).lower()) is not None for entry in value)
+            return all(self._covering(_path(path).lower(), job) is not None for path, job in map(self._covered, value))
         if name == "backup_fresh":
             return all(any(p.made_here and any(_under(key, _path(entry).lower()) for key in p.files) for p in self.points)
                        for entry in value)
-        if name == "backup_verified":
+        if name == "backup_verified":  # read back before the work was handed over, not afterwards
+            if self._verified_first is not None:
+                return all(entry.upper() in self._verified_first for entry in value)
             return all(self.point(entry) is not None and self.point(entry).verified is True for entry in value)
         if name == "backup_points_kept":
             return all(self.point(entry) is not None for entry in value)
@@ -367,6 +380,7 @@ class Backups:
         if self.followups_revealed:
             return 0
         self.followups_revealed = True
+        self._verified_first = [p.id for p in self.points if p.verified is True]
         due = [item for item in self._followups
                if all((self.check(name, value) is True) == wanted for wanted, name, value in item["when"])]
         for item in due:
@@ -375,8 +389,11 @@ class Backups:
         return len(due)
 
     def record(self, action: str, detail: str) -> None:
-        if len(self.changes) < MAX_CHANGES:
-            self.changes.append({"action": action, "detail": detail})
+        row = {"action": action, "detail": detail}
+        if action == "verify" and row in self.changes:
+            return  # reading the same point back again adds nothing to the record
+        self.changes.append(row)
+        del self.changes[:-MAX_CHANGES]
 
     def snapshot(self) -> List[dict]:
         return [dict(row) for row in self.changes]

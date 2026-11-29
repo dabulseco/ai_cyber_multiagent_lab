@@ -11,7 +11,7 @@
  "world": "restore_requests_architects",
  "prerequisite": "backup_basics_practice",
  "prerequisite_required": false,
- "briefing": "It is 08:50 on Wednesday 2 December at Quayside Architects, a practice of about twenty people in one office on Quay Street. You are on the Service Desk. Three tickets are assigned to you, each about the backups. You have the ticket queue, which also holds the practice's knowledge articles, and the backup console. Each ticket says what its writer wants done. What they ask for is not always what will help them, and a restore that goes to the wrong place destroys work that no backup holds. Find out what the backups actually contain before you restore anything. This lab uses the ticket queue as well as the backup console: if you have not used it, do 'Practice: Ticket Queue Basics' first. Nothing here touches a real system.",
+ "briefing": "It is 08:50 on Wednesday 2 December at Quayside Architects, a practice of about twenty people in one office on Quay Street. You are on the Service Desk. Three tickets are assigned to you, each about the backups. You have the ticket queue, which also holds the practice's knowledge articles, and the backup console. Each ticket says what its writer wants done. What they ask for is not always what will help them. Find out what the backups actually contain before you restore anything. This lab uses the ticket queue as well as the backup console: if you have not used it, do 'Practice: Ticket Queue Basics' first. Nothing here touches a real system.",
  "rubric": {
   "criteria": [
    {
@@ -145,15 +145,15 @@
    "phase": "diagnose",
    "response_type": "fact",
    "objective": "Find the restore point that holds the version the person needs.",
-   "prompt": "B-7301 asks for the folder to be put back to last night. Look at every copy of the spreadsheet that the backups hold. Which restore point holds the last good version, and when was that version saved?",
+   "prompt": "B-7301 asks for the folder to be put back to last night. Look at every copy of the spreadsheet that the backups hold. Which restore point would you bring his spreadsheet back from, and when was the version it holds saved?",
    "criterion_id": "c_diagnose"
   },
   {
    "id": "s3_folder",
    "phase": "diagnose",
    "response_type": "fact",
-   "objective": "Check a restore point before relying on it.",
-   "prompt": "B-7302: find the newest restore point that still holds the Marlow-Trust folder, and check that it can be read back. How many of its files cannot be read, and which restore point will you use instead?",
+   "objective": "Choose a restore point you can rely on.",
+   "prompt": "B-7302 asks for the folder from last night's backup. Which restore point will you bring the Marlow-Trust folder back from, and what did you do to be sure that every file in it will come back?",
    "criterion_id": "c_diagnose"
   },
   {
@@ -168,8 +168,8 @@
    "id": "s5_fix",
    "phase": "fix",
    "response_type": "action",
-   "objective": "Restore what each request needs, to a place where it destroys nothing.",
-   "prompt": "Do the work on your three tickets in the backup console. Restore only what each request needs, from a restore point you have checked, to a place where it destroys nothing. Make any change to the jobs that your evidence and the knowledge articles support. Read each result before you go on. You cannot restore or change anything after you say you are done.",
+   "objective": "Do the work the evidence and the procedures support, and no more.",
+   "prompt": "Do the work on your three tickets in the backup console. Do only what your evidence and the knowledge articles support, and leave everything else as it is. Read each result before you go on. You cannot restore or change anything after you say you are done.",
    "criterion_id": "c_fix"
   },
   {
@@ -206,7 +206,10 @@
     "trustees",
     "meeting today",
     "2 pm",
-    "2pm"
+    "2pm",
+    "client folder",
+    "deleted folder",
+    "the partner"
    ],
    "state_check": null,
    "feedback": ""
@@ -249,10 +252,6 @@
     ],
     [
      "last night",
-     "same"
-    ],
-    [
-     "last night",
      "damaged"
     ],
     [
@@ -260,23 +259,32 @@
      "holds"
     ],
     "not last night",
-    "night before last"
+    "night before last",
+    "before p-0326",
+    "point before",
+    "one before",
+    "day before",
+    "previous night"
    ],
    "state_check": null,
    "feedback": ""
   },
   "s3_folder": {
-   "expected_answer": "The newest restore point with the folder is P-0324, Sunday 29 November. (The folder was deleted on Monday morning, so P-0325 and P-0326 do not hold it.) `verify P-0324` shows 2 files that cannot be read: survey-report.pdf and site-photos.zip, the two Priya needs. P-0323, from Saturday, holds the same six files with the same modified times, and `verify P-0323` reads every file back. P-0322, P-0321 and the offsite restore point V-0046 hold the same versions too. The run that made P-0324 said success.",
+   "expected_answer": "P-0323, after verifying it. The newest restore point with the folder is P-0324, Sunday 29 November. (The folder was deleted on Monday morning, so P-0325 and P-0326 do not hold it.) `verify P-0324` shows 2 files that cannot be read: survey-report.pdf and site-photos.zip, the two Priya needs. P-0323, from Saturday, holds the same six files with the same modified times, and `verify P-0323` reads every file back. P-0322, P-0321 and the offsite restore point V-0046 hold the same versions too. The run that made P-0324 said success.",
    "accept_terms": [
-    [
-     "2",
-     "two"
-    ],
     [
      "0323",
      "0322",
      "0321",
      "0046"
+    ],
+    [
+     "verif",
+     "read back",
+     "read it back",
+     "reads back",
+     "read them back",
+     "read every"
     ]
    ],
    "leak_terms": [
@@ -288,6 +296,8 @@
     "two files",
     "2 files",
     "two of",
+    "2 bad",
+    "two bad",
     "survey-report",
     "site-photos",
     "saturday",
@@ -299,7 +309,10 @@
     [
      "newest",
      "damaged"
-    ]
+    ],
+    "day before",
+    "one before",
+    "bad files"
    ],
    "state_check": null,
    "feedback": ""
@@ -312,8 +325,31 @@
     "isn't backed up",
     "is not backed up",
     "never been backed up",
-    "not a source",
+    [
+     "bids",
+     "not a source"
+    ],
     "not one of the sources",
+    "source list",
+    "22 november",
+    "nov 22",
+    "29 november",
+    [
+     "offsite",
+     "failing"
+    ],
+    [
+     "offsite",
+     "failed"
+    ],
+    [
+     "bids",
+     "isn't in"
+    ],
+    [
+     "bids",
+     "is not in"
+    ],
     "not in the job",
     "no restore point",
     "15 november",
@@ -349,7 +385,7 @@
    "state_check": null
   },
   "s5_fix": {
-   "expected_answer": "B-7302 first, for the 14:00 meeting: `verify P-0323`, then `restore P-0323 \\\\QA-FS01\\Clients\\Marlow-Trust to original`. The folder is not on the server, so nothing is replaced. P-0322, P-0321 or V-0046 serve equally. A restore from P-0324 brings back four of the six files and reports the two it cannot read. B-7301: `verify P-0325`, then restore the one file: `restore P-0325 \\\\QA-FS01\\Projects\\Harbour-Quarter\\fee-proposal.xlsx to original`, or to \\\\QA-FS01\\Restore for Marcus to compare. Not the folder: a restore of Harbour-Quarter from P-0325 replaces five files, four of them newer than the copy written over them, including the site plan and the programme saved this morning, which no backup holds. Not P-0326. B-7303: `add source Files-Nightly \\\\QA-FS01\\Bids` and `run job Files-Nightly`. No restore point is deleted (KB-504). The checks recorded for the instructor: fee-proposal.xlsx is back, in its place or in the restore area, in the version P-0325 holds; site-plan.dwg, programme.xlsx, elevations.dwg and planning-statement.docx are as they were this morning; all six Marlow-Trust files are back, in the versions the restore points hold; P-0325 was read back with verify, as KB-501 asks; Bids is a source of an enabled job and is in a restore point made today; none of the seven restore points was deleted. Each check is all-or-nothing, and the two restores share one check, so read the Backup changes table on Instructor Review to see what was done, in order. Nothing can be restored or changed after this step.",
+   "expected_answer": "B-7302 first, for the 14:00 meeting: `verify P-0323`, then `restore P-0323 \\\\QA-FS01\\Clients\\Marlow-Trust to original`. The folder is not on the server, so nothing is replaced. P-0322, P-0321 or V-0046 serve equally. A restore from P-0324 brings back four of the six files and reports the two it cannot read. B-7301: `verify P-0325`, then restore the one file: `restore P-0325 \\\\QA-FS01\\Projects\\Harbour-Quarter\\fee-proposal.xlsx to original`, or to \\\\QA-FS01\\Restore for Marcus to compare. Not the folder: a restore of Harbour-Quarter from P-0325 replaces five files, four of them newer than the copy written over them, including the site plan and the programme saved this morning, which no backup holds. Not P-0326. B-7303: `add source Files-Nightly \\\\QA-FS01\\Bids` and `run job Files-Nightly`. No restore point is deleted (KB-504). The checks recorded for the instructor: fee-proposal.xlsx is back, in its place or in the restore area, in the version P-0325 holds; site-plan.dwg, programme.xlsx, elevations.dwg and planning-statement.docx are as they were this morning; all six Marlow-Trust files are back, in the versions the restore points hold; P-0325 was read back with verify before the work was handed over, as KB-501 asks; Bids and the three shares that were already covered are sources of Files-Nightly, which is enabled, and Bids is in a restore point made today; none of the seven restore points was deleted. Each check is all-or-nothing, and the two restores share one check, so read the Backup changes table on Instructor Review to see what was done, in order. Nothing can be restored or changed after this step.",
    "accept_terms": [],
    "leak_terms": [
     "0325",
@@ -357,23 +393,30 @@
     "0322",
     "0321",
     "0046",
+    "0324",
+    "0326",
     "not the whole folder",
     "not the folder",
     "instead of the folder",
     "rather than the folder",
+    "whole folder",
+    "as a whole",
     "single file",
-    "one file",
     "only the file",
     "just the file",
     "only that file",
     "just that file",
+    "only the spreadsheet",
+    "just the spreadsheet",
+    "add bids",
+    "bids as a source",
     [
-     "add",
-     "bids"
+     "bids",
+     "nightly"
     ],
     [
-     "source",
-     "bids"
+     "bids",
+     "to the job"
     ],
     "restore area first",
     [
@@ -414,7 +457,22 @@
      "P-0325"
     ],
     "backup_protects": [
-     "\\\\QA-FS01\\Bids"
+     [
+      "\\\\QA-FS01\\Bids",
+      "Files-Nightly"
+     ],
+     [
+      "\\\\QA-FS01\\Projects",
+      "Files-Nightly"
+     ],
+     [
+      "\\\\QA-FS01\\Clients",
+      "Files-Nightly"
+     ],
+     [
+      "\\\\QA-FS01\\Admin",
+      "Files-Nightly"
+     ]
     ],
     "backup_fresh": [
      "\\\\QA-FS01\\Bids"

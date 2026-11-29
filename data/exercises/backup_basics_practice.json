@@ -170,7 +170,7 @@
    "objective": "Restore one file to its place, and nothing around it.",
    "prompt": "Restore the fees spreadsheet from N-12 to its original place. Read the result, check with `show live \\\\NS01\\Office\\Finance`, then press the button.",
    "criterion_id": null,
-   "teach": "The bursar has looked at the copy and it is the right one. Now put it back in its place. Restore the one file, not its folder. A restore of a folder replaces every file in it with the copy from the restore point. The attendance register in the same share was saved at 09:05 this morning; restoring the whole Office share from Tuesday would wipe out two days of registers, and no backup holds this morning's. The console tells you how many files it replaced and how many of those were newer than what it wrote. It does not stop you."
+   "teach": "The bursar has looked at the copy and it is the right one. Now put it back in its place. Restore the one file, not its folder. A restore of a folder replaces every file in it with the copy from the restore point. The attendance register in the same share was saved at 09:05 this morning; restoring the whole Office share from Tuesday would wipe out two days of registers. The console tells you how many files it replaced and how many of those were newer than what it wrote. It does not stop you. If you ever replace newer work by mistake, use `find` to see whether a restore point holds it and put it back from there. If none does, it is gone."
   },
   {
    "id": "b18_protect",
@@ -204,9 +204,9 @@
    "phase": "verify",
    "response_type": "run",
    "objective": "Check that a job now covers a folder.",
-   "teach": "The run you started made a restore point. `list <point> <path>` shows the files a restore point holds under a path.",
-   "example_command": "list N-14 \\\\NS01\\Staff",
-   "prompt": "Run the command below. N-14 is the restore point your run made.",
+   "teach": "The run you started made a restore point. If the staff folder is in it, `find` shows a copy of the rota in a restore point as well as the one on the server now.",
+   "example_command": "find rota-autumn",
+   "prompt": "Run the command below. The line that does not say 'now' is the copy in your restore point. `list <point> <path>` shows everything a restore point holds under a path.",
    "criterion_id": null
   },
   {
@@ -248,7 +248,9 @@
    "accept_terms": [
     [
      "14",
-     "fourteen"
+     "fourteen",
+     "two weeks",
+     "2 weeks"
     ]
    ],
    "leak_terms": [],
@@ -292,7 +294,7 @@
    "feedback": "Type find trip-consent into the console as shown and run it."
   },
   "b07_newest": {
-   "expected_answer": "N-12, taken on Tuesday 15 September at 19:00. N-13, taken on Wednesday evening, does not hold the letter, so it was deleted between those two backups.",
+   "expected_answer": "N-12, taken on Tuesday 15 September at 19:00. N-13, taken on Wednesday evening, and N-14, taken this morning, do not hold the letter, so it was deleted between Tuesday's backup and Wednesday's.",
    "accept_terms": [
     [
      "n-12",
@@ -317,7 +319,7 @@
    "feedback": "Type find fees-autumn into the console as shown and run it."
   },
   "b09_good": {
-   "expected_answer": "N-12: the version saved on Tuesday 15 September at 16:05, 70 KB. N-13 was taken on Wednesday at 19:00, after the damage at 14:20, so it holds the same 19 KB file that is on the server now. The newest backup is not always the one you want.",
+   "expected_answer": "N-12: the version saved on Tuesday 15 September at 16:05, 70 KB. N-13 and N-14 were taken after the damage at 14:20 on Wednesday, so they hold the same 19 KB file that is on the server now. The newest backup is not always the one you want.",
    "accept_terms": [
     [
      "n-12",
@@ -326,6 +328,7 @@
     ],
     [
      "16:05",
+     "4:05",
      "15 sep",
      "sep 15",
      "sept 15",
@@ -422,6 +425,10 @@
        "W-07"
       ]
      ]
+    ],
+    "backup_not_overwritten": [
+     "\\\\NS01\\Office\\Registers\\attendance-autumn.xlsx",
+     "\\\\NS01\\Office\\Finance\\invoices-2026.xlsx"
     ]
    }
   },
@@ -508,16 +515,16 @@
    "state_check": null,
    "run_terms": [
     [
-     "listn-14"
+     "find"
     ],
     [
-     "staff"
+     "rota"
     ]
    ],
-   "feedback": "Type list N-14 \\\\NS01\\Staff into the console as shown and run it."
+   "feedback": "Type find rota-autumn into the console as shown and run it."
   },
   "b22_note": {
-   "expected_answer": "The trip consent letter was deleted between Tuesday's and Wednesday's backups. I restored it from N-12, the newest restore point that holds it, after verifying N-12; it is back in Letters. The fees spreadsheet was saved over on Wednesday at 14:20. Wednesday night's backup holds the damaged file, so I used N-12, which holds Tuesday's 16:05 version, restored a copy to the restore area for the bursar to check and then restored that one file to its place. Anything entered on Wednesday before 14:20 is lost and must be typed in again. I did not restore the folder, because that would have replaced this morning's attendance register. The staff folder was never backed up: neither job had it as a source, although every run said success. I added it to Office-Nightly and ran the job; restore point N-14 holds the rota and the training log. It is still not in the weekly cloud copy, which the IT provider manages.",
+   "expected_answer": "The trip consent letter was deleted between Tuesday's and Wednesday's backups. I restored it from N-12, the newest restore point that holds it, after verifying N-12; it is back in Letters. The fees spreadsheet was saved over on Wednesday at 14:20. Wednesday night's backup holds the damaged file, so I used N-12, which holds Tuesday's 16:05 version, restored a copy to the restore area for the bursar to check and then restored that one file to its place. Anything entered on Wednesday before 14:20 is lost and must be typed in again. I did not restore the folder, because that would have replaced this morning's attendance register. The staff folder was never backed up: neither job had it as a source, although every run said success. I added it to Office-Nightly and ran the job; the new restore point holds the rota and the training log. It is still not in the weekly cloud copy, which the IT provider manages.",
    "accept_terms": [],
    "leak_terms": [],
    "state_check": null

@@ -26,7 +26,7 @@ MAX_ZONES = 20
 MAX_RECORDS = 500
 MAX_INTERNET = 100
 MAX_LOG = 300
-MAX_CHANGES = 200
+MAX_CHANGES = 100  # the newest are kept
 MAX_COMMAND_CHARS = 400
 MAX_LEASE_HOURS = 8760
 TIME_FORMAT = "%Y-%m-%d %H:%M:%S"
@@ -63,11 +63,12 @@ HELP_TEXT = (
     "  set host <name> gateway <address> | none       set host <name> dns dhcp | <address>[,<address>]\n"
     "  help\n"
     "A machine set to DHCP takes a changed scope setting the next time it renews its address.\n"
+    "Giving an address back with ipconfig /release counts as a change.\n"
     "The console shows what the network does. What is wrong, and what to change, is your decision."
 )
 UNKNOWN_COMMAND = "Error: unknown command. Type 'help' for available commands."
 LOCKED = ("Error: changes to DHCP, DNS and machine settings are locked until the Fix phase. "
-          "You can read everything and run the tools on a machine now.")
+          "You can read everything and run the tools on a machine now, except ipconfig /release.")
 ACTED_ON = "Error: these settings can no longer be changed. The Verify step looks at the network as you left it."
 DENIED = "Access is denied."
 CHANGE_VERBS = ("set", "add", "remove", "enable", "disable")
@@ -739,8 +740,8 @@ class NetConfig:
         return len(due)
 
     def record(self, obj: str, change: str) -> None:
-        if len(self.changes) < MAX_CHANGES:
-            self.changes.append({"object": obj, "change": change})
+        self.changes.append({"object": obj, "change": change})
+        del self.changes[:-MAX_CHANGES]
 
     def snapshot(self) -> List[dict]:
         return [dict(row) for row in self.changes]
@@ -900,7 +901,7 @@ def _ipconfig(net: NetConfig, h: Host, full: bool) -> str:
     return "\n".join(lines)
 
 
-def _run_ipconfig(net: NetConfig, h: Host, args: List[str]) -> ToolResult:
+def _run_ipconfig(net: NetConfig, h: Host, args: List[str], changes_allowed: bool = True) -> ToolResult:
     switch = args[0].lower() if args else ""
     if len(args) > 1 or switch not in ("", "/all", "/renew", "/release", "/flushdns"):
         raise _Mistake("Error: unrecognized or incomplete command line.\n\nUSAGE:\n    ipconfig [/all | /renew | /release | /flushdns]")
@@ -908,6 +909,10 @@ def _run_ipconfig(net: NetConfig, h: Host, args: List[str]) -> ToolResult:
         return ToolResult(True, _ipconfig(net, h, switch == "/all"), count=1)
     if switch == "/flushdns":
         return ToolResult(True, "Windows IP Configuration\n\nSuccessfully flushed the DNS Resolver Cache.", count=1)
+    if net.followups_revealed:  # the Verify step looks at the machines as they were when it began
+        return ToolResult(False, ACTED_ON)
+    if switch == "/release" and not changes_allowed:  # giving an address back takes a machine off the network
+        return ToolResult(False, LOCKED)
     if h.mode != "dhcp" or not h.link:
         return ToolResult(True, "Windows IP Configuration\n\nThe operation failed as no adapter is in the state permissible for\n"
                                 "this operation.", count=1)
@@ -920,8 +925,10 @@ def _run_ipconfig(net: NetConfig, h: Host, args: List[str]) -> ToolResult:
             h.dns = []
         net.record(h.name, "released its address")
         return ToolResult(True, _ipconfig(net, h, False), count=1, delta={"host": h.name, "released": True})
+    before = h.address
     if net._renew(h, net.now):
-        net.record(h.name, f"renewed its address: {h.address}")
+        if h.address != before:
+            net.record(h.name, f"renewed its address: {h.address}")
         return ToolResult(True, _ipconfig(net, h, False), count=1, delta={"host": h.name, "renewed": h.address})
     return ToolResult(True, "Windows IP Configuration\n\nAn error occurred while renewing interface Ethernet : unable to contact your "
                             "DHCP server. Request has timed out.", count=1)
@@ -1046,7 +1053,7 @@ def _arp(net: NetConfig, h: Host, args: List[str]) -> ToolResult:
     return ToolResult(True, "\n".join(lines), count=len(entries))
 
 
-def _on(net: NetConfig, raw: List[str]) -> ToolResult:
+def _on(net: NetConfig, raw: List[str], changes_allowed: bool = True) -> ToolResult:
     if len(raw) < 3:
         raise _Mistake("Error: Usage: on <host> <tool>   The tools are ipconfig, ping, tracert, nslookup and arp -a.")
     h = _need_host(net, raw[1])
@@ -1056,7 +1063,7 @@ def _on(net: NetConfig, raw: List[str]) -> ToolResult:
     run = {"ipconfig": _run_ipconfig, "ping": _ping, "tracert": _tracert, "nslookup": _nslookup, "arp": _arp}.get(tool)
     if run is None:
         raise _Mistake(f"'{_text(raw[2], 40)}' is not recognized as an internal or external command,\noperable program or batch file.")
-    return run(net, h, args)
+    return run(net, h, args, changes_allowed) if run is _run_ipconfig else run(net, h, args)
 
 
 # ---- changes -----------------------------------------------------------------------------------
@@ -1323,7 +1330,7 @@ def run_netconfig(text: str, net: NetConfig, changes_allowed: bool = True) -> To
         if words[0] == "show":
             return _show(net, words, raw)
         if words[0] == "on":
-            return _on(net, raw)
+            return _on(net, raw, changes_allowed)
         if words[0] in CHANGE_VERBS:
             if net.followups_revealed:
                 return ToolResult(False, ACTED_ON)

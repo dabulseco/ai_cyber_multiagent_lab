@@ -9,7 +9,8 @@
     "kind": "local",
     "location": "Office cupboard",
     "capacity_gb": 1000,
-    "used_gb": 310
+    "used_gb": 310,
+    "immutable": true
    },
    {
     "name": "Cloud",
@@ -98,6 +99,19 @@
      "19:00 started",
      "19:03 5 files copied",
      "19:03 finished"
+    ]
+   },
+   {
+    "id": "R-212",
+    "job": "Office-Nightly",
+    "start": "2026-09-17 09:10:00",
+    "end": "2026-09-17 09:12:00",
+    "status": "success",
+    "files": 5,
+    "message": "run by hand",
+    "log": [
+     "09:10 started by the office manager before the term's registers were printed",
+     "09:12 5 files copied"
     ]
    }
   ],
@@ -267,6 +281,39 @@
       "path": "\\\\NS01\\Office\\Registers\\attendance-autumn.xlsx",
       "size": 87,
       "modified": "2026-09-16 15:35"
+     },
+     {
+      "path": "\\\\NS01\\Office\\Registers\\allergy-list.xlsx",
+      "size": 22,
+      "modified": "2026-09-02 10:00"
+     },
+     {
+      "path": "\\\\NS01\\Office\\Letters\\newsletter-september.docx",
+      "size": 240,
+      "modified": "2026-09-04 14:00"
+     },
+     {
+      "path": "\\\\NS01\\Office\\Finance\\fees-autumn.xlsx",
+      "size": 19,
+      "modified": "2026-09-16 14:20"
+     },
+     {
+      "path": "\\\\NS01\\Office\\Finance\\invoices-2026.xlsx",
+      "size": 110,
+      "modified": "2026-09-09 12:00"
+     }
+    ]
+   },
+   {
+    "id": "N-14",
+    "job": "Office-Nightly",
+    "time": "2026-09-17 09:10:00",
+    "type": "incremental",
+    "files": [
+     {
+      "path": "\\\\NS01\\Office\\Registers\\attendance-autumn.xlsx",
+      "size": 88,
+      "modified": "2026-09-17 09:05"
      },
      {
       "path": "\\\\NS01\\Office\\Registers\\allergy-list.xlsx",

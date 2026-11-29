@@ -455,11 +455,20 @@
    "state_check": {
     "net_addressed": [
      "TILL-2",
-     "TILL-1"
+     "TILL-1",
+     "CARD-1",
+     "CARD-2",
+     "CAFE-TAB",
+     "ORDER-PAD"
     ],
     "net_resolves": [
      [
       "TILL-1",
+      "stock-srv",
+      "192.168.20.8"
+     ],
+     [
+      "TILL-2",
       "stock-srv",
       "192.168.20.8"
      ]

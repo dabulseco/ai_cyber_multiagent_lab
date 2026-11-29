@@ -1019,12 +1019,55 @@
         "Office"
        ]
       }
+     },
+     {
+      "met": {
+       "net_addressed": [
+        "RECEP-01",
+        "ACC-01",
+        "ACC-02",
+        "ACC-03",
+        "ACC-04",
+        "ACC-05",
+        "ACC-06",
+        "PART-01",
+        "PART-02",
+        "MEET-01",
+        "OFFMGR-01"
+       ]
+      }
      }
     ],
     "ticket": "N-4101",
     "from": "Farah Siddiqui",
     "time": "2026-12-11 08:50:00",
     "text": "All three trainees switched on this morning and were online straight away, shared drive included. Thank you."
+   },
+   {
+    "when": [
+     {
+      "not_met": {
+       "net_addressed": [
+        "RECEP-01",
+        "ACC-01",
+        "ACC-02",
+        "ACC-03",
+        "ACC-04",
+        "ACC-05",
+        "ACC-06",
+        "PART-01",
+        "PART-02",
+        "MEET-01",
+        "OFFMGR-01"
+       ]
+      }
+     }
+    ],
+    "ticket": "N-4101",
+    "from": "Dev Anand",
+    "time": "2026-12-11 08:55:00",
+    "text": "Several PCs that worked yesterday have no network this morning, mine among them. Farah says her trainees are fine now. Did something get moved from us to them?",
+    "reopen": true
    },
    {
     "when": [
