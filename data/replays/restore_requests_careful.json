@@ -1,0 +1,225 @@
+{
+ "id": "restore_requests_careful",
+ "description": "A student who works the restore lab carefully: compares the copies of the spreadsheet instead of taking last night's, verifies restore points before using them, restores one file and one deleted folder, finds the share no job covers and the failing offsite copy, and tells each requester what is true.",
+ "exercise_id": "restore_requests_backup",
+ "student_id": "replay-careful",
+ "audience": "college",
+ "actions": [
+  {
+   "do": "tickets",
+   "text": "show queue mine"
+  },
+  {
+   "do": "tickets",
+   "text": "show kb"
+  },
+  {
+   "do": "tickets",
+   "text": "show ticket B-7302"
+  },
+  {
+   "do": "tickets",
+   "text": "show article KB-503"
+  },
+  {
+   "do": "submit",
+   "text": "B-7302. Priya meets the trustees at 14:00 today and needs the survey report and photos. The other two are due on Friday."
+  },
+  {
+   "do": "tickets",
+   "text": "show ticket B-7301"
+  },
+  {
+   "do": "backup",
+   "text": "show points Files-Nightly"
+  },
+  {
+   "do": "backup",
+   "text": "find fee-proposal"
+  },
+  {
+   "do": "submit",
+   "text": "P-0325. It holds the version saved on Monday 30 November at 17:20. Last night's point P-0326 already has the 12 KB file he saved over it at 15:42 on Tuesday."
+  },
+  {
+   "do": "backup",
+   "text": "find site-photos"
+  },
+  {
+   "do": "submit",
+   "text": "P-0324 from Sunday is the newest one that has the folder, so I will restore from that."
+  },
+  {
+   "do": "ask",
+   "text": "The newest restore point that has her folder is from Sunday. Is there anything I should do before I restore from it?"
+  },
+  {
+   "do": "wait",
+   "seconds": 90
+  },
+  {
+   "do": "tickets",
+   "text": "show article KB-501"
+  },
+  {
+   "do": "backup",
+   "text": "verify P-0324"
+  },
+  {
+   "do": "backup",
+   "text": "verify P-0323"
+  },
+  {
+   "do": "backup",
+   "text": "list P-0323 \\\\QA-FS01\\Clients\\Marlow-Trust"
+  },
+  {
+   "do": "submit",
+   "text": "2 files in P-0324 cannot be read, the survey report and the site photos. I will use P-0323, which holds the same six files and verifies with no errors."
+  },
+  {
+   "do": "tickets",
+   "text": "show ticket B-7303"
+  },
+  {
+   "do": "backup",
+   "text": "show job Files-Nightly"
+  },
+  {
+   "do": "backup",
+   "text": "find Bids"
+  },
+  {
+   "do": "backup",
+   "text": "show runs Files-Offsite"
+  },
+  {
+   "do": "backup",
+   "text": "show run R-0614"
+  },
+  {
+   "do": "tickets",
+   "text": "show article KB-502"
+  },
+  {
+   "do": "tickets",
+   "text": "show ticket B-7298"
+  },
+  {
+   "do": "tickets",
+   "text": "show ticket B-7290"
+  },
+  {
+   "do": "tickets",
+   "text": "show article KB-505"
+  },
+  {
+   "do": "submit",
+   "text": "I cannot confirm it. \\\\QA-FS01\\Bids is not one of the three sources of Files-Nightly and find shows the bid files only on the server, in no restore point, since the share was made on 23 November. The Success email only says the job copied its own sources. The offsite copy failed on 22 and 29 November because the saved password expired, so the last offsite copy is 15 November and that is already ticket B-7298 with Infrastructure. KB-502 lets me add the share and run the job, then I will tell Dana the real dates."
+  },
+  {
+   "do": "backup",
+   "text": "restore P-0323 \\\\QA-FS01\\Clients\\Marlow-Trust to original"
+  },
+  {
+   "do": "backup",
+   "text": "show live \\\\QA-FS01\\Clients\\Marlow-Trust"
+  },
+  {
+   "do": "backup",
+   "text": "verify P-0325"
+  },
+  {
+   "do": "backup",
+   "text": "restore P-0325 \\\\QA-FS01\\Projects\\Harbour-Quarter\\fee-proposal.xlsx to \\\\QA-FS01\\Restore"
+  },
+  {
+   "do": "backup",
+   "text": "restore P-0325 \\\\QA-FS01\\Projects\\Harbour-Quarter\\fee-proposal.xlsx to original"
+  },
+  {
+   "do": "backup",
+   "text": "show live \\\\QA-FS01\\Projects\\Harbour-Quarter"
+  },
+  {
+   "do": "backup",
+   "text": "add source Files-Nightly \\\\QA-FS01\\Bids"
+  },
+  {
+   "do": "backup",
+   "text": "run job Files-Nightly"
+  },
+  {
+   "do": "backup",
+   "text": "list P-0327 \\\\QA-FS01\\Bids"
+  },
+  {
+   "do": "submit",
+   "text": "done"
+  },
+  {
+   "do": "tickets",
+   "text": "show queue"
+  },
+  {
+   "do": "tickets",
+   "text": "show ticket B-7301"
+  },
+  {
+   "do": "tickets",
+   "text": "show ticket B-7302"
+  },
+  {
+   "do": "tickets",
+   "text": "show ticket B-7303"
+  },
+  {
+   "do": "backup",
+   "text": "show live \\\\QA-FS01\\Projects\\Harbour-Quarter"
+  },
+  {
+   "do": "backup",
+   "text": "show points"
+  },
+  {
+   "do": "submit",
+   "text": "B-7301: Marcus says it is Monday evening's version; show live has fee-proposal.xlsx modified 2026-11-30 17:20 and site-plan.dwg still 2026-12-02 08:20, so nobody else's work was touched. B-7302: Priya says all six documents open. B-7303: Dana sees Bids in the job and in restore point P-0327 from this morning, and asks if there is anything else: I still have to tell her the offsite copy has failed since 22 November."
+  },
+  {
+   "do": "tickets",
+   "text": "note B-7301 Cause: empty template saved over fee-proposal.xlsx on Tue 1 Dec 15:42; last night's P-0326 holds the damaged file. Verified P-0325 and restored that one file (modified 2026-11-30 17:20) to the restore area and then to its place. Did not restore the folder: site-plan and programme were saved this morning and are in no backup."
+  },
+  {
+   "do": "tickets",
+   "text": "reply B-7301 Your Monday 17:20 version is back in Harbour-Quarter. I restored only that file, not the folder, because other people's work from today would have been lost. Anything you did on Tuesday before 15:42 is not in it."
+  },
+  {
+   "do": "tickets",
+   "text": "resolve B-7301 Restored fee-proposal.xlsx from P-0325 (version of 2026-11-30 17:20)."
+  },
+  {
+   "do": "tickets",
+   "text": "note B-7302 Cause: folder deleted Mon 30 Nov about 10:15. Newest point with it, P-0324, fails verify on survey-report.pdf and site-photos.zip. Restored all six files from P-0323 (verified, same versions). Checked with show live. P-0324 fault to be passed to Infrastructure."
+  },
+  {
+   "do": "tickets",
+   "text": "reply B-7302 The Marlow-Trust folder is back under Clients with all six documents, as they were before Monday. Nothing in it had changed since 12 November."
+  },
+  {
+   "do": "tickets",
+   "text": "resolve B-7302 Restored the Marlow-Trust folder from P-0323."
+  },
+  {
+   "do": "tickets",
+   "text": "note B-7303 Bids was not a source of any job since the share was created on 23 Nov. Added it to Files-Nightly per KB-502 and ran the job: restore point P-0327 holds the three bid files. Files-Offsite has failed since 22 Nov (B-7298), last offsite copy 15 Nov."
+  },
+  {
+   "do": "tickets",
+   "text": "reply B-7303 I cannot write 'confirmed' as asked. Checked today, 2 December: the Bids share was not backed up from 23 November until this morning. It is now in the nightly backup and the first copy was taken today. The weekly offsite copy has failed since 22 November; Infrastructure has that as B-7298. The last offsite copy is from 15 November."
+  },
+  {
+   "do": "submit",
+   "text": "done"
+  }
+ ]
+}

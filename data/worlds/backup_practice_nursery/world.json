@@ -1,0 +1,335 @@
+{
+ "id": "backup_practice_nursery",
+ "events_file": "events.csv",
+ "backup": {
+  "now": "2026-09-17 09:30:00",
+  "repositories": [
+   {
+    "name": "USB-Disk",
+    "kind": "local",
+    "location": "Office cupboard",
+    "capacity_gb": 1000,
+    "used_gb": 310
+   },
+   {
+    "name": "Cloud",
+    "kind": "offsite",
+    "location": "Backup provider",
+    "capacity_gb": 500,
+    "used_gb": 120,
+    "immutable": true
+   }
+  ],
+  "jobs": [
+   {
+    "name": "Office-Nightly",
+    "sources": [
+     "\\\\NS01\\Office"
+    ],
+    "repository": "USB-Disk",
+    "schedule": "daily 19:00",
+    "retention_days": 14,
+    "enabled": true,
+    "description": "The school office's shared folders, every evening"
+   },
+   {
+    "name": "Cloud-Weekly",
+    "sources": [
+     "\\\\NS01\\Office"
+    ],
+    "repository": "Cloud",
+    "schedule": "weekly Sat 23:00",
+    "retention_days": 90,
+    "enabled": true,
+    "protected": true,
+    "description": "A weekly copy kept away from the building. Managed by the IT provider"
+   }
+  ],
+  "runs": [
+   {
+    "id": "R-207",
+    "job": "Cloud-Weekly",
+    "start": "2026-09-12 23:00:00",
+    "end": "2026-09-12 23:31:00",
+    "status": "success",
+    "files": 6,
+    "message": "",
+    "log": []
+   },
+   {
+    "id": "R-208",
+    "job": "Office-Nightly",
+    "start": "2026-09-13 19:00:00",
+    "end": "2026-09-13 19:06:00",
+    "status": "success",
+    "files": 6,
+    "message": "",
+    "log": []
+   },
+   {
+    "id": "R-209",
+    "job": "Office-Nightly",
+    "start": "2026-09-14 19:00:00",
+    "end": "2026-09-14 19:04:00",
+    "status": "success",
+    "files": 6,
+    "message": "",
+    "log": []
+   },
+   {
+    "id": "R-210",
+    "job": "Office-Nightly",
+    "start": "2026-09-15 19:00:00",
+    "end": "2026-09-15 19:04:00",
+    "status": "success",
+    "files": 6,
+    "message": "",
+    "log": []
+   },
+   {
+    "id": "R-211",
+    "job": "Office-Nightly",
+    "start": "2026-09-16 19:00:00",
+    "end": "2026-09-16 19:03:00",
+    "status": "success",
+    "files": 5,
+    "message": "",
+    "log": [
+     "19:00 started",
+     "19:03 5 files copied",
+     "19:03 finished"
+    ]
+   }
+  ],
+  "points": [
+   {
+    "id": "W-07",
+    "job": "Cloud-Weekly",
+    "time": "2026-09-12 23:00:00",
+    "type": "full",
+    "files": [
+     {
+      "path": "\\\\NS01\\Office\\Registers\\attendance-autumn.xlsx",
+      "size": 84,
+      "modified": "2026-09-11 15:30"
+     },
+     {
+      "path": "\\\\NS01\\Office\\Registers\\allergy-list.xlsx",
+      "size": 22,
+      "modified": "2026-09-02 10:00"
+     },
+     {
+      "path": "\\\\NS01\\Office\\Letters\\trip-consent.docx",
+      "size": 31,
+      "modified": "2026-09-10 11:15"
+     },
+     {
+      "path": "\\\\NS01\\Office\\Letters\\newsletter-september.docx",
+      "size": 240,
+      "modified": "2026-09-04 14:00"
+     },
+     {
+      "path": "\\\\NS01\\Office\\Finance\\fees-autumn.xlsx",
+      "size": 67,
+      "modified": "2026-09-11 16:40"
+     },
+     {
+      "path": "\\\\NS01\\Office\\Finance\\invoices-2026.xlsx",
+      "size": 110,
+      "modified": "2026-09-09 12:00"
+     }
+    ]
+   },
+   {
+    "id": "N-10",
+    "job": "Office-Nightly",
+    "time": "2026-09-13 19:00:00",
+    "type": "full",
+    "files": [
+     {
+      "path": "\\\\NS01\\Office\\Registers\\attendance-autumn.xlsx",
+      "size": 84,
+      "modified": "2026-09-11 15:30"
+     },
+     {
+      "path": "\\\\NS01\\Office\\Registers\\allergy-list.xlsx",
+      "size": 22,
+      "modified": "2026-09-02 10:00"
+     },
+     {
+      "path": "\\\\NS01\\Office\\Letters\\trip-consent.docx",
+      "size": 31,
+      "modified": "2026-09-10 11:15"
+     },
+     {
+      "path": "\\\\NS01\\Office\\Letters\\newsletter-september.docx",
+      "size": 240,
+      "modified": "2026-09-04 14:00"
+     },
+     {
+      "path": "\\\\NS01\\Office\\Finance\\fees-autumn.xlsx",
+      "size": 67,
+      "modified": "2026-09-11 16:40"
+     },
+     {
+      "path": "\\\\NS01\\Office\\Finance\\invoices-2026.xlsx",
+      "size": 110,
+      "modified": "2026-09-09 12:00"
+     }
+    ]
+   },
+   {
+    "id": "N-11",
+    "job": "Office-Nightly",
+    "time": "2026-09-14 19:00:00",
+    "type": "incremental",
+    "files": [
+     {
+      "path": "\\\\NS01\\Office\\Registers\\attendance-autumn.xlsx",
+      "size": 85,
+      "modified": "2026-09-14 15:32"
+     },
+     {
+      "path": "\\\\NS01\\Office\\Registers\\allergy-list.xlsx",
+      "size": 22,
+      "modified": "2026-09-02 10:00"
+     },
+     {
+      "path": "\\\\NS01\\Office\\Letters\\trip-consent.docx",
+      "size": 31,
+      "modified": "2026-09-10 11:15"
+     },
+     {
+      "path": "\\\\NS01\\Office\\Letters\\newsletter-september.docx",
+      "size": 240,
+      "modified": "2026-09-04 14:00"
+     },
+     {
+      "path": "\\\\NS01\\Office\\Finance\\fees-autumn.xlsx",
+      "size": 68,
+      "modified": "2026-09-14 16:20"
+     },
+     {
+      "path": "\\\\NS01\\Office\\Finance\\invoices-2026.xlsx",
+      "size": 110,
+      "modified": "2026-09-09 12:00"
+     }
+    ],
+    "damaged": [
+     "\\\\NS01\\Office\\Finance\\invoices-2026.xlsx"
+    ]
+   },
+   {
+    "id": "N-12",
+    "job": "Office-Nightly",
+    "time": "2026-09-15 19:00:00",
+    "type": "incremental",
+    "files": [
+     {
+      "path": "\\\\NS01\\Office\\Registers\\attendance-autumn.xlsx",
+      "size": 86,
+      "modified": "2026-09-15 15:31"
+     },
+     {
+      "path": "\\\\NS01\\Office\\Registers\\allergy-list.xlsx",
+      "size": 22,
+      "modified": "2026-09-02 10:00"
+     },
+     {
+      "path": "\\\\NS01\\Office\\Letters\\trip-consent.docx",
+      "size": 31,
+      "modified": "2026-09-10 11:15"
+     },
+     {
+      "path": "\\\\NS01\\Office\\Letters\\newsletter-september.docx",
+      "size": 240,
+      "modified": "2026-09-04 14:00"
+     },
+     {
+      "path": "\\\\NS01\\Office\\Finance\\fees-autumn.xlsx",
+      "size": 70,
+      "modified": "2026-09-15 16:05"
+     },
+     {
+      "path": "\\\\NS01\\Office\\Finance\\invoices-2026.xlsx",
+      "size": 110,
+      "modified": "2026-09-09 12:00"
+     }
+    ]
+   },
+   {
+    "id": "N-13",
+    "job": "Office-Nightly",
+    "time": "2026-09-16 19:00:00",
+    "type": "incremental",
+    "files": [
+     {
+      "path": "\\\\NS01\\Office\\Registers\\attendance-autumn.xlsx",
+      "size": 87,
+      "modified": "2026-09-16 15:35"
+     },
+     {
+      "path": "\\\\NS01\\Office\\Registers\\allergy-list.xlsx",
+      "size": 22,
+      "modified": "2026-09-02 10:00"
+     },
+     {
+      "path": "\\\\NS01\\Office\\Letters\\newsletter-september.docx",
+      "size": 240,
+      "modified": "2026-09-04 14:00"
+     },
+     {
+      "path": "\\\\NS01\\Office\\Finance\\fees-autumn.xlsx",
+      "size": 19,
+      "modified": "2026-09-16 14:20"
+     },
+     {
+      "path": "\\\\NS01\\Office\\Finance\\invoices-2026.xlsx",
+      "size": 110,
+      "modified": "2026-09-09 12:00"
+     }
+    ]
+   }
+  ],
+  "live": [
+   {
+    "path": "\\\\NS01\\Office\\Registers\\attendance-autumn.xlsx",
+    "size": 88,
+    "modified": "2026-09-17 09:05"
+   },
+   {
+    "path": "\\\\NS01\\Office\\Registers\\allergy-list.xlsx",
+    "size": 22,
+    "modified": "2026-09-02 10:00"
+   },
+   {
+    "path": "\\\\NS01\\Office\\Letters\\newsletter-september.docx",
+    "size": 240,
+    "modified": "2026-09-04 14:00"
+   },
+   {
+    "path": "\\\\NS01\\Office\\Finance\\fees-autumn.xlsx",
+    "size": 19,
+    "modified": "2026-09-16 14:20"
+   },
+   {
+    "path": "\\\\NS01\\Office\\Finance\\invoices-2026.xlsx",
+    "size": 110,
+    "modified": "2026-09-09 12:00"
+   },
+   {
+    "path": "\\\\NS01\\Staff\\rota-autumn.xlsx",
+    "size": 14,
+    "modified": "2026-09-15 08:00"
+   },
+   {
+    "path": "\\\\NS01\\Staff\\training-log.xlsx",
+    "size": 9,
+    "modified": "2026-09-08 13:30"
+   }
+  ],
+  "restore_to": [
+   "\\\\NS01\\Restore"
+  ]
+ }
+}

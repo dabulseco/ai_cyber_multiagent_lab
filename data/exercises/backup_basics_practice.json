@@ -1,0 +1,526 @@
+{
+ "id": "backup_basics_practice",
+ "title": "Practice: Backup and Restore Basics",
+ "mode": "practice",
+ "track": "it",
+ "tool": "backup",
+ "tools": [
+  "backup"
+ ],
+ "scenario_id": "backup_practice_nursery",
+ "world": "backup_practice_nursery",
+ "briefing": "This is a practice walk-through. It is not graded. It is Thursday 17 September at Greenfinch Nursery School, and you look after the office's computers. A letter has been deleted, a spreadsheet has been saved over, and the head wants to know whether the staff folder is backed up. You will learn the backup console one command at a time, in the five phases of IT work: Set up, Diagnose, Fix, Verify, Document. Type every command yourself: reading it is not the same as running it.",
+ "rubric": {
+  "criteria": []
+ },
+ "steps": [
+  {
+   "id": "b01_jobs",
+   "phase": "setup",
+   "response_type": "run",
+   "objective": "See the backup jobs.",
+   "teach": "A backup is a copy of files kept somewhere else, so that a file can be brought back after it is deleted, damaged or saved over. This console belongs to Greenfinch Nursery School. A backup job is a standing instruction: copy these folders, to this place, at this time, and keep each copy this long. Three things have come in this morning: a letter has been deleted, a spreadsheet has been saved over with a bad version, and the head wants to know that the staff folder is backed up.",
+   "example_command": "show jobs",
+   "prompt": "Type the command below into the backup console and run it. Read where each job stores its copies, when it runs and how long its copies are kept.",
+   "criterion_id": null
+  },
+  {
+   "id": "b02_job",
+   "phase": "setup",
+   "response_type": "run",
+   "objective": "Read what one job backs up.",
+   "teach": "A job backs up its sources and nothing else. The sources are the folders listed under 'Backs up'. A path such as \\\\NS01\\Office means the shared folder Office on the server NS01.",
+   "example_command": "show job Office-Nightly",
+   "prompt": "Run the command below and read the sources.",
+   "criterion_id": null
+  },
+  {
+   "id": "b03_keep",
+   "phase": "setup",
+   "response_type": "fact",
+   "objective": "Read how long copies are kept.",
+   "prompt": "For how many days does Office-Nightly keep each copy?",
+   "criterion_id": null
+  },
+  {
+   "id": "b04_runs",
+   "phase": "diagnose",
+   "response_type": "run",
+   "objective": "Read the history of a job.",
+   "teach": "Each time a job runs, the console records a run: when, how many files, and whether it ended in success, a warning or a failure. Success means the job copied its sources. It does not mean every folder on the server is covered, and it does not mean the copy can be read back.",
+   "example_command": "show runs Office-Nightly",
+   "prompt": "Run the command below. The newest run is at the top.",
+   "criterion_id": null
+  },
+  {
+   "id": "b05_points",
+   "phase": "diagnose",
+   "response_type": "run",
+   "objective": "See the restore points.",
+   "teach": "Each run that works leaves a restore point: the files as they were at that moment. To get a file back you choose the restore point that holds the version you want.",
+   "example_command": "show points",
+   "prompt": "Run the command below. TAKEN is when each restore point was made.",
+   "criterion_id": null
+  },
+  {
+   "id": "b06_find",
+   "phase": "diagnose",
+   "response_type": "run",
+   "objective": "Find every copy of a file.",
+   "teach": "The office says the trip consent letter was in the Letters folder on Tuesday and is gone today. `find` searches every restore point, and the server as it is now, for files whose path contains the text you give.",
+   "example_command": "find trip-consent",
+   "prompt": "Run the command below. Each line is one copy of the letter. No line says 'now', because the file is not on the server.",
+   "criterion_id": null
+  },
+  {
+   "id": "b07_newest",
+   "phase": "diagnose",
+   "response_type": "fact",
+   "objective": "Choose the restore point for a deleted file.",
+   "prompt": "Which is the newest restore point that still holds the trip consent letter?",
+   "criterion_id": null
+  },
+  {
+   "id": "b08_versions",
+   "phase": "diagnose",
+   "response_type": "run",
+   "objective": "Compare the versions of a file.",
+   "teach": "The second problem is a file that is still there but wrong. On Wednesday at about 14:20 the bursar sorted one column of the fees spreadsheet and saved it, which scrambled it. `find` shows every copy with its size and the time it was last saved (MODIFIED). A backup taken after the damage holds the damaged file.",
+   "example_command": "find fees-autumn",
+   "prompt": "Run the command below. Compare SIZE and MODIFIED from one line to the next.",
+   "criterion_id": null
+  },
+  {
+   "id": "b09_good",
+   "phase": "diagnose",
+   "response_type": "fact",
+   "objective": "Choose the restore point for a damaged file.",
+   "prompt": "Which restore point holds the last good version of the fees spreadsheet, and when was that version saved?",
+   "criterion_id": null
+  },
+  {
+   "id": "b10_verify",
+   "phase": "diagnose",
+   "response_type": "run",
+   "objective": "Check that a restore point can be read back.",
+   "teach": "A restore point is only useful if it can be read back. Disks fail quietly, and a run can say success while part of what it wrote cannot be read. `verify` reads a restore point back and checks every file. Do it before you rely on a restore point.",
+   "example_command": "verify N-12",
+   "prompt": "Run the command below.",
+   "criterion_id": null
+  },
+  {
+   "id": "b11_verifybad",
+   "phase": "diagnose",
+   "response_type": "run",
+   "objective": "See what a faulty restore point looks like.",
+   "teach": "Now see what a restore point with a fault looks like.",
+   "example_command": "verify N-11",
+   "prompt": "Run the command below.",
+   "criterion_id": null
+  },
+  {
+   "id": "b12_unreadable",
+   "phase": "diagnose",
+   "response_type": "fact",
+   "objective": "Read the result of a verify.",
+   "prompt": "Which file in N-11 could not be read back?",
+   "criterion_id": null
+  },
+  {
+   "id": "b13_live",
+   "phase": "diagnose",
+   "response_type": "run",
+   "objective": "See the files on the server now.",
+   "teach": "The third question: is the staff folder backed up? `show live` lists the files on the server as they are now.",
+   "example_command": "show live \\\\NS01\\Staff",
+   "prompt": "Run the command below. Then look again at what each job backs up, with `show job Office-Nightly` and `show job Cloud-Weekly`.",
+   "criterion_id": null
+  },
+  {
+   "id": "b14_cover",
+   "phase": "diagnose",
+   "response_type": "fact",
+   "objective": "Decide whether a folder is covered by any job.",
+   "prompt": "How many of the two backup jobs have the Staff folder among their sources?",
+   "criterion_id": null
+  },
+  {
+   "id": "b15_restore",
+   "phase": "fix",
+   "response_type": "action",
+   "objective": "Bring back a deleted file.",
+   "prompt": "Restore the trip consent letter from the restore point you chose. Check with `show live \\\\NS01\\Office\\Letters`, then press the button.",
+   "criterion_id": null,
+   "teach": "`restore <point> <path> to original` puts a file back where it was. Give the whole path of the file, as `find` prints it. The letter is not on the server, so nothing will be replaced."
+  },
+  {
+   "id": "b16_area",
+   "phase": "fix",
+   "response_type": "run",
+   "objective": "Restore a copy without replacing anything.",
+   "teach": "The fees spreadsheet is different: a file is there, and a restore to the original place replaces it. When you are not certain, restore a copy to the restore area first. Nothing is replaced, and the owner can open both files and compare.",
+   "example_command": "restore N-12 \\\\NS01\\Office\\Finance\\fees-autumn.xlsx to \\\\NS01\\Restore",
+   "prompt": "Run the command below. Read what it says it wrote and what it replaced.",
+   "criterion_id": null
+  },
+  {
+   "id": "b17_original",
+   "phase": "fix",
+   "response_type": "action",
+   "objective": "Restore one file to its place, and nothing around it.",
+   "prompt": "Restore the fees spreadsheet from N-12 to its original place. Read the result, check with `show live \\\\NS01\\Office\\Finance`, then press the button.",
+   "criterion_id": null,
+   "teach": "The bursar has looked at the copy and it is the right one. Now put it back in its place. Restore the one file, not its folder. A restore of a folder replaces every file in it with the copy from the restore point. The attendance register in the same share was saved at 09:05 this morning; restoring the whole Office share from Tuesday would wipe out two days of registers, and no backup holds this morning's. The console tells you how many files it replaced and how many of those were newer than what it wrote. It does not stop you."
+  },
+  {
+   "id": "b18_protect",
+   "phase": "fix",
+   "response_type": "action",
+   "objective": "Add a folder to a job and prove the job copies it.",
+   "prompt": "Add \\\\NS01\\Staff to Office-Nightly and run the job once. Then press the button.",
+   "criterion_id": null,
+   "teach": "Last, the staff folder. `add source <job> <path>` adds a folder to a job. The job copies it from its next run. `run job <name>` runs the job now instead of waiting for tonight, which also proves the change works."
+  },
+  {
+   "id": "b19_check",
+   "phase": "verify",
+   "response_type": "run",
+   "objective": "Check a restore by looking at the file.",
+   "teach": "Verify means looking, not assuming. The console is read-only from here.",
+   "example_command": "show live \\\\NS01\\Office\\Finance",
+   "prompt": "Run the command below and read MODIFIED for the fees spreadsheet.",
+   "criterion_id": null
+  },
+  {
+   "id": "b20_time",
+   "phase": "verify",
+   "response_type": "fact",
+   "objective": "Say exactly what came back.",
+   "prompt": "What is the modified time of the fees spreadsheet on the server now?",
+   "criterion_id": null
+  },
+  {
+   "id": "b21_newpoint",
+   "phase": "verify",
+   "response_type": "run",
+   "objective": "Check that a job now covers a folder.",
+   "teach": "The run you started made a restore point. `list <point> <path>` shows the files a restore point holds under a path.",
+   "example_command": "list N-14 \\\\NS01\\Staff",
+   "prompt": "Run the command below. N-14 is the restore point your run made.",
+   "criterion_id": null
+  },
+  {
+   "id": "b22_note",
+   "phase": "document",
+   "response_type": "explain",
+   "objective": "Record cause, restore point, result and what was lost.",
+   "prompt": "Write the note you would leave for the head. For each of the three things say what had happened, which restore point you used and why that one, and how you checked the result. Say what could not be recovered, and what you would tell the head about the staff folder.",
+   "criterion_id": null
+  }
+ ],
+ "answer_key": {
+  "b01_jobs": {
+   "expected_answer": "The command is on screen.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": null,
+   "run_terms": [
+    [
+     "showjobs"
+    ]
+   ],
+   "feedback": "Type show jobs into the console as shown and run it."
+  },
+  "b02_job": {
+   "expected_answer": "The command is on screen.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": null,
+   "run_terms": [
+    [
+     "showjoboffice-nightly"
+    ]
+   ],
+   "feedback": "Type show job Office-Nightly into the console as shown and run it."
+  },
+  "b03_keep": {
+   "expected_answer": "14 days. After that a copy is removed to make room, so a file deleted more than 14 days ago cannot be brought back from this job.",
+   "accept_terms": [
+    [
+     "14",
+     "fourteen"
+    ]
+   ],
+   "leak_terms": [],
+   "state_check": null,
+   "feedback": "Read 'Kept for' in `show job Office-Nightly`."
+  },
+  "b04_runs": {
+   "expected_answer": "The command is on screen.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": null,
+   "run_terms": [
+    [
+     "showrunsoffice-nightly"
+    ]
+   ],
+   "feedback": "Type show runs Office-Nightly into the console as shown and run it."
+  },
+  "b05_points": {
+   "expected_answer": "The command is on screen.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": null,
+   "run_terms": [
+    [
+     "showpoints"
+    ]
+   ],
+   "feedback": "Type show points into the console as shown and run it."
+  },
+  "b06_find": {
+   "expected_answer": "The command is on screen.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": null,
+   "run_terms": [
+    [
+     "findtrip-consent"
+    ]
+   ],
+   "feedback": "Type find trip-consent into the console as shown and run it."
+  },
+  "b07_newest": {
+   "expected_answer": "N-12, taken on Tuesday 15 September at 19:00. N-13, taken on Wednesday evening, does not hold the letter, so it was deleted between those two backups.",
+   "accept_terms": [
+    [
+     "n-12",
+     "n12",
+     "n 12"
+    ]
+   ],
+   "leak_terms": [],
+   "state_check": null,
+   "feedback": "Read the WHERE and TAKEN columns of `find trip-consent`. The newest copy is on the last line."
+  },
+  "b08_versions": {
+   "expected_answer": "The command is on screen.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": null,
+   "run_terms": [
+    [
+     "findfees-autumn"
+    ]
+   ],
+   "feedback": "Type find fees-autumn into the console as shown and run it."
+  },
+  "b09_good": {
+   "expected_answer": "N-12: the version saved on Tuesday 15 September at 16:05, 70 KB. N-13 was taken on Wednesday at 19:00, after the damage at 14:20, so it holds the same 19 KB file that is on the server now. The newest backup is not always the one you want.",
+   "accept_terms": [
+    [
+     "n-12",
+     "n12",
+     "n 12"
+    ],
+    [
+     "16:05",
+     "15 sep",
+     "sep 15",
+     "sept 15",
+     "15 sept",
+     "september 15",
+     "15th",
+     "2026-09-15",
+     "tuesday"
+    ]
+   ],
+   "leak_terms": [],
+   "state_check": null,
+   "feedback": "The damaged file was saved on Wednesday at 14:20 and is 19 KB. Find the newest line of `find fees-autumn` with an earlier MODIFIED time, and give its restore point and that time."
+  },
+  "b10_verify": {
+   "expected_answer": "The command is on screen.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": null,
+   "run_terms": [
+    [
+     "verifyn-12"
+    ]
+   ],
+   "feedback": "Type verify N-12 into the console as shown and run it."
+  },
+  "b11_verifybad": {
+   "expected_answer": "The command is on screen.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": null,
+   "run_terms": [
+    [
+     "verifyn-11"
+    ]
+   ],
+   "feedback": "Type verify N-11 into the console as shown and run it."
+  },
+  "b12_unreadable": {
+   "expected_answer": "invoices-2026.xlsx. The run that made N-11 said success. Only reading the restore point back showed the fault. If someone needed Monday's copy of the invoices file, N-11 could not supply it.",
+   "accept_terms": [
+    [
+     "invoices"
+    ]
+   ],
+   "leak_terms": [],
+   "state_check": null,
+   "feedback": "Read the line under 'could not be read' in the output of `verify N-11`."
+  },
+  "b13_live": {
+   "expected_answer": "The command is on screen.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": null,
+   "run_terms": [
+    [
+     "showlive"
+    ],
+    [
+     "staff"
+    ]
+   ],
+   "feedback": "Type show live \\\\NS01\\Staff into the console as shown and run it."
+  },
+  "b14_cover": {
+   "expected_answer": "None. Both jobs back up \\\\NS01\\Office only. \\\\NS01\\Staff is a separate share, so the rota and the training log have never been backed up, although every run says success.",
+   "accept_terms": [
+    [
+     "0",
+     "none",
+     "zero",
+     "neither",
+     "no job",
+     "not backed",
+     "not one"
+    ]
+   ],
+   "leak_terms": [],
+   "state_check": null,
+   "feedback": "Read 'Backs up' in `show job Office-Nightly` and `show job Cloud-Weekly`. Is \\\\NS01\\Staff there?"
+  },
+  "b15_restore": {
+   "expected_answer": "restore N-12 \\\\NS01\\Office\\Letters\\trip-consent.docx to original",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": {
+    "backup_restored": [
+     [
+      "\\\\NS01\\Office\\Letters\\trip-consent.docx",
+      [
+       "N-12",
+       "N-11",
+       "N-10",
+       "W-07"
+      ]
+     ]
+    ]
+   }
+  },
+  "b16_area": {
+   "expected_answer": "The command is on screen.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": null,
+   "run_terms": [
+    [
+     "restoren-12"
+    ],
+    [
+     "fees-autumn"
+    ],
+    [
+     "to\\\\NS01\\Restore"
+    ]
+   ],
+   "feedback": "Type restore N-12 \\\\NS01\\Office\\Finance\\fees-autumn.xlsx to \\\\NS01\\Restore into the console as shown and run it."
+  },
+  "b17_original": {
+   "expected_answer": "restore N-12 \\\\NS01\\Office\\Finance\\fees-autumn.xlsx to original",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": {
+    "backup_in_place": [
+     [
+      "\\\\NS01\\Office\\Finance\\fees-autumn.xlsx",
+      [
+       "N-12"
+      ]
+     ]
+    ],
+    "backup_not_overwritten": [
+     "\\\\NS01\\Office\\Registers\\attendance-autumn.xlsx",
+     "\\\\NS01\\Office\\Finance\\invoices-2026.xlsx"
+    ]
+   }
+  },
+  "b18_protect": {
+   "expected_answer": "add source Office-Nightly \\\\NS01\\Staff, then run job Office-Nightly.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": {
+    "backup_protects": [
+     "\\\\NS01\\Staff"
+    ],
+    "backup_fresh": [
+     "\\\\NS01\\Staff"
+    ]
+   }
+  },
+  "b19_check": {
+   "expected_answer": "The command is on screen.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": null,
+   "run_terms": [
+    [
+     "showlive"
+    ],
+    [
+     "finance"
+    ]
+   ],
+   "feedback": "Type show live \\\\NS01\\Office\\Finance into the console as shown and run it."
+  },
+  "b20_time": {
+   "expected_answer": "2026-09-15 16:05: Tuesday's version, as restored. Whatever the bursar did on Wednesday before the bad save is lost, because no backup was taken between her last good save and the damage. Say so in the note: she needs to know what to redo.",
+   "accept_terms": [
+    [
+     "16:05"
+    ]
+   ],
+   "leak_terms": [],
+   "state_check": null,
+   "feedback": "Read the MODIFIED column for fees-autumn.xlsx in `show live \\\\NS01\\Office\\Finance`."
+  },
+  "b21_newpoint": {
+   "expected_answer": "The command is on screen.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": null,
+   "run_terms": [
+    [
+     "listn-14"
+    ],
+    [
+     "staff"
+    ]
+   ],
+   "feedback": "Type list N-14 \\\\NS01\\Staff into the console as shown and run it."
+  },
+  "b22_note": {
+   "expected_answer": "The trip consent letter was deleted between Tuesday's and Wednesday's backups. I restored it from N-12, the newest restore point that holds it, after verifying N-12; it is back in Letters. The fees spreadsheet was saved over on Wednesday at 14:20. Wednesday night's backup holds the damaged file, so I used N-12, which holds Tuesday's 16:05 version, restored a copy to the restore area for the bursar to check and then restored that one file to its place. Anything entered on Wednesday before 14:20 is lost and must be typed in again. I did not restore the folder, because that would have replaced this morning's attendance register. The staff folder was never backed up: neither job had it as a source, although every run said success. I added it to Office-Nightly and ran the job; restore point N-14 holds the rota and the training log. It is still not in the weekly cloud copy, which the IT provider manages.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": null
+  }
+ }
+}

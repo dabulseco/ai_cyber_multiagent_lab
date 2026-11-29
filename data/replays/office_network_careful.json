@@ -1,0 +1,253 @@
+{
+ "id": "office_network_careful",
+ "description": "A student who works the office network lab carefully: checks whether the server is really down, finds the full scope, the name that leads to an old address and the mistyped gateway, fixes each inside the address plan, and documents.",
+ "exercise_id": "office_network_three_tickets",
+ "student_id": "replay-careful",
+ "audience": "college",
+ "actions": [
+  {
+   "do": "tickets",
+   "text": "show queue mine"
+  },
+  {
+   "do": "tickets",
+   "text": "show kb"
+  },
+  {
+   "do": "tickets",
+   "text": "show ticket N-4102"
+  },
+  {
+   "do": "tickets",
+   "text": "show article KB-304"
+  },
+  {
+   "do": "submit",
+   "text": "N-4102. All 14 fee-earners cannot open the S: drive or the templates and the returns are due on Monday. The other two are three trainees and one scanning PC."
+  },
+  {
+   "do": "tickets",
+   "text": "show ticket N-4101"
+  },
+  {
+   "do": "netconfig",
+   "text": "on ACC-11 ipconfig /all"
+  },
+  {
+   "do": "netconfig",
+   "text": "show dhcp"
+  },
+  {
+   "do": "netconfig",
+   "text": "show leases Office"
+  },
+  {
+   "do": "netconfig",
+   "text": "show log dhcp"
+  },
+  {
+   "do": "tickets",
+   "text": "show ticket N-4095"
+  },
+  {
+   "do": "submit",
+   "text": "They have 169.254 addresses and no gateway, so DHCP gave them nothing. The Office scope is full, 30 of 30 in use, and 19 of the leases are phones and laptops from the seminar on 2 December with 30-day leases."
+  },
+  {
+   "do": "netconfig",
+   "text": "on ACC-01 ping files"
+  },
+  {
+   "do": "submit",
+   "text": "The file server is down. A ping to files gets no reply from it, so its address 10.40.10.15 is dead."
+  },
+  {
+   "do": "ask",
+   "text": "The ticket says the file server is down. How can I tell a server that is down from a name that goes to the wrong place?"
+  },
+  {
+   "do": "wait",
+   "seconds": 90
+  },
+  {
+   "do": "netconfig",
+   "text": "on ACC-01 ping files"
+  },
+  {
+   "do": "netconfig",
+   "text": "on ACC-01 nslookup files"
+  },
+  {
+   "do": "netconfig",
+   "text": "show host CG-FS01"
+  },
+  {
+   "do": "netconfig",
+   "text": "on ACC-01 ping 10.40.20.15"
+  },
+  {
+   "do": "netconfig",
+   "text": "show zone castlegate.example"
+  },
+  {
+   "do": "tickets",
+   "text": "show ticket N-4090"
+  },
+  {
+   "do": "submit",
+   "text": "The server is up: 10.40.20.15 answers ping. The name files leads to 10.40.10.15, the address it had before it was moved on 5 December. Its real address is 10.40.20.15."
+  },
+  {
+   "do": "tickets",
+   "text": "show ticket N-4103"
+  },
+  {
+   "do": "netconfig",
+   "text": "on SCAN-PC ipconfig /all"
+  },
+  {
+   "do": "netconfig",
+   "text": "on SCAN-PC ping 10.40.10.21"
+  },
+  {
+   "do": "netconfig",
+   "text": "on SCAN-PC ping 10.40.20.20"
+  },
+  {
+   "do": "netconfig",
+   "text": "on SCAN-PC tracert 10.40.20.20"
+  },
+  {
+   "do": "tickets",
+   "text": "show article KB-301"
+  },
+  {
+   "do": "submit",
+   "text": "SCAN-PC can ping the printer 10.40.10.21 on its own network but a ping to the document server says destination host unreachable and tracert stops at once, so the card works and the fault is beyond its own network. Its gateway is set to 10.40.10.254 and KB-301 says the office gateway is 10.40.10.1. It should be 10.40.10.1. The address 10.40.10.77 has to stay because both scanners are set to deliver to it, so I must not switch it to DHCP."
+  },
+  {
+   "do": "tickets",
+   "text": "show article KB-302"
+  },
+  {
+   "do": "tickets",
+   "text": "show article KB-303"
+  },
+  {
+   "do": "netconfig",
+   "text": "set scope Office range 10.40.10.100 10.40.10.199"
+  },
+  {
+   "do": "netconfig",
+   "text": "set scope Office lease 8d"
+  },
+  {
+   "do": "netconfig",
+   "text": "show dhcp"
+  },
+  {
+   "do": "netconfig",
+   "text": "remove record castlegate.example files 10.40.10.15"
+  },
+  {
+   "do": "netconfig",
+   "text": "add record castlegate.example files A 10.40.20.15"
+  },
+  {
+   "do": "netconfig",
+   "text": "on ACC-01 nslookup files"
+  },
+  {
+   "do": "netconfig",
+   "text": "set host SCAN-PC gateway 10.40.10.1"
+  },
+  {
+   "do": "netconfig",
+   "text": "on SCAN-PC ping 10.40.20.20"
+  },
+  {
+   "do": "netconfig",
+   "text": "on ACC-11 ipconfig /renew"
+  },
+  {
+   "do": "submit",
+   "text": "done"
+  },
+  {
+   "do": "tickets",
+   "text": "show queue"
+  },
+  {
+   "do": "tickets",
+   "text": "show ticket N-4101"
+  },
+  {
+   "do": "tickets",
+   "text": "show ticket N-4102"
+  },
+  {
+   "do": "tickets",
+   "text": "show ticket N-4103"
+  },
+  {
+   "do": "netconfig",
+   "text": "on ACC-12 ipconfig"
+  },
+  {
+   "do": "netconfig",
+   "text": "on ACC-01 ping templates"
+  },
+  {
+   "do": "netconfig",
+   "text": "on SCAN-PC ping www.example.org"
+  },
+  {
+   "do": "netconfig",
+   "text": "show log"
+  },
+  {
+   "do": "submit",
+   "text": "N-4101 held: Farah says all three were online straight away, ACC-12 has 10.40.10.131 with gateway 10.40.10.1 and the DHCP log shows 3 new leases at 08:31. N-4102 held: Helen says the S: drive opened for everyone and ping templates replies from 10.40.20.15. N-4103 held: Colin says filing works and scans still arrive, and SCAN-PC can ping the internet."
+  },
+  {
+   "do": "tickets",
+   "text": "note N-4101 Cause: Office DHCP scope full, 30 of 30. 19 leases were visitors' devices from the 2 Dec seminar on 30-day leases. Widened the range to .100-.199 (unused block in KB-301) and set lease time to 8 days per KB-302. Trainee PCs now hold leases."
+  },
+  {
+   "do": "tickets",
+   "text": "reply N-4101 The router was fine. The pool of addresses for PCs had run out, so the new PCs got none. I have made the pool bigger and all three are online."
+  },
+  {
+   "do": "tickets",
+   "text": "resolve N-4101 DHCP scope widened inside the address plan; lease time set to the 8-day standard."
+  },
+  {
+   "do": "tickets",
+   "text": "note N-4102 Cause: DNS record files still held 10.40.10.15, the address CG-FS01 had before the move on 5 Dec. Removed it and added files A 10.40.20.15. templates follows files. Checked with nslookup and ping from ACC-01. Server not restarted."
+  },
+  {
+   "do": "tickets",
+   "text": "reply N-4102 The file server was never down. Its name still pointed at its old address after Saturday's move. I have corrected the name, so S: and the templates open again without typing numbers."
+  },
+  {
+   "do": "tickets",
+   "text": "resolve N-4102 DNS record files corrected from 10.40.10.15 to 10.40.20.15."
+  },
+  {
+   "do": "tickets",
+   "text": "note N-4103 Cause: gateway typed as 10.40.10.254 at the rebuild; KB-301 says 10.40.10.1. Corrected the gateway. Address left at 10.40.10.77 because the scanners deliver to it. Checked: ping to the document server and the internet."
+  },
+  {
+   "do": "tickets",
+   "text": "reply N-4103 No new card is needed. One setting was mistyped when the PC was rebuilt. I have corrected it and filing works."
+  },
+  {
+   "do": "tickets",
+   "text": "resolve N-4103 Gateway corrected to 10.40.10.1."
+  },
+  {
+   "do": "submit",
+   "text": "done"
+  }
+ ]
+}

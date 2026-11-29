@@ -36,7 +36,8 @@ PATH_RE = re.compile(r"\\\\[A-Za-z0-9._$-]{1,40}(\\[A-Za-z0-9._$~()#&+,=@-]{1,80
 STATUSES = ("success", "warning", "failed")
 POINT_CHECKS = ("backup_verified", "backup_points_kept")
 PATH_CHECKS = ("backup_not_overwritten", "backup_protects", "backup_fresh")
-CHECKS = ("backup_restored",) + PATH_CHECKS + POINT_CHECKS + ("backup_jobs_unchanged",)
+RESTORE_CHECKS = ("backup_restored", "backup_in_place")  # in its place or in the restore area; in its place only
+CHECKS = RESTORE_CHECKS + PATH_CHECKS + POINT_CHECKS + ("backup_jobs_unchanged",)
 
 HELP_TEXT = (
     "Backup console commands:\n"
@@ -332,8 +333,9 @@ class Backups:
         """Whether a check is met. None when the check cannot be read."""
         if not self.valid_check(name, value):
             return None
-        if name == "backup_restored":
-            return all(self._restored(_path(path).lower(), [self._loaded_points[p.upper()] for p in points]) for path, points in value)
+        if name in RESTORE_CHECKS:
+            return all(self._restored(_path(path).lower(), [self._loaded_points[p.upper()] for p in points], name == "backup_restored")
+                       for path, points in value)
         if name == "backup_not_overwritten":
             return all(_version(self.live.get(key)) == version for entry in value
                        for key, version in self._loaded_live.items() if _under(key, _path(entry).lower()))
@@ -348,11 +350,14 @@ class Backups:
             return all(self.point(entry) is not None for entry in value)
         return all(self.job(entry).settings() == self._loaded_jobs[self.job(entry).name] for entry in value)
 
-    def _restored(self, folder: str, points: List[Point]) -> bool:
-        """Every file the first point holds under the path is back, in a version one of the points holds."""
+    def _restored(self, folder: str, points: List[Point], copies: bool) -> bool:
+        """Every file the first point holds under the path is back, in a version one of the points holds.
+
+        With copies, a file written to the restore area counts as back; without, only one in its own place does.
+        """
         for key in [k for k in points[0].files if _under(k, folder)]:
             good = {_version(p.files[key]) for p in points if key in p.files}
-            places = [key] + self._copies.get(key, [])
+            places = [key] + (self._copies.get(key, []) if copies else [])
             if not any(_version(self.live.get(place)) in good for place in places):
                 return False
         return True

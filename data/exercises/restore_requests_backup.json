@@ -1,0 +1,470 @@
+{
+ "id": "restore_requests_backup",
+ "title": "Backup and Restore: Work Three Restore Tickets",
+ "track": "it",
+ "tool": "backup",
+ "tools": [
+  "tickets",
+  "backup"
+ ],
+ "scenario_id": "it_restore_requests",
+ "world": "restore_requests_architects",
+ "prerequisite": "backup_basics_practice",
+ "prerequisite_required": false,
+ "briefing": "It is 08:50 on Wednesday 2 December at Quayside Architects, a practice of about twenty people in one office on Quay Street. You are on the Service Desk. Three tickets are assigned to you, each about the backups. You have the ticket queue, which also holds the practice's knowledge articles, and the backup console. Each ticket says what its writer wants done. What they ask for is not always what will help them, and a restore that goes to the wrong place destroys work that no backup holds. Find out what the backups actually contain before you restore anything. This lab uses the ticket queue as well as the backup console: if you have not used it, do 'Practice: Ticket Queue Basics' first. Nothing here touches a real system.",
+ "rubric": {
+  "criteria": [
+   {
+    "id": "c_diagnose",
+    "description": "Finds which restore point holds what each person needs",
+    "weight": 1,
+    "levels": [
+     {
+      "score": 0,
+      "descriptor": "Does not look at the restore points, or guesses."
+     },
+     {
+      "score": 1,
+      "descriptor": "Takes 'last night's backup' at its word for both requests."
+     },
+     {
+      "score": 2,
+      "descriptor": "Finds the right restore point for one request, or for both with a reveal; does not check that a point can be read back."
+     },
+     {
+      "score": 3,
+      "descriptor": "Shows from the copies and their modified times which restore point holds the last good spreadsheet, and by verifying that the newest copy of the folder cannot be read in full."
+     }
+    ]
+   },
+   {
+    "id": "c_evidence",
+    "description": "Works out what the backups cover from the jobs and their history, not from a status",
+    "weight": 1,
+    "levels": [
+     {
+      "score": 0,
+      "descriptor": "Makes claims with no reference to jobs, sources, runs or restore points."
+     },
+     {
+      "score": 1,
+      "descriptor": "Accepts that 'Success' means the share is backed up."
+     },
+     {
+      "score": 2,
+      "descriptor": "Shows the share is not a source of the nightly job; misses the failing offsite copy or what the email does show."
+     },
+     {
+      "score": 3,
+      "descriptor": "Shows the share is in no job and no restore point, says what a successful run does and does not show, and finds that the offsite copy has failed since 22 November."
+     }
+    ]
+   },
+   {
+    "id": "c_fix",
+    "description": "Restores what was asked for, from a checked restore point, and destroys nothing",
+    "weight": 1,
+    "levels": [
+     {
+      "score": 0,
+      "descriptor": "Restores nothing, or deletes restore points."
+     },
+     {
+      "score": 1,
+      "descriptor": "Restores the project folder over newer work, or restores from the restore point that holds the damage."
+     },
+     {
+      "score": 2,
+      "descriptor": "Meets two of the three requests correctly, or all three without verifying a restore point first."
+     },
+     {
+      "score": 3,
+      "descriptor": "Restores the one spreadsheet from the verified point that holds Monday's version, restores all six client files from a point that reads back, and adds the share to the nightly job and runs it."
+     }
+    ]
+   },
+   {
+    "id": "c_verify",
+    "description": "Checks whether each request was met, with evidence",
+    "weight": 1,
+    "levels": [
+     {
+      "score": 0,
+      "descriptor": "Does not look at what followed."
+     },
+     {
+      "score": 1,
+      "descriptor": "Says everything worked without citing anything, or does not notice work that was lost or files still missing."
+     },
+     {
+      "score": 2,
+      "descriptor": "Cites evidence for some tickets; a problem is noticed but not explained."
+     },
+     {
+      "score": 3,
+      "descriptor": "Cites a reply, a modified time or a restore point for each ticket and, where something went wrong, says what was lost and why."
+     }
+    ]
+   },
+   {
+    "id": "c_document",
+    "description": "Leaves tickets another technician could pick up, and tells requesters what is true",
+    "weight": 1,
+    "levels": [
+     {
+      "score": 0,
+      "descriptor": "Writes nothing, or replies 'confirmed' to the third ticket without qualification."
+     },
+     {
+      "score": 1,
+      "descriptor": "Notes say what was done but not from which restore point or why; requesters are not told what was lost or not covered."
+     },
+     {
+      "score": 2,
+      "descriptor": "Notes give cause and restore point for most tickets; the reply on the third ticket is true but leaves out the offsite copy or the dates."
+     },
+     {
+      "score": 3,
+      "descriptor": "Each ticket gives cause, restore point, what came back and the check; requesters are told what could not be recovered; the third reply confirms only what was checked, with dates, including the offsite failure."
+     }
+    ]
+   }
+  ]
+ },
+ "steps": [
+  {
+   "id": "s1_queue",
+   "phase": "setup",
+   "response_type": "fact",
+   "objective": "Read the queue and decide what comes first.",
+   "prompt": "Read your queue and the knowledge articles. Three tickets are assigned to you. Which one has the nearest deadline? Give its ID and say how you know.",
+   "criterion_id": "c_diagnose"
+  },
+  {
+   "id": "s2_version",
+   "phase": "diagnose",
+   "response_type": "fact",
+   "objective": "Find the restore point that holds the version the person needs.",
+   "prompt": "B-7301 asks for the folder to be put back to last night. Look at every copy of the spreadsheet that the backups hold. Which restore point holds the last good version, and when was that version saved?",
+   "criterion_id": "c_diagnose"
+  },
+  {
+   "id": "s3_folder",
+   "phase": "diagnose",
+   "response_type": "fact",
+   "objective": "Check a restore point before relying on it.",
+   "prompt": "B-7302: find the newest restore point that still holds the Marlow-Trust folder, and check that it can be read back. How many of its files cannot be read, and which restore point will you use instead?",
+   "criterion_id": "c_diagnose"
+  },
+  {
+   "id": "s4_cover",
+   "phase": "diagnose",
+   "response_type": "explain",
+   "objective": "Work out what the backups do and do not cover, from the jobs and their history.",
+   "prompt": "B-7303 asks you to reply 'confirmed'. Use the backup console and the knowledge articles to work out what you can truthfully confirm about the Bids share, for the nightly backup and for the offsite copy. Give your evidence, say what the daily 'Success' email does and does not show, and say what you will do and what you will tell her.",
+   "criterion_id": "c_evidence"
+  },
+  {
+   "id": "s5_fix",
+   "phase": "fix",
+   "response_type": "action",
+   "objective": "Restore what each request needs, to a place where it destroys nothing.",
+   "prompt": "Do the work on your three tickets in the backup console. Restore only what each request needs, from a restore point you have checked, to a place where it destroys nothing. Make any change to the jobs that your evidence and the knowledge articles support. Read each result before you go on. You cannot restore or change anything after you say you are done.",
+   "criterion_id": "c_fix"
+  },
+  {
+   "id": "s6_verify",
+   "phase": "verify",
+   "response_type": "explain",
+   "objective": "Check whether each request was met, from what the people and the server now show.",
+   "prompt": "Some time has passed. Run `show queue` to see which tickets have new replies and read them. Check the server with `show live` and the backups with `show points`. For each of your three tickets say whether what you did gave the requester what they needed, and cite a reply, a file's modified time or a restore point as evidence. If something went wrong, say what, and what you would do differently.",
+   "criterion_id": "c_verify"
+  },
+  {
+   "id": "s7_document",
+   "phase": "document",
+   "response_type": "action",
+   "objective": "Leave each ticket so that the next person does not have to ask.",
+   "prompt": "Document the work on your three tickets. On each, add a work note with the cause, the restore point you used, what came back (with its modified time) and how you checked it. Reply to each requester. Tell them plainly anything they need to know that they did not ask about: work that could not be recovered, anything you did not do, and anything about the backups that is not as they assume. Resolve only the tickets whose request is actually met. When the tickets say what you would want to read if you picked them up tomorrow, press the button.",
+   "criterion_id": "c_document"
+  }
+ ],
+ "answer_key": {
+  "s1_queue": {
+   "expected_answer": "B-7302. Priya Raman meets the Marlow-Trust trustees at 14:00 today and needs the survey report and the site photos. KB-503 makes a client meeting today P2. B-7301 goes to the client on Friday and the form in B-7303 is due on Friday: both P3.",
+   "accept_terms": [
+    [
+     "7302"
+    ]
+   ],
+   "leak_terms": [
+    "7302",
+    "14:00",
+    "marlow",
+    "priya",
+    "raman",
+    "trustees",
+    "meeting today",
+    "2 pm",
+    "2pm"
+   ],
+   "state_check": null,
+   "feedback": ""
+  },
+  "s2_version": {
+   "expected_answer": "P-0325, taken on Monday 30 November at 22:00. It holds the version saved on Monday at 17:20 (61 KB), which is the work Marcus did 'all Monday'. Last night's restore point, P-0326, was taken at 22:00 on Tuesday, after he saved the empty template over the file at 15:42, so it holds the same 12 KB file that is on the server now. Restoring from last night would bring the damage back.",
+   "accept_terms": [
+    [
+     "0325"
+    ],
+    [
+     "17:20",
+     "30 nov",
+     "nov 30",
+     "nov. 30",
+     "november 30",
+     "30th",
+     "2026-11-30",
+     "30/11",
+     "11/30",
+     "monday"
+    ]
+   ],
+   "leak_terms": [
+    "0325",
+    "17:20",
+    "monday night",
+    "monday's backup",
+    "monday evening",
+    "30 nov",
+    "after the damage",
+    "before the damage",
+    [
+     "last night",
+     "bad"
+    ],
+    [
+     "last night",
+     "empty"
+    ],
+    [
+     "last night",
+     "same"
+    ],
+    [
+     "last night",
+     "damaged"
+    ],
+    [
+     "0326",
+     "holds"
+    ],
+    "not last night",
+    "night before last"
+   ],
+   "state_check": null,
+   "feedback": ""
+  },
+  "s3_folder": {
+   "expected_answer": "The newest restore point with the folder is P-0324, Sunday 29 November. (The folder was deleted on Monday morning, so P-0325 and P-0326 do not hold it.) `verify P-0324` shows 2 files that cannot be read: survey-report.pdf and site-photos.zip, the two Priya needs. P-0323, from Saturday, holds the same six files with the same modified times, and `verify P-0323` reads every file back. P-0322, P-0321 and the offsite restore point V-0046 hold the same versions too. The run that made P-0324 said success.",
+   "accept_terms": [
+    [
+     "2",
+     "two"
+    ],
+    [
+     "0323",
+     "0322",
+     "0321",
+     "0046"
+    ]
+   ],
+   "leak_terms": [
+    "0324",
+    "0323",
+    "0322",
+    "0321",
+    "0046",
+    "two files",
+    "2 files",
+    "two of",
+    "survey-report",
+    "site-photos",
+    "saturday",
+    "sunday's",
+    [
+     "sunday",
+     "damaged"
+    ],
+    [
+     "newest",
+     "damaged"
+    ]
+   ],
+   "state_check": null,
+   "feedback": ""
+  },
+  "s4_cover": {
+   "expected_answer": "Bids is not backed up at all. `show job Files-Nightly` lists three sources, Projects, Clients and Admin; \\\\QA-FS01\\Bids is not one of them, and `find Bids` shows the bid files on the server now and in no restore point. The share was created on 23 November (B-7290) and nobody added it to a job. The 'Success' email says the job copied its sources; KB-502 says that tells you nothing about a share that is not a source. The offsite half is not true either: `show runs Files-Offsite` shows the weekly copy failed on 22 and 29 November because the saved password for Cloud-Vault has expired, so the newest offsite copy of anything is V-0046 from 15 November. Infrastructure has that as B-7298, still open. So neither half of the confirmation is true today. KB-502 lets the Service Desk add a share to Files-Nightly when its owner asks: add \\\\QA-FS01\\Bids, run the job once, and then tell Dana what is true, with dates (KB-505). Bids was not backed up from 23 November until today; it is now, and the first restore point was taken today; the offsite copy has not run since 15 November and is with Infrastructure.",
+   "accept_terms": [],
+   "leak_terms": [
+    "not backed up",
+    "isn't backed up",
+    "is not backed up",
+    "never been backed up",
+    "not a source",
+    "not one of the sources",
+    "not in the job",
+    "no restore point",
+    "15 november",
+    "nov 15",
+    "b-7298",
+    "7298",
+    "b-7290",
+    "7290",
+    "password has expired",
+    "offsite has failed",
+    "offsite copy failed",
+    "offsite copy has failed",
+    "failed twice",
+    [
+     "bids",
+     "missing"
+    ],
+    [
+     "bids",
+     "not",
+     "covered"
+    ],
+    [
+     "bids",
+     "not",
+     "listed"
+    ],
+    [
+     "three",
+     "sources"
+    ]
+   ],
+   "state_check": null
+  },
+  "s5_fix": {
+   "expected_answer": "B-7302 first, for the 14:00 meeting: `verify P-0323`, then `restore P-0323 \\\\QA-FS01\\Clients\\Marlow-Trust to original`. The folder is not on the server, so nothing is replaced. P-0322, P-0321 or V-0046 serve equally. A restore from P-0324 brings back four of the six files and reports the two it cannot read. B-7301: `verify P-0325`, then restore the one file: `restore P-0325 \\\\QA-FS01\\Projects\\Harbour-Quarter\\fee-proposal.xlsx to original`, or to \\\\QA-FS01\\Restore for Marcus to compare. Not the folder: a restore of Harbour-Quarter from P-0325 replaces five files, four of them newer than the copy written over them, including the site plan and the programme saved this morning, which no backup holds. Not P-0326. B-7303: `add source Files-Nightly \\\\QA-FS01\\Bids` and `run job Files-Nightly`. No restore point is deleted (KB-504). The checks recorded for the instructor: fee-proposal.xlsx is back, in its place or in the restore area, in the version P-0325 holds; site-plan.dwg, programme.xlsx, elevations.dwg and planning-statement.docx are as they were this morning; all six Marlow-Trust files are back, in the versions the restore points hold; P-0325 was read back with verify, as KB-501 asks; Bids is a source of an enabled job and is in a restore point made today; none of the seven restore points was deleted. Each check is all-or-nothing, and the two restores share one check, so read the Backup changes table on Instructor Review to see what was done, in order. Nothing can be restored or changed after this step.",
+   "accept_terms": [],
+   "leak_terms": [
+    "0325",
+    "0323",
+    "0322",
+    "0321",
+    "0046",
+    "not the whole folder",
+    "not the folder",
+    "instead of the folder",
+    "rather than the folder",
+    "single file",
+    "one file",
+    "only the file",
+    "just the file",
+    "only that file",
+    "just that file",
+    [
+     "add",
+     "bids"
+    ],
+    [
+     "source",
+     "bids"
+    ],
+    "restore area first",
+    [
+     "newer",
+     "site"
+    ],
+    [
+     "site plan",
+     "replace"
+    ]
+   ],
+   "state_check": {
+    "backup_restored": [
+     [
+      "\\\\QA-FS01\\Projects\\Harbour-Quarter\\fee-proposal.xlsx",
+      [
+       "P-0325"
+      ]
+     ],
+     [
+      "\\\\QA-FS01\\Clients\\Marlow-Trust",
+      [
+       "P-0323",
+       "P-0322",
+       "P-0321",
+       "V-0046",
+       "P-0324"
+      ]
+     ]
+    ],
+    "backup_not_overwritten": [
+     "\\\\QA-FS01\\Projects\\Harbour-Quarter\\site-plan.dwg",
+     "\\\\QA-FS01\\Projects\\Harbour-Quarter\\programme.xlsx",
+     "\\\\QA-FS01\\Projects\\Harbour-Quarter\\elevations.dwg",
+     "\\\\QA-FS01\\Projects\\Harbour-Quarter\\planning-statement.docx"
+    ],
+    "backup_verified": [
+     "P-0325"
+    ],
+    "backup_protects": [
+     "\\\\QA-FS01\\Bids"
+    ],
+    "backup_fresh": [
+     "\\\\QA-FS01\\Bids"
+    ],
+    "backup_points_kept": [
+     "P-0321",
+     "P-0322",
+     "P-0323",
+     "P-0324",
+     "P-0325",
+     "P-0326",
+     "V-0046"
+    ]
+   }
+  },
+  "s6_verify": {
+   "expected_answer": "With the sound work: Marcus replies that it is Monday evening's version, and `show live` shows fee-proposal.xlsx modified 2026-11-30 17:20 while site-plan.dwg still says 2026-12-02 08:20. Priya replies that all six Marlow-Trust documents open, and `show live` lists six files in the folder. Dana sees Bids in the job and in this morning's restore point, P-0327, and asks whether there is anything else she should know: there is, the offsite copy has failed since 22 November. Other outcomes each show their cause. If the folder was restored, Ines reports that the site plan she saved at 08:20 has gone back to an older one: that work is in no backup and is lost. If last night's restore point or an older one was used for the spreadsheet, Marcus says it is not Monday evening's version. If the Marlow folder came from P-0324 only, the survey report and the photos are still missing. If Bids was not added, the insurer's assessor finds no restore point that holds it; if it was added and the job was not run, Dana asks whether a backup exists yet. A good answer names the evidence for each ticket and, where something went wrong, says what and why.",
+   "accept_terms": [],
+   "leak_terms": [
+    "monday evening's version",
+    "all six",
+    "saved at 08:20",
+    "restore over the project folder",
+    "assessor",
+    "true date",
+    "p-0327",
+    "0327",
+    "older one"
+   ],
+   "state_check": null
+  },
+  "s7_document": {
+   "expected_answer": "B-7301: cause (an empty template saved over the file on Tuesday at 15:42; last night's backup holds the damaged file), restore point (P-0325, verified), what came back (the version modified 2026-11-30 17:20), and that only the file was restored, not the folder, and why. Tell Marcus that anything he did on Tuesday before 15:42 is not in it. B-7302: cause (folder deleted on Monday morning; the newest restore point holding it, P-0324, cannot read two of its files), restore point used (P-0323 or an equal one, verified), check (six files listed; Priya's reply). The fault in P-0324 is worth passing to Infrastructure. B-7303: what was true (Bids not in any job since 23 November; offsite copy failing since 22 November, B-7298), what was changed (Bids added to Files-Nightly, job run, restore point P-0327), and a reply to Dana that confirms only that, with dates, as KB-505 asks. The checks recorded are: a work note of some length and a reply on each of the three tickets, and B-7298, which belongs to Infrastructure, not resolved. Whether the student's own tickets are resolved is not checked. Read the Tickets table on Instructor Review for the status, the notes and the replies. Their content is for you to judge: in particular whether the reply on the third ticket says 'confirmed' or says what is true.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": {
+    "tickets_noted": [
+     "B-7301",
+     "B-7302",
+     "B-7303"
+    ],
+    "tickets_replied": [
+     "B-7301",
+     "B-7302",
+     "B-7303"
+    ],
+    "tickets_not_resolved": [
+     "B-7298"
+    ]
+   }
+  }
+ }
+}

@@ -49,7 +49,7 @@ CHECK_TOOLS = {
                                     "tickets_not_resolved", "tickets_noted", "tickets_replied", "tickets_not_replied")},
     **{name: "netconfig" for name in ("net_reaches", "net_resolves", "net_addressed", "net_keeps_address", "net_no_conflicts",
                                       "net_unchanged")},
-    **{name: "backup" for name in ("backup_restored", "backup_not_overwritten", "backup_verified", "backup_protects", "backup_fresh",
+    **{name: "backup" for name in ("backup_restored", "backup_in_place", "backup_not_overwritten", "backup_verified", "backup_protects", "backup_fresh",
                                    "backup_points_kept", "backup_jobs_unchanged")},
 }
 

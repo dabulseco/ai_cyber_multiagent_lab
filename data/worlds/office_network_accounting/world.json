@@ -1,0 +1,1280 @@
+{
+ "id": "office_network_accounting",
+ "events_file": "events.csv",
+ "netconfig": {
+  "now": "2026-12-10 08:35:00",
+  "after": "2026-12-11 08:35:00",
+  "domain": "castlegate.example",
+  "router": {
+   "name": "CG-RTR-01",
+   "wan_up": true,
+   "hops": [
+    "198.51.100.33"
+   ]
+  },
+  "internet": [
+   {
+    "name": "www.example.org",
+    "address": "203.0.113.80"
+   },
+   {
+    "name": "licence.scanvendor.example",
+    "address": "203.0.113.61"
+   },
+   {
+    "name": "portal.taxfiling.example",
+    "address": "203.0.113.25"
+   }
+  ],
+  "resolvers": [
+   "9.9.9.9"
+  ],
+  "segments": [
+   {
+    "name": "Office",
+    "network": "10.40.10.0/24",
+    "gateway": "10.40.10.1",
+    "description": "Desks, printers and scanners on both floors"
+   },
+   {
+    "name": "Servers",
+    "network": "10.40.20.0/24",
+    "gateway": "10.40.20.1",
+    "description": "Server room"
+   },
+   {
+    "name": "Guest",
+    "network": "10.40.30.0/24",
+    "gateway": "10.40.30.1",
+    "description": "Visitor Wi-Fi. Internet only"
+   }
+  ],
+  "hosts": [
+   {
+    "name": "CG-DC01",
+    "kind": "server",
+    "segment": "Servers",
+    "mac": "00-1C-42-20-00-10",
+    "mode": "static",
+    "address": "10.40.20.10",
+    "prefix": 24,
+    "gateway": "10.40.20.1",
+    "dns": [
+     "10.40.20.10"
+    ],
+    "location": "Server room",
+    "protected": true,
+    "description": "Domain controller. DHCP and DNS for the firm."
+   },
+   {
+    "name": "CG-FS01",
+    "kind": "server",
+    "segment": "Servers",
+    "mac": "00-1C-42-20-00-15",
+    "mode": "static",
+    "address": "10.40.20.15",
+    "prefix": 24,
+    "gateway": "10.40.20.1",
+    "dns": [
+     "10.40.20.10"
+    ],
+    "location": "Server room",
+    "description": "File server: client folders and templates. Moved to the server room network on Saturday 5 December (change N-4090). Its address before the move was 10.40.10.15."
+   },
+   {
+    "name": "CG-DOCS",
+    "kind": "server",
+    "segment": "Servers",
+    "mac": "00-1C-42-20-00-20",
+    "mode": "static",
+    "address": "10.40.20.20",
+    "prefix": 24,
+    "gateway": "10.40.20.1",
+    "dns": [
+     "10.40.20.10"
+    ],
+    "location": "Server room",
+    "description": "Document management system. Scans are filed here."
+   },
+   {
+    "name": "PRN-F1",
+    "kind": "printer",
+    "segment": "Office",
+    "mac": "00-1C-42-10-00-21",
+    "mode": "static",
+    "address": "10.40.10.21",
+    "prefix": 24,
+    "gateway": "10.40.10.1",
+    "dns": [
+     "10.40.20.10"
+    ],
+    "location": "Floor 1",
+    "description": "Floor 1 printer."
+   },
+   {
+    "name": "PRN-F2",
+    "kind": "printer",
+    "segment": "Office",
+    "mac": "00-1C-42-10-00-22",
+    "mode": "static",
+    "address": "10.40.10.22",
+    "prefix": 24,
+    "gateway": "10.40.10.1",
+    "dns": [
+     "10.40.20.10"
+    ],
+    "location": "Floor 2",
+    "description": "Floor 2 printer."
+   },
+   {
+    "name": "SCAN-F1",
+    "kind": "device",
+    "segment": "Office",
+    "mac": "00-1C-42-10-00-31",
+    "mode": "static",
+    "address": "10.40.10.31",
+    "prefix": 24,
+    "gateway": "10.40.10.1",
+    "dns": [
+     "10.40.20.10"
+    ],
+    "location": "Floor 1",
+    "description": "Floor 1 document scanner. Set to deliver scans to 10.40.10.77."
+   },
+   {
+    "name": "SCAN-F2",
+    "kind": "device",
+    "segment": "Office",
+    "mac": "00-1C-42-10-00-32",
+    "mode": "static",
+    "address": "10.40.10.32",
+    "prefix": 24,
+    "gateway": "10.40.10.1",
+    "dns": [
+     "10.40.20.10"
+    ],
+    "location": "Floor 2",
+    "description": "Floor 2 document scanner. Set to deliver scans to 10.40.10.77."
+   },
+   {
+    "name": "SCAN-PC",
+    "kind": "workstation",
+    "segment": "Office",
+    "mac": "00-1C-42-10-00-77",
+    "mode": "static",
+    "address": "10.40.10.77",
+    "prefix": 24,
+    "gateway": "10.40.10.254",
+    "dns": [
+     "10.40.20.10"
+    ],
+    "location": "Floor 1 post room",
+    "description": "Scanning station. Receives scans from both scanners and files them in the document system. Rebuilt by a contractor on Tuesday 8 December after a disk failure."
+   },
+   {
+    "name": "RECEP-01",
+    "kind": "workstation",
+    "segment": "Office",
+    "mac": "00-1C-42-11-00-01",
+    "mode": "dhcp",
+    "address": "10.40.10.100",
+    "prefix": 24,
+    "gateway": "10.40.10.1",
+    "dns": [
+     "10.40.20.10"
+    ],
+    "location": "Reception",
+    "description": "Reception PC."
+   },
+   {
+    "name": "ACC-01",
+    "kind": "workstation",
+    "segment": "Office",
+    "mac": "00-1C-42-11-00-02",
+    "mode": "dhcp",
+    "address": "10.40.10.101",
+    "prefix": 24,
+    "gateway": "10.40.10.1",
+    "dns": [
+     "10.40.20.10"
+    ],
+    "location": "Floor 1",
+    "description": "Accounts team."
+   },
+   {
+    "name": "ACC-02",
+    "kind": "workstation",
+    "segment": "Office",
+    "mac": "00-1C-42-11-00-03",
+    "mode": "dhcp",
+    "address": "10.40.10.102",
+    "prefix": 24,
+    "gateway": "10.40.10.1",
+    "dns": [
+     "10.40.20.10"
+    ],
+    "location": "Floor 1",
+    "description": "Accounts team."
+   },
+   {
+    "name": "ACC-03",
+    "kind": "workstation",
+    "segment": "Office",
+    "mac": "00-1C-42-11-00-04",
+    "mode": "dhcp",
+    "address": "10.40.10.103",
+    "prefix": 24,
+    "gateway": "10.40.10.1",
+    "dns": [
+     "10.40.20.10"
+    ],
+    "location": "Floor 1",
+    "description": "Accounts team."
+   },
+   {
+    "name": "ACC-04",
+    "kind": "workstation",
+    "segment": "Office",
+    "mac": "00-1C-42-11-00-05",
+    "mode": "dhcp",
+    "address": "10.40.10.104",
+    "prefix": 24,
+    "gateway": "10.40.10.1",
+    "dns": [
+     "10.40.20.10"
+    ],
+    "location": "Floor 2",
+    "description": "Tax team."
+   },
+   {
+    "name": "ACC-05",
+    "kind": "workstation",
+    "segment": "Office",
+    "mac": "00-1C-42-11-00-06",
+    "mode": "dhcp",
+    "address": "10.40.10.105",
+    "prefix": 24,
+    "gateway": "10.40.10.1",
+    "dns": [
+     "10.40.20.10"
+    ],
+    "location": "Floor 2",
+    "description": "Tax team."
+   },
+   {
+    "name": "ACC-06",
+    "kind": "workstation",
+    "segment": "Office",
+    "mac": "00-1C-42-11-00-07",
+    "mode": "dhcp",
+    "address": "10.40.10.106",
+    "prefix": 24,
+    "gateway": "10.40.10.1",
+    "dns": [
+     "10.40.20.10"
+    ],
+    "location": "Floor 2",
+    "description": "Tax team."
+   },
+   {
+    "name": "PART-01",
+    "kind": "workstation",
+    "segment": "Office",
+    "mac": "00-1C-42-11-00-08",
+    "mode": "dhcp",
+    "address": "10.40.10.107",
+    "prefix": 24,
+    "gateway": "10.40.10.1",
+    "dns": [
+     "10.40.20.10"
+    ],
+    "location": "Floor 2",
+    "description": "Partner's laptop."
+   },
+   {
+    "name": "PART-02",
+    "kind": "workstation",
+    "segment": "Office",
+    "mac": "00-1C-42-11-00-09",
+    "mode": "dhcp",
+    "address": "10.40.10.108",
+    "prefix": 24,
+    "gateway": "10.40.10.1",
+    "dns": [
+     "10.40.20.10"
+    ],
+    "location": "Floor 2",
+    "description": "Partner's laptop."
+   },
+   {
+    "name": "MEET-01",
+    "kind": "workstation",
+    "segment": "Office",
+    "mac": "00-1C-42-11-00-0A",
+    "mode": "dhcp",
+    "address": "10.40.10.109",
+    "prefix": 24,
+    "gateway": "10.40.10.1",
+    "dns": [
+     "10.40.20.10"
+    ],
+    "location": "Floor 1",
+    "description": "Meeting room PC."
+   },
+   {
+    "name": "OFFMGR-01",
+    "kind": "workstation",
+    "segment": "Office",
+    "mac": "00-1C-42-11-00-0B",
+    "mode": "dhcp",
+    "address": "10.40.10.110",
+    "prefix": 24,
+    "gateway": "10.40.10.1",
+    "dns": [
+     "10.40.20.10"
+    ],
+    "location": "Floor 1",
+    "description": "Office manager's PC."
+   },
+   {
+    "name": "ACC-11",
+    "kind": "workstation",
+    "segment": "Office",
+    "mac": "00-1C-42-11-00-21",
+    "mode": "dhcp",
+    "address": "169.254.41.112",
+    "prefix": 16,
+    "gateway": "",
+    "dns": [],
+    "location": "Floor 1",
+    "description": "Trainee desk. New PC, first switched on Monday 7 December."
+   },
+   {
+    "name": "ACC-12",
+    "kind": "workstation",
+    "segment": "Office",
+    "mac": "00-1C-42-11-00-22",
+    "mode": "dhcp",
+    "address": "169.254.78.141",
+    "prefix": 16,
+    "gateway": "",
+    "dns": [],
+    "location": "Floor 1",
+    "description": "Trainee desk. New PC, first switched on Monday 7 December."
+   },
+   {
+    "name": "ACC-13",
+    "kind": "workstation",
+    "segment": "Office",
+    "mac": "00-1C-42-11-00-23",
+    "mode": "dhcp",
+    "address": "169.254.115.170",
+    "prefix": 16,
+    "gateway": "",
+    "dns": [],
+    "location": "Floor 1",
+    "description": "Trainee desk. New PC, first switched on Monday 7 December."
+   }
+  ],
+  "dhcp": {
+   "server": "CG-DC01",
+   "scopes": [
+    {
+     "name": "Office",
+     "segment": "Office",
+     "first": "10.40.10.100",
+     "last": "10.40.10.129",
+     "router": "10.40.10.1",
+     "dns": [
+      "10.40.20.10"
+     ],
+     "lease_hours": 720,
+     "enabled": true,
+     "leases": [
+      {
+       "address": "10.40.10.100",
+       "mac": "00-1C-42-11-00-01",
+       "name": "RECEP-01",
+       "expires": "2027-01-05 08:12:00"
+      },
+      {
+       "address": "10.40.10.101",
+       "mac": "00-1C-42-11-00-02",
+       "name": "ACC-01",
+       "expires": "2027-01-06 08:31:00"
+      },
+      {
+       "address": "10.40.10.102",
+       "mac": "00-1C-42-11-00-03",
+       "name": "ACC-02",
+       "expires": "2027-01-03 08:40:00"
+      },
+      {
+       "address": "10.40.10.103",
+       "mac": "00-1C-42-11-00-04",
+       "name": "ACC-03",
+       "expires": "2027-01-08 09:02:00"
+      },
+      {
+       "address": "10.40.10.104",
+       "mac": "00-1C-42-11-00-05",
+       "name": "ACC-04",
+       "expires": "2026-12-29 08:20:00"
+      },
+      {
+       "address": "10.40.10.105",
+       "mac": "00-1C-42-11-00-06",
+       "name": "ACC-05",
+       "expires": "2027-01-02 08:47:00"
+      },
+      {
+       "address": "10.40.10.106",
+       "mac": "00-1C-42-11-00-07",
+       "name": "ACC-06",
+       "expires": "2027-01-07 08:15:00"
+      },
+      {
+       "address": "10.40.10.107",
+       "mac": "00-1C-42-11-00-08",
+       "name": "PART-01",
+       "expires": "2026-12-30 10:10:00"
+      },
+      {
+       "address": "10.40.10.108",
+       "mac": "00-1C-42-11-00-09",
+       "name": "PART-02",
+       "expires": "2027-01-04 09:25:00"
+      },
+      {
+       "address": "10.40.10.109",
+       "mac": "00-1C-42-11-00-0A",
+       "name": "MEET-01",
+       "expires": "2026-12-31 13:00:00"
+      },
+      {
+       "address": "10.40.10.110",
+       "mac": "00-1C-42-11-00-0B",
+       "name": "OFFMGR-01",
+       "expires": "2027-01-06 08:05:00"
+      },
+      {
+       "address": "10.40.10.111",
+       "mac": "7A-3E-11-05-C0-28",
+       "name": "Galaxy-A54",
+       "expires": "2027-01-01 10:04:00"
+      },
+      {
+       "address": "10.40.10.112",
+       "mac": "7A-3E-18-12-C0-29",
+       "name": "iPhone",
+       "expires": "2027-01-01 10:11:23"
+      },
+      {
+       "address": "10.40.10.113",
+       "mac": "7A-3E-1F-1F-C0-2A",
+       "name": "iPhone",
+       "expires": "2027-01-01 10:18:46"
+      },
+      {
+       "address": "10.40.10.114",
+       "mac": "7A-3E-26-2C-C0-2B",
+       "name": "DESKTOP-4KQ9T",
+       "expires": "2027-01-01 10:25:09"
+      },
+      {
+       "address": "10.40.10.115",
+       "mac": "7A-3E-2D-39-C0-2C",
+       "name": "MacBook-Air",
+       "expires": "2027-01-01 10:32:32"
+      },
+      {
+       "address": "10.40.10.116",
+       "mac": "7A-3E-34-46-C0-2D",
+       "name": "Pixel-8",
+       "expires": "2027-01-01 10:39:55"
+      },
+      {
+       "address": "10.40.10.117",
+       "mac": "7A-3E-3B-53-C0-2E",
+       "name": "iPhone",
+       "expires": "2027-01-01 10:46:18"
+      },
+      {
+       "address": "10.40.10.118",
+       "mac": "7A-3E-42-60-C0-2F",
+       "name": "LAPTOP-HM2",
+       "expires": "2027-01-01 10:53:41"
+      },
+      {
+       "address": "10.40.10.119",
+       "mac": "7A-3E-49-6D-C0-30",
+       "name": "Galaxy-S23",
+       "expires": "2027-01-01 10:00:04"
+      },
+      {
+       "address": "10.40.10.120",
+       "mac": "7A-3E-50-7A-C0-31",
+       "name": "iPad",
+       "expires": "2027-01-01 11:07:27"
+      },
+      {
+       "address": "10.40.10.121",
+       "mac": "7A-3E-57-87-C0-32",
+       "name": "iPhone",
+       "expires": "2027-01-01 11:14:50"
+      },
+      {
+       "address": "10.40.10.122",
+       "mac": "7A-3E-5E-94-C0-33",
+       "name": "DESKTOP-B7R1",
+       "expires": "2027-01-01 11:21:13"
+      },
+      {
+       "address": "10.40.10.123",
+       "mac": "7A-3E-65-A1-C0-34",
+       "name": "Redmi-Note",
+       "expires": "2027-01-01 11:28:36"
+      },
+      {
+       "address": "10.40.10.124",
+       "mac": "7A-3E-6C-AE-C0-35",
+       "name": "iPhone",
+       "expires": "2027-01-01 11:35:59"
+      },
+      {
+       "address": "10.40.10.125",
+       "mac": "7A-3E-73-BB-C0-36",
+       "name": "ThinkPad-X1",
+       "expires": "2027-01-01 11:42:22"
+      },
+      {
+       "address": "10.40.10.126",
+       "mac": "7A-3E-7A-C8-C0-37",
+       "name": "Galaxy-Tab",
+       "expires": "2027-01-01 11:49:45"
+      },
+      {
+       "address": "10.40.10.127",
+       "mac": "7A-3E-81-D5-C0-38",
+       "name": "iPhone",
+       "expires": "2027-01-01 11:56:08"
+      },
+      {
+       "address": "10.40.10.128",
+       "mac": "7A-3E-88-E2-C0-39",
+       "name": "MacBook-Pro",
+       "expires": "2027-01-01 11:03:31"
+      },
+      {
+       "address": "10.40.10.129",
+       "mac": "7A-3E-8F-EF-C0-3A",
+       "name": "OnePlus-12",
+       "expires": "2027-01-01 12:10:54"
+      }
+     ]
+    },
+    {
+     "name": "Guest",
+     "segment": "Guest",
+     "first": "10.40.30.20",
+     "last": "10.40.30.220",
+     "router": "10.40.30.1",
+     "dns": [
+      "9.9.9.9"
+     ],
+     "lease_hours": 4,
+     "enabled": true,
+     "leases": []
+    }
+   ]
+  },
+  "dns": {
+   "server": "CG-DC01",
+   "forwarders": [
+    "9.9.9.9"
+   ],
+   "zones": [
+    {
+     "name": "castlegate.example",
+     "records": [
+      {
+       "name": "cg-dc01",
+       "type": "A",
+       "value": "10.40.20.10"
+      },
+      {
+       "name": "cg-fs01",
+       "type": "A",
+       "value": "10.40.20.15"
+      },
+      {
+       "name": "files",
+       "type": "A",
+       "value": "10.40.10.15"
+      },
+      {
+       "name": "templates",
+       "type": "CNAME",
+       "value": "files"
+      },
+      {
+       "name": "cg-docs",
+       "type": "A",
+       "value": "10.40.20.20"
+      },
+      {
+       "name": "docs",
+       "type": "CNAME",
+       "value": "cg-docs"
+      },
+      {
+       "name": "intranet",
+       "type": "CNAME",
+       "value": "cg-docs"
+      },
+      {
+       "name": "prn-f1",
+       "type": "A",
+       "value": "10.40.10.21"
+      },
+      {
+       "name": "prn-f2",
+       "type": "A",
+       "value": "10.40.10.22"
+      },
+      {
+       "name": "scan-pc",
+       "type": "A",
+       "value": "10.40.10.77"
+      }
+     ]
+    }
+   ]
+  },
+  "log": [
+   {
+    "time": "2026-12-02 09:12:40",
+    "source": "dhcp",
+    "text": "Scope Guest: disabled by t.wojcik (access point being replaced)"
+   },
+   {
+    "time": "2026-12-02 10:04:11",
+    "source": "dhcp",
+    "text": "Scope Office: new lease, 10.40.10.111 to 7A-3E-11-05-C0-28 (Galaxy-A54)"
+   },
+   {
+    "time": "2026-12-02 10:58:30",
+    "source": "dhcp",
+    "text": "Scope Office: 19 new leases since 10:00"
+   },
+   {
+    "time": "2026-12-02 16:40:02",
+    "source": "dhcp",
+    "text": "Scope Guest: enabled by t.wojcik"
+   },
+   {
+    "time": "2026-12-05 14:20:00",
+    "source": "dns",
+    "text": "Record changed by t.wojcik: cg-fs01 A 10.40.10.15 -> 10.40.20.15"
+   },
+   {
+    "time": "2026-12-07 08:41:19",
+    "source": "dhcp",
+    "text": "Scope Office: 30 of 30 addresses in use"
+   },
+   {
+    "time": "2026-12-07 08:41:20",
+    "source": "dhcp",
+    "text": "Scope Office: no free address for 00-1C-42-11-00-21 (ACC-11)"
+   },
+   {
+    "time": "2026-12-07 08:43:02",
+    "source": "dhcp",
+    "text": "Scope Office: no free address for 00-1C-42-11-00-22 (ACC-12)"
+   },
+   {
+    "time": "2026-12-07 08:44:51",
+    "source": "dhcp",
+    "text": "Scope Office: no free address for 00-1C-42-11-00-23 (ACC-13)"
+   },
+   {
+    "time": "2026-12-07 08:52:10",
+    "source": "dns",
+    "text": "Query from 10.40.10.101: files.castlegate.example -> 10.40.10.15"
+   },
+   {
+    "time": "2026-12-08 08:39:44",
+    "source": "dhcp",
+    "text": "Scope Office: no free address for 00-1C-42-11-00-21 (ACC-11)"
+   },
+   {
+    "time": "2026-12-08 08:40:15",
+    "source": "dhcp",
+    "text": "Scope Office: no free address for 00-1C-42-11-00-23 (ACC-13)"
+   },
+   {
+    "time": "2026-12-09 08:36:27",
+    "source": "dns",
+    "text": "Query from 10.40.10.104: templates.castlegate.example -> files.castlegate.example -> 10.40.10.15"
+   },
+   {
+    "time": "2026-12-09 08:42:09",
+    "source": "dhcp",
+    "text": "Scope Office: no free address for 00-1C-42-11-00-22 (ACC-12)"
+   },
+   {
+    "time": "2026-12-10 08:31:55",
+    "source": "dhcp",
+    "text": "Scope Office: no free address for 00-1C-42-11-00-21 (ACC-11)"
+   },
+   {
+    "time": "2026-12-10 08:32:40",
+    "source": "dhcp",
+    "text": "Scope Office: no free address for 00-1C-42-11-00-22 (ACC-12)"
+   },
+   {
+    "time": "2026-12-10 08:33:03",
+    "source": "dhcp",
+    "text": "Scope Office: no free address for 00-1C-42-11-00-23 (ACC-13)"
+   }
+  ],
+  "followups": [
+   {
+    "when": {
+     "not_met": {
+      "net_addressed": [
+       "ACC-11",
+       "ACC-12",
+       "ACC-13"
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-11 08:31:12",
+     "source": "dhcp",
+     "text": "Scope Office: no free address for 00-1C-42-11-00-21 (ACC-11)"
+    }
+   },
+   {
+    "when": {
+     "met": {
+      "net_addressed": [
+       "ACC-11",
+       "ACC-12",
+       "ACC-13"
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-11 08:31:12",
+     "source": "dhcp",
+     "text": "Scope Office: 3 new leases since 08:30"
+    }
+   },
+   {
+    "when": {
+     "met": {
+      "net_resolves": [
+       [
+        "ACC-01",
+        "files",
+        "10.40.20.15"
+       ]
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-11 08:33:40",
+     "source": "dns",
+     "text": "Query from 10.40.10.101: files.castlegate.example -> 10.40.20.15"
+    }
+   },
+   {
+    "when": {
+     "not_met": {
+      "net_resolves": [
+       [
+        "ACC-01",
+        "files",
+        "10.40.20.15"
+       ]
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-11 08:33:40",
+     "source": "dns",
+     "text": "Query from 10.40.10.101: files.castlegate.example answered, client could not connect"
+    }
+   }
+  ]
+ },
+ "tickets": {
+  "now": "2026-12-10 08:35:00",
+  "me": "you",
+  "my_group": "Service Desk",
+  "groups": [
+   "Service Desk",
+   "Infrastructure",
+   "Desktop Support",
+   "Applications"
+  ],
+  "categories": [
+   "Network",
+   "Account",
+   "Hardware",
+   "Software",
+   "Printing"
+  ],
+  "kb": [
+   {
+    "id": "KB-301",
+    "title": "Address plan for the office network (10.40.10.0/24)",
+    "text": "10.40.10.1: the router. It is the gateway for every device on the office network.\n10.40.10.10 to 10.40.10.49: printers, scanners and other devices with a fixed address. PRN-F1 .21, PRN-F2 .22, SCAN-F1 .31, SCAN-F2 .32.\n10.40.10.50 to 10.40.10.99: workstations that must keep one address. SCAN-PC .77: both scanners are set to deliver to it.\n10.40.10.100 to 10.40.10.129: handed out by DHCP.\n10.40.10.130 to 10.40.10.254: not in use. Kept free for growth.\nServers are on the server room network, 10.40.20.0/24, whose gateway is 10.40.20.1."
+   },
+   {
+    "id": "KB-302",
+    "title": "DHCP standards",
+    "text": "Workstations and laptops always get their address from DHCP. Never type an address into a workstation: an address typed in by hand is not in the plan and sooner or later DHCP gives the same one to something else. The only fixed addresses are the ones listed in KB-301.\nA DHCP range must never include an address that a device holds as a fixed address.\nThe Service Desk may change the range and lease time of the Office scope within the plan, and may remove leases that belong to devices which are no longer here. The standard lease time on the office network is 8 days. The guest network uses 4 hours."
+   },
+   {
+    "id": "KB-303",
+    "title": "DNS records",
+    "text": "One name, one address. When a server's address changes, every name that leads to it must be changed too: its own host record and any other name people use for it. When you add a record with a new address, remove the record with the old one. Two addresses for one name means half of the attempts go to the wrong place. The Service Desk may add and remove records in castlegate.example. Note the old and the new value on the ticket."
+   },
+   {
+    "id": "KB-304",
+    "title": "Ticket priority",
+    "text": "P1: the whole firm, or a whole team, cannot do its main work. P2: several people cannot work, or one person is blocked on work with a deadline this week. P3: one person is hindered, with a workaround. P4: an inconvenience."
+   },
+   {
+    "id": "KB-305",
+    "title": "Restarting servers and network equipment",
+    "text": "Servers, the router and the switches are restarted only by Infrastructure, under an approved change, outside office hours. The Service Desk does not restart them and does not change a server's own address. If a ticket asks for a restart, find out what is actually wrong first: a restart rarely fixes a setting."
+   },
+   {
+    "id": "KB-306",
+    "title": "Ordering hardware",
+    "text": "Replacement parts are ordered by Desktop Support once a fault in the part has been shown. A part is not ordered on a guess."
+   }
+  ],
+  "tickets": [
+   {
+    "id": "N-4090",
+    "opened": "2026-12-04 15:10:00",
+    "channel": "portal",
+    "requester": "Tomasz Wojcik",
+    "department": "Infrastructure",
+    "site": "Head office",
+    "subject": "Change: move CG-FS01 to the server room network",
+    "description": "Planned for Saturday 5 December. The file server leaves the office network and gets an address on the server network.",
+    "priority": "p3",
+    "category": "Network",
+    "status": "resolved",
+    "group": "Infrastructure",
+    "assignee": "t.wojcik",
+    "notes": [
+     {
+      "time": "2026-12-05 14:35:00",
+      "by": "t.wojcik",
+      "text": "Resolution: CG-FS01 moved. New address 10.40.20.15. Host record cg-fs01 updated. Tested by opening \\\\cg-fs01\\Clients from the server room. Other names that point at the server still to be checked on Monday."
+     }
+    ]
+   },
+   {
+    "id": "N-4095",
+    "opened": "2026-12-02 09:20:00",
+    "channel": "phone",
+    "requester": "Helen Marsh",
+    "department": "Office management",
+    "site": "Head office",
+    "subject": "Guest Wi-Fi down during the client seminar",
+    "description": "Forty clients in the meeting rooms for the year-end tax seminar and the guest Wi-Fi is off.",
+    "priority": "p2",
+    "category": "Network",
+    "status": "resolved",
+    "group": "Infrastructure",
+    "assignee": "t.wojcik",
+    "notes": [
+     {
+      "time": "2026-12-02 09:35:00",
+      "by": "t.wojcik",
+      "text": "Guest access point is being replaced today. As a stopgap Helen has put the staff Wi-Fi password on the seminar slides."
+     },
+     {
+      "time": "2026-12-02 16:45:00",
+      "by": "t.wojcik",
+      "text": "Resolution: new access point in, guest Wi-Fi back. Staff Wi-Fi password changed."
+     }
+    ]
+   },
+   {
+    "id": "N-4101",
+    "opened": "2026-12-07 09:05:00",
+    "channel": "portal",
+    "requester": "Farah Siddiqui",
+    "department": "Accounts",
+    "site": "Floor 1",
+    "subject": "No internet for the three new trainees",
+    "description": "Our three trainees started on Monday and none of their new PCs (ACC-11, ACC-12, ACC-13) has had internet or the shared drive all week. They are sharing my screen. Everyone else on the floor is fine, so it must be the router on our side of the floor. Can you restart it?",
+    "priority": "p3",
+    "status": "open",
+    "group": "Service Desk",
+    "assignee": "you",
+    "category": "Network",
+    "comments": [
+     {
+      "time": "2026-12-10 08:20:00",
+      "from": "Farah Siddiqui",
+      "text": "Day four. Is anyone looking at this?"
+     }
+    ]
+   },
+   {
+    "id": "N-4102",
+    "opened": "2026-12-10 08:05:00",
+    "channel": "phone",
+    "requester": "Helen Marsh",
+    "department": "Office management",
+    "site": "Head office",
+    "subject": "File server down again",
+    "description": "Nobody can open the S: drive or the templates this morning, the same as every morning this week. It says the network path was not found. A few people got in by typing numbers Tomasz gave them, which nobody can remember. The year-end returns are due on Monday. Please restart the file server.",
+    "priority": "p3",
+    "status": "open",
+    "group": "Service Desk",
+    "assignee": "you",
+    "category": "Network",
+    "comments": [
+     {
+      "time": "2026-12-10 08:28:00",
+      "from": "Helen Marsh",
+      "text": "That is all 14 fee-earners now. The partners are asking."
+     }
+    ]
+   },
+   {
+    "id": "N-4103",
+    "opened": "2026-12-09 11:40:00",
+    "channel": "email",
+    "requester": "Colin Abara",
+    "department": "Post room",
+    "site": "Floor 1",
+    "subject": "Scanning station needs a new network card",
+    "description": "Since the contractor rebuilt the scanning PC on Tuesday it will not file anything. Scans from both scanners arrive on it fine, but 'Send to document system' fails every time and it cannot fetch its licence from the internet. The contractor said it must be the network card. Please order one and fit it. There are about 200 scans waiting.",
+    "priority": "p3",
+    "status": "open",
+    "group": "Service Desk",
+    "assignee": "you",
+    "category": "Network"
+   },
+   {
+    "id": "N-4104",
+    "opened": "2026-12-10 08:15:00",
+    "channel": "portal",
+    "requester": "Imran Qureshi",
+    "department": "Tax",
+    "site": "Floor 2",
+    "subject": "Floor 2 printer streaks",
+    "description": "Grey streaks down every page from PRN-F2.",
+    "priority": "p4",
+    "category": "Printing",
+    "status": "open",
+    "group": "Desktop Support",
+    "assignee": "d.reyes"
+   }
+  ],
+  "followups": [
+   {
+    "when": [
+     {
+      "met": {
+       "net_addressed": [
+        "ACC-11",
+        "ACC-12",
+        "ACC-13"
+       ]
+      }
+     },
+     {
+      "met": {
+       "net_reaches": [
+        [
+         "ACC-11",
+         "www.example.org"
+        ],
+        [
+         "ACC-12",
+         "www.example.org"
+        ],
+        [
+         "ACC-13",
+         "www.example.org"
+        ]
+       ]
+      }
+     },
+     {
+      "met": {
+       "net_no_conflicts": [
+        "Office"
+       ]
+      }
+     }
+    ],
+    "ticket": "N-4101",
+    "from": "Farah Siddiqui",
+    "time": "2026-12-11 08:50:00",
+    "text": "All three trainees switched on this morning and were online straight away, shared drive included. Thank you."
+   },
+   {
+    "when": [
+     {
+      "not_met": {
+       "net_reaches": [
+        [
+         "ACC-11",
+         "www.example.org"
+        ],
+        [
+         "ACC-12",
+         "www.example.org"
+        ],
+        [
+         "ACC-13",
+         "www.example.org"
+        ]
+       ]
+      }
+     }
+    ],
+    "ticket": "N-4101",
+    "from": "Farah Siddiqui",
+    "time": "2026-12-11 08:50:00",
+    "text": "No change this morning. All three trainee PCs still have no internet.",
+    "reopen": true
+   },
+   {
+    "when": [
+     {
+      "met": {
+       "net_reaches": [
+        [
+         "ACC-11",
+         "www.example.org"
+        ],
+        [
+         "ACC-12",
+         "www.example.org"
+        ],
+        [
+         "ACC-13",
+         "www.example.org"
+        ]
+       ]
+      }
+     },
+     {
+      "not_met": {
+       "net_addressed": [
+        "ACC-11",
+        "ACC-12",
+        "ACC-13"
+       ]
+      }
+     }
+    ],
+    "ticket": "N-4101",
+    "from": "Tomasz Wojcik (Infrastructure)",
+    "time": "2026-12-11 09:30:00",
+    "text": "ACC-11, ACC-12 and ACC-13 are online but have addresses typed in by hand. They are workstations: KB-302 says they take their address from DHCP. Who set these, and what was wrong with the scope?"
+   },
+   {
+    "when": [
+     {
+      "not_met": {
+       "net_no_conflicts": [
+        "Office"
+       ]
+      }
+     }
+    ],
+    "ticket": "N-4101",
+    "from": "Tomasz Wojcik (Infrastructure)",
+    "time": "2026-12-11 09:40:00",
+    "text": "The Office DHCP scope now covers addresses that printers, scanners or the scanning station hold as fixed addresses, or two devices already share one. Sooner or later DHCP will hand a laptop a printer's address. Please put this right against KB-301.",
+    "reopen": true
+   },
+   {
+    "when": [
+     {
+      "met": {
+       "net_resolves": [
+        [
+         "ACC-01",
+         "files",
+         "10.40.20.15"
+        ]
+       ]
+      }
+     },
+     {
+      "met": {
+       "net_unchanged": [
+        "CG-FS01"
+       ]
+      }
+     }
+    ],
+    "ticket": "N-4102",
+    "from": "Helen Marsh",
+    "time": "2026-12-11 08:40:00",
+    "text": "The S: drive and the templates opened for everyone this morning without typing any numbers. Thank you. And nobody restarted anything?"
+   },
+   {
+    "when": [
+     {
+      "not_met": {
+       "net_resolves": [
+        [
+         "ACC-01",
+         "files",
+         "10.40.20.15"
+        ]
+       ]
+      }
+     },
+     {
+      "met": {
+       "net_unchanged": [
+        "CG-FS01"
+       ]
+      }
+     }
+    ],
+    "ticket": "N-4102",
+    "from": "Helen Marsh",
+    "time": "2026-12-11 08:40:00",
+    "text": "Same again this morning: the S: drive says the network path was not found, on every PC I have tried.",
+    "reopen": true
+   },
+   {
+    "when": [
+     {
+      "not_met": {
+       "net_unchanged": [
+        "CG-FS01"
+       ]
+      }
+     }
+    ],
+    "ticket": "N-4102",
+    "from": "Tomasz Wojcik (Infrastructure)",
+    "time": "2026-12-11 08:25:00",
+    "text": "Who changed the address on CG-FS01? It sits on the server room network. With the settings it has now nothing can reach it at all: not the S: drive, not last night's backup. The Service Desk does not change a server's own address (KB-305).",
+    "reopen": true
+   },
+   {
+    "when": [
+     {
+      "met": {
+       "net_reaches": [
+        [
+         "SCAN-PC",
+         "10.40.20.20"
+        ],
+        [
+         "SCAN-PC",
+         "www.example.org"
+        ]
+       ]
+      }
+     },
+     {
+      "met": {
+       "net_keeps_address": [
+        [
+         "SCAN-PC",
+         "10.40.10.77"
+        ]
+       ]
+      }
+     },
+     {
+      "met": {
+       "net_reaches": [
+        [
+         "SCAN-F1",
+         "10.40.10.77"
+        ],
+        [
+         "SCAN-F2",
+         "10.40.10.77"
+        ]
+       ]
+      }
+     }
+    ],
+    "ticket": "N-4103",
+    "from": "Colin Abara",
+    "time": "2026-12-11 09:05:00",
+    "text": "It files to the document system now and it fetched its licence. Scans from both scanners still arrive. I am working through the backlog. So it was not the card?"
+   },
+   {
+    "when": [
+     {
+      "not_met": {
+       "net_reaches": [
+        [
+         "SCAN-PC",
+         "10.40.20.20"
+        ],
+        [
+         "SCAN-PC",
+         "www.example.org"
+        ]
+       ]
+      }
+     },
+     {
+      "met": {
+       "net_keeps_address": [
+        [
+         "SCAN-PC",
+         "10.40.10.77"
+        ]
+       ]
+      }
+     }
+    ],
+    "ticket": "N-4103",
+    "from": "Colin Abara",
+    "time": "2026-12-11 09:05:00",
+    "text": "Still the same: scans arrive, 'Send to document system' fails.",
+    "reopen": true
+   },
+   {
+    "when": [
+     {
+      "not_met": {
+       "net_reaches": [
+        [
+         "SCAN-F1",
+         "10.40.10.77"
+        ],
+        [
+         "SCAN-F2",
+         "10.40.10.77"
+        ]
+       ]
+      }
+     }
+    ],
+    "ticket": "N-4103",
+    "from": "Colin Abara",
+    "time": "2026-12-11 09:05:00",
+    "text": "Now it is worse. Both scanners show 'destination not found' and nothing arrives at the scanning station at all. What changed?",
+    "reopen": true
+   }
+  ]
+ }
+}

@@ -104,6 +104,7 @@ STATE_CHECK_LABELS = {
     "net_no_conflicts": "two machines have, or could be given, the same address",
     "net_unchanged": "a machine that needed no change was changed",
     "backup_restored": "something that was asked for has not been brought back in a good version",
+    "backup_in_place": "a file that was to go back in its place is not there in a good version",
     "backup_not_overwritten": "a restore replaced a file that was not part of the request",
     "backup_verified": "a restore point was relied on without being read back first",
     "backup_protects": "something that should be backed up is not in any enabled job",

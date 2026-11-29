@@ -310,7 +310,7 @@ def test_a_check_the_section_cannot_read(b, name, value):
 
 
 def test_every_check_has_a_readable_form(b):
-    samples = {"backup_restored": [[FEE, ["P-2"]]], "backup_not_overwritten": [PLAN], "backup_verified": ["P-0"], "backup_protects": [BIDS],
+    samples = {"backup_restored": [[FEE, ["P-2"]]], "backup_in_place": [[FEE, ["P-2"]]], "backup_not_overwritten": [PLAN], "backup_verified": ["P-0"], "backup_protects": [BIDS],
                "backup_fresh": [BIDS], "backup_points_kept": ["P-0"], "backup_jobs_unchanged": ["Files"]}
     assert set(samples) == set(CHECKS) and all(b.valid_check(name, value) for name, value in samples.items())
 
@@ -421,3 +421,13 @@ def test_random_commands_never_raise_and_never_write_outside_the_shares_and_the_
         assert result.text != "Error: the command could not be run. Check it and try again.", text
     allowed = (r"\\fs01\projects", r"\\fs01\clients", r"\\fs01\admin", r"\\fs01\bids", r"\\fs01\restore")
     assert all(path.startswith(allowed) for path in b.live)
+
+
+def test_back_in_its_place_does_not_count_a_copy_in_the_restore_area(b):
+    wanted = [[FEE, ["P-2"]]]
+    assert b.valid_check("backup_in_place", wanted) and b.check("backup_in_place", wanted) is False
+    out(b, f"restore P-2 {FEE} to {RESTORE}")
+    assert b.check("backup_restored", wanted) is True and b.check("backup_in_place", wanted) is False
+    out(b, f"restore P-2 {FEE} to original")
+    assert b.check("backup_in_place", wanted) is True
+    assert not b.valid_check("backup_in_place", [[TENDER, ["P-2"]]]) and b.check("backup_in_place", [[FEE]]) is None

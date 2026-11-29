@@ -1,0 +1,359 @@
+{
+ "id": "netconfig_practice_bookshop",
+ "events_file": "events.csv",
+ "netconfig": {
+  "now": "2026-10-06 09:10:00",
+  "after": "2026-10-07 09:10:00",
+  "domain": "elmrow.example",
+  "router": {
+   "name": "ER-GW",
+   "wan_up": true,
+   "hops": [
+    "198.51.100.9"
+   ]
+  },
+  "internet": [
+   {
+    "name": "www.example.org",
+    "address": "203.0.113.80"
+   },
+   {
+    "name": "orders.bookwholesale.example",
+    "address": "203.0.113.40"
+   }
+  ],
+  "resolvers": [
+   "9.9.9.9"
+  ],
+  "segments": [
+   {
+    "name": "Shop",
+    "network": "192.168.10.0/24",
+    "gateway": "192.168.10.1",
+    "description": "Tills, card readers and the kiosk on the shop floor"
+   },
+   {
+    "name": "Office",
+    "network": "192.168.20.0/24",
+    "gateway": "192.168.20.1",
+    "description": "Back office and the two servers"
+   }
+  ],
+  "hosts": [
+   {
+    "name": "OFFICE-SRV",
+    "kind": "server",
+    "segment": "Office",
+    "mac": "00-24-D7-10-00-05",
+    "mode": "static",
+    "address": "192.168.20.5",
+    "prefix": 24,
+    "gateway": "192.168.20.1",
+    "dns": [
+     "192.168.20.5"
+    ],
+    "location": "Back office",
+    "protected": true,
+    "description": "DHCP and DNS for both networks. Took over from the old server (192.168.20.6), which was switched off on 28 September."
+   },
+   {
+    "name": "STOCK-SRV",
+    "kind": "server",
+    "segment": "Office",
+    "mac": "00-24-D7-10-00-08",
+    "mode": "static",
+    "address": "192.168.20.8",
+    "prefix": 24,
+    "gateway": "192.168.20.1",
+    "dns": [
+     "192.168.20.5"
+    ],
+    "location": "Back office",
+    "description": "Stock database. The tills look books up here."
+   },
+   {
+    "name": "BACK-PC",
+    "kind": "workstation",
+    "segment": "Office",
+    "mac": "00-24-D7-10-00-20",
+    "mode": "static",
+    "address": "192.168.20.20",
+    "prefix": 24,
+    "gateway": "192.168.20.1",
+    "dns": [
+     "192.168.20.5"
+    ],
+    "location": "Back office",
+    "description": "Manager's PC."
+   },
+   {
+    "name": "TILL-1",
+    "kind": "workstation",
+    "segment": "Shop",
+    "mac": "00-24-D7-10-00-31",
+    "mode": "dhcp",
+    "address": "192.168.10.50",
+    "prefix": 24,
+    "gateway": "192.168.10.1",
+    "dns": [
+     "192.168.20.6"
+    ],
+    "location": "Shop floor",
+    "description": "Till by the door."
+   },
+   {
+    "name": "TILL-2",
+    "kind": "workstation",
+    "segment": "Shop",
+    "mac": "00-24-D7-10-00-32",
+    "mode": "dhcp",
+    "address": "169.254.18.2",
+    "prefix": 16,
+    "gateway": "",
+    "dns": [],
+    "location": "Shop floor",
+    "description": "New till by the cafe. Took the place of TILL-0, which was scrapped on 2 October."
+   },
+   {
+    "name": "CARD-1",
+    "kind": "device",
+    "segment": "Shop",
+    "mac": "00-24-D7-10-00-41",
+    "mode": "dhcp",
+    "address": "192.168.10.52",
+    "prefix": 24,
+    "gateway": "192.168.10.1",
+    "dns": [
+     "192.168.20.6"
+    ],
+    "location": "Shop floor",
+    "description": "Card reader at TILL-1."
+   },
+   {
+    "name": "CARD-2",
+    "kind": "device",
+    "segment": "Shop",
+    "mac": "00-24-D7-10-00-42",
+    "mode": "dhcp",
+    "address": "192.168.10.53",
+    "prefix": 24,
+    "gateway": "192.168.10.1",
+    "dns": [
+     "192.168.20.6"
+    ],
+    "location": "Shop floor",
+    "description": "Card reader at TILL-2."
+   },
+   {
+    "name": "CAFE-TAB",
+    "kind": "device",
+    "segment": "Shop",
+    "mac": "00-24-D7-10-00-43",
+    "mode": "dhcp",
+    "address": "192.168.10.54",
+    "prefix": 24,
+    "gateway": "192.168.10.1",
+    "dns": [
+     "192.168.20.6"
+    ],
+    "location": "Cafe",
+    "description": "Cafe order tablet."
+   },
+   {
+    "name": "ORDER-PAD",
+    "kind": "device",
+    "segment": "Shop",
+    "mac": "00-24-D7-10-00-44",
+    "mode": "dhcp",
+    "address": "192.168.10.55",
+    "prefix": 24,
+    "gateway": "192.168.10.1",
+    "dns": [
+     "192.168.20.6"
+    ],
+    "location": "Shop floor",
+    "description": "Tablet for customer orders at the counter."
+   },
+   {
+    "name": "KIOSK",
+    "kind": "workstation",
+    "segment": "Shop",
+    "mac": "00-24-D7-10-00-30",
+    "mode": "static",
+    "address": "192.168.10.30",
+    "prefix": 24,
+    "gateway": "",
+    "dns": [
+     "192.168.20.5"
+    ],
+    "location": "Shop floor",
+    "description": "Customer search kiosk. Its address was typed in by hand on 1 October."
+   },
+   {
+    "name": "LABEL-PRN",
+    "kind": "printer",
+    "segment": "Shop",
+    "mac": "00-24-D7-10-00-12",
+    "mode": "static",
+    "address": "192.168.10.12",
+    "prefix": 24,
+    "gateway": "192.168.10.1",
+    "dns": [
+     "192.168.20.5"
+    ],
+    "location": "Stock room",
+    "description": "Price label printer."
+   }
+  ],
+  "dhcp": {
+   "server": "OFFICE-SRV",
+   "scopes": [
+    {
+     "name": "Shop",
+     "segment": "Shop",
+     "first": "192.168.10.50",
+     "last": "192.168.10.55",
+     "router": "192.168.10.1",
+     "dns": [
+      "192.168.20.6"
+     ],
+     "lease_hours": 192,
+     "enabled": true,
+     "leases": [
+      {
+       "address": "192.168.10.50",
+       "mac": "00-24-D7-10-00-31",
+       "name": "TILL-1",
+       "expires": "2026-10-13 08:02:00"
+      },
+      {
+       "address": "192.168.10.51",
+       "mac": "00-24-D7-10-00-2F",
+       "name": "TILL-0",
+       "expires": "2026-10-09 17:40:00"
+      },
+      {
+       "address": "192.168.10.52",
+       "mac": "00-24-D7-10-00-41",
+       "name": "CARD-1",
+       "expires": "2026-10-13 08:03:00"
+      },
+      {
+       "address": "192.168.10.53",
+       "mac": "00-24-D7-10-00-42",
+       "name": "CARD-2",
+       "expires": "2026-10-12 08:05:00"
+      },
+      {
+       "address": "192.168.10.54",
+       "mac": "00-24-D7-10-00-43",
+       "name": "CAFE-TAB",
+       "expires": "2026-10-11 09:30:00"
+      },
+      {
+       "address": "192.168.10.55",
+       "mac": "00-24-D7-10-00-44",
+       "name": "ORDER-PAD",
+       "expires": "2026-10-12 09:01:00"
+      }
+     ]
+    }
+   ]
+  },
+  "dns": {
+   "server": "OFFICE-SRV",
+   "forwarders": [
+    "9.9.9.9"
+   ],
+   "zones": [
+    {
+     "name": "elmrow.example",
+     "records": [
+      {
+       "name": "office-srv",
+       "type": "A",
+       "value": "192.168.20.5"
+      },
+      {
+       "name": "stock-srv",
+       "type": "A",
+       "value": "192.168.20.8"
+      },
+      {
+       "name": "label-prn",
+       "type": "A",
+       "value": "192.168.10.12"
+      },
+      {
+       "name": "kiosk",
+       "type": "A",
+       "value": "192.168.10.30"
+      },
+      {
+       "name": "back-pc",
+       "type": "A",
+       "value": "192.168.20.20"
+      }
+     ]
+    }
+   ]
+  },
+  "log": [
+   {
+    "time": "2026-09-28 18:05:00",
+    "source": "dns",
+    "text": "DNS service started on OFFICE-SRV (192.168.20.5)"
+   },
+   {
+    "time": "2026-10-02 08:55:12",
+    "source": "dhcp",
+    "text": "Scope Shop: no free address for 00-24-D7-10-00-32 (TILL-2)"
+   },
+   {
+    "time": "2026-10-05 08:01:40",
+    "source": "dhcp",
+    "text": "Scope Shop: lease renewed, 192.168.10.50 to 00-24-D7-10-00-31 (TILL-1)"
+   },
+   {
+    "time": "2026-10-05 08:57:03",
+    "source": "dhcp",
+    "text": "Scope Shop: no free address for 00-24-D7-10-00-32 (TILL-2)"
+   },
+   {
+    "time": "2026-10-06 08:52:27",
+    "source": "dhcp",
+    "text": "Scope Shop: no free address for 00-24-D7-10-00-32 (TILL-2)"
+   }
+  ],
+  "followups": [
+   {
+    "when": {
+     "not_met": {
+      "net_addressed": [
+       "TILL-2"
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-10-07 08:51:00",
+     "source": "dhcp",
+     "text": "Scope Shop: no free address for 00-24-D7-10-00-32 (TILL-2)"
+    }
+   },
+   {
+    "when": {
+     "met": {
+      "net_addressed": [
+       "TILL-2"
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-10-07 08:51:00",
+     "source": "dhcp",
+     "text": "Scope Shop: new lease, 192.168.10.51 to 00-24-D7-10-00-32 (TILL-2)"
+    }
+   }
+  ]
+ }
+}
