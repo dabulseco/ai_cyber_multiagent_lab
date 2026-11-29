@@ -18,6 +18,9 @@ from core.lab.edr import Endpoints
 from core.lab.mail import CHECKS as MAIL_CHECKS
 from core.lab.mail import Mailbox
 from core.lab.network import Network, _net, port_range
+from core.lab.pcap import Capture
+from core.lab.vuln import CHECKS as VULN_CHECKS
+from core.lab.vuln import VulnReport
 
 EVENT_COLUMNS = ["timestamp", "index", "src_ip", "user", "host", "uri", "action", "status", "bytes", "user_agent"]
 
@@ -66,7 +69,10 @@ def valid_flow(flow) -> bool:
 
 class World:
     def __init__(self, events, accounts, sessions, blocked_ips, followups, network: Optional[Network] = None,
-                 edr: Optional[Endpoints] = None, mail: Optional[Mailbox] = None):
+                 edr: Optional[Endpoints] = None, mail: Optional[Mailbox] = None,
+                 capture: Optional[Capture] = None, vulns: Optional[VulnReport] = None):
+        self.capture = capture  # only worlds for the packet viewer have one
+        self.vulns = vulns  # only worlds for the vulnerability report have one
         self.network = network  # only worlds for the scanner and the firewall console have one
         self.edr = edr  # only worlds for the EDR console have one
         self.mail = mail  # only worlds for the mail console have one
@@ -93,6 +99,8 @@ class World:
             network=Network.from_spec(spec["network"]) if "network" in spec else None,
             edr=Endpoints.from_spec(spec["edr"]) if "edr" in spec else None,
             mail=Mailbox.from_spec(spec["mail"]) if "mail" in spec else None,
+            capture=Capture.from_spec(spec["capture"]) if "capture" in spec else None,
+            vulns=VulnReport.from_spec(spec["vulns"]) if "vulns" in spec else None,
         )
 
     # ---- response actions -------------------------------------------------
@@ -156,7 +164,7 @@ class World:
 
     def reveal_followups(self) -> int:
         """Append the attacker's next moves once. Their outcome depends on the current state."""
-        extra = sum(section.reveal_followups() for section in (self.edr, self.mail) if section is not None)
+        extra = sum(section.reveal_followups() for section in (self.edr, self.mail, self.vulns) if section is not None)
         if self.followups_revealed:
             return extra
         self.followups_revealed = True
@@ -194,7 +202,7 @@ class World:
         if "needed_connections_kept" in check:
             result["needed_connections_kept"] = all(self._flow_allowed(f) is True for f in check["needed_connections_kept"])
         # EDR and mail exercises: the section that holds the state answers. A check it cannot read is not met.
-        for names, section in ((EDR_CHECKS, self.edr), (MAIL_CHECKS, self.mail)):
+        for names, section in ((EDR_CHECKS, self.edr), (MAIL_CHECKS, self.mail), (VULN_CHECKS, self.vulns)):
             for name in names:
                 if name in check:
                     result[name] = section is not None and section.check(name, check[name]) is True
@@ -221,4 +229,6 @@ class World:
             snap["edr_hosts"] = self.edr.snapshot()
         if self.mail is not None:
             snap["mail_state"] = self.mail.snapshot()
+        if self.vulns is not None:
+            snap["vuln_triage"] = self.vulns.snapshot()
         return snap

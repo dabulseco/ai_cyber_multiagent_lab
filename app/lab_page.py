@@ -43,7 +43,7 @@ AUDIENCE_LABELS = {"college": "College", "high_school": "High school"}
 PRACTICE_NOTE = "Practice walk-through. Not graded. Your instructor can see that you completed it."
 STATE_KEYS = (
     "lab_session", "lab_chat", "lab_last_query", "lab_last_action", "lab_last_scan", "lab_last_firewall",
-    "lab_last_edr", "lab_last_mail",
+    "lab_last_edr", "lab_last_mail", "lab_last_pcap", "lab_last_vuln",
     "lab_feedback", "lab_model_answer",
 )
 # The consoles that print plain text: heading, hint, prompt and button for each.
@@ -71,11 +71,23 @@ TEXT_CONSOLES = {
         "program hides.",
         "mail>", "Run mail command",
     ),
+    "pcap": (
+        "Packet viewer",
+        "A capture of network traffic. Start with `summary` and `conversations`. Filter with `packets <filter>`, for example "
+        "`packets ip.addr == 10.1.2.3 && tls`. Type `help` for the filter fields.",
+        "packets>", "Run packet command",
+    ),
+    "vuln": (
+        "Vulnerability report",
+        "The results of a vulnerability scan. Type `help` to list the commands. Start with `show assets` and `show findings`.",
+        "report>", "Run report command",
+    ),
 }
 LOCKED_NOTES = {
     "firewall": "The rules are read-only until the Defend phase.",
     "edr": "Isolating machines and killing processes are locked until the Defend phase.",
     "mail": "Blocking senders and quarantining messages are locked until the Defend phase.",
+    "vuln": "Triage is locked until the Defend phase.",
 }
 
 
@@ -316,7 +328,7 @@ def _answer_box(session: LabSession) -> None:
 
     def done_containing() -> None:
         if record(session.submit("done")):
-            for key in ("lab_last_action", "lab_last_firewall", "lab_last_edr", "lab_last_mail"):
+            for key in ("lab_last_action", "lab_last_firewall", "lab_last_edr", "lab_last_mail", "lab_last_vuln"):
                 st.session_state.pop(key, None)
 
     def next_step() -> None:

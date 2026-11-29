@@ -15,17 +15,18 @@ import json
 PHASES = ("setup", "detect", "investigate", "defend", "verify")
 RESPONSE_TYPES = ("fact", "explain", "action", "run")
 MODES = ("graded", "practice")
-TOOLS = ("siem", "response", "scan", "firewall", "edr", "mail")
+TOOLS = ("siem", "response", "scan", "firewall", "edr", "mail", "pcap", "vuln")
 DEFAULT_TOOLS = ("siem", "response")  # exercises written before there was a choice
 NETWORK_TOOLS = ("scan", "firewall")
 FLOW_CHECKS = ("exposure_closed", "needed_connections_kept")
 # The part of the world file each tool reads, and the tool that can change what each state check looks at.
-TOOL_SECTIONS = {"scan": "network", "firewall": "network", "edr": "edr", "mail": "mail"}
+TOOL_SECTIONS = {"scan": "network", "firewall": "network", "edr": "edr", "mail": "mail", "pcap": "capture", "vuln": "vulns"}
 CHECK_TOOLS = {
     "exposure_closed": "firewall", "needed_connections_kept": "firewall",
     "hosts_isolated": "edr", "hosts_kept_online": "edr", "processes_stopped": "edr",
     "senders_blocked": "mail", "senders_not_blocked": "mail", "messages_quarantined": "mail",
     "messages_not_quarantined": "mail",
+    "findings_first": "vuln", "findings_not_first": "vuln", "findings_dismissed": "vuln", "findings_not_dismissed": "vuln",
 }
 
 

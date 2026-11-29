@@ -14,6 +14,8 @@ import time
 from core.lab.edr import run_edr
 from core.lab.exercise import TOOL_SECTIONS, Exercise, Step, StepKey, answer_matches, command_matches
 from core.lab.mail import run_mail
+from core.lab.pcap import run_pcap
+from core.lab.vuln import run_vuln
 from core.lab.session_log import SessionLog
 from core.lab.network import ToolResult, run_firewall
 from core.lab.scanner import run_scan
@@ -56,6 +58,10 @@ STATE_CHECK_LABELS = {
     "senders_not_blocked": "a sender the organisation depends on is now blocked",
     "messages_quarantined": "a message that should be removed is still in a mailbox",
     "messages_not_quarantined": "a genuine message was taken out of a mailbox",
+    "findings_first": "a finding that should be fixed first is not set to p1",
+    "findings_not_first": "a finding that should not be p1 is set to p1",
+    "findings_dismissed": "a false positive has not been marked fp",
+    "findings_not_dismissed": "a real finding is marked as a false positive",
 }
 
 
@@ -181,7 +187,7 @@ class LabSession:
         if tool == "scan":
             result = run_scan(text, section)
         else:  # everything can be read at any time, and changed once the student is defending
-            run = {"firewall": run_firewall, "edr": run_edr, "mail": run_mail}[tool]
+            run = {"firewall": run_firewall, "edr": run_edr, "mail": run_mail, "pcap": run_pcap, "vuln": run_vuln}[tool]
             result = run(text, section, changes_allowed=self.response_console_open)
         text = (text or "")[:LOGGED_COMMAND_CHARS]
         error = None if result.ok else result.text[:LOGGED_OUTPUT_CHARS]
