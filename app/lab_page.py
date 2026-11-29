@@ -43,7 +43,7 @@ AUDIENCE_LABELS = {"college": "College", "high_school": "High school"}
 PRACTICE_NOTE = "Practice walk-through. Not graded. Your instructor can see that you completed it."
 STATE_KEYS = (
     "lab_session", "lab_chat", "lab_last_query", "lab_last_action", "lab_last_scan", "lab_last_firewall",
-    "lab_last_edr", "lab_last_mail", "lab_last_pcap", "lab_last_vuln",
+    "lab_last_edr", "lab_last_mail", "lab_last_pcap", "lab_last_vuln", "lab_last_attack", "lab_last_timeline",
     "lab_feedback", "lab_model_answer",
 )
 # The consoles that print plain text: heading, hint, prompt and button for each.
@@ -81,6 +81,18 @@ TEXT_CONSOLES = {
         "Vulnerability report",
         "The results of a vulnerability scan. Type `help` to list the commands. Start with `show assets` and `show findings`.",
         "report>", "Run report command",
+    ),
+    "attack": (
+        "ATT&CK mapping board",
+        "What was seen during the incident, and a catalogue of attacker techniques to map it to. Start with "
+        "`show observations` and `show tactics`. Type `help` to list the commands. You can map at any time.",
+        "board>", "Run board command",
+    ),
+    "timeline": (
+        "Timeline builder",
+        "Records from several sources whose clocks do not agree. Start with `show sources`. Type `help` to list the "
+        "commands. You can build the timeline at any time.",
+        "timeline>", "Run timeline command",
     ),
 }
 LOCKED_NOTES = {

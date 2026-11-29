@@ -11,10 +11,12 @@ from dataclasses import dataclass, field, replace
 from typing import Callable, Dict, List, Optional
 import time
 
+from core.lab.attack import run_attack
 from core.lab.edr import run_edr
-from core.lab.exercise import TOOL_SECTIONS, Exercise, Step, StepKey, answer_matches, command_matches
+from core.lab.exercise import NOTEBOOK_TOOLS, TOOL_SECTIONS, Exercise, Step, StepKey, answer_matches, command_matches
 from core.lab.mail import run_mail
 from core.lab.pcap import run_pcap
+from core.lab.timeline import run_timeline
 from core.lab.vuln import run_vuln
 from core.lab.session_log import SessionLog
 from core.lab.network import ToolResult, run_firewall
@@ -63,6 +65,14 @@ STATE_CHECK_LABELS = {
     "findings_dismissed": "a false positive has not been marked fp",
     "findings_not_dismissed": "a real finding is marked as a false positive",
     "findings_soon": "a finding that should be dealt with soon is not set to p1 or p2",
+    "observations_mapped": "an observation is not mapped to a technique that fits it",
+    "tactics_mapped": "an observation is under the wrong tactic, or is not mapped",
+    "observations_not_attack": "something that is not attacker behaviour is not marked none",
+    "observations_not_dismissed": "attacker behaviour is marked none",
+    "clocks_corrected": "a source's clock is not set the way the notes about it describe",
+    "timeline_includes": "a record the account of the incident depends on is missing from the timeline",
+    "timeline_excludes": "the timeline holds a record that is not part of this incident",
+    "timeline_order": "the records are not in the order things happened",
 }
 
 
@@ -188,8 +198,9 @@ class LabSession:
         if tool == "scan":
             result = run_scan(text, section)
         else:  # everything can be read at any time, and changed once the student is defending
-            run = {"firewall": run_firewall, "edr": run_edr, "mail": run_mail, "pcap": run_pcap, "vuln": run_vuln}[tool]
-            result = run(text, section, changes_allowed=self.response_console_open)
+            run = {"firewall": run_firewall, "edr": run_edr, "mail": run_mail, "pcap": run_pcap, "vuln": run_vuln,
+                   "attack": run_attack, "timeline": run_timeline}[tool]
+            result = run(text, section, changes_allowed=tool in NOTEBOOK_TOOLS or self.response_console_open)
         text = (text or "")[:LOGGED_COMMAND_CHARS]
         error = None if result.ok else result.text[:LOGGED_OUTPUT_CHARS]
         self.command_history.append(
