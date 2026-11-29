@@ -11,7 +11,9 @@ from dataclasses import dataclass, field, replace
 from typing import Callable, Dict, List, Optional
 import time
 
-from core.lab.exercise import Exercise, Step, StepKey, answer_matches, command_matches
+from core.lab.edr import run_edr
+from core.lab.exercise import TOOL_SECTIONS, Exercise, Step, StepKey, answer_matches, command_matches
+from core.lab.mail import run_mail
 from core.lab.session_log import SessionLog
 from core.lab.network import ToolResult, run_firewall
 from core.lab.scanner import run_scan
@@ -47,6 +49,13 @@ STATE_CHECK_LABELS = {
     "sessions_killed": "a session is still open",
     "exposure_closed": "a connection that should be stopped is still allowed",
     "needed_connections_kept": "a connection the site depends on is now blocked",
+    "hosts_isolated": "an affected machine is still on the network",
+    "hosts_kept_online": "a machine the organisation needs has been cut off from the network",
+    "processes_stopped": "a program that should be stopped is still running",
+    "senders_blocked": "the sender can still deliver mail from another address at the same domain",
+    "senders_not_blocked": "a sender the organisation depends on is now blocked",
+    "messages_quarantined": "a message that should be removed is still in a mailbox",
+    "messages_not_quarantined": "a genuine message was taken out of a mailbox",
 }
 
 
@@ -163,16 +172,17 @@ class LabSession:
         return result
 
     def run_tool(self, tool: str, text: str) -> ToolResult:
-        """Run a scanner or firewall console command. The SIEM and the response console keep their own methods."""
+        """Run a command in one of the text consoles. The SIEM and the response console keep their own methods."""
         if self.finished:
             return ToolResult(False, MSG_ENDED)
-        network = self.world.network
-        if tool not in ("scan", "firewall") or tool not in self.exercise.tools or network is None:
+        section = getattr(self.world, TOOL_SECTIONS[tool], None) if tool in TOOL_SECTIONS else None
+        if tool not in self.exercise.tools or section is None:
             return ToolResult(False, MSG_NO_TOOL)
         if tool == "scan":
-            result = run_scan(text, network)
-        else:  # rules can be read and tested at any time, and changed once the student is defending
-            result = run_firewall(text, network, changes_allowed=self.response_console_open)
+            result = run_scan(text, section)
+        else:  # everything can be read at any time, and changed once the student is defending
+            run = {"firewall": run_firewall, "edr": run_edr, "mail": run_mail}[tool]
+            result = run(text, section, changes_allowed=self.response_console_open)
         text = (text or "")[:LOGGED_COMMAND_CHARS]
         error = None if result.ok else result.text[:LOGGED_OUTPUT_CHARS]
         self.command_history.append(

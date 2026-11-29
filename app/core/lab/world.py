@@ -13,6 +13,10 @@ import csv
 import ipaddress
 import json
 
+from core.lab.edr import CHECKS as EDR_CHECKS
+from core.lab.edr import Endpoints
+from core.lab.mail import CHECKS as MAIL_CHECKS
+from core.lab.mail import Mailbox
 from core.lab.network import Network, _net, port_range
 
 EVENT_COLUMNS = ["timestamp", "index", "src_ip", "user", "host", "uri", "action", "status", "bytes", "user_agent"]
@@ -61,8 +65,11 @@ def valid_flow(flow) -> bool:
 
 
 class World:
-    def __init__(self, events, accounts, sessions, blocked_ips, followups, network: Optional[Network] = None):
+    def __init__(self, events, accounts, sessions, blocked_ips, followups, network: Optional[Network] = None,
+                 edr: Optional[Endpoints] = None, mail: Optional[Mailbox] = None):
         self.network = network  # only worlds for the scanner and the firewall console have one
+        self.edr = edr  # only worlds for the EDR console have one
+        self.mail = mail  # only worlds for the mail console have one
         self.events: List[Dict[str, str]] = events
         self.accounts: Dict[str, Dict[str, bool]] = accounts
         self.sessions: List[Dict[str, Any]] = sessions
@@ -84,6 +91,8 @@ class World:
             blocked_ips=spec.get("blocked_ips", []),
             followups=[dict(e) for e in spec.get("followups", [])],
             network=Network.from_spec(spec["network"]) if "network" in spec else None,
+            edr=Endpoints.from_spec(spec["edr"]) if "edr" in spec else None,
+            mail=Mailbox.from_spec(spec["mail"]) if "mail" in spec else None,
         )
 
     # ---- response actions -------------------------------------------------
@@ -147,8 +156,9 @@ class World:
 
     def reveal_followups(self) -> int:
         """Append the attacker's next moves once. Their outcome depends on the current state."""
+        extra = sum(section.reveal_followups() for section in (self.edr, self.mail) if section is not None)
         if self.followups_revealed:
-            return 0
+            return extra
         self.followups_revealed = True
         for template in self._followups:
             event = {col: str(template.get(col, "")) for col in EVENT_COLUMNS}
@@ -159,7 +169,7 @@ class World:
             else:
                 event["status"] = "success"
             self.events.append(event)
-        return len(self._followups)
+        return len(self._followups) + extra
 
     # ---- evidence for the instructor ---------------------------------------
 
@@ -183,6 +193,11 @@ class World:
             result["exposure_closed"] = all(self._flow_allowed(f) is False for f in check["exposure_closed"])
         if "needed_connections_kept" in check:
             result["needed_connections_kept"] = all(self._flow_allowed(f) is True for f in check["needed_connections_kept"])
+        # EDR and mail exercises: the section that holds the state answers. A check it cannot read is not met.
+        for names, section in ((EDR_CHECKS, self.edr), (MAIL_CHECKS, self.mail)):
+            for name in names:
+                if name in check:
+                    result[name] = section is not None and section.check(name, check[name]) is True
         return result
 
     def _flow_allowed(self, flow) -> Optional[bool]:
@@ -202,4 +217,8 @@ class World:
         }
         if self.network is not None:
             snap["firewall_rules"] = self.network.snapshot()
+        if self.edr is not None:
+            snap["edr_hosts"] = self.edr.snapshot()
+        if self.mail is not None:
+            snap["mail_state"] = self.mail.snapshot()
         return snap

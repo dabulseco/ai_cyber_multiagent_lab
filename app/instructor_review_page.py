@@ -254,6 +254,9 @@ def _transcript(row: SessionRow, exercise: Exercise, events: List[dict]) -> None
             if step.get("firewall_rules"):
                 st.markdown("Firewall rules at the student's last answer on this step, in the order they are checked")
                 _table(step["firewall_rules"])
+            for title, rows in (step.get("state_tables") or {}).items():
+                st.markdown(f"{title}: what the student had changed at their last answer on this step")
+                _table(rows)
             if step["tutor"]:
                 st.markdown("Conversation with the tutor")
                 _table([

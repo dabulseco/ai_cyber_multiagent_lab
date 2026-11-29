@@ -43,9 +43,10 @@ AUDIENCE_LABELS = {"college": "College", "high_school": "High school"}
 PRACTICE_NOTE = "Practice walk-through. Not graded. Your instructor can see that you completed it."
 STATE_KEYS = (
     "lab_session", "lab_chat", "lab_last_query", "lab_last_action", "lab_last_scan", "lab_last_firewall",
+    "lab_last_edr", "lab_last_mail",
     "lab_feedback", "lab_model_answer",
 )
-# The scanner and the firewall console: heading, hint, prompt and button for each.
+# The consoles that print plain text: heading, hint, prompt and button for each.
 TEXT_CONSOLES = {
     "scan": (
         "Network scanner",
@@ -58,8 +59,24 @@ TEXT_CONSOLES = {
         "Type `help` to list the commands. You can read and test the rules at any time.",
         "firewall>", "Run firewall command",
     ),
+    "edr": (
+        "EDR console",
+        "Shows what the agent on each machine has seen. Type `help` to list the commands. "
+        "Start with `show hosts` and `show alerts`.",
+        "edr>", "Run EDR command",
+    ),
+    "mail": (
+        "Mail console",
+        "Type `help` to list the commands. `list` shows the messages; `headers` and `analyze` show what a mail "
+        "program hides.",
+        "mail>", "Run mail command",
+    ),
 }
-FIREWALL_LOCKED_NOTE = "The rules are read-only until the Defend phase."
+LOCKED_NOTES = {
+    "firewall": "The rules are read-only until the Defend phase.",
+    "edr": "Isolating machines and killing processes are locked until the Defend phase.",
+    "mail": "Blocking senders and quarantining messages are locked until the Defend phase.",
+}
 
 
 def _reset_state() -> None:
@@ -227,8 +244,8 @@ def _text_console(session: LabSession, tool: str) -> None:
     heading, hint, prompt, button = TEXT_CONSOLES[tool]
     st.markdown(f"#### {heading}")
     st.caption(hint)
-    if tool == "firewall" and not session.response_console_open:
-        st.caption(FIREWALL_LOCKED_NOTE)
+    if tool in LOCKED_NOTES and not session.response_console_open:
+        st.caption(LOCKED_NOTES[tool])
     with st.form(f"lab_{tool}_form"):
         command = st.text_input(prompt, key=f"lab_{tool}_command")
         run = st.form_submit_button(button)
@@ -299,7 +316,7 @@ def _answer_box(session: LabSession) -> None:
 
     def done_containing() -> None:
         if record(session.submit("done")):
-            for key in ("lab_last_action", "lab_last_firewall"):
+            for key in ("lab_last_action", "lab_last_firewall", "lab_last_edr", "lab_last_mail"):
                 st.session_state.pop(key, None)
 
     def next_step() -> None:

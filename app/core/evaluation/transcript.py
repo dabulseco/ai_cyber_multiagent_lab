@@ -25,6 +25,7 @@ def build(events: List[dict], exercise: Exercise, review: Optional[dict] = None)
             "criterion_id": s.criterion_id, "reached": evidence[s.id].reached, "seconds": evidence[s.id].seconds,
             "expected_answer": evidence[s.id].expected_answer, "attempts": [], "commands": evidence[s.id].commands,
             "tutor": [], "state_evidence": evidence[s.id].state_evidence, "firewall_rules": evidence[s.id].firewall_rules,
+            "state_tables": evidence[s.id].state_tables,
         }
         for s in exercise.steps
     }

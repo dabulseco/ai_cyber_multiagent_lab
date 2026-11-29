@@ -15,6 +15,9 @@ MAX_COMMANDS = 30
 MAX_ANSWER_CHARS = 2000
 MAX_OUTPUT_CHARS = 2000
 MAX_RULES_SHOWN = 60
+MAX_STATE_ROWS = 100
+# Parts of the logged world snapshot that Instructor Review shows as a table: the tool they belong to and the heading.
+STATE_TABLES = {"edr_hosts": ("edr", "Machines"), "mail_state": ("mail", "Mail")}
 
 
 @dataclass
@@ -34,6 +37,7 @@ class StepEvidence:
     seconds: Optional[int] = None
     state_evidence: Dict[str, bool] = field(default_factory=dict)
     firewall_rules: List[dict] = field(default_factory=list)  # the rule table at the last answer on this step
+    state_tables: Dict[str, List[dict]] = field(default_factory=dict)  # what the student left, by heading
 
 
 def _seconds_between(start: Optional[str], end: Optional[str]) -> Optional[int]:
@@ -41,6 +45,16 @@ def _seconds_between(start: Optional[str], end: Optional[str]) -> Optional[int]:
         return max(0, int((datetime.fromisoformat(end) - datetime.fromisoformat(start)).total_seconds()))
     except (TypeError, ValueError):
         return None
+
+
+def _rows(value, limit: int, width: int) -> List[dict]:
+    """Rows from a session file, cut down to plain values. The file may have been edited by hand."""
+    if not isinstance(value, list):
+        return []
+    return [
+        {str(k)[:40]: v if type(v) in (int, bool) else str(v)[:width] for k, v in list(row.items())[:12]}
+        for row in value[:limit] if isinstance(row, dict)
+    ]
 
 
 def _as_int(value, default):
@@ -91,10 +105,11 @@ def step_evidence(events: List[dict], exercise: Exercise) -> Dict[str, StepEvide
             checks = event.get("evidence")
             item.state_evidence = {str(k): bool(v) for k, v in checks.items()} if isinstance(checks, dict) else {}
             snapshot = event.get("world_snapshot")
-            rules = snapshot.get("firewall_rules") if isinstance(snapshot, dict) else None
-            item.firewall_rules = [
-                {str(k)[:40]: v if type(v) in (int, bool) else str(v)[:120] for k, v in list(rule.items())[:12]} for rule in rules[:MAX_RULES_SHOWN] if isinstance(rule, dict)
-            ] if isinstance(rules, list) else []
+            snapshot = snapshot if isinstance(snapshot, dict) else {}
+            item.firewall_rules = _rows(snapshot.get("firewall_rules"), MAX_RULES_SHOWN, 120)
+            tables = {title: _rows(snapshot.get(key), MAX_STATE_ROWS, 200)
+                      for key, (tool, title) in STATE_TABLES.items() if tool in exercise.tools}
+            item.state_tables = {title: rows for title, rows in tables.items() if rows}
             if accepted and item.seconds is None:
                 item.seconds = _seconds_between(posed_at.get(item.step_id), event.get("ts"))
     for item in steps.values():

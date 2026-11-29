@@ -15,10 +15,18 @@ import json
 PHASES = ("setup", "detect", "investigate", "defend", "verify")
 RESPONSE_TYPES = ("fact", "explain", "action", "run")
 MODES = ("graded", "practice")
-TOOLS = ("siem", "response", "scan", "firewall")
+TOOLS = ("siem", "response", "scan", "firewall", "edr", "mail")
 DEFAULT_TOOLS = ("siem", "response")  # exercises written before there was a choice
 NETWORK_TOOLS = ("scan", "firewall")
 FLOW_CHECKS = ("exposure_closed", "needed_connections_kept")
+# The part of the world file each tool reads, and the tool that can change what each state check looks at.
+TOOL_SECTIONS = {"scan": "network", "firewall": "network", "edr": "edr", "mail": "mail"}
+CHECK_TOOLS = {
+    "exposure_closed": "firewall", "needed_connections_kept": "firewall",
+    "hosts_isolated": "edr", "hosts_kept_online": "edr", "processes_stopped": "edr",
+    "senders_blocked": "mail", "senders_not_blocked": "mail", "messages_quarantined": "mail",
+    "messages_not_quarantined": "mail",
+}
 
 
 @dataclass(frozen=True)
@@ -144,10 +152,24 @@ def exercise_fits_world(exercise: Exercise, world) -> Optional[str]:
     needs_network = any(tool in NETWORK_TOOLS for tool in exercise.tools)
     if needs_network and world.network is None:
         return f"exercise '{exercise.id}' uses the scanner or the firewall, but its world has no network section"
+    for tool in exercise.tools:
+        section = TOOL_SECTIONS.get(tool)
+        if section and getattr(world, section, None) is None:
+            return f"exercise '{exercise.id}' uses the {tool} console, but its world has no {section} section"
     for step in exercise.steps:
         check = exercise.answer_key[step.id].state_check or {}
         if not isinstance(check, dict):
             return f"exercise '{exercise.id}', step {step.id}: the state check must be a set of named checks"
+        for name, value in check.items():
+            tool = CHECK_TOOLS.get(name)
+            if tool is None:
+                continue
+            if tool not in exercise.tools:
+                return (f"exercise '{exercise.id}', step {step.id}: the check '{name}' needs the {tool} console, "
+                        "which the exercise does not list in its tools")
+            if name not in FLOW_CHECKS and not getattr(world, TOOL_SECTIONS[tool]).valid_check(name, value):
+                return (f"exercise '{exercise.id}', step {step.id}: the check '{name}' must be a list that names "
+                        "only things its world has")
         for name in FLOW_CHECKS:
             if name not in check:
                 continue
