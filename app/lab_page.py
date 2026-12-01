@@ -12,7 +12,7 @@ from typing import Optional
 import pandas as pd
 import streamlit as st
 
-from core.lab.exercise import CHANGE_PHASES, PHASE_LABELS, list_exercises, phases_used
+from core.lab.exercise import CHANGE_PHASES, PHASE_LABELS, has_change_phase, list_exercises, phases_used
 from core.lab.session import LabSession
 from core.lab.session_log import SessionLog, completed_exercise_ids, export_bundle, find_sessions
 from core.lab.world import World
@@ -28,6 +28,7 @@ AUDIENCES = {"College": "college", "High school": "high_school"}
 DONE_LABELS = {"defend": "I'm done containing", "fix": "I'm done fixing", "document": "I'm done documenting"}
 DONE_LABEL = "I'm done with this step"
 CLOSED_NOTE = "Your changes have taken effect. This console is now read-only."
+NO_FIX_NOTE = "This exercise has no Fix phase: the console is read-only."
 SOURCE_LABELS = {
     "instructor_kb": "from instructor material",
     "model": "from the model",
@@ -46,7 +47,8 @@ PRACTICE_NOTE = "Practice walk-through. Not graded. Your instructor can see that
 STATE_KEYS = (
     "lab_session", "lab_chat", "lab_last_query", "lab_last_action", "lab_last_scan", "lab_last_firewall",
     "lab_last_edr", "lab_last_mail", "lab_last_pcap", "lab_last_vuln", "lab_last_attack", "lab_last_timeline",
-    "lab_last_directory", "lab_last_tickets", "lab_last_netconfig", "lab_last_backup", "lab_feedback", "lab_model_answer",
+    "lab_last_directory", "lab_last_tickets", "lab_last_netconfig", "lab_last_backup", "lab_last_patch",
+    "lab_last_mdm", "lab_feedback", "lab_model_answer",
 )
 # The consoles that print plain text: heading, hint, prompt and button for each.
 TEXT_CONSOLES = {
@@ -121,6 +123,18 @@ TEXT_CONSOLES = {
         "Start with `show jobs` and `show points`. `find <text>` shows every copy of a file.",
         "backup>", "Run backup command",
     ),
+    "patch": (
+        "Patch manager",
+        "The machines, the rings they are patched in, the patches, and the history of every install. Type `help` to list the "
+        "commands. Start with `show rings` and `show compliance`. `show patch <id>` shows what a patch needs and the vendor's notes.",
+        "patch>", "Run patch command",
+    ),
+    "mdm": (
+        "Device management console",
+        "The phones, tablets and laptops enrolled with the organisation, the policies they must meet and the profiles that set "
+        "them up. Type `help` to list the commands. Start with `show devices`. `show compliance <device>` shows each rule a device fails.",
+        "mdm>", "Run device command",
+    ),
 }
 LOCKED_NOTES = {
     "firewall": "The rules are read-only until the Defend phase.",
@@ -130,6 +144,8 @@ LOCKED_NOTES = {
     "directory": "Changes to accounts and groups are locked until the Fix phase.",
     "netconfig": "Changes to DHCP, DNS and machine settings are locked until the Fix phase.",
     "backup": "Restores and changes to jobs are locked until the Fix phase.",
+    "patch": "Approvals, installs, moves and restarts are locked until the Fix phase.",
+    "mdm": "Actions on devices, profiles and exemptions are locked until the Fix phase.",
 }
 
 
@@ -299,7 +315,9 @@ def _text_console(session: LabSession, tool: str) -> None:
     heading, hint, prompt, button = TEXT_CONSOLES[tool]
     st.markdown(f"#### {heading}")
     st.caption(hint)
-    if tool in LOCKED_NOTES and not session.response_console_open:
+    if tool in LOCKED_NOTES and not has_change_phase(session.exercise):
+        st.caption(NO_FIX_NOTE)
+    elif tool in LOCKED_NOTES and not session.response_console_open:
         phases = phases_used(session.exercise)
         opens = min((phases.index(p) for p in CHANGE_PHASES if p in phases), default=len(phases))
         st.caption(LOCKED_NOTES[tool] if phases.index(session.step.phase) < opens else CLOSED_NOTE)
@@ -375,7 +393,7 @@ def _answer_box(session: LabSession) -> None:
         if record(session.submit("done")):
             for key in ("lab_last_action", "lab_last_firewall", "lab_last_edr", "lab_last_mail", "lab_last_vuln", "lab_last_attack",
                         "lab_last_timeline", "lab_last_directory", "lab_last_tickets", "lab_last_netconfig",
-                        "lab_last_backup"):
+                        "lab_last_backup", "lab_last_patch", "lab_last_mdm"):
                 st.session_state.pop(key, None)
 
     def next_step() -> None:

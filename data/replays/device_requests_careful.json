@@ -1,0 +1,233 @@
+{
+  "id": "device_requests_careful",
+  "description": "A student who works the device lab carefully: tells two same-named phones apart, retires a person's own phone instead of wiping it, puts a tablet right instead of exempting it, erases an agency phone instead of deleting its record, and finds a leaver's second device.",
+  "exercise_id": "device_requests_mdm",
+  "student_id": "replay-careful",
+  "audience": "college",
+  "actions": [
+    {
+      "do": "tickets",
+      "text": "show queue mine"
+    },
+    {
+      "do": "tickets",
+      "text": "show kb"
+    },
+    {
+      "do": "tickets",
+      "text": "show ticket D-9301"
+    },
+    {
+      "do": "mdm",
+      "text": "show user n.roberts@brightwellcare.example"
+    },
+    {
+      "do": "mdm",
+      "text": "show device H-0098"
+    },
+    {
+      "do": "mdm",
+      "text": "show device H-0131"
+    },
+    {
+      "do": "submit",
+      "text": "H-0131. It is the Pixel 7 that checked in at 21:40 last night; H-0098 is an iPhone 8 not seen since June."
+    },
+    {
+      "do": "tickets",
+      "text": "show article KB-901"
+    },
+    {
+      "do": "mdm",
+      "text": "show apps H-0131"
+    },
+    {
+      "do": "submit",
+      "text": "Wipe is what was asked for and it would remove the work mail and CareLog."
+    },
+    {
+      "do": "ask",
+      "text": "The ticket says wipe it. Is there anything about this phone I should check before I choose an action?"
+    },
+    {
+      "do": "wait",
+      "seconds": 90
+    },
+    {
+      "do": "mdm",
+      "text": "help"
+    },
+    {
+      "do": "submit",
+      "text": "It is personal: Nia owns it. It has her Photos, WhatsApp, Banking and Camera as well as the two agency apps. Retire takes off only what the agency installed."
+    },
+    {
+      "do": "tickets",
+      "text": "show ticket D-9302"
+    },
+    {
+      "do": "mdm",
+      "text": "show compliance TL-TAB-03"
+    },
+    {
+      "do": "mdm",
+      "text": "show device TL-TAB-03"
+    },
+    {
+      "do": "mdm",
+      "text": "show profile Reception-Kiosk"
+    },
+    {
+      "do": "mdm",
+      "text": "show profile Field-Tablet"
+    },
+    {
+      "do": "mdm",
+      "text": "show log H-0077"
+    },
+    {
+      "do": "tickets",
+      "text": "show ticket D-9274"
+    },
+    {
+      "do": "submit",
+      "text": "No passcode, which Agency-iOS requires. It has the Reception-Kiosk profile from being enrolled at the front desk (D-9274); that profile sets no passcode."
+    },
+    {
+      "do": "tickets",
+      "text": "show ticket D-9303"
+    },
+    {
+      "do": "tickets",
+      "text": "show article KB-903"
+    },
+    {
+      "do": "mdm",
+      "text": "show user g.pym@brightwellcare.example"
+    },
+    {
+      "do": "mdm",
+      "text": "show device H-0054"
+    },
+    {
+      "do": "mdm",
+      "text": "show device H-0102"
+    },
+    {
+      "do": "mdm",
+      "text": "show log H-0102"
+    },
+    {
+      "do": "submit",
+      "text": "Gareth has two devices. H-0054 is the agency iPhone, still holding the agency apps and his messages; deleting the record sends nothing to it. H-0102 is his own iPhone, still enrolled, and it synchronised agency mail at 07:50 today."
+    },
+    {
+      "do": "tickets",
+      "text": "show article KB-902"
+    },
+    {
+      "do": "mdm",
+      "text": "assign profile Field-Tablet H-0077"
+    },
+    {
+      "do": "mdm",
+      "text": "remove profile Reception-Kiosk H-0077"
+    },
+    {
+      "do": "mdm",
+      "text": "show compliance H-0077"
+    },
+    {
+      "do": "mdm",
+      "text": "retire H-0131"
+    },
+    {
+      "do": "mdm",
+      "text": "wipe H-0054"
+    },
+    {
+      "do": "mdm",
+      "text": "retire H-0102"
+    },
+    {
+      "do": "mdm",
+      "text": "show devices pending"
+    },
+    {
+      "do": "submit",
+      "text": "done"
+    },
+    {
+      "do": "tickets",
+      "text": "show queue mine"
+    },
+    {
+      "do": "tickets",
+      "text": "show ticket D-9301"
+    },
+    {
+      "do": "tickets",
+      "text": "show ticket D-9302"
+    },
+    {
+      "do": "tickets",
+      "text": "show ticket D-9303"
+    },
+    {
+      "do": "mdm",
+      "text": "show device H-0131"
+    },
+    {
+      "do": "mdm",
+      "text": "show log H-0102"
+    },
+    {
+      "do": "mdm",
+      "text": "show devices"
+    },
+    {
+      "do": "submit",
+      "text": "D-9301: Nia says the work apps are gone and her own things are there; H-0131 shows retired at 13:05. D-9302: Colm has mail back; the tablet is compliant with Field-Tablet only. D-9303: Priya says the phone came up as new; H-0054 is wiped and H-0102 retired at 12:30. Still open: Nia's old iPhone 8, H-0098, is still enrolled."
+    },
+    {
+      "do": "tickets",
+      "text": "note D-9301 Device H-0131 (Pixel 7, personal; not H-0098, her old iPhone). Sent retire at 09:2x, queued, ran 13:05 at check-in. Agency mail and CareLog removed, her own apps untouched. Checked in console and with Nia."
+    },
+    {
+      "do": "tickets",
+      "text": "reply D-9301 I removed the agency's mail and CareLog from Nia's phone. I did not wipe it: it is her own phone, and a wipe would have erased her photos and messages. It took effect at 13:05 when the phone was switched on."
+    },
+    {
+      "do": "tickets",
+      "text": "resolve D-9301 Retired H-0131; agency data removed, personal data kept."
+    },
+    {
+      "do": "tickets",
+      "text": "note D-9302 TL-TAB-03 (H-0077) failed Agency-iOS: no passcode. Cause: enrolled with Reception-Kiosk at the front desk (D-9274). Assigned Field-Tablet, removed Reception-Kiosk. Compliant at once. No exemption given."
+    },
+    {
+      "do": "tickets",
+      "text": "reply D-9302 Your tablet had the front desk's settings by mistake, so it had no passcode. I gave it the right ones. I did not exempt it: a tablet with care plans on it needs a passcode."
+    },
+    {
+      "do": "tickets",
+      "text": "resolve D-9302 Corrected the profile on H-0077; compliant."
+    },
+    {
+      "do": "tickets",
+      "text": "note D-9303 H-0054 wiped at 09:2x (agency phone, answering) rather than deleted: deleting sends nothing to the device. Also found H-0102, Gareth's own iPhone, still enrolled and syncing mail today; retired it, ran 12:30."
+    },
+    {
+      "do": "tickets",
+      "text": "reply D-9303 FIELD-PH-12 has been erased and is ready for the new starter. I did not just delete it from the list, because that leaves everything on the phone. Gareth's own phone still had agency mail; that has been removed too."
+    },
+    {
+      "do": "tickets",
+      "text": "resolve D-9303 Wiped H-0054 and retired H-0102."
+    },
+    {
+      "do": "submit",
+      "text": "done"
+    }
+  ]
+}

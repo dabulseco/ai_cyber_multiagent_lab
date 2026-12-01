@@ -48,6 +48,9 @@ def _page(tmp_path, script_name):
     ("office_network_careful", "Network changes: what the student had changed", "change", "netconfig> set host SCAN-PC gateway 10.40.10.1"),
     ("office_network_careful", "Tickets: what the student had changed", "replies", "tickets> show article KB-301"),
     ("restore_requests_careful", "Backup changes: what the student had changed", "detail", "backup> verify P-0325"),
+    ("patch_rollout_careful", "Patch changes: what the student had changed", "change", "patch> move FS-01 Servers"),
+    ("device_requests_careful", "Device changes: what the student had changed", "change", "mdm> retire H-0131"),
+    ("change_request_careful", "Tickets: what the student had changed", "linked_to", "patch> show compliance KB5048210"),
 ])
 def test_the_review_page_shows_tool_output_and_the_state_left(tmp_path, script_name, heading, column, printed):
     text, tables = _page(tmp_path, script_name)

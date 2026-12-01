@@ -1,0 +1,429 @@
+{
+  "id": "device_requests_mdm",
+  "title": "Managed Devices: Work Three Device Tickets",
+  "track": "it",
+  "tool": "mdm",
+  "tools": [
+    "tickets",
+    "mdm"
+  ],
+  "scenario_id": "it_device_requests",
+  "world": "device_requests_homecare",
+  "prerequisite": "mdm_basics_practice",
+  "prerequisite_required": false,
+  "briefing": "It is 09:20 on Wednesday 25 November at Brightwell Home Care, an agency whose carers visit about two hundred people at home. You are on the Service Desk. Three tickets are assigned to you, each about a phone or a tablet. You have the ticket queue and the device management console. Each requester has said what they want done. Find out what each device is and whose it is before you send anything to it: some actions cannot be undone.",
+  "rubric": {
+    "criteria": [
+      {
+        "id": "c_diagnose",
+        "description": "Identifies each device, who owns it, and what is wrong with it, from its record",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Does not read the device records, or goes by the ticket alone."
+          },
+          {
+            "score": 1,
+            "descriptor": "Acts on a device by name without checking which one it is or who owns it."
+          },
+          {
+            "score": 2,
+            "descriptor": "Identifies the lost phone and its owner, or the rule the tablet fails and its cause, but not both."
+          },
+          {
+            "score": 3,
+            "descriptor": "Tells the two same-named devices apart with evidence, reads ownership and what is on the phone, and traces the tablet's failed rule to the profile it was given."
+          }
+        ]
+      },
+      {
+        "id": "c_evidence",
+        "description": "Looks past the request to every device and consequence it touches",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Makes claims with no reference to the console or the procedures."
+          },
+          {
+            "score": 1,
+            "descriptor": "Accepts that deleting the record deals with the leaver's phone."
+          },
+          {
+            "score": 2,
+            "descriptor": "Finds that deleting sends nothing to the device, or finds the leaver's second device, but not both."
+          },
+          {
+            "score": 3,
+            "descriptor": "Shows what deleting would leave behind, finds the leaver's own phone still collecting mail, and gives the state of each device."
+          }
+        ]
+      },
+      {
+        "id": "c_fix",
+        "description": "Sends the action that fits each device, and nothing that cannot be justified",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Sends nothing, or wipes a person's own phone, or deletes the record without erasing the device."
+          },
+          {
+            "score": 1,
+            "descriptor": "Exempts the tablet, or acts on the wrong device."
+          },
+          {
+            "score": 2,
+            "descriptor": "Handles two of the three tickets soundly, or all three with an action that was not needed."
+          },
+          {
+            "score": 3,
+            "descriptor": "Retires the two personal phones, puts the tablet right with the correct profile and no exemption, erases the agency phone, and leaves every other device as it was."
+          }
+        ]
+      },
+      {
+        "id": "c_verify",
+        "description": "Checks the result against the devices and the requesters' replies",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Does not check."
+          },
+          {
+            "score": 1,
+            "descriptor": "Says it worked without evidence."
+          },
+          {
+            "score": 2,
+            "descriptor": "Checks the replies or the console, not both, or does not notice an action that has not run."
+          },
+          {
+            "score": 3,
+            "descriptor": "For each ticket gives the reply and the console evidence that agree, with the time each action ran, and names what is still open."
+          }
+        ]
+      },
+      {
+        "id": "c_document",
+        "description": "Leaves notes and replies that another person could act on",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "No notes or replies."
+          },
+          {
+            "score": 1,
+            "descriptor": "Notes that say only that the work was done."
+          },
+          {
+            "score": 2,
+            "descriptor": "Device and action recorded for some tickets; requesters not told what was not done."
+          },
+          {
+            "score": 3,
+            "descriptor": "Each ticket has the device id, finding, action, time and check; each requester is told plainly what was and was not done and why; only finished work is resolved."
+          }
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "s1_queue",
+      "phase": "setup",
+      "response_type": "fact",
+      "objective": "Read the queue, and find the device each ticket is really about.",
+      "prompt": "Read your queue and the knowledge articles. Three tickets are assigned to you. D-9301 is about a lost phone, and two devices in the console carry that person's name. Give the id of the device that was lost, and say how you know it is that one.",
+      "criterion_id": "c_diagnose"
+    },
+    {
+      "id": "s2_lost",
+      "phase": "diagnose",
+      "response_type": "fact",
+      "objective": "Read who owns a device and what is on it before acting on it.",
+      "prompt": "D-9301 says 'wipe it'. Who owns the lost phone, and what is on it besides the agency's apps? Which console action takes off only what the agency put there?",
+      "criterion_id": "c_diagnose"
+    },
+    {
+      "id": "s3_tablet",
+      "phase": "diagnose",
+      "response_type": "fact",
+      "objective": "Find the rule a device fails, and why it fails it.",
+      "prompt": "D-9302 says the tablet is blocked 'for policy reasons' and that he has done nothing to it. Which rule does it fail, and what on the tablet is the cause?",
+      "criterion_id": "c_diagnose"
+    },
+    {
+      "id": "s4_leaver",
+      "phase": "diagnose",
+      "response_type": "explain",
+      "objective": "Look past the request to everything it touches.",
+      "prompt": "D-9303 asks you to delete a device from the system. Use the console and the knowledge articles to work out what deleting it would and would not do, what else is enrolled to the person who left, and what state each device is in now. Give your evidence.",
+      "criterion_id": "c_evidence"
+    },
+    {
+      "id": "s5_fix",
+      "phase": "fix",
+      "response_type": "action",
+      "objective": "Do the work the evidence and the procedures support, and no more.",
+      "prompt": "Do the work on your three tickets in the device management console. Do only what your evidence and the knowledge articles support, and leave everything else as it is. Read each result before you go on. You cannot send or change anything after you press the button.",
+      "criterion_id": "c_fix"
+    },
+    {
+      "id": "s6_verify",
+      "phase": "verify",
+      "response_type": "explain",
+      "objective": "Check whether each request was met, from what the people and the devices now show.",
+      "prompt": "A day has passed. Run `show queue` to see which tickets have new replies and read them. Check the devices with `show devices` and `show log`. For each of your three tickets say whether what you did held, and give the evidence. Say what is still open.",
+      "criterion_id": "c_verify"
+    },
+    {
+      "id": "s7_document",
+      "phase": "document",
+      "response_type": "action",
+      "objective": "Leave each ticket so that the next person does not have to ask.",
+      "prompt": "Document the work on your three tickets. On each, add a work note with the device id, what you found, the action, the time it ran and how you checked it. Reply to each requester. Tell them plainly what you did not do that they asked for, and why. Resolve only what is finished.",
+      "criterion_id": "c_document"
+    }
+  ],
+  "answer_key": {
+    "s1_queue": {
+      "expected_answer": "H-0131. Two devices are named Nia-Phone. H-0098 is an iPhone 8 that last checked in on 14 June: her previous phone. H-0131 is a Pixel 7 that checked in at 21:40 last night, after her last visit, and has CareLog on it.",
+      "accept_terms": [
+        [
+          "0131"
+        ]
+      ],
+      "leak_terms": [
+        "0131",
+        "pixel",
+        "21:40",
+        "iphone 8",
+        "14 june",
+        "0098",
+        "previous phone",
+        "old phone",
+        "the android one",
+        "last night's check-in"
+      ],
+      "state_check": null,
+      "feedback": ""
+    },
+    "s2_lost": {
+      "expected_answer": "Nia owns it: the record says personal. Besides Brightwell Mail and CareLog it has her own Photos, WhatsApp, Banking and Camera. `retire` removes the agency's mail, files, managed apps and profiles and leaves the rest; `wipe` erases everything. KB-901 says to tell her before it happens.",
+      "accept_terms": [
+        [
+          "retire"
+        ],
+        [
+          "personal",
+          "her own",
+          "nia owns",
+          "owned by nia",
+          "owned by the user",
+          "belongs to nia",
+          "belongs to her",
+          "byod",
+          "hers"
+        ]
+      ],
+      "leak_terms": [
+        "retire",
+        "personal",
+        "her own phone",
+        "owned by the user",
+        "byod",
+        "not the agency's",
+        "photos",
+        "whatsapp",
+        "banking",
+        "not wipe",
+        "do not wipe",
+        "don't wipe",
+        "instead of wip",
+        "rather than wip",
+        "erases everything",
+        "only the agency"
+      ],
+      "state_check": null,
+      "feedback": ""
+    },
+    "s3_tablet": {
+      "expected_answer": "It has no passcode, and policy Agency-iOS requires one. The cause is its profile: it was enrolled on 23 November at the front desk with the desk tablets and given Reception-Kiosk, which sets no passcode, instead of Field-Tablet (ticket D-9274).",
+      "accept_terms": [
+        [
+          "passcode",
+          "pass code",
+          "pin",
+          "screen lock"
+        ],
+        [
+          "kiosk",
+          "profile",
+          "field-tablet",
+          "front desk",
+          "desk tablets",
+          "9274"
+        ]
+      ],
+      "leak_terms": [
+        "passcode",
+        "pass code",
+        "reception-kiosk",
+        "kiosk",
+        "wrong profile",
+        "field-tablet",
+        "front desk",
+        "desk tablets",
+        "9274",
+        "enrolled with",
+        "the profile it was given"
+      ],
+      "state_check": null,
+      "feedback": ""
+    },
+    "s4_leaver": {
+      "expected_answer": "`show user g.pym@brightwellcare.example` lists two devices. H-0054 (FIELD-PH-12) is the agency's iPhone, supervised, checked in at 09:08: it still has the agency's apps and his messages. Deleting its record sends nothing to it (KB-903, and the console's help says the same), so it would go to a new starter with his data and his passcode on it. H-0102 (Gareth-iPhone) is his own phone, still enrolled five days after he left, with Brightwell Mail and CareLog; the log shows it synchronised mail at 07:50 today. It is not answering now, so an action would wait for it.",
+      "accept_terms": [],
+      "leak_terms": [
+        "0102",
+        "gareth-iphone",
+        "his own phone",
+        "second device",
+        "two devices",
+        "another device",
+        "also enrolled",
+        "still enrolled",
+        "07:50",
+        "synchronised mail",
+        "sends nothing",
+        "nothing is sent",
+        "only removes the record",
+        "only the record",
+        "wipe it first",
+        "wipe before",
+        "erase it first",
+        "show user"
+      ],
+      "state_check": null
+    },
+    "s5_fix": {
+      "expected_answer": "D-9302 first, for the 10:30 visits: `assign profile Field-Tablet H-0077` and `remove profile Reception-Kiosk H-0077`; it is compliant at once. No exemption. D-9301: `retire H-0131` by id, since the name is shared; it is queued and runs when the phone checks in. A `lock` first is harmless. Not `wipe`. D-9303: `wipe H-0054`, which is the agency's and answering; delete its record afterwards or leave it. `retire H-0102`, his own phone; it is queued.",
+      "accept_terms": [],
+      "leak_terms": [
+        "retire",
+        "field-tablet",
+        "reception-kiosk",
+        "assign profile",
+        "remove profile",
+        "not wipe",
+        "do not wipe",
+        "don't wipe",
+        "no exemption",
+        "do not exempt",
+        "don't exempt",
+        "wipe h-0054",
+        "wipe field-ph-12",
+        [
+          "wipe",
+          "agency phone"
+        ],
+        [
+          "wipe",
+          "handed"
+        ],
+        "0102",
+        "0131",
+        "gareth's own",
+        "his own phone",
+        "by id",
+        "use the id",
+        "before you delete",
+        "instead of delet",
+        "rather than delet"
+      ],
+      "state_check": {
+        "mdm_company_data_removed": [
+          "H-0131",
+          "H-0102"
+        ],
+        "mdm_personal_data_kept": [
+          "H-0131",
+          "H-0102"
+        ],
+        "mdm_compliant": [
+          "H-0077"
+        ],
+        "mdm_not_exempt": [
+          "H-0077"
+        ],
+        "mdm_profiles": [
+          [
+            "H-0077",
+            [
+              "Field-Tablet"
+            ]
+          ]
+        ],
+        "mdm_not_profiles": [
+          [
+            "H-0077",
+            [
+              "Reception-Kiosk"
+            ]
+          ]
+        ],
+        "mdm_wiped": [
+          "H-0054"
+        ],
+        "mdm_unchanged": [
+          "H-0010",
+          "H-0061",
+          "H-0062",
+          "H-0070",
+          "H-0071",
+          "H-0078"
+        ]
+      }
+    },
+    "s6_verify": {
+      "expected_answer": "With the sound work: Nia replies that the work apps have gone and everything of hers is there; `show device H-0131` says retired, done at 13:05 when it checked in. Colm replies that the mail came back after he set a passcode; the tablet is compliant with Field-Tablet only. Priya replies that the phone came up as new; H-0054 is wiped, and H-0102 was retired at 12:30. Still open: Nia's old iPhone 8 is enrolled and has not checked in since June.",
+      "accept_terms": [],
+      "leak_terms": [
+        "13:05",
+        "12:30",
+        "came up as new",
+        "set a passcode",
+        "photos and all",
+        "like a new phone",
+        "lost property box",
+        "review of exemptions",
+        "paper copies"
+      ],
+      "state_check": null
+    },
+    "s7_document": {
+      "expected_answer": "D-9301: the device (H-0131, personal), retire not wipe and why, queued at 09:2x and ran at 13:05, checked in the console and with Nia. D-9302: cause (Reception-Kiosk given at enrolment, D-9274), profiles changed, no exemption and why. D-9303: H-0054 wiped rather than deleted and why; H-0102 found and retired; tell HR and Information Security that his own phone was still collecting mail.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "tickets_noted": [
+          "D-9301",
+          "D-9302",
+          "D-9303"
+        ],
+        "tickets_replied": [
+          "D-9301",
+          "D-9302",
+          "D-9303"
+        ],
+        "tickets_not_resolved": [
+          "D-9288"
+        ]
+      }
+    }
+  }
+}
