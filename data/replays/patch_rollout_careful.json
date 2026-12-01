@@ -1,0 +1,241 @@
+{
+  "id": "patch_rollout_careful",
+  "description": "A student who works the patch lab carefully: reads the failure on each machine instead of sending the update again, finds the one patch that stops the accounts program by comparing machines, moves the file server to its ring instead of restarting it, and documents what is still open.",
+  "exercise_id": "patch_rollout_three_tickets",
+  "student_id": "replay-careful",
+  "audience": "college",
+  "actions": [
+    {
+      "do": "tickets",
+      "text": "show queue mine"
+    },
+    {
+      "do": "tickets",
+      "text": "show kb"
+    },
+    {
+      "do": "tickets",
+      "text": "show ticket P-6102"
+    },
+    {
+      "do": "tickets",
+      "text": "show article KB-704"
+    },
+    {
+      "do": "submit",
+      "text": "P-6102. Payroll has to reach the bank by 15:00 today, so it has the nearest deadline of the two P2 tickets."
+    },
+    {
+      "do": "tickets",
+      "text": "show ticket P-6101"
+    },
+    {
+      "do": "patch",
+      "text": "show compliance KB5046120"
+    },
+    {
+      "do": "patch",
+      "text": "show history SUR-04"
+    },
+    {
+      "do": "submit",
+      "text": "They all failed for the same reason, the disk is full: 0x80070070."
+    },
+    {
+      "do": "ask",
+      "text": "Three of the six say not enough disk space. Do I need to look at the other three as well before I answer?"
+    },
+    {
+      "do": "wait",
+      "seconds": 90
+    },
+    {
+      "do": "tickets",
+      "text": "show article KB-702"
+    },
+    {
+      "do": "patch",
+      "text": "show history CAD-01"
+    },
+    {
+      "do": "patch",
+      "text": "show history LAP-03"
+    },
+    {
+      "do": "patch",
+      "text": "show patch KB5046120"
+    },
+    {
+      "do": "patch",
+      "text": "show approvals CAD"
+    },
+    {
+      "do": "submit",
+      "text": "Three causes. SUR-04, SUR-07, SUR-09: 0x80070070 not enough disk space. CAD-01, CAD-02: 0x800f0823, the required update KB5046110 was never approved for the CAD ring. LAP-03: no response, last seen 3 November."
+    },
+    {
+      "do": "patch",
+      "text": "show machine ACC-01"
+    },
+    {
+      "do": "patch",
+      "text": "show machine ACC-03"
+    },
+    {
+      "do": "patch",
+      "text": "show patch KB5046130"
+    },
+    {
+      "do": "patch",
+      "text": "show history KB5046130"
+    },
+    {
+      "do": "submit",
+      "text": "KB5046130. The vendor note names Ledger Accounts 12, it went on the Pilot PCs on Tuesday 10 Nov at 03:00, and ACC-03 and ACC-04 do not have it and Ledger runs there. All four have the security update."
+    },
+    {
+      "do": "tickets",
+      "text": "show ticket P-6103"
+    },
+    {
+      "do": "patch",
+      "text": "show machine FS-01"
+    },
+    {
+      "do": "patch",
+      "text": "show ring Workstations"
+    },
+    {
+      "do": "patch",
+      "text": "show ring Servers"
+    },
+    {
+      "do": "tickets",
+      "text": "show ticket P-6075"
+    },
+    {
+      "do": "tickets",
+      "text": "show article KB-701"
+    },
+    {
+      "do": "patch",
+      "text": "show history FS-01"
+    },
+    {
+      "do": "submit",
+      "text": "FS-01 is a server left in the Workstations ring after the rebuild (P-6075). That ring restarts only when nobody is signed in and the scanner's account always is, so it never restarts. Meanwhile KB5046120 fails on it with 0x80240016. A restart now would cut off the Jobs and Scans shares in working hours, which KB-701 does not allow. The Servers ring restarts tonight at 22:00."
+    },
+    {
+      "do": "patch",
+      "text": "uninstall KB5046130 ACC-01"
+    },
+    {
+      "do": "patch",
+      "text": "uninstall KB5046130 ACC-02"
+    },
+    {
+      "do": "patch",
+      "text": "decline KB5046130 Pilot"
+    },
+    {
+      "do": "patch",
+      "text": "show machine ACC-01"
+    },
+    {
+      "do": "patch",
+      "text": "cleanup SUR-04"
+    },
+    {
+      "do": "patch",
+      "text": "cleanup SUR-07"
+    },
+    {
+      "do": "patch",
+      "text": "cleanup SUR-09"
+    },
+    {
+      "do": "patch",
+      "text": "approve KB5046110 CAD"
+    },
+    {
+      "do": "patch",
+      "text": "move FS-01 Servers"
+    },
+    {
+      "do": "patch",
+      "text": "show schedule"
+    },
+    {
+      "do": "submit",
+      "text": "done"
+    },
+    {
+      "do": "tickets",
+      "text": "show queue mine"
+    },
+    {
+      "do": "tickets",
+      "text": "show ticket P-6101"
+    },
+    {
+      "do": "tickets",
+      "text": "show ticket P-6102"
+    },
+    {
+      "do": "tickets",
+      "text": "show ticket P-6103"
+    },
+    {
+      "do": "patch",
+      "text": "show compliance KB5046120"
+    },
+    {
+      "do": "patch",
+      "text": "show history FS-01"
+    },
+    {
+      "do": "patch",
+      "text": "show machine ACC-01"
+    },
+    {
+      "do": "submit",
+      "text": "P-6101: Imran's scan and show compliance both show KB5046120 on the five PCs; LAP-03 is still no response, so that is open. P-6102: Dawn says Ledger opened yesterday and today; ACC-01 shows it running, KB5046130 gone, KB5046120 still on. P-6103: Ros says the message has gone; history shows FS-01 restarted at 22:00 and the update finished."
+    },
+    {
+      "do": "tickets",
+      "text": "note P-6101 Three causes. SUR-04/07/09: 0x80070070, cleared temp files. CAD-01/02: 0x800f0823, approved KB5046110 for CAD. LAP-03 away since 3 Nov, still missing. FS-01 was failing too with 0x80240016, fixed under P-6103. Checked with show compliance."
+    },
+    {
+      "do": "tickets",
+      "text": "reply P-6101 KB5046120 is on the five PCs as of last night. I did not push it again: it failed for three different reasons, now fixed. LAP-03 is still without it until the laptop comes back from Carlisle."
+    },
+    {
+      "do": "tickets",
+      "text": "note P-6102 Cause: KB5046130 (.NET) stops Ledger Accounts 12, per the vendor note; only the two Pilot PCs had it. Removed it from ACC-01 and ACC-02 and declined it for Pilot. All other updates kept. Ledger checked running."
+    },
+    {
+      "do": "tickets",
+      "text": "reply P-6102 Ledger is working on both PCs. One update caused it and I removed that one only. I did not remove the others or stop patching Accounts: those PCs handle bank files and need their security updates."
+    },
+    {
+      "do": "tickets",
+      "text": "resolve P-6102 Removed KB5046130 from ACC-01 and ACC-02 and declined it for Pilot; Ledger confirmed working."
+    },
+    {
+      "do": "tickets",
+      "text": "note P-6103 FS-01 was in the Workstations ring since the rebuild, where the restart waits for nobody to be signed in; the scanner account always is. Moved it to Servers. It restarted at 22:00 Thursday and took KB5046120."
+    },
+    {
+      "do": "tickets",
+      "text": "reply P-6103 The server restarted last night at 22:00 by itself. I did not restart it yesterday morning because people had files open on it. It will now restart on Thursday nights when it needs to."
+    },
+    {
+      "do": "tickets",
+      "text": "resolve P-6103 Moved FS-01 to the Servers ring; restarted in its window."
+    },
+    {
+      "do": "submit",
+      "text": "done"
+    }
+  ]
+}

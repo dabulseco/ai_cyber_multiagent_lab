@@ -1,0 +1,508 @@
+{
+  "id": "patch_basics_practice",
+  "title": "Practice: Patch Manager Basics",
+  "mode": "practice",
+  "track": "it",
+  "tool": "patch",
+  "tools": [
+    "patch"
+  ],
+  "scenario_id": "patch_practice_bakery",
+  "world": "patch_practice_bakery",
+  "briefing": "This is a practice walk-through. It is not graded. It is Thursday 8 October at Crumb & Crust, a bakery with a shop, a cafe and a small office, and you look after its computers. An important security update failed on every machine last night, and the counter staff say the first till's program will not start. You will learn to read the patch manager, find out why an install failed, and put it right without doing harm.",
+  "rubric": {
+    "criteria": []
+  },
+  "steps": [
+    {
+      "id": "p01_rings",
+      "phase": "setup",
+      "response_type": "run",
+      "objective": "See the rings.",
+      "prompt": "Type the command below into the patch manager and run it. Read when each ring restarts.",
+      "criterion_id": null,
+      "teach": "A patch is a fix from the maker of a program or of Windows. Many patches close a security flaw. A patch manager sends patches to many machines and records what happened on each. This console belongs to Crumb & Crust, a bakery with a shop and a small office. Machines are patched in groups called rings, so that a patch can be tried on a few machines before it reaches all of them. Each ring also has a rule for when its machines may restart.",
+      "example_command": "show rings"
+    },
+    {
+      "id": "p02_machines",
+      "phase": "setup",
+      "response_type": "run",
+      "objective": "See the machines.",
+      "prompt": "Run the command below and read the STATE column.",
+      "criterion_id": null,
+      "teach": "Each line is one machine: its system, its ring, whether it is answering, how much disk is free and whether it is waiting for a restart.",
+      "example_command": "show machines"
+    },
+    {
+      "id": "p03_offline",
+      "phase": "setup",
+      "response_type": "fact",
+      "objective": "Read which machine is not answering.",
+      "prompt": "Which machine is offline?",
+      "criterion_id": null
+    },
+    {
+      "id": "p04_patches",
+      "phase": "setup",
+      "response_type": "run",
+      "objective": "See the patches.",
+      "prompt": "Run the command below. Find the patch that is marked as exploited.",
+      "criterion_id": null,
+      "teach": "Each line is one patch. EXPLOITED says whether attacks using the flaw have been reported: those patches matter most. NOT ON is the number of machines that could take the patch and do not have it. A patch is sent to a ring only once it is approved for that ring.",
+      "example_command": "show patches"
+    },
+    {
+      "id": "p05_patch",
+      "phase": "diagnose",
+      "response_type": "run",
+      "objective": "Read what one patch needs.",
+      "prompt": "Run the command below and read the Requires line.",
+      "criterion_id": null,
+      "teach": "`show patch <id>` shows one patch in full: the systems it applies to, the disk space it needs, whether it needs a restart, any patch that must be installed before it (Requires), any older patch it takes the place of (Replaces), and the vendor's notes.",
+      "example_command": "show patch KB5044020"
+    },
+    {
+      "id": "p06_requires",
+      "phase": "diagnose",
+      "response_type": "fact",
+      "objective": "Read a prerequisite.",
+      "prompt": "Which patch must be on a machine before the October cumulative update can be installed? Give its id.",
+      "criterion_id": null
+    },
+    {
+      "id": "p07_compliance",
+      "phase": "diagnose",
+      "response_type": "run",
+      "objective": "See where a patch is and is not.",
+      "prompt": "Run the command below. No machine has the patch.",
+      "criterion_id": null,
+      "teach": "`show compliance <patch>` shows the state of one patch on every machine: installed, missing, failed with a code, restart pending, or not applicable.",
+      "example_command": "show compliance KB5044020"
+    },
+    {
+      "id": "p08_history",
+      "phase": "diagnose",
+      "response_type": "run",
+      "objective": "Read why an install failed.",
+      "prompt": "Run the command below and read the code and the message.",
+      "criterion_id": null,
+      "teach": "The history lists every install that was tried, with its result. A failure has a code and a message. Read the message: it says what was wrong on that machine. Trying the same install again without changing anything gives the same result.",
+      "example_command": "show history OFFICE-1"
+    },
+    {
+      "id": "p09_code",
+      "phase": "diagnose",
+      "response_type": "fact",
+      "objective": "Read a failure code.",
+      "prompt": "What code did the failed install on OFFICE-1 give?",
+      "criterion_id": null
+    },
+    {
+      "id": "p10_disk",
+      "phase": "diagnose",
+      "response_type": "run",
+      "objective": "Read a machine's disk.",
+      "prompt": "Run the command below and read the Disk line.",
+      "criterion_id": null,
+      "teach": "One cause can hide another. Once the servicing stack update is there, the cumulative update still needs 8 GB of free disk. `show machine <name>` shows a machine's disk, its programs and its updates.",
+      "example_command": "show machine OFFICE-2"
+    },
+    {
+      "id": "p11_space",
+      "phase": "diagnose",
+      "response_type": "fact",
+      "objective": "Read what could be cleared from a disk.",
+      "prompt": "How many GB of temporary files are on the orders desk PC?",
+      "criterion_id": null
+    },
+    {
+      "id": "p12_till",
+      "phase": "diagnose",
+      "response_type": "run",
+      "objective": "See a program that a patch has stopped.",
+      "prompt": "Run the command below. Read the Programs lines and the installed updates.",
+      "criterion_id": null,
+      "teach": "The counter staff say the first till's program has not started since Tuesday. `show machine` lists each program and whether it is running.",
+      "example_command": "show machine TILL-1"
+    },
+    {
+      "id": "p13_notes",
+      "phase": "diagnose",
+      "response_type": "run",
+      "objective": "Read the vendor's notes on a patch.",
+      "prompt": "Run the command below and read the vendor notes.",
+      "criterion_id": null,
+      "teach": "TILL-1 has one update that TILL-2 does not. Before a patch is blamed, read what its maker says about it.",
+      "example_command": "show patch KB5044030"
+    },
+    {
+      "id": "p14_which",
+      "phase": "diagnose",
+      "response_type": "fact",
+      "objective": "Tie a fault to a patch.",
+      "prompt": "Which patch stops the till program? Give its id.",
+      "criterion_id": null
+    },
+    {
+      "id": "p15_schedule",
+      "phase": "diagnose",
+      "response_type": "run",
+      "objective": "See what tonight's run will try.",
+      "prompt": "Run the command below. Notice that the point-of-sale update is about to be tried on the second till.",
+      "criterion_id": null,
+      "teach": "Every night the patch manager tries each approved patch on each machine in the ring. `show schedule` lists what it will try. It does not say whether an install will succeed.",
+      "example_command": "show schedule"
+    },
+    {
+      "id": "p16_till",
+      "phase": "fix",
+      "response_type": "action",
+      "objective": "Remove a faulty patch and stop it coming back.",
+      "prompt": "Put the tills right. Remove the faulty update from TILL-1, and make sure tonight's run does not put it on either till. Then press the button.",
+      "criterion_id": null,
+      "teach": "`uninstall <patch> <machine>` removes a patch from one machine. `decline <patch> <ring>` tells the nightly run not to try it on that ring. A patch that is removed and still approved comes back the next night. Remove only the patch that does the harm: the other updates on the till are doing their job."
+    },
+    {
+      "id": "p17_rollout",
+      "phase": "fix",
+      "response_type": "action",
+      "objective": "Clear what stops a patch installing.",
+      "prompt": "Clear the way for the October cumulative update: every machine in the three rings needs the update it requires, and OFFICE-2 needs room. Leave the server to restart by itself. Then press the button.",
+      "criterion_id": null,
+      "teach": "`approve <patch> <ring>` adds a patch to a ring's nightly run. `cleanup <machine>` removes temporary files. You do not need to install anything by hand: the run tonight does it, prerequisites first. `restart <machine>` restarts a machine at once, whoever is using it. The bakery is open and the tills read their prices from the server, so do not restart it: its ring restarts it on Thursday night."
+    },
+    {
+      "id": "p18_after",
+      "phase": "verify",
+      "response_type": "run",
+      "objective": "Check the result on every machine.",
+      "prompt": "Run the command below. One machine still does not have the update.",
+      "criterion_id": null,
+      "teach": "The night has passed. Never take a rollout on trust: look at the patch on every machine again.",
+      "example_command": "show compliance KB5044020"
+    },
+    {
+      "id": "p19_missing",
+      "phase": "verify",
+      "response_type": "fact",
+      "objective": "Find the machine a rollout did not reach.",
+      "prompt": "Which machine still does not have the October cumulative update?",
+      "criterion_id": null
+    },
+    {
+      "id": "p20_server",
+      "phase": "verify",
+      "response_type": "run",
+      "objective": "Read when the server restarted.",
+      "prompt": "Run the command below. Read the time of the line that says the restart finished it.",
+      "criterion_id": null,
+      "teach": "The history shows each step of the night, newest first: the install, and the restart that finished it.",
+      "example_command": "show history BAKE-SRV"
+    },
+    {
+      "id": "p21_note",
+      "phase": "document",
+      "response_type": "explain",
+      "objective": "Record cause, change, result and what is still open.",
+      "prompt": "Write the note you would leave for the owner. Say why the update failed everywhere, what else would have stopped it on one PC, what was wrong with the first till and what you did about it, and what is still not done.",
+      "criterion_id": null
+    }
+  ],
+  "answer_key": {
+    "p01_rings": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showrings"
+        ]
+      ],
+      "feedback": "Type show rings into the console as shown and run it."
+    },
+    "p02_machines": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showmachines"
+        ]
+      ],
+      "feedback": "Type show machines into the console as shown and run it."
+    },
+    "p03_offline": {
+      "expected_answer": "LAPTOP-1. It was last seen on 26 September. A machine that is not answering cannot be patched until it comes back.",
+      "accept_terms": [
+        [
+          "laptop-1",
+          "laptop1",
+          "the laptop"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the STATE column in `show machines`."
+    },
+    "p04_patches": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showpatches"
+        ]
+      ],
+      "feedback": "Type show patches into the console as shown and run it."
+    },
+    "p05_patch": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showpatch"
+        ],
+        [
+          "5044020"
+        ]
+      ],
+      "feedback": "Type show patch KB5044020 into the console as shown and run it."
+    },
+    "p06_requires": {
+      "expected_answer": "KB5044010, the servicing stack update. Nothing has approved it for any ring, so no machine has it.",
+      "accept_terms": [
+        [
+          "5044010"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the Requires line in the output of the last command."
+    },
+    "p07_compliance": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showcompliance"
+        ],
+        [
+          "5044020"
+        ]
+      ],
+      "feedback": "Type show compliance KB5044020 into the console as shown and run it."
+    },
+    "p08_history": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showhistory"
+        ],
+        [
+          "office-1"
+        ]
+      ],
+      "feedback": "Type show history OFFICE-1 into the console as shown and run it."
+    },
+    "p09_code": {
+      "expected_answer": "0x800f0823: a required update is not installed. The cumulative update needs the servicing stack update first.",
+      "accept_terms": [
+        [
+          "800f0823"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "The CODE column in `show history OFFICE-1`."
+    },
+    "p10_disk": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showmachine"
+        ],
+        [
+          "office-2"
+        ]
+      ],
+      "feedback": "Type show machine OFFICE-2 into the console as shown and run it."
+    },
+    "p11_space": {
+      "expected_answer": "9 GB, which `cleanup` can remove. Only 2 GB is free now and the update needs 8 GB, so it would fail there with 0x80070070 until space is cleared.",
+      "accept_terms": [
+        [
+          "9",
+          "nine"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the Disk line in the output of the last command."
+    },
+    "p12_till": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showmachine"
+        ],
+        [
+          "till-1"
+        ]
+      ],
+      "feedback": "Type show machine TILL-1 into the console as shown and run it."
+    },
+    "p13_notes": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showpatch"
+        ],
+        [
+          "5044030"
+        ]
+      ],
+      "feedback": "Type show patch KB5044030 into the console as shown and run it."
+    },
+    "p14_which": {
+      "expected_answer": "KB5044030. Its vendor notes say TillPoint 6.x does not start after it, TILL-1 runs TillPoint 6.3, and TILL-1 is the only till that has it.",
+      "accept_terms": [
+        [
+          "5044030"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "It is the update on TILL-1 that TILL-2 does not have."
+    },
+    "p15_schedule": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showschedule"
+        ]
+      ],
+      "feedback": "Type show schedule into the console as shown and run it."
+    },
+    "p16_till": {
+      "expected_answer": "uninstall KB5044030 TILL-1, then decline KB5044030 Tills. Removing it alone is not enough: it is still approved for the ring, so tonight's run would install it again, and on TILL-2 as well.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "patch_apps_working": [
+          "TILL-1",
+          "TILL-2"
+        ],
+        "patch_not_approved": [
+          [
+            "KB5044030",
+            "Tills"
+          ]
+        ]
+      }
+    },
+    "p17_rollout": {
+      "expected_answer": "approve KB5044010 Office, approve KB5044010 Tills, approve KB5044010 Server, cleanup OFFICE-2. Tonight's run installs the servicing stack update first and then the cumulative update. The server restarts in its window at 22:00.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "patch_installed": [
+          [
+            "KB5044020",
+            "OFFICE-1"
+          ],
+          [
+            "KB5044020",
+            "OFFICE-2"
+          ],
+          [
+            "KB5044020",
+            "TILL-1"
+          ],
+          [
+            "KB5044020",
+            "TILL-2"
+          ],
+          [
+            "KB5044020",
+            "BAKE-SRV"
+          ]
+        ],
+        "patch_not_restarted_at_work": [
+          "BAKE-SRV"
+        ]
+      }
+    },
+    "p18_after": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showcompliance"
+        ],
+        [
+          "5044020"
+        ]
+      ],
+      "feedback": "Type show compliance KB5044020 into the console as shown and run it."
+    },
+    "p19_missing": {
+      "expected_answer": "LAPTOP-1. It was not answering, so nothing could be installed. It is approved for its ring and will be tried each night; someone has to bring the laptop in and switch it on.",
+      "accept_terms": [
+        [
+          "laptop-1",
+          "laptop1",
+          "the laptop"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Find the line in `show compliance` that does not say installed."
+    },
+    "p20_server": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showhistory"
+        ],
+        [
+          "bake-srv"
+        ]
+      ],
+      "feedback": "Type show history BAKE-SRV into the console as shown and run it."
+    },
+    "p21_note": {
+      "expected_answer": "The October cumulative update (KB5044020) failed on every machine with 0x800f0823 because it requires the servicing stack update (KB5044010), which had not been approved. I approved KB5044010 for the three rings. OFFICE-2 had 2 GB free and the update needs 8 GB, so I removed 9 GB of temporary files. TILL-1's till program had not started since KB5044030 was installed on Tuesday; the vendor's notes say TillPoint 6.x does not start after it. I removed it from TILL-1 and declined it for the Tills ring so it does not return or reach TILL-2. This morning the cumulative update is on five machines; the server restarted in its window at 22:00. LAPTOP-1 has not been seen since 26 September and still needs it: it must be brought in and switched on.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null
+    }
+  }
+}

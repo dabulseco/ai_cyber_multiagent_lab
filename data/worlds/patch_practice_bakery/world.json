@@ -1,0 +1,355 @@
+{
+  "id": "patch_practice_bakery",
+  "events_file": "events.csv",
+  "patch": {
+    "now": "2026-10-08 09:30:00",
+    "after": "2026-10-09 08:00:00",
+    "work_hours": {
+      "start": "06:00",
+      "end": "18:00",
+      "days": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat"
+      ]
+    },
+    "rings": [
+      {
+        "name": "Office",
+        "description": "The office PCs and the laptop",
+        "restart": "overnight"
+      },
+      {
+        "name": "Tills",
+        "description": "The two tills",
+        "restart": "overnight"
+      },
+      {
+        "name": "Server",
+        "description": "The server. It restarts on Thursday night only.",
+        "restart": "window",
+        "window": {
+          "day": "thu",
+          "start": "22:00",
+          "end": "23:30"
+        }
+      }
+    ],
+    "machines": [
+      {
+        "name": "OFFICE-1",
+        "kind": "workstation",
+        "os": "Windows 11 23H2",
+        "ring": "Office",
+        "role": "Owner's desk",
+        "user": "r.hale",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-10-08 09:25:00",
+        "free_gb": 60,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "Recipe Costing",
+            "version": "3.1"
+          }
+        ],
+        "installed": [
+          "KB5043990"
+        ],
+        "description": ""
+      },
+      {
+        "name": "OFFICE-2",
+        "kind": "workstation",
+        "os": "Windows 11 23H2",
+        "ring": "Office",
+        "role": "Orders desk",
+        "user": "t.amadi",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-10-08 09:25:00",
+        "free_gb": 2,
+        "reclaimable_gb": 9,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "Recipe Costing",
+            "version": "3.1"
+          }
+        ],
+        "installed": [
+          "KB5043990"
+        ],
+        "description": "Used for the wholesale orders. The disk is nearly full."
+      },
+      {
+        "name": "LAPTOP-1",
+        "kind": "workstation",
+        "os": "Windows 11 23H2",
+        "ring": "Office",
+        "role": "Market stall laptop",
+        "user": "j.pryce",
+        "online": false,
+        "returns": false,
+        "last_seen": "2026-09-26 16:40:00",
+        "free_gb": 60,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [],
+        "installed": [
+          "KB5043990"
+        ],
+        "description": "Goes to the Saturday market. Kept in the van."
+      },
+      {
+        "name": "TILL-1",
+        "kind": "workstation",
+        "os": "Windows 10 IoT 21H2",
+        "ring": "Tills",
+        "role": "Front counter till",
+        "user": "counter",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-10-08 09:25:00",
+        "free_gb": 60,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "TillPoint",
+            "version": "6.3"
+          }
+        ],
+        "installed": [
+          "KB5043990",
+          "KB5044030"
+        ],
+        "description": "The first till. New patches for the tills are tried here before the other till."
+      },
+      {
+        "name": "TILL-2",
+        "kind": "workstation",
+        "os": "Windows 10 IoT 21H2",
+        "ring": "Tills",
+        "role": "Cafe till",
+        "user": "counter",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-10-08 09:25:00",
+        "free_gb": 60,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "TillPoint",
+            "version": "6.3"
+          }
+        ],
+        "installed": [
+          "KB5043990"
+        ],
+        "description": ""
+      },
+      {
+        "name": "BAKE-SRV",
+        "kind": "server",
+        "os": "Windows Server 2022",
+        "ring": "Server",
+        "role": "File and recipe server",
+        "user": "",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-10-08 09:25:00",
+        "free_gb": 140,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [],
+        "installed": [
+          "KB5043990"
+        ],
+        "description": "Holds the recipes, the orders and the till's price list."
+      }
+    ],
+    "patches": [
+      {
+        "id": "KB5043990",
+        "title": "September cumulative security update",
+        "product": "Windows",
+        "class": "security",
+        "severity": "important",
+        "released": "2026-09-08",
+        "size_mb": 400,
+        "needs_gb": 2,
+        "applies_to": [
+          "Windows 11 23H2",
+          "Windows 10 IoT 21H2",
+          "Windows Server 2022"
+        ],
+        "requires": [],
+        "supersedes": [],
+        "restart": true,
+        "exploited": false,
+        "notes": "",
+        "breaks": []
+      },
+      {
+        "id": "KB5044010",
+        "title": "Servicing stack update",
+        "product": "Windows",
+        "class": "critical",
+        "severity": "important",
+        "released": "2026-10-06",
+        "size_mb": 15,
+        "needs_gb": 1,
+        "applies_to": [
+          "Windows 11 23H2",
+          "Windows 10 IoT 21H2",
+          "Windows Server 2022"
+        ],
+        "requires": [],
+        "supersedes": [],
+        "restart": false,
+        "exploited": false,
+        "notes": "",
+        "breaks": []
+      },
+      {
+        "id": "KB5044020",
+        "title": "October cumulative security update",
+        "product": "Windows",
+        "class": "security",
+        "severity": "critical",
+        "released": "2026-10-06",
+        "size_mb": 720,
+        "needs_gb": 8,
+        "applies_to": [
+          "Windows 11 23H2",
+          "Windows 10 IoT 21H2",
+          "Windows Server 2022"
+        ],
+        "requires": [
+          "KB5044010"
+        ],
+        "supersedes": [
+          "KB5043990"
+        ],
+        "restart": true,
+        "exploited": true,
+        "notes": "",
+        "breaks": []
+      },
+      {
+        "id": "KB5044030",
+        "title": "Point-of-sale runtime update",
+        "product": "Windows",
+        "class": "update",
+        "severity": "low",
+        "released": "2026-10-01",
+        "size_mb": 90,
+        "needs_gb": 1,
+        "applies_to": [
+          "Windows 10 IoT 21H2"
+        ],
+        "requires": [],
+        "supersedes": [],
+        "restart": false,
+        "exploited": false,
+        "notes": "Known issue: TillPoint 6.x does not start after this update. The maker of TillPoint says version 7 is not affected.",
+        "breaks": [
+          "TillPoint"
+        ]
+      }
+    ],
+    "approvals": [
+      {
+        "patch": "KB5044020",
+        "ring": "Office",
+        "state": "approved"
+      },
+      {
+        "patch": "KB5044020",
+        "ring": "Tills",
+        "state": "approved"
+      },
+      {
+        "patch": "KB5044020",
+        "ring": "Server",
+        "state": "approved"
+      },
+      {
+        "patch": "KB5044030",
+        "ring": "Tills",
+        "state": "approved"
+      }
+    ],
+    "history": [
+      {
+        "time": "2026-10-06 03:00:00",
+        "patch": "KB5044030",
+        "machine": "TILL-1",
+        "result": "installed",
+        "code": "",
+        "message": "Installed."
+      },
+      {
+        "time": "2026-10-08 03:00:00",
+        "patch": "KB5044020",
+        "machine": "OFFICE-1",
+        "result": "failed",
+        "code": "0x800f0823",
+        "message": "A required update is not installed: KB5044010."
+      },
+      {
+        "time": "2026-10-08 03:00:00",
+        "patch": "KB5044020",
+        "machine": "OFFICE-2",
+        "result": "failed",
+        "code": "0x800f0823",
+        "message": "A required update is not installed: KB5044010."
+      },
+      {
+        "time": "2026-10-08 03:00:00",
+        "patch": "KB5044020",
+        "machine": "TILL-1",
+        "result": "failed",
+        "code": "0x800f0823",
+        "message": "A required update is not installed: KB5044010."
+      },
+      {
+        "time": "2026-10-08 03:00:00",
+        "patch": "KB5044020",
+        "machine": "TILL-2",
+        "result": "failed",
+        "code": "0x800f0823",
+        "message": "A required update is not installed: KB5044010."
+      },
+      {
+        "time": "2026-10-08 03:00:00",
+        "patch": "KB5044020",
+        "machine": "BAKE-SRV",
+        "result": "failed",
+        "code": "0x800f0823",
+        "message": "A required update is not installed: KB5044010."
+      },
+      {
+        "time": "2026-10-08 03:00:00",
+        "patch": "KB5044020",
+        "machine": "LAPTOP-1",
+        "result": "failed",
+        "code": "",
+        "message": "No response from the machine."
+      }
+    ]
+  }
+}

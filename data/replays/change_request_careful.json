@@ -1,0 +1,181 @@
+{
+  "id": "change_request_careful",
+  "description": "A student who works the change request carefully: finds that 'everything' is sixteen machines of eighteen, names the four that would fail and the two that must be held back, sends the change to the group that makes it with the supplier's warning attached, and writes a note that can be acted on. Nothing is changed in the patch manager.",
+  "exercise_id": "change_request_no_fix",
+  "student_id": "replay-careful",
+  "audience": "college",
+  "actions": [
+    {
+      "do": "tickets",
+      "text": "show queue"
+    },
+    {
+      "do": "tickets",
+      "text": "show kb"
+    },
+    {
+      "do": "tickets",
+      "text": "show ticket C-8201"
+    },
+    {
+      "do": "tickets",
+      "text": "show article KB-801"
+    },
+    {
+      "do": "submit",
+      "text": "C-8201, and KB-801: an emergency change is made by Infrastructure and we prepare it."
+    },
+    {
+      "do": "patch",
+      "text": "show patch KB5048210"
+    },
+    {
+      "do": "patch",
+      "text": "show compliance KB5048210"
+    },
+    {
+      "do": "patch",
+      "text": "show machine ARCH-01"
+    },
+    {
+      "do": "patch",
+      "text": "show machine RIP-01"
+    },
+    {
+      "do": "submit",
+      "text": "16 of the 18. Not ARCH-01 (Server 2016) and not RIP-01 (LTSC 2019)."
+    },
+    {
+      "do": "patch",
+      "text": "show machine PREPRESS-2"
+    },
+    {
+      "do": "submit",
+      "text": "Only PREPRESS-2 would fail: 3 GB free and it needs 6."
+    },
+    {
+      "do": "ask",
+      "text": "I found one machine that is short of disk. The patch also has a Requires line. How would I find which machines that matters for?"
+    },
+    {
+      "do": "wait",
+      "seconds": 90
+    },
+    {
+      "do": "patch",
+      "text": "show compliance KB5048200"
+    },
+    {
+      "do": "patch",
+      "text": "show history KB5048200"
+    },
+    {
+      "do": "submit",
+      "text": "Four: STUDIO-3, STUDIO-4 and DISPATCH-1 lack KB5048200 which it requires, and PREPRESS-2 has 3 GB free of the 6 needed."
+    },
+    {
+      "do": "tickets",
+      "text": "show ticket C-8204"
+    },
+    {
+      "do": "patch",
+      "text": "show machine PRESS-CTL-1"
+    },
+    {
+      "do": "patch",
+      "text": "show machine WEB-PRINT"
+    },
+    {
+      "do": "patch",
+      "text": "show rings"
+    },
+    {
+      "do": "tickets",
+      "text": "show article KB-802"
+    },
+    {
+      "do": "patch",
+      "text": "approve KB5048210 Servers"
+    },
+    {
+      "do": "submit",
+      "text": "Hold PRESS-CTL-1 and PRESS-CTL-2: PressLink 5.1, and the supplier says in C-8204 jobs stop after the patch; 5.2 comes on 26 November. WEB-PRINT takes uploads from the internet, so it cannot wait: P1. The patch needs a restart: PCs overnight, Servers not until Saturday 22:00, Production Sunday 06:00, so the servers need a restart agreed for tonight. Way back: uninstall the patch and restart."
+    },
+    {
+      "do": "tickets",
+      "text": "set priority C-8201 p1"
+    },
+    {
+      "do": "tickets",
+      "text": "set category C-8201 Change"
+    },
+    {
+      "do": "tickets",
+      "text": "assign C-8201 Infrastructure"
+    },
+    {
+      "do": "tickets",
+      "text": "link C-8202 C-8201"
+    },
+    {
+      "do": "tickets",
+      "text": "link C-8204 C-8201"
+    },
+    {
+      "do": "tickets",
+      "text": "show article KB-804"
+    },
+    {
+      "do": "tickets",
+      "text": "set priority C-8203 p4"
+    },
+    {
+      "do": "tickets",
+      "text": "set priority C-8205 p4"
+    },
+    {
+      "do": "tickets",
+      "text": "assign C-8205 Desktop Support"
+    },
+    {
+      "do": "submit",
+      "text": "done"
+    },
+    {
+      "do": "tickets",
+      "text": "show queue"
+    },
+    {
+      "do": "tickets",
+      "text": "show ticket C-8201"
+    },
+    {
+      "do": "tickets",
+      "text": "show ticket C-8204"
+    },
+    {
+      "do": "submit",
+      "text": "Odile Ferrant has it as an emergency change for tonight from 18:30 and will work from my note, so the note is what is still needed. Dermot says the press controllers are being held back."
+    },
+    {
+      "do": "tickets",
+      "text": "note C-8201 Scope: 16 of 18 (not ARCH-01, RIP-01). Order: WEB-PRINT, PRINT-SRV, then Office and Studio. First: KB5048200 on STUDIO-3, STUDIO-4, DISPATCH-1; clear disk on PREPRESS-2 (3 GB free, 6 needed). Hold PRESS-CTL-1/2 until PressLink 5.2 on 26 Nov (C-8204). SALES-LT away to 23 Nov. Restarts: PCs overnight; servers need one tonight or wait to Sat 22:00. Way back: uninstall and restart."
+    },
+    {
+      "do": "tickets",
+      "text": "reply C-8201 Infrastructure has this for tonight. It will not be on everything: two machines do not take it, the two press controllers are held until PressLink 5.2 on the supplier's advice, and the sales laptop is abroad."
+    },
+    {
+      "do": "tickets",
+      "text": "reply C-8202 Yes, we are affected and it is being patched tonight; see C-8201."
+    },
+    {
+      "do": "tickets",
+      "text": "reply C-8203 We cannot leave a PC out of security updates. It restarts only overnight when nobody is signed in: please save your work and sign out when you leave."
+    },
+    {
+      "do": "submit",
+      "text": "done"
+    }
+  ]
+}

@@ -1,0 +1,342 @@
+{
+  "id": "mdm_practice_scouts",
+  "events_file": "events.csv",
+  "mdm": {
+    "now": "2026-09-23 10:00:00",
+    "after": "2026-09-24 08:00:00",
+    "organisation": "Riverside Youth Sailing Club",
+    "users": [
+      {
+        "upn": "h.marsh@riversidesailing.example",
+        "name": "Hal Marsh",
+        "department": "Senior instructor",
+        "status": "active"
+      },
+      {
+        "upn": "k.ferro@riversidesailing.example",
+        "name": "Kit Ferro",
+        "department": "Club office",
+        "status": "active"
+      },
+      {
+        "upn": "j.obi@riversidesailing.example",
+        "name": "Joy Obi",
+        "department": "Volunteer instructor",
+        "status": "active"
+      },
+      {
+        "upn": "p.lund@riversidesailing.example",
+        "name": "Pia Lund",
+        "department": "Volunteer instructor",
+        "status": "left",
+        "left_on": "2026-09-11"
+      }
+    ],
+    "devices": [
+      {
+        "id": "Y-01",
+        "name": "DOCK-TAB",
+        "user": "h.marsh@riversidesailing.example",
+        "ownership": "corporate",
+        "platform": "ios",
+        "model": "iPad 9",
+        "os_version": "17.6",
+        "serial": "SNY01X",
+        "enrolled": "2025-03-10 10:00:00",
+        "last_checkin": "2026-09-23 09:52:00",
+        "next_checkin": "",
+        "encrypted": true,
+        "passcode": true,
+        "jailbroken": false,
+        "supervised": true,
+        "state": "managed",
+        "apps": [
+          {
+            "name": "Club Mail",
+            "version": "3.2",
+            "managed": true
+          },
+          {
+            "name": "Duty Rota",
+            "version": "1.8",
+            "managed": true
+          }
+        ],
+        "profiles": [
+          "Club-Tablet"
+        ],
+        "description": "Signing-out sheet for boats, kept in the dock office."
+      },
+      {
+        "id": "Y-02",
+        "name": "SHOP-TAB",
+        "user": "k.ferro@riversidesailing.example",
+        "ownership": "corporate",
+        "platform": "ios",
+        "model": "iPad 9",
+        "os_version": "17.6",
+        "serial": "SNY02X",
+        "enrolled": "2026-09-16 14:20:00",
+        "last_checkin": "2026-09-23 09:52:00",
+        "next_checkin": "",
+        "encrypted": true,
+        "passcode": false,
+        "jailbroken": false,
+        "supervised": true,
+        "state": "managed",
+        "apps": [
+          {
+            "name": "Club Mail",
+            "version": "3.2",
+            "managed": true
+          },
+          {
+            "name": "Duty Rota",
+            "version": "1.8",
+            "managed": true
+          }
+        ],
+        "profiles": [
+          "Display-Board"
+        ],
+        "description": "Takes payments in the club shop. Set up last week from the old display tablet."
+      },
+      {
+        "id": "Y-03",
+        "name": "Joy-Phone",
+        "user": "j.obi@riversidesailing.example",
+        "ownership": "personal",
+        "platform": "android",
+        "model": "Galaxy A54",
+        "os_version": "14",
+        "serial": "SNY03X",
+        "enrolled": "2025-03-10 10:00:00",
+        "last_checkin": "2026-09-22 19:10:00",
+        "next_checkin": "2026-09-23 17:30:00",
+        "encrypted": true,
+        "passcode": true,
+        "jailbroken": false,
+        "supervised": false,
+        "state": "managed",
+        "apps": [
+          {
+            "name": "Club Mail",
+            "version": "3.2",
+            "managed": true
+          },
+          {
+            "name": "Duty Rota",
+            "version": "1.8",
+            "managed": true
+          },
+          {
+            "name": "Tide Times",
+            "version": "5.0",
+            "managed": false
+          },
+          {
+            "name": "Camera",
+            "version": "",
+            "managed": false
+          },
+          {
+            "name": "Messages",
+            "version": "",
+            "managed": false
+          }
+        ],
+        "profiles": [],
+        "description": "Joy Obi's own phone. She reads the club's mail on it."
+      },
+      {
+        "id": "Y-04",
+        "name": "RIB-PHONE",
+        "user": "h.marsh@riversidesailing.example",
+        "ownership": "corporate",
+        "platform": "android",
+        "model": "Rugged X5",
+        "os_version": "14",
+        "serial": "SNY04X",
+        "enrolled": "2025-03-10 10:00:00",
+        "last_checkin": "2026-09-23 09:52:00",
+        "next_checkin": "",
+        "encrypted": true,
+        "passcode": true,
+        "jailbroken": false,
+        "supervised": true,
+        "state": "managed",
+        "apps": [
+          {
+            "name": "Club Mail",
+            "version": "3.2",
+            "managed": true
+          },
+          {
+            "name": "Duty Rota",
+            "version": "1.8",
+            "managed": true
+          }
+        ],
+        "profiles": [
+          "Android-Base"
+        ],
+        "description": "The safety boat's phone. Lives in the grab bag.",
+        "location": {
+          "time": "2026-09-23 09:50:00",
+          "place": "Slipway car park, Ferry Lane"
+        }
+      },
+      {
+        "id": "Y-05",
+        "name": "Pia-Phone",
+        "user": "p.lund@riversidesailing.example",
+        "ownership": "personal",
+        "platform": "ios",
+        "model": "iPhone 12",
+        "os_version": "17.5",
+        "serial": "SNY05X",
+        "enrolled": "2025-03-10 10:00:00",
+        "last_checkin": "2026-09-21 08:15:00",
+        "next_checkin": "",
+        "encrypted": true,
+        "passcode": true,
+        "jailbroken": false,
+        "supervised": false,
+        "state": "managed",
+        "apps": [
+          {
+            "name": "Club Mail",
+            "version": "3.2",
+            "managed": true
+          },
+          {
+            "name": "Duty Rota",
+            "version": "1.8",
+            "managed": true
+          },
+          {
+            "name": "Photos",
+            "version": "",
+            "managed": false
+          },
+          {
+            "name": "Maps",
+            "version": "",
+            "managed": false
+          }
+        ],
+        "profiles": [],
+        "description": "Pia Lund's own phone."
+      },
+      {
+        "id": "Y-06",
+        "name": "OFFICE-LAP",
+        "user": "k.ferro@riversidesailing.example",
+        "ownership": "corporate",
+        "platform": "windows",
+        "model": "Latitude 5440",
+        "os_version": "10.0.22631",
+        "serial": "SNY06X",
+        "enrolled": "2025-03-10 10:00:00",
+        "last_checkin": "2026-09-23 09:52:00",
+        "next_checkin": "",
+        "encrypted": true,
+        "passcode": true,
+        "jailbroken": false,
+        "supervised": false,
+        "state": "managed",
+        "apps": [
+          {
+            "name": "Club Mail",
+            "version": "3.2",
+            "managed": true
+          }
+        ],
+        "profiles": [],
+        "description": "The office laptop."
+      }
+    ],
+    "policies": [
+      {
+        "name": "Club-iOS",
+        "platform": "ios",
+        "ownership": "corporate",
+        "min_os": "17.0",
+        "require_passcode": true,
+        "require_encryption": true
+      },
+      {
+        "name": "Own-iOS",
+        "platform": "ios",
+        "ownership": "personal",
+        "min_os": "16.0",
+        "require_passcode": true
+      },
+      {
+        "name": "Club-Android",
+        "platform": "android",
+        "ownership": "any",
+        "min_os": "13",
+        "require_passcode": true,
+        "block_jailbroken": true,
+        "max_checkin_days": 14
+      },
+      {
+        "name": "Club-Windows",
+        "platform": "windows",
+        "ownership": "corporate",
+        "min_os": "10.0.22000",
+        "require_encryption": true
+      }
+    ],
+    "profiles": [
+      {
+        "name": "Club-Tablet",
+        "platform": "ios",
+        "description": "The club's working tablets: passcode, club mail, the rota.",
+        "sets": {
+          "passcode": true
+        }
+      },
+      {
+        "name": "Display-Board",
+        "platform": "ios",
+        "description": "The race results board in the clubhouse: no passcode, screen always on.",
+        "sets": {
+          "passcode": false
+        }
+      },
+      {
+        "name": "Android-Base",
+        "platform": "android",
+        "description": "The club's Android phones: passcode and encryption.",
+        "sets": {
+          "passcode": true,
+          "encryption": true
+        }
+      }
+    ],
+    "access": [
+      "mail",
+      "files"
+    ],
+    "exemptions": [],
+    "log": [
+      {
+        "time": "2026-09-16 14:20:00",
+        "device": "Y-02",
+        "text": "Enrolled. Profile Display-Board applied."
+      },
+      {
+        "time": "2026-09-22 19:10:00",
+        "device": "Y-03",
+        "text": "Checked in."
+      },
+      {
+        "time": "2026-09-21 08:15:00",
+        "device": "Y-05",
+        "text": "Checked in."
+      }
+    ]
+  }
+}

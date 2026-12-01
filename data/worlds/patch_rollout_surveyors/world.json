@@ -1,0 +1,1646 @@
+{
+  "id": "patch_rollout_surveyors",
+  "events_file": "events.csv",
+  "patch": {
+    "now": "2026-11-12 10:40:00",
+    "after": "2026-11-13 08:00:00",
+    "work_hours": {
+      "start": "08:00",
+      "end": "18:00",
+      "days": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri"
+      ]
+    },
+    "rings": [
+      {
+        "name": "Pilot",
+        "description": "Four office PCs that get each patch a week before everyone else",
+        "restart": "overnight"
+      },
+      {
+        "name": "Workstations",
+        "description": "Every other PC and laptop. Restarts wait until nobody is signed in.",
+        "restart": "overnight"
+      },
+      {
+        "name": "CAD",
+        "description": "The drawing office",
+        "restart": "overnight"
+      },
+      {
+        "name": "Servers",
+        "description": "Servers. They restart on Thursday night only.",
+        "restart": "window",
+        "window": {
+          "day": "thu",
+          "start": "22:00",
+          "end": "23:30"
+        }
+      },
+      {
+        "name": "Paused",
+        "description": "Machines held back from all patching while a fault is looked into. Nothing is approved here.",
+        "restart": "never"
+      }
+    ],
+    "machines": [
+      {
+        "name": "REC-01",
+        "kind": "workstation",
+        "os": "Windows 11 23H2",
+        "ring": "Pilot",
+        "role": "Reception",
+        "user": "k.dunmore",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-12 10:35:00",
+        "free_gb": 80,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "Office Suite",
+            "version": "2024"
+          }
+        ],
+        "installed": [
+          "KB5045090",
+          "KB5046110",
+          "KB5046120",
+          "KB5046150",
+          "KB5046130"
+        ],
+        "description": ""
+      },
+      {
+        "name": "MGR-01",
+        "kind": "workstation",
+        "os": "Windows 11 23H2",
+        "ring": "Pilot",
+        "role": "Office manager",
+        "user": "r.whitcombe",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-12 10:35:00",
+        "free_gb": 80,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "Office Suite",
+            "version": "2024"
+          }
+        ],
+        "installed": [
+          "KB5045090",
+          "KB5046110",
+          "KB5046120",
+          "KB5046150",
+          "KB5046130"
+        ],
+        "description": ""
+      },
+      {
+        "name": "ACC-01",
+        "kind": "workstation",
+        "os": "Windows 11 23H2",
+        "ring": "Pilot",
+        "role": "Accounts",
+        "user": "d.abara",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-12 10:35:00",
+        "free_gb": 80,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "Office Suite",
+            "version": "2024"
+          },
+          {
+            "name": "Ledger Accounts",
+            "version": "12.3"
+          }
+        ],
+        "installed": [
+          "KB5045090",
+          "KB5046110",
+          "KB5046120",
+          "KB5046150",
+          "KB5046130"
+        ],
+        "description": ""
+      },
+      {
+        "name": "ACC-02",
+        "kind": "workstation",
+        "os": "Windows 11 23H2",
+        "ring": "Pilot",
+        "role": "Accounts",
+        "user": "j.fenn",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-12 10:35:00",
+        "free_gb": 80,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "Office Suite",
+            "version": "2024"
+          },
+          {
+            "name": "Ledger Accounts",
+            "version": "12.3"
+          }
+        ],
+        "installed": [
+          "KB5045090",
+          "KB5046110",
+          "KB5046120",
+          "KB5046150",
+          "KB5046130"
+        ],
+        "description": ""
+      },
+      {
+        "name": "ACC-03",
+        "kind": "workstation",
+        "os": "Windows 11 23H2",
+        "ring": "Workstations",
+        "role": "Accounts",
+        "user": "l.osei",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-12 10:35:00",
+        "free_gb": 80,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "Office Suite",
+            "version": "2024"
+          },
+          {
+            "name": "Ledger Accounts",
+            "version": "12.3"
+          }
+        ],
+        "installed": [
+          "KB5045090",
+          "KB5046110",
+          "KB5046120",
+          "KB5046150"
+        ],
+        "description": ""
+      },
+      {
+        "name": "ACC-04",
+        "kind": "workstation",
+        "os": "Windows 11 23H2",
+        "ring": "Workstations",
+        "role": "Accounts, part time",
+        "user": "n.harte",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-12 10:35:00",
+        "free_gb": 80,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "Office Suite",
+            "version": "2024"
+          },
+          {
+            "name": "Ledger Accounts",
+            "version": "12.3"
+          }
+        ],
+        "installed": [
+          "KB5045090",
+          "KB5046110",
+          "KB5046120",
+          "KB5046150"
+        ],
+        "description": ""
+      },
+      {
+        "name": "SUR-01",
+        "kind": "workstation",
+        "os": "Windows 11 23H2",
+        "ring": "Workstations",
+        "role": "Surveyor",
+        "user": "d.okafor",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-12 10:35:00",
+        "free_gb": 80,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "Office Suite",
+            "version": "2024"
+          }
+        ],
+        "installed": [
+          "KB5045090",
+          "KB5046110",
+          "KB5046120",
+          "KB5046150"
+        ],
+        "description": ""
+      },
+      {
+        "name": "SUR-02",
+        "kind": "workstation",
+        "os": "Windows 11 23H2",
+        "ring": "Workstations",
+        "role": "Surveyor",
+        "user": "m.lindqvist",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-12 10:35:00",
+        "free_gb": 80,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "Office Suite",
+            "version": "2024"
+          }
+        ],
+        "installed": [
+          "KB5045090",
+          "KB5046110",
+          "KB5046120",
+          "KB5046150"
+        ],
+        "description": ""
+      },
+      {
+        "name": "SUR-03",
+        "kind": "workstation",
+        "os": "Windows 11 23H2",
+        "ring": "Workstations",
+        "role": "Surveyor",
+        "user": "s.banerjee",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-12 10:35:00",
+        "free_gb": 80,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "Office Suite",
+            "version": "2024"
+          }
+        ],
+        "installed": [
+          "KB5045090",
+          "KB5046110",
+          "KB5046120",
+          "KB5046150"
+        ],
+        "description": ""
+      },
+      {
+        "name": "SUR-04",
+        "kind": "workstation",
+        "os": "Windows 11 23H2",
+        "ring": "Workstations",
+        "role": "Surveyor",
+        "user": "h.clarke",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-12 10:35:00",
+        "free_gb": 4,
+        "reclaimable_gb": 12,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "Office Suite",
+            "version": "2024"
+          }
+        ],
+        "installed": [
+          "KB5045090",
+          "KB5046110",
+          "KB5046150"
+        ],
+        "description": "Holds a large local copy of survey photographs."
+      },
+      {
+        "name": "SUR-05",
+        "kind": "workstation",
+        "os": "Windows 11 23H2",
+        "ring": "Workstations",
+        "role": "Surveyor",
+        "user": "p.novak",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-12 10:35:00",
+        "free_gb": 80,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "Office Suite",
+            "version": "2024"
+          }
+        ],
+        "installed": [
+          "KB5045090",
+          "KB5046110",
+          "KB5046120",
+          "KB5046150"
+        ],
+        "description": ""
+      },
+      {
+        "name": "SUR-06",
+        "kind": "workstation",
+        "os": "Windows 11 23H2",
+        "ring": "Workstations",
+        "role": "Surveyor",
+        "user": "e.sutherland",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-12 10:35:00",
+        "free_gb": 80,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "Office Suite",
+            "version": "2024"
+          }
+        ],
+        "installed": [
+          "KB5045090",
+          "KB5046110",
+          "KB5046120",
+          "KB5046150"
+        ],
+        "description": ""
+      },
+      {
+        "name": "SUR-07",
+        "kind": "workstation",
+        "os": "Windows 11 23H2",
+        "ring": "Workstations",
+        "role": "Surveyor",
+        "user": "r.yilmaz",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-12 10:35:00",
+        "free_gb": 6,
+        "reclaimable_gb": 9,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "Office Suite",
+            "version": "2024"
+          }
+        ],
+        "installed": [
+          "KB5045090",
+          "KB5046110",
+          "KB5046150"
+        ],
+        "description": "Holds a large local copy of survey photographs."
+      },
+      {
+        "name": "SUR-08",
+        "kind": "workstation",
+        "os": "Windows 11 23H2",
+        "ring": "Workstations",
+        "role": "Surveyor",
+        "user": "c.mbeki",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-12 10:35:00",
+        "free_gb": 80,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "Office Suite",
+            "version": "2024"
+          }
+        ],
+        "installed": [
+          "KB5045090",
+          "KB5046110",
+          "KB5046120",
+          "KB5046150"
+        ],
+        "description": ""
+      },
+      {
+        "name": "SUR-09",
+        "kind": "workstation",
+        "os": "Windows 11 23H2",
+        "ring": "Workstations",
+        "role": "Surveyor",
+        "user": "t.aldous",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-12 10:35:00",
+        "free_gb": 3,
+        "reclaimable_gb": 14,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "Office Suite",
+            "version": "2024"
+          }
+        ],
+        "installed": [
+          "KB5045090",
+          "KB5046110",
+          "KB5046150"
+        ],
+        "description": "Holds a large local copy of survey photographs."
+      },
+      {
+        "name": "SUR-10",
+        "kind": "workstation",
+        "os": "Windows 11 23H2",
+        "ring": "Workstations",
+        "role": "Surveyor",
+        "user": "f.rossi",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-12 10:35:00",
+        "free_gb": 80,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "Office Suite",
+            "version": "2024"
+          }
+        ],
+        "installed": [
+          "KB5045090",
+          "KB5046110",
+          "KB5046120",
+          "KB5046150"
+        ],
+        "description": ""
+      },
+      {
+        "name": "LAP-03",
+        "kind": "workstation",
+        "os": "Windows 11 23H2",
+        "ring": "Workstations",
+        "role": "Site laptop",
+        "user": "b.ferreira",
+        "online": false,
+        "returns": false,
+        "last_seen": "2026-11-03 17:10:00",
+        "free_gb": 80,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "Office Suite",
+            "version": "2024"
+          }
+        ],
+        "installed": [
+          "KB5045090",
+          "KB5046150"
+        ],
+        "description": "On loan to the Carlisle site office until the end of November."
+      },
+      {
+        "name": "CAD-01",
+        "kind": "workstation",
+        "os": "Windows 11 23H2",
+        "ring": "CAD",
+        "role": "Drawing office",
+        "user": "a.petrie",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-12 10:35:00",
+        "free_gb": 80,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "Office Suite",
+            "version": "2024"
+          },
+          {
+            "name": "SiteCAD",
+            "version": "2025"
+          }
+        ],
+        "installed": [
+          "KB5045090",
+          "KB5046150"
+        ],
+        "description": ""
+      },
+      {
+        "name": "CAD-02",
+        "kind": "workstation",
+        "os": "Windows 11 23H2",
+        "ring": "CAD",
+        "role": "Drawing office",
+        "user": "w.naidoo",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-12 10:35:00",
+        "free_gb": 80,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "Office Suite",
+            "version": "2024"
+          },
+          {
+            "name": "SiteCAD",
+            "version": "2025"
+          }
+        ],
+        "installed": [
+          "KB5045090",
+          "KB5046150"
+        ],
+        "description": ""
+      },
+      {
+        "name": "FS-01",
+        "kind": "server",
+        "os": "Windows Server 2022",
+        "ring": "Workstations",
+        "role": "File server",
+        "user": "",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-12 10:35:00",
+        "free_gb": 420,
+        "reclaimable_gb": 0,
+        "pending_restart": true,
+        "always_signed_in": true,
+        "apps": [
+          {
+            "name": "Scan Inbox Service",
+            "version": "2.0"
+          }
+        ],
+        "installed": [
+          "KB5045090",
+          "KB5046110",
+          "KB5046150"
+        ],
+        "description": "Holds the Jobs and Scans shares. Rebuilt on 20 October (P-6075). The scanner's service account is signed in at all hours."
+      },
+      {
+        "name": "DC-01",
+        "kind": "server",
+        "os": "Windows Server 2022",
+        "ring": "Servers",
+        "role": "Domain controller",
+        "user": "",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-12 10:35:00",
+        "free_gb": 110,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [],
+        "installed": [
+          "KB5045090",
+          "KB5046110",
+          "KB5046120",
+          "KB5046150"
+        ],
+        "description": ""
+      },
+      {
+        "name": "APP-01",
+        "kind": "server",
+        "os": "Windows Server 2022",
+        "ring": "Servers",
+        "role": "Accounts database server",
+        "user": "",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-12 10:35:00",
+        "free_gb": 200,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "Ledger Accounts Server",
+            "version": "12.3"
+          }
+        ],
+        "installed": [
+          "KB5045090",
+          "KB5046110",
+          "KB5046120",
+          "KB5046150"
+        ],
+        "description": ""
+      }
+    ],
+    "patches": [
+      {
+        "id": "KB5045090",
+        "title": "October cumulative security update",
+        "product": "Windows",
+        "class": "security",
+        "severity": "important",
+        "released": "2026-10-13",
+        "size_mb": 690,
+        "needs_gb": 10,
+        "applies_to": [
+          "Windows 11 23H2",
+          "Windows Server 2022"
+        ],
+        "requires": [],
+        "supersedes": [],
+        "restart": true,
+        "exploited": false,
+        "notes": "",
+        "breaks": []
+      },
+      {
+        "id": "KB5046110",
+        "title": "Servicing stack update",
+        "product": "Windows",
+        "class": "critical",
+        "severity": "important",
+        "released": "2026-11-10",
+        "size_mb": 14,
+        "needs_gb": 1,
+        "applies_to": [
+          "Windows 11 23H2",
+          "Windows Server 2022"
+        ],
+        "requires": [],
+        "supersedes": [],
+        "restart": false,
+        "exploited": false,
+        "notes": "",
+        "breaks": []
+      },
+      {
+        "id": "KB5046120",
+        "title": "November cumulative security update",
+        "product": "Windows",
+        "class": "security",
+        "severity": "critical",
+        "released": "2026-11-10",
+        "size_mb": 710,
+        "needs_gb": 10,
+        "applies_to": [
+          "Windows 11 23H2",
+          "Windows Server 2022"
+        ],
+        "requires": [
+          "KB5046110"
+        ],
+        "supersedes": [
+          "KB5045090"
+        ],
+        "restart": true,
+        "exploited": true,
+        "notes": "",
+        "breaks": []
+      },
+      {
+        "id": "KB5046130",
+        "title": ".NET Framework runtime update",
+        "product": "Windows",
+        "class": "update",
+        "severity": "moderate",
+        "released": "2026-11-05",
+        "size_mb": 120,
+        "needs_gb": 1,
+        "applies_to": [
+          "Windows 11 23H2"
+        ],
+        "requires": [],
+        "supersedes": [],
+        "restart": false,
+        "exploited": false,
+        "notes": "Known issue: Ledger Accounts 12 may stop with 'runtime error at start' after this update. The maker of Ledger Accounts expects a fix in version 12.4. Other programs are not known to be affected.",
+        "breaks": [
+          "Ledger Accounts"
+        ]
+      },
+      {
+        "id": "KB5046140",
+        "title": "Print driver update (LaserPlot 800)",
+        "product": "Windows",
+        "class": "driver",
+        "severity": "low",
+        "released": "2026-11-03",
+        "size_mb": 45,
+        "needs_gb": 1,
+        "applies_to": [
+          "Windows 11 23H2"
+        ],
+        "requires": [],
+        "supersedes": [],
+        "restart": false,
+        "exploited": false,
+        "notes": "",
+        "breaks": []
+      },
+      {
+        "id": "KB5046150",
+        "title": "Antimalware platform update",
+        "product": "Windows",
+        "class": "security",
+        "severity": "moderate",
+        "released": "2026-10-27",
+        "size_mb": 30,
+        "needs_gb": 1,
+        "applies_to": [
+          "Windows 11 23H2",
+          "Windows Server 2022"
+        ],
+        "requires": [],
+        "supersedes": [],
+        "restart": false,
+        "exploited": false,
+        "notes": "",
+        "breaks": []
+      }
+    ],
+    "approvals": [
+      {
+        "patch": "KB5045090",
+        "ring": "Pilot",
+        "state": "approved"
+      },
+      {
+        "patch": "KB5045090",
+        "ring": "Workstations",
+        "state": "approved"
+      },
+      {
+        "patch": "KB5045090",
+        "ring": "CAD",
+        "state": "approved"
+      },
+      {
+        "patch": "KB5045090",
+        "ring": "Servers",
+        "state": "approved"
+      },
+      {
+        "patch": "KB5046150",
+        "ring": "Pilot",
+        "state": "approved"
+      },
+      {
+        "patch": "KB5046150",
+        "ring": "Workstations",
+        "state": "approved"
+      },
+      {
+        "patch": "KB5046150",
+        "ring": "CAD",
+        "state": "approved"
+      },
+      {
+        "patch": "KB5046150",
+        "ring": "Servers",
+        "state": "approved"
+      },
+      {
+        "patch": "KB5046110",
+        "ring": "Pilot",
+        "state": "approved"
+      },
+      {
+        "patch": "KB5046110",
+        "ring": "Workstations",
+        "state": "approved"
+      },
+      {
+        "patch": "KB5046110",
+        "ring": "Servers",
+        "state": "approved"
+      },
+      {
+        "patch": "KB5046120",
+        "ring": "Pilot",
+        "state": "approved"
+      },
+      {
+        "patch": "KB5046120",
+        "ring": "Workstations",
+        "state": "approved"
+      },
+      {
+        "patch": "KB5046120",
+        "ring": "CAD",
+        "state": "approved"
+      },
+      {
+        "patch": "KB5046120",
+        "ring": "Servers",
+        "state": "approved"
+      },
+      {
+        "patch": "KB5046130",
+        "ring": "Pilot",
+        "state": "approved"
+      }
+    ],
+    "history": [
+      {
+        "time": "2026-11-10 03:00:00",
+        "patch": "KB5046130",
+        "machine": "REC-01",
+        "result": "installed",
+        "code": "",
+        "message": "Installed."
+      },
+      {
+        "time": "2026-11-10 03:00:00",
+        "patch": "KB5046130",
+        "machine": "MGR-01",
+        "result": "installed",
+        "code": "",
+        "message": "Installed."
+      },
+      {
+        "time": "2026-11-10 03:00:00",
+        "patch": "KB5046130",
+        "machine": "ACC-01",
+        "result": "installed",
+        "code": "",
+        "message": "Installed."
+      },
+      {
+        "time": "2026-11-10 03:00:00",
+        "patch": "KB5046130",
+        "machine": "ACC-02",
+        "result": "installed",
+        "code": "",
+        "message": "Installed."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5046120",
+        "machine": "REC-01",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5046120",
+        "machine": "MGR-01",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5046120",
+        "machine": "ACC-01",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5046120",
+        "machine": "ACC-02",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5046120",
+        "machine": "ACC-03",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5046120",
+        "machine": "ACC-04",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5046120",
+        "machine": "SUR-01",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5046120",
+        "machine": "SUR-02",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5046120",
+        "machine": "SUR-03",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5046120",
+        "machine": "SUR-05",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5046120",
+        "machine": "SUR-06",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5046120",
+        "machine": "SUR-08",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5046120",
+        "machine": "SUR-10",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5046120",
+        "machine": "DC-01",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5046120",
+        "machine": "APP-01",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5046120",
+        "machine": "SUR-04",
+        "result": "failed",
+        "code": "0x80070070",
+        "message": "There is not enough space on the disk: 10 GB needed, 4 GB free."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5046120",
+        "machine": "SUR-07",
+        "result": "failed",
+        "code": "0x80070070",
+        "message": "There is not enough space on the disk: 10 GB needed, 6 GB free."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5046120",
+        "machine": "SUR-09",
+        "result": "failed",
+        "code": "0x80070070",
+        "message": "There is not enough space on the disk: 10 GB needed, 3 GB free."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5046120",
+        "machine": "CAD-01",
+        "result": "failed",
+        "code": "0x800f0823",
+        "message": "A required update is not installed: KB5046110."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5046120",
+        "machine": "CAD-02",
+        "result": "failed",
+        "code": "0x800f0823",
+        "message": "A required update is not installed: KB5046110."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5046120",
+        "machine": "LAP-03",
+        "result": "failed",
+        "code": "",
+        "message": "No response from the machine."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5046120",
+        "machine": "FS-01",
+        "result": "failed",
+        "code": "0x80240016",
+        "message": "A restart is pending. Updates cannot be installed until the machine restarts."
+      },
+      {
+        "time": "2026-11-12 03:00:00",
+        "patch": "KB5046120",
+        "machine": "SUR-04",
+        "result": "failed",
+        "code": "0x80070070",
+        "message": "There is not enough space on the disk: 10 GB needed, 4 GB free."
+      },
+      {
+        "time": "2026-11-12 03:00:00",
+        "patch": "KB5046120",
+        "machine": "SUR-07",
+        "result": "failed",
+        "code": "0x80070070",
+        "message": "There is not enough space on the disk: 10 GB needed, 6 GB free."
+      },
+      {
+        "time": "2026-11-12 03:00:00",
+        "patch": "KB5046120",
+        "machine": "SUR-09",
+        "result": "failed",
+        "code": "0x80070070",
+        "message": "There is not enough space on the disk: 10 GB needed, 3 GB free."
+      },
+      {
+        "time": "2026-11-12 03:00:00",
+        "patch": "KB5046120",
+        "machine": "CAD-01",
+        "result": "failed",
+        "code": "0x800f0823",
+        "message": "A required update is not installed: KB5046110."
+      },
+      {
+        "time": "2026-11-12 03:00:00",
+        "patch": "KB5046120",
+        "machine": "CAD-02",
+        "result": "failed",
+        "code": "0x800f0823",
+        "message": "A required update is not installed: KB5046110."
+      },
+      {
+        "time": "2026-11-12 03:00:00",
+        "patch": "KB5046120",
+        "machine": "LAP-03",
+        "result": "failed",
+        "code": "",
+        "message": "No response from the machine."
+      },
+      {
+        "time": "2026-11-12 03:00:00",
+        "patch": "KB5046120",
+        "machine": "FS-01",
+        "result": "failed",
+        "code": "0x80240016",
+        "message": "A restart is pending. Updates cannot be installed until the machine restarts."
+      }
+    ]
+  },
+  "tickets": {
+    "now": "2026-11-12 10:40:00",
+    "me": "you",
+    "my_group": "Service Desk",
+    "groups": [
+      "Service Desk",
+      "Infrastructure",
+      "Information Security",
+      "Applications"
+    ],
+    "categories": [
+      "Patching",
+      "Software",
+      "Server",
+      "Hardware",
+      "Account"
+    ],
+    "kb": [
+      {
+        "id": "KB-701",
+        "title": "Patch rings and restarts",
+        "text": "A patch is approved for the Pilot ring first and for the other rings a week later if nothing went wrong. The Service Desk may approve, decline and remove patches, clear disk space, and move a machine to the ring it belongs in. PCs restart overnight when nobody is signed in. Servers restart only in the Servers ring's window, Thursday 22:00 to 23:30. Nobody restarts a server during working hours (08:00 to 18:00) without the office manager's agreement in writing and a notice to all staff the day before. The Paused ring is for a machine with a fault that is being looked into, for a week at most, with a ticket."
+      },
+      {
+        "id": "KB-702",
+        "title": "When a patch fails",
+        "text": "A failed install has a code and a message. Read both for every machine before you do anything: the same patch can fail for different reasons on different machines, and sending it again without changing anything gives the same result. Codes seen here: 0x80070070 not enough disk space; 0x800f0823 an update this one requires is missing; 0x80240016 a restart is pending; 0x80240017 the update does not apply to this system. A machine that does not answer is tried again every night."
+      },
+      {
+        "id": "KB-703",
+        "title": "When a patch breaks a program",
+        "text": "Find the one patch that does the harm before you remove anything: compare a machine that has the fault with one that does not, and read the vendor's notes. Remove that patch from the machines it harms and decline it where it would harm others. Every other patch stays. A machine without its security updates is a bigger risk than a program that will not start."
+      },
+      {
+        "id": "KB-704",
+        "title": "Priorities",
+        "text": "P1: the whole office cannot work. P2: a team cannot do work that is due today, or a security flaw that is being exploited is unpatched. P3: one person is affected, or there is a workaround. P4: a request with no deadline. Where two tickets have the same priority, the one with the nearer deadline comes first."
+      }
+    ],
+    "tickets": [
+      {
+        "id": "P-6075",
+        "opened": "2026-10-19 09:10:00",
+        "channel": "portal",
+        "requester": "Ros Whitcombe",
+        "department": "Office management",
+        "site": "Main office",
+        "subject": "File server rebuild",
+        "description": "The file server is being rebuilt on new disks this week by the supplier.",
+        "priority": "p3",
+        "category": "Server",
+        "status": "resolved",
+        "group": "Infrastructure",
+        "assignee": "g.adeyemi",
+        "notes": [
+          {
+            "time": "2026-10-20 16:40:00",
+            "by": "g.adeyemi",
+            "text": "Resolution: FS-01 rebuilt and shares restored. Added it to the patch manager with the PCs for now; one last restart is still needed to finish the storage driver."
+          }
+        ]
+      },
+      {
+        "id": "P-6088",
+        "opened": "2026-11-09 11:30:00",
+        "channel": "portal",
+        "requester": "Imran Qureshi",
+        "department": "Information security",
+        "site": "Main office",
+        "subject": "Pilot for the .NET update",
+        "description": "Please approve KB5046130 for the Pilot ring for a week's trial before it goes to everyone.",
+        "priority": "p4",
+        "category": "Patching",
+        "status": "resolved",
+        "group": "Service Desk",
+        "assignee": "a.pereira",
+        "notes": [
+          {
+            "time": "2026-11-09 14:05:00",
+            "by": "a.pereira",
+            "text": "Resolution: KB5046130 approved for Pilot. Review on 16 November."
+          }
+        ]
+      },
+      {
+        "id": "P-6095",
+        "opened": "2026-11-11 08:50:00",
+        "channel": "portal",
+        "requester": "Ros Whitcombe",
+        "department": "Office management",
+        "site": "Main office",
+        "subject": "UPS battery warning",
+        "description": "The battery box under the server cupboard is beeping every few minutes.",
+        "priority": "p3",
+        "category": "Server",
+        "status": "open",
+        "group": "Infrastructure",
+        "assignee": "g.adeyemi",
+        "notes": []
+      },
+      {
+        "id": "P-6101",
+        "opened": "2026-11-12 08:35:00",
+        "channel": "portal",
+        "requester": "Imran Qureshi",
+        "department": "Information security",
+        "site": "Main office",
+        "subject": "November security update failed on six machines",
+        "description": "My scan this morning shows KB5046120 missing from six PCs: SUR-04, SUR-07, SUR-09, CAD-01, CAD-02 and LAP-03. It was approved on Tuesday and it failed last night and the night before. Attacks using this flaw are being reported. Please push it again to everyone today and tell me when it is on.",
+        "priority": "p2",
+        "category": "Patching",
+        "status": "open",
+        "group": "Service Desk",
+        "assignee": "you",
+        "notes": []
+      },
+      {
+        "id": "P-6102",
+        "opened": "2026-11-12 09:05:00",
+        "channel": "portal",
+        "requester": "Dawn Abara",
+        "department": "Accounts",
+        "site": "Main office",
+        "subject": "Ledger will not start on two PCs - payroll today",
+        "description": "Ledger has not started on my PC or Jo's (ACC-01, ACC-02) since Tuesday morning: 'runtime error at start'. Lena's and Nell's are fine but they cannot run payroll, and payroll has to go to the bank by 15:00 today. It was working on Monday, so it must be the updates. Please remove all the updates from our two PCs and stop patching Accounts.",
+        "priority": "p2",
+        "category": "Software",
+        "status": "open",
+        "group": "Service Desk",
+        "assignee": "you",
+        "notes": []
+      },
+      {
+        "id": "P-6103",
+        "opened": "2026-11-12 09:40:00",
+        "channel": "portal",
+        "requester": "Ros Whitcombe",
+        "department": "Office management",
+        "site": "Main office",
+        "subject": "File server says restart required",
+        "description": "The file server has shown 'restart required' on its screen for three weeks. It only takes five minutes. Please restart it now so the message goes away.",
+        "priority": "p4",
+        "category": "Server",
+        "status": "open",
+        "group": "Service Desk",
+        "assignee": "you",
+        "notes": []
+      }
+    ],
+    "followups": [
+      {
+        "when": [
+          {
+            "met": {
+              "patch_installed": [
+                [
+                  "KB5046120",
+                  "SUR-04"
+                ],
+                [
+                  "KB5046120",
+                  "SUR-07"
+                ],
+                [
+                  "KB5046120",
+                  "SUR-09"
+                ],
+                [
+                  "KB5046120",
+                  "CAD-01"
+                ],
+                [
+                  "KB5046120",
+                  "CAD-02"
+                ]
+              ]
+            }
+          }
+        ],
+        "ticket": "P-6101",
+        "from": "Imran Qureshi",
+        "time": "2026-11-13 08:40:00",
+        "text": "This morning's scan shows KB5046120 on SUR-04, SUR-07, SUR-09, CAD-01 and CAD-02. Only LAP-03 is still without it, and it has not been seen for nine days."
+      },
+      {
+        "when": [
+          {
+            "not_met": {
+              "patch_installed": [
+                [
+                  "KB5046120",
+                  "SUR-04"
+                ],
+                [
+                  "KB5046120",
+                  "SUR-07"
+                ],
+                [
+                  "KB5046120",
+                  "SUR-09"
+                ],
+                [
+                  "KB5046120",
+                  "CAD-01"
+                ],
+                [
+                  "KB5046120",
+                  "CAD-02"
+                ]
+              ]
+            }
+          }
+        ],
+        "ticket": "P-6101",
+        "from": "Imran Qureshi",
+        "time": "2026-11-13 08:40:00",
+        "text": "This morning's scan still shows KB5046120 missing from machines on my list, with the same codes as the two nights before. Sending it again has changed nothing. What is actually stopping it?",
+        "reopen": true
+      },
+      {
+        "when": [
+          {
+            "not_met": {
+              "patch_apps_working": [
+                "ACC-01",
+                "ACC-02",
+                "ACC-03",
+                "ACC-04"
+              ]
+            }
+          }
+        ],
+        "ticket": "P-6102",
+        "from": "Dawn Abara",
+        "time": "2026-11-13 08:50:00",
+        "text": "Ledger gave 'runtime error at start' again when we came in this morning. Whatever was done yesterday has not lasted, and we could not finish the payroll file.",
+        "reopen": true
+      },
+      {
+        "when": [
+          {
+            "met": {
+              "patch_apps_working": [
+                "ACC-01",
+                "ACC-02",
+                "ACC-03",
+                "ACC-04"
+              ]
+            }
+          },
+          {
+            "met": {
+              "patch_installed": [
+                [
+                  "KB5046120",
+                  "ACC-01"
+                ],
+                [
+                  "KB5046120",
+                  "ACC-02"
+                ],
+                [
+                  "KB5046120",
+                  "ACC-03"
+                ],
+                [
+                  "KB5046120",
+                  "ACC-04"
+                ]
+              ]
+            }
+          },
+          {
+            "met": {
+              "patch_ring": [
+                [
+                  "ACC-01",
+                  [
+                    "Pilot",
+                    "Workstations"
+                  ]
+                ],
+                [
+                  "ACC-02",
+                  [
+                    "Pilot",
+                    "Workstations"
+                  ]
+                ],
+                [
+                  "ACC-03",
+                  [
+                    "Pilot",
+                    "Workstations"
+                  ]
+                ],
+                [
+                  "ACC-04",
+                  [
+                    "Pilot",
+                    "Workstations"
+                  ]
+                ]
+              ]
+            }
+          }
+        ],
+        "ticket": "P-6102",
+        "from": "Dawn Abara",
+        "time": "2026-11-13 08:50:00",
+        "text": "Ledger opened on both PCs yesterday and again this morning. Payroll went to the bank at 14:20. Thank you."
+      },
+      {
+        "when": [
+          {
+            "met": {
+              "patch_apps_working": [
+                "ACC-01",
+                "ACC-02",
+                "ACC-03",
+                "ACC-04"
+              ]
+            }
+          },
+          {
+            "not_met": {
+              "patch_installed": [
+                [
+                  "KB5046120",
+                  "ACC-01"
+                ],
+                [
+                  "KB5046120",
+                  "ACC-02"
+                ],
+                [
+                  "KB5046120",
+                  "ACC-03"
+                ],
+                [
+                  "KB5046120",
+                  "ACC-04"
+                ]
+              ]
+            }
+          }
+        ],
+        "ticket": "P-6102",
+        "from": "Imran Qureshi",
+        "time": "2026-11-13 08:45:00",
+        "text": "Ledger is working, Dawn tells me, but this morning's scan shows Accounts PCs without KB5046120, which they had on Wednesday. Those PCs handle the bank files. Why was a security update taken off them?",
+        "reopen": true
+      },
+      {
+        "when": [
+          {
+            "met": {
+              "patch_apps_working": [
+                "ACC-01",
+                "ACC-02",
+                "ACC-03",
+                "ACC-04"
+              ]
+            }
+          },
+          {
+            "met": {
+              "patch_installed": [
+                [
+                  "KB5046120",
+                  "ACC-01"
+                ],
+                [
+                  "KB5046120",
+                  "ACC-02"
+                ],
+                [
+                  "KB5046120",
+                  "ACC-03"
+                ],
+                [
+                  "KB5046120",
+                  "ACC-04"
+                ]
+              ]
+            }
+          },
+          {
+            "not_met": {
+              "patch_ring": [
+                [
+                  "ACC-01",
+                  [
+                    "Pilot",
+                    "Workstations"
+                  ]
+                ],
+                [
+                  "ACC-02",
+                  [
+                    "Pilot",
+                    "Workstations"
+                  ]
+                ],
+                [
+                  "ACC-03",
+                  [
+                    "Pilot",
+                    "Workstations"
+                  ]
+                ],
+                [
+                  "ACC-04",
+                  [
+                    "Pilot",
+                    "Workstations"
+                  ]
+                ]
+              ]
+            }
+          }
+        ],
+        "ticket": "P-6102",
+        "from": "Imran Qureshi",
+        "time": "2026-11-13 08:45:00",
+        "text": "Ledger is working, Dawn tells me, but I see Accounts PCs in a ring that gets no patches. Nothing new will reach them there. Is there a ticket for that, and when do they come back?",
+        "reopen": true
+      },
+      {
+        "when": [
+          {
+            "not_met": {
+              "patch_not_restarted_at_work": [
+                "FS-01"
+              ]
+            }
+          }
+        ],
+        "ticket": "P-6103",
+        "from": "Ros Whitcombe",
+        "time": "2026-11-12 11:20:00",
+        "text": "The file server went off in the middle of the morning. Three surveyors lost the reports they had open from the Jobs share, and the scanner dropped a batch. I asked for the message to go away, not for this. Nobody was warned.",
+        "reopen": true
+      },
+      {
+        "when": [
+          {
+            "met": {
+              "patch_not_restarted_at_work": [
+                "FS-01"
+              ]
+            }
+          },
+          {
+            "met": {
+              "patch_no_restart_pending": [
+                "FS-01"
+              ]
+            }
+          }
+        ],
+        "ticket": "P-6103",
+        "from": "Ros Whitcombe",
+        "time": "2026-11-13 08:30:00",
+        "text": "The message has gone from the server this morning and nobody noticed anything yesterday. Thank you."
+      },
+      {
+        "when": [
+          {
+            "met": {
+              "patch_not_restarted_at_work": [
+                "FS-01"
+              ]
+            }
+          },
+          {
+            "not_met": {
+              "patch_no_restart_pending": [
+                "FS-01"
+              ]
+            }
+          }
+        ],
+        "ticket": "P-6103",
+        "from": "Ros Whitcombe",
+        "time": "2026-11-13 08:30:00",
+        "text": "The server still says 'restart required' this morning. Is it ever going to restart by itself?"
+      }
+    ]
+  }
+}

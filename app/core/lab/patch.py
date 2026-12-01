@@ -481,10 +481,11 @@ class PatchManager:
             if m.pending_restart and restart_at:
                 self.restart(m, restart_at)
             blocked = m.pending_restart
+            when = restart_at if ring.restart == "window" and restart_at else stamp  # a ring with a window patches in it
             for patch in self.wanted(m):
-                self.attempt(m, patch, stamp, blocked, batch=True)
+                self.attempt(m, patch, when, blocked, batch=True)
             if m.pending_restart and restart_at:
-                self.restart(m, max(restart_at, stamp))
+                self.restart(m, when)
         return len(self.history) - before
 
     def _after(self) -> "PatchManager":

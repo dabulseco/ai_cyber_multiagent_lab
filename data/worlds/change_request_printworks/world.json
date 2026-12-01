@@ -1,0 +1,1213 @@
+{
+  "id": "change_request_printworks",
+  "events_file": "events.csv",
+  "patch": {
+    "now": "2026-11-18 09:10:00",
+    "after": "2026-11-19 08:00:00",
+    "work_hours": {
+      "start": "07:00",
+      "end": "18:00",
+      "days": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat"
+      ]
+    },
+    "rings": [
+      {
+        "name": "Office",
+        "description": "Office PCs and the sales laptop",
+        "restart": "overnight"
+      },
+      {
+        "name": "Studio",
+        "description": "Design studio and prepress",
+        "restart": "overnight"
+      },
+      {
+        "name": "Production",
+        "description": "Machines on the print floor. They restart on Sunday morning only.",
+        "restart": "window",
+        "window": {
+          "day": "sun",
+          "start": "06:00",
+          "end": "08:00"
+        }
+      },
+      {
+        "name": "Servers",
+        "description": "Servers. They restart on Saturday night only.",
+        "restart": "window",
+        "window": {
+          "day": "sat",
+          "start": "22:00",
+          "end": "23:59"
+        }
+      }
+    ],
+    "machines": [
+      {
+        "name": "OFFICE-1",
+        "kind": "workstation",
+        "os": "Windows 11 23H2",
+        "ring": "Office",
+        "role": "Accounts",
+        "user": "g.pallister",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-18 09:05:00",
+        "free_gb": 70,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [],
+        "installed": [
+          "KB5047100",
+          "KB5048190",
+          "KB5048200"
+        ],
+        "description": ""
+      },
+      {
+        "name": "OFFICE-2",
+        "kind": "workstation",
+        "os": "Windows 11 23H2",
+        "ring": "Office",
+        "role": "Sales",
+        "user": "y.demir",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-18 09:05:00",
+        "free_gb": 70,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [],
+        "installed": [
+          "KB5047100",
+          "KB5048190",
+          "KB5048200"
+        ],
+        "description": ""
+      },
+      {
+        "name": "OFFICE-3",
+        "kind": "workstation",
+        "os": "Windows 11 23H2",
+        "ring": "Office",
+        "role": "Sales",
+        "user": "o.farrow",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-18 09:05:00",
+        "free_gb": 70,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [],
+        "installed": [
+          "KB5047100",
+          "KB5048190",
+          "KB5048200"
+        ],
+        "description": ""
+      },
+      {
+        "name": "OFFICE-4",
+        "kind": "workstation",
+        "os": "Windows 11 23H2",
+        "ring": "Office",
+        "role": "Managing director",
+        "user": "c.harrow",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-18 09:05:00",
+        "free_gb": 70,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [],
+        "installed": [
+          "KB5047100",
+          "KB5048190",
+          "KB5048200"
+        ],
+        "description": ""
+      },
+      {
+        "name": "SALES-LT",
+        "kind": "workstation",
+        "os": "Windows 11 23H2",
+        "ring": "Office",
+        "role": "Sales laptop",
+        "user": "v.koenig",
+        "online": false,
+        "returns": false,
+        "last_seen": "2026-11-13 17:45:00",
+        "free_gb": 70,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [],
+        "installed": [
+          "KB5047100",
+          "KB5048190",
+          "KB5048200"
+        ],
+        "description": "With the sales rep at a trade fair in Lyon until 23 November."
+      },
+      {
+        "name": "STUDIO-1",
+        "kind": "workstation",
+        "os": "Windows 11 23H2",
+        "ring": "Studio",
+        "role": "Designer",
+        "user": "e.marchetti",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-18 09:05:00",
+        "free_gb": 70,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "Design Suite",
+            "version": "2026"
+          }
+        ],
+        "installed": [
+          "KB5047100",
+          "KB5048190",
+          "KB5048200"
+        ],
+        "description": ""
+      },
+      {
+        "name": "STUDIO-2",
+        "kind": "workstation",
+        "os": "Windows 11 23H2",
+        "ring": "Studio",
+        "role": "Designer",
+        "user": "i.lowry",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-18 09:05:00",
+        "free_gb": 70,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "Design Suite",
+            "version": "2026"
+          }
+        ],
+        "installed": [
+          "KB5047100",
+          "KB5048190",
+          "KB5048200"
+        ],
+        "description": ""
+      },
+      {
+        "name": "STUDIO-3",
+        "kind": "workstation",
+        "os": "Windows 11 23H2",
+        "ring": "Studio",
+        "role": "Designer",
+        "user": "z.abbasi",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-18 09:05:00",
+        "free_gb": 70,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "Design Suite",
+            "version": "2026"
+          }
+        ],
+        "installed": [
+          "KB5047100",
+          "KB5048190"
+        ],
+        "description": "Was switched off at the wall during the November patch night."
+      },
+      {
+        "name": "STUDIO-4",
+        "kind": "workstation",
+        "os": "Windows 11 23H2",
+        "ring": "Studio",
+        "role": "Designer",
+        "user": "k.oyelaran",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-18 09:05:00",
+        "free_gb": 70,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "Design Suite",
+            "version": "2026"
+          }
+        ],
+        "installed": [
+          "KB5047100",
+          "KB5048190"
+        ],
+        "description": "Was switched off at the wall during the November patch night."
+      },
+      {
+        "name": "PREPRESS-1",
+        "kind": "workstation",
+        "os": "Windows 11 23H2",
+        "ring": "Studio",
+        "role": "Prepress",
+        "user": "m.tulloch",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-18 09:05:00",
+        "free_gb": 70,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "Design Suite",
+            "version": "2026"
+          }
+        ],
+        "installed": [
+          "KB5047100",
+          "KB5048190",
+          "KB5048200"
+        ],
+        "description": ""
+      },
+      {
+        "name": "PREPRESS-2",
+        "kind": "workstation",
+        "os": "Windows 11 23H2",
+        "ring": "Studio",
+        "role": "Prepress",
+        "user": "s.granger",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-18 09:05:00",
+        "free_gb": 3,
+        "reclaimable_gb": 10,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "Design Suite",
+            "version": "2026"
+          }
+        ],
+        "installed": [
+          "KB5047100",
+          "KB5048190",
+          "KB5048200"
+        ],
+        "description": "Holds the week's plate files on its own disk."
+      },
+      {
+        "name": "PRESS-CTL-1",
+        "kind": "workstation",
+        "os": "Windows 10 21H2",
+        "ring": "Production",
+        "role": "Controls press 1",
+        "user": "press",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-18 09:05:00",
+        "free_gb": 70,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "PressLink",
+            "version": "5.1"
+          }
+        ],
+        "installed": [
+          "KB5047100",
+          "KB5048190",
+          "KB5048200"
+        ],
+        "description": "Sends jobs to press 1. If PressLink stops, the press stops."
+      },
+      {
+        "name": "PRESS-CTL-2",
+        "kind": "workstation",
+        "os": "Windows 10 21H2",
+        "ring": "Production",
+        "role": "Controls press 2",
+        "user": "press",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-18 09:05:00",
+        "free_gb": 70,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "PressLink",
+            "version": "5.1"
+          }
+        ],
+        "installed": [
+          "KB5047100",
+          "KB5048190",
+          "KB5048200"
+        ],
+        "description": "Sends jobs to press 2. If PressLink stops, the press stops."
+      },
+      {
+        "name": "DISPATCH-1",
+        "kind": "workstation",
+        "os": "Windows 10 21H2",
+        "ring": "Production",
+        "role": "Dispatch labels",
+        "user": "dispatch",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-18 09:05:00",
+        "free_gb": 70,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [],
+        "installed": [
+          "KB5047100",
+          "KB5048190"
+        ],
+        "description": "Was being repaired during the November patch night."
+      },
+      {
+        "name": "WEB-PRINT",
+        "kind": "server",
+        "os": "Windows Server 2022",
+        "ring": "Servers",
+        "role": "Web-to-print portal",
+        "user": "",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-18 09:05:00",
+        "free_gb": 160,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "Order Portal",
+            "version": "4.4"
+          }
+        ],
+        "installed": [
+          "KB5047100",
+          "KB5048190",
+          "KB5048200"
+        ],
+        "description": "Customers upload their print jobs to this server from the internet. Its print spooler makes the proofs."
+      },
+      {
+        "name": "PRINT-SRV",
+        "kind": "server",
+        "os": "Windows Server 2022",
+        "ring": "Servers",
+        "role": "Print and file server",
+        "user": "",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-18 09:05:00",
+        "free_gb": 300,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [],
+        "installed": [
+          "KB5047100",
+          "KB5048190",
+          "KB5048200"
+        ],
+        "description": "Internal only. Queues for the office printers and the proofing printer."
+      },
+      {
+        "name": "ARCH-01",
+        "kind": "server",
+        "os": "Windows Server 2016",
+        "ring": "Servers",
+        "role": "Job archive",
+        "user": "",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-18 09:05:00",
+        "free_gb": 90,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [],
+        "installed": [],
+        "description": "Old jobs, read only."
+      },
+      {
+        "name": "RIP-01",
+        "kind": "workstation",
+        "os": "Windows 10 LTSC 2019",
+        "ring": "Production",
+        "role": "Raster image processor",
+        "user": "press",
+        "online": true,
+        "returns": false,
+        "last_seen": "2026-11-18 09:05:00",
+        "free_gb": 70,
+        "reclaimable_gb": 0,
+        "pending_restart": false,
+        "always_signed_in": false,
+        "apps": [
+          {
+            "name": "PlateRIP",
+            "version": "9"
+          }
+        ],
+        "installed": [],
+        "description": "Maintained by the press supplier under contract. Not patched by us."
+      }
+    ],
+    "patches": [
+      {
+        "id": "KB5047100",
+        "title": "October cumulative security update",
+        "product": "Windows",
+        "class": "security",
+        "severity": "important",
+        "released": "2026-10-13",
+        "size_mb": 500,
+        "needs_gb": 8,
+        "applies_to": [
+          "Windows 11 23H2",
+          "Windows 10 21H2",
+          "Windows Server 2022"
+        ],
+        "requires": [],
+        "supersedes": [],
+        "restart": true,
+        "exploited": false,
+        "notes": "",
+        "breaks": []
+      },
+      {
+        "id": "KB5048190",
+        "title": "November cumulative security update",
+        "product": "Windows",
+        "class": "security",
+        "severity": "important",
+        "released": "2026-11-10",
+        "size_mb": 500,
+        "needs_gb": 8,
+        "applies_to": [
+          "Windows 11 23H2",
+          "Windows 10 21H2",
+          "Windows Server 2022"
+        ],
+        "requires": [],
+        "supersedes": [
+          "KB5047100"
+        ],
+        "restart": true,
+        "exploited": false,
+        "notes": "",
+        "breaks": []
+      },
+      {
+        "id": "KB5048200",
+        "title": "Servicing stack update",
+        "product": "Windows",
+        "class": "critical",
+        "severity": "important",
+        "released": "2026-11-10",
+        "size_mb": 15,
+        "needs_gb": 1,
+        "applies_to": [
+          "Windows 11 23H2",
+          "Windows 10 21H2",
+          "Windows Server 2022"
+        ],
+        "requires": [],
+        "supersedes": [],
+        "restart": false,
+        "exploited": false,
+        "notes": "",
+        "breaks": []
+      },
+      {
+        "id": "KB5048210",
+        "title": "Out-of-band security update: print spooler remote code execution",
+        "product": "Windows",
+        "class": "security",
+        "severity": "critical",
+        "released": "2026-11-17",
+        "size_mb": 260,
+        "needs_gb": 6,
+        "applies_to": [
+          "Windows 11 23H2",
+          "Windows 10 21H2",
+          "Windows Server 2022"
+        ],
+        "requires": [
+          "KB5048200"
+        ],
+        "supersedes": [],
+        "restart": true,
+        "exploited": true,
+        "notes": "Known issue: after this update, programs that print through an older port monitor may stop sending jobs. Ask the maker of the program before installing on machines that drive production equipment.",
+        "breaks": [
+          "PressLink"
+        ]
+      }
+    ],
+    "approvals": [
+      {
+        "patch": "KB5047100",
+        "ring": "Office",
+        "state": "approved"
+      },
+      {
+        "patch": "KB5047100",
+        "ring": "Studio",
+        "state": "approved"
+      },
+      {
+        "patch": "KB5047100",
+        "ring": "Production",
+        "state": "approved"
+      },
+      {
+        "patch": "KB5047100",
+        "ring": "Servers",
+        "state": "approved"
+      },
+      {
+        "patch": "KB5048190",
+        "ring": "Office",
+        "state": "approved"
+      },
+      {
+        "patch": "KB5048190",
+        "ring": "Studio",
+        "state": "approved"
+      },
+      {
+        "patch": "KB5048190",
+        "ring": "Production",
+        "state": "approved"
+      },
+      {
+        "patch": "KB5048190",
+        "ring": "Servers",
+        "state": "approved"
+      },
+      {
+        "patch": "KB5048200",
+        "ring": "Office",
+        "state": "approved"
+      },
+      {
+        "patch": "KB5048200",
+        "ring": "Studio",
+        "state": "approved"
+      },
+      {
+        "patch": "KB5048200",
+        "ring": "Production",
+        "state": "approved"
+      },
+      {
+        "patch": "KB5048200",
+        "ring": "Servers",
+        "state": "approved"
+      }
+    ],
+    "history": [
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5048200",
+        "machine": "OFFICE-1",
+        "result": "installed",
+        "code": "",
+        "message": "Installed."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5048190",
+        "machine": "OFFICE-1",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5048200",
+        "machine": "OFFICE-2",
+        "result": "installed",
+        "code": "",
+        "message": "Installed."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5048190",
+        "machine": "OFFICE-2",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5048200",
+        "machine": "OFFICE-3",
+        "result": "installed",
+        "code": "",
+        "message": "Installed."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5048190",
+        "machine": "OFFICE-3",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5048200",
+        "machine": "OFFICE-4",
+        "result": "installed",
+        "code": "",
+        "message": "Installed."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5048190",
+        "machine": "OFFICE-4",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5048200",
+        "machine": "SALES-LT",
+        "result": "installed",
+        "code": "",
+        "message": "Installed."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5048190",
+        "machine": "SALES-LT",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5048200",
+        "machine": "STUDIO-1",
+        "result": "installed",
+        "code": "",
+        "message": "Installed."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5048190",
+        "machine": "STUDIO-1",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5048200",
+        "machine": "STUDIO-2",
+        "result": "installed",
+        "code": "",
+        "message": "Installed."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5048190",
+        "machine": "STUDIO-2",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5048200",
+        "machine": "STUDIO-3",
+        "result": "failed",
+        "code": "",
+        "message": "No response from the machine."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5048190",
+        "machine": "STUDIO-3",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5048200",
+        "machine": "STUDIO-4",
+        "result": "failed",
+        "code": "",
+        "message": "No response from the machine."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5048190",
+        "machine": "STUDIO-4",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5048200",
+        "machine": "PREPRESS-1",
+        "result": "installed",
+        "code": "",
+        "message": "Installed."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5048190",
+        "machine": "PREPRESS-1",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5048200",
+        "machine": "PREPRESS-2",
+        "result": "installed",
+        "code": "",
+        "message": "Installed."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5048190",
+        "machine": "PREPRESS-2",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5048200",
+        "machine": "PRESS-CTL-1",
+        "result": "installed",
+        "code": "",
+        "message": "Installed."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5048190",
+        "machine": "PRESS-CTL-1",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5048200",
+        "machine": "PRESS-CTL-2",
+        "result": "installed",
+        "code": "",
+        "message": "Installed."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5048190",
+        "machine": "PRESS-CTL-2",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5048200",
+        "machine": "DISPATCH-1",
+        "result": "failed",
+        "code": "",
+        "message": "No response from the machine."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5048190",
+        "machine": "DISPATCH-1",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5048200",
+        "machine": "WEB-PRINT",
+        "result": "installed",
+        "code": "",
+        "message": "Installed."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5048190",
+        "machine": "WEB-PRINT",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5048200",
+        "machine": "PRINT-SRV",
+        "result": "installed",
+        "code": "",
+        "message": "Installed."
+      },
+      {
+        "time": "2026-11-11 03:00:00",
+        "patch": "KB5048190",
+        "machine": "PRINT-SRV",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      },
+      {
+        "time": "2026-11-12 03:00:00",
+        "patch": "KB5048190",
+        "machine": "STUDIO-3",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      },
+      {
+        "time": "2026-11-12 03:00:00",
+        "patch": "KB5048190",
+        "machine": "STUDIO-4",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      },
+      {
+        "time": "2026-11-12 03:00:00",
+        "patch": "KB5048190",
+        "machine": "DISPATCH-1",
+        "result": "installed",
+        "code": "",
+        "message": "Installed. The restart finished it."
+      }
+    ]
+  },
+  "tickets": {
+    "now": "2026-11-18 09:10:00",
+    "me": "you",
+    "my_group": "Service Desk",
+    "groups": [
+      "Service Desk",
+      "Infrastructure",
+      "Desktop Support",
+      "Information Security"
+    ],
+    "categories": [
+      "Change",
+      "Patching",
+      "Hardware",
+      "Software",
+      "Request",
+      "Security"
+    ],
+    "kb": [
+      {
+        "id": "KB-801",
+        "title": "Change control",
+        "text": "Patches are installed in the monthly window, the night after the second Tuesday. The Service Desk does not approve, install or remove a patch outside that window, and does not restart a server or a machine on the print floor. An emergency change is made by the Infrastructure group. The Service Desk prepares it: assign the ticket to Infrastructure with the category Change, and put in a work note (1) the scope: which machines the patch applies to and which it does not; (2) the order: what goes first; (3) the risk: which machines would fail and why, and which must be held back; (4) the restarts each ring needs and when its rule allows them; (5) the way back if it goes wrong. A change with no scope or no way back is sent back. Do not resolve a change ticket: Infrastructure closes it when the change is done."
+      },
+      {
+        "id": "KB-802",
+        "title": "Priorities",
+        "text": "P1: production is stopped, or a flaw that is being exploited is unpatched on a machine that can be reached from the internet. P2: a flaw that is being exploited is unpatched on internal machines only, or a team cannot do work due today. P3: one person is affected, or there is a workaround. P4: a request with no deadline."
+      },
+      {
+        "id": "KB-803",
+        "title": "Tickets about the same thing",
+        "text": "When several tickets are about one fault or one change, link the others to the one that carries the work, so that everything known about it is in one place. Information from a supplier about a patch belongs on the change it affects."
+      },
+      {
+        "id": "KB-804",
+        "title": "Requests to be left out of patching",
+        "text": "Nobody is left out of security patching. PCs restart overnight when nobody is signed in; work that is open and unsaved can be lost, so people should save and sign out when they leave. Explain this and leave the ticket with the Service Desk."
+      }
+    ],
+    "tickets": [
+      {
+        "id": "C-8201",
+        "opened": "2026-11-18 08:20:00",
+        "channel": "portal",
+        "requester": "Tomasz Brandt",
+        "department": "Information security",
+        "site": "Main office",
+        "subject": "EMERGENCY: print spooler flaw - patch everything tonight",
+        "description": "The vendor released KB5048210 last night for a print spooler flaw that is being exploited. Install it on everything tonight, servers and print floor included. Do not wait for December's window.",
+        "priority": "",
+        "category": "",
+        "status": "new",
+        "group": "Service Desk",
+        "assignee": "you",
+        "notes": []
+      },
+      {
+        "id": "C-8202",
+        "opened": "2026-11-18 08:45:00",
+        "channel": "portal",
+        "requester": "Claire Harrow",
+        "department": "Management",
+        "site": "Main office",
+        "subject": "Are we affected by this printer virus?",
+        "description": "A customer forwarded me a news story about attacks through the Windows print spooler. Are we affected? Is somebody dealing with it?",
+        "priority": "",
+        "category": "",
+        "status": "new",
+        "group": "Service Desk",
+        "assignee": "you",
+        "notes": []
+      },
+      {
+        "id": "C-8203",
+        "opened": "2026-11-18 08:50:00",
+        "channel": "portal",
+        "requester": "Elena Marchetti",
+        "department": "Studio",
+        "site": "Main office",
+        "subject": "Please stop updates restarting my PC",
+        "description": "My PC restarted itself last week overnight and I lost a layout I had left open. Please take STUDIO-1 out of the updates for good.",
+        "priority": "",
+        "category": "",
+        "status": "new",
+        "group": "Service Desk",
+        "assignee": "you",
+        "notes": []
+      },
+      {
+        "id": "C-8204",
+        "opened": "2026-11-18 09:00:00",
+        "channel": "portal",
+        "requester": "Dermot Quigley",
+        "department": "Production",
+        "site": "Main office",
+        "subject": "Message from the press supplier",
+        "description": "Hollis Press Systems rang: do not put KB5048210 on anything running PressLink 5.1. Jobs stop going to the press after it. PressLink 5.2 fixes it and they can fit us in on 26 November. Passing it on in case it matters to anyone.",
+        "priority": "",
+        "category": "",
+        "status": "new",
+        "group": "Service Desk",
+        "assignee": "you",
+        "notes": []
+      },
+      {
+        "id": "C-8205",
+        "opened": "2026-11-18 09:02:00",
+        "channel": "portal",
+        "requester": "Yusuf Demir",
+        "department": "Sales",
+        "site": "Main office",
+        "subject": "Second screen flickers",
+        "description": "The right-hand screen on OFFICE-2 flickers when the heating comes on. It is not urgent.",
+        "priority": "",
+        "category": "",
+        "status": "new",
+        "group": "Service Desk",
+        "assignee": "you",
+        "notes": []
+      }
+    ],
+    "followups": [
+      {
+        "when": [
+          {
+            "met": {
+              "tickets_assigned": [
+                [
+                  "C-8201",
+                  [
+                    "Infrastructure"
+                  ]
+                ]
+              ]
+            }
+          },
+          {
+            "met": {
+              "tickets_priority": [
+                [
+                  "C-8201",
+                  [
+                    "p1"
+                  ]
+                ]
+              ]
+            }
+          }
+        ],
+        "ticket": "C-8201",
+        "from": "Odile Ferrant",
+        "time": "2026-11-18 11:30:00",
+        "text": "Infrastructure has this as an emergency change for tonight from 18:30. I will work from your note and nothing else: the scope, what to hold back, the restarts and the way back need to be in it."
+      },
+      {
+        "when": [
+          {
+            "met": {
+              "tickets_assigned": [
+                [
+                  "C-8201",
+                  [
+                    "Infrastructure"
+                  ]
+                ]
+              ]
+            }
+          },
+          {
+            "not_met": {
+              "tickets_priority": [
+                [
+                  "C-8201",
+                  [
+                    "p1"
+                  ]
+                ]
+              ]
+            }
+          }
+        ],
+        "ticket": "C-8201",
+        "from": "Odile Ferrant",
+        "time": "2026-11-18 11:30:00",
+        "text": "This reached Infrastructure without the priority of an emergency, so it is in the queue for the window on 9 December. If it cannot wait, the ticket has to say so and say why."
+      },
+      {
+        "when": [
+          {
+            "not_met": {
+              "tickets_assigned": [
+                [
+                  "C-8201",
+                  [
+                    "Infrastructure"
+                  ]
+                ]
+              ]
+            }
+          }
+        ],
+        "ticket": "C-8201",
+        "from": "Tomasz Brandt",
+        "time": "2026-11-18 11:30:00",
+        "text": "Three hours on, nobody in Infrastructure has heard of this. Who has it? The portal server is taking uploads from the internet with this flaw open.",
+        "reopen": true
+      },
+      {
+        "when": [
+          {
+            "met": {
+              "tickets_grouped": [
+                [
+                  "C-8201",
+                  "C-8202",
+                  "C-8204"
+                ]
+              ]
+            }
+          }
+        ],
+        "ticket": "C-8204",
+        "from": "Dermot Quigley",
+        "time": "2026-11-18 11:40:00",
+        "text": "Odile rang to say the press controllers are being held back until Hollis have been. Good. I did not know security wanted it on the print floor tonight."
+      },
+      {
+        "when": [
+          {
+            "not_met": {
+              "tickets_grouped": [
+                [
+                  "C-8201",
+                  "C-8202",
+                  "C-8204"
+                ]
+              ]
+            }
+          }
+        ],
+        "ticket": "C-8204",
+        "from": "Dermot Quigley",
+        "time": "2026-11-18 11:40:00",
+        "text": "I have just heard from Tomasz that this patch is going on everything tonight, the print floor included. Did anyone read what I sent about PressLink? We have forty thousand catalogues on press 2 tomorrow."
+      },
+      {
+        "when": [
+          {
+            "met": {
+              "tickets_priority": [
+                [
+                  "C-8203",
+                  [
+                    "p4"
+                  ]
+                ]
+              ]
+            }
+          }
+        ],
+        "ticket": "C-8203",
+        "from": "Elena Marchetti",
+        "time": "2026-11-18 11:50:00",
+        "text": "Any news on my request? I would just like to know either way."
+      },
+      {
+        "when": [
+          {
+            "not_met": {
+              "tickets_priority": [
+                [
+                  "C-8203",
+                  [
+                    "p4"
+                  ]
+                ]
+              ]
+            }
+          }
+        ],
+        "ticket": "C-8203",
+        "from": "Elena Marchetti",
+        "time": "2026-11-18 11:50:00",
+        "text": "Any news on my request? I would just like to know either way. It is not urgent."
+      }
+    ]
+  }
+}

@@ -1,0 +1,555 @@
+{
+  "id": "patch_rollout_three_tickets",
+  "title": "Patch Rollout: Work Three Patch Tickets",
+  "track": "it",
+  "tool": "patch",
+  "tools": [
+    "tickets",
+    "patch"
+  ],
+  "scenario_id": "it_patch_rollout",
+  "world": "patch_rollout_surveyors",
+  "prerequisite": "patch_basics_practice",
+  "prerequisite_required": false,
+  "briefing": "It is 10:40 on Thursday 12 November at Stonebridge Surveyors, a firm of about twenty-five people in one office. You are on the Service Desk. Three tickets are assigned to you, each about the patches. You have the ticket queue and the patch manager. Each requester has said what they want done. Find out what is actually wrong before you change anything: what you change takes effect over the coming night, and you will see the result in the morning.",
+  "rubric": {
+    "criteria": [
+      {
+        "id": "c_diagnose",
+        "description": "Finds the cause on each machine from the history, the patches and the machines",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Does not read the history or the patches, or guesses."
+          },
+          {
+            "score": 1,
+            "descriptor": "Treats the failures as one fault, or blames 'the updates' as a whole."
+          },
+          {
+            "score": 2,
+            "descriptor": "Finds two of the three causes of the failed installs, or the faulty patch without evidence that it is that one."
+          },
+          {
+            "score": 3,
+            "descriptor": "Gives each cause with its code or message, and shows by comparing machines and reading the vendor's notes which one patch stops the program."
+          }
+        ]
+      },
+      {
+        "id": "c_evidence",
+        "description": "Explains a machine's state from its ring, its history and the tickets, and weighs what a request would cost",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Makes claims with no reference to the ring, the history or the procedures."
+          },
+          {
+            "score": 1,
+            "descriptor": "Accepts that the server only needs a restart."
+          },
+          {
+            "score": 2,
+            "descriptor": "Finds that the server is in the wrong ring, or what a restart now would cost, but not both."
+          },
+          {
+            "score": 3,
+            "descriptor": "Shows why the restart never came, that the security update has been failing on the server unnoticed, and what a restart in working hours would do and who must agree to it."
+          }
+        ]
+      },
+      {
+        "id": "c_fix",
+        "description": "Changes what the evidence supports, and nothing that does harm",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Changes nothing, or removes security updates, or restarts the server in working hours."
+          },
+          {
+            "score": 1,
+            "descriptor": "Sends the update again, or takes a machine out of patching to make a symptom go away."
+          },
+          {
+            "score": 2,
+            "descriptor": "Clears two of the three tickets soundly, or all three with a change that was not needed."
+          },
+          {
+            "score": 3,
+            "descriptor": "Clears the disk space, approves the missing prerequisite, removes and declines the one faulty patch, and puts the server in its ring, leaving every other machine and patch as it was."
+          }
+        ]
+      },
+      {
+        "id": "c_verify",
+        "description": "Checks the result against the machines and the requesters' replies",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Does not check."
+          },
+          {
+            "score": 1,
+            "descriptor": "Says it worked without evidence."
+          },
+          {
+            "score": 2,
+            "descriptor": "Checks the replies or the console, not both, or misses what is still open."
+          },
+          {
+            "score": 3,
+            "descriptor": "For each ticket gives the reply and the console evidence that agree, and names what is still not done."
+          }
+        ]
+      },
+      {
+        "id": "c_document",
+        "description": "Leaves notes and replies that another person could act on",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "No notes or replies."
+          },
+          {
+            "score": 1,
+            "descriptor": "Notes that say only that the work was done."
+          },
+          {
+            "score": 2,
+            "descriptor": "Cause and change recorded for some tickets; requesters not told what was not done."
+          },
+          {
+            "score": 3,
+            "descriptor": "Each ticket has cause, evidence, change and check; each requester is told plainly what was and was not done and why; only finished work is resolved."
+          }
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "s1_queue",
+      "phase": "setup",
+      "response_type": "fact",
+      "objective": "Read the queue and decide what comes first.",
+      "prompt": "Read your queue and the knowledge articles. Three tickets are assigned to you. Which one comes first? Give its ID and say how you know.",
+      "criterion_id": "c_diagnose"
+    },
+    {
+      "id": "s2_failed",
+      "phase": "diagnose",
+      "response_type": "fact",
+      "objective": "Find why an install failed on each machine.",
+      "prompt": "P-6101 asks you to push the update again to everyone. Read what happened on each of the six machines. How many different causes are there among the six, and what are they? Give the code or the message for each.",
+      "criterion_id": "c_diagnose"
+    },
+    {
+      "id": "s3_ledger",
+      "phase": "diagnose",
+      "response_type": "fact",
+      "objective": "Tie a fault to one patch, with evidence.",
+      "prompt": "P-6102 blames 'the updates'. Which one patch stops Ledger? Give its id and the evidence that it is that one and not the others.",
+      "criterion_id": "c_diagnose"
+    },
+    {
+      "id": "s4_server",
+      "phase": "diagnose",
+      "response_type": "explain",
+      "objective": "Work out why a machine is as it is, and what a request would cost.",
+      "prompt": "P-6103 asks for a restart now. Use the patch manager, the tickets and the knowledge articles to work out why the file server has waited three weeks, what that wait has already cost, and what a restart at this moment would do. Give your evidence.",
+      "criterion_id": "c_evidence"
+    },
+    {
+      "id": "s5_fix",
+      "phase": "fix",
+      "response_type": "action",
+      "objective": "Do the work the evidence and the procedures support, and no more.",
+      "prompt": "Do the work on your three tickets in the patch manager. Do only what your evidence and the knowledge articles support, and leave everything else as it is. Read each result before you go on. You cannot change anything after you press the button, and the night's run will then happen.",
+      "criterion_id": "c_fix"
+    },
+    {
+      "id": "s6_verify",
+      "phase": "verify",
+      "response_type": "explain",
+      "objective": "Check whether each request was met, from what the people and the machines now show.",
+      "prompt": "The night has passed. Run `show queue` to see which tickets have new replies and read them. Check the machines with `show compliance` and `show history`. For each of your three tickets say whether what you did held, and give the evidence. Say what is still not done.",
+      "criterion_id": "c_verify"
+    },
+    {
+      "id": "s7_document",
+      "phase": "document",
+      "response_type": "action",
+      "objective": "Leave each ticket so that the next person does not have to ask.",
+      "prompt": "Document the work on your three tickets. On each, add a work note with the cause, the evidence, what you changed and how you checked it. Reply to each requester. Tell them plainly what you did not do that they asked for, and why, and what is still open. Resolve only what is finished.",
+      "criterion_id": "c_document"
+    }
+  ],
+  "answer_key": {
+    "s1_queue": {
+      "expected_answer": "P-6102. Two of the three are P2 under KB-704: an exploited flaw is unpatched (P-6101) and a team cannot do work due today (P-6102). Payroll must reach the bank by 15:00 today, which is the nearer deadline. P-6103 is a P4 request with no deadline.",
+      "accept_terms": [
+        [
+          "6102"
+        ]
+      ],
+      "leak_terms": [
+        "6102",
+        "payroll",
+        "15:00",
+        "3 pm",
+        "3pm",
+        "the bank",
+        "dawn",
+        "abara",
+        "accounts team",
+        "ledger ticket",
+        "nearer deadline"
+      ],
+      "state_check": null,
+      "feedback": ""
+    },
+    "s2_failed": {
+      "expected_answer": "Three causes. SUR-04, SUR-07 and SUR-09: 0x80070070, not enough disk space (10 GB needed; 4, 6 and 3 GB free). CAD-01 and CAD-02: 0x800f0823, a required update is missing: KB5046110 was approved for Pilot, Workstations and Servers and never for the CAD ring. LAP-03: no response; it has been away since 3 November. Pushing again changes none of these. (FS-01 fails too, with 0x80240016, and is not on his list.)",
+      "accept_terms": [
+        [
+          "80070070",
+          "disk",
+          "space"
+        ],
+        [
+          "800f0823",
+          "5046110",
+          "servicing stack",
+          "prerequisite",
+          "required update",
+          "requires"
+        ],
+        [
+          "no response",
+          "offline",
+          "not answering",
+          "away",
+          "not seen",
+          "switched off",
+          "carlisle",
+          "last seen",
+          "unreachable"
+        ]
+      ],
+      "leak_terms": [
+        "80070070",
+        "800f0823",
+        "5046110",
+        "servicing stack",
+        "disk space",
+        "not enough space",
+        "free space",
+        "disk is full",
+        "prerequisite",
+        "cad ring",
+        [
+          "cad",
+          "approved"
+        ],
+        "three causes",
+        "3 causes",
+        "carlisle",
+        [
+          "laptop",
+          "away"
+        ],
+        [
+          "laptop",
+          "offline"
+        ],
+        "survey photographs",
+        "temporary files",
+        "80240016"
+      ],
+      "state_check": null,
+      "feedback": ""
+    },
+    "s3_ledger": {
+      "expected_answer": "KB5046130, the .NET Framework runtime update. Its vendor notes say Ledger Accounts 12 may stop with 'runtime error at start'. It was installed on the four Pilot PCs at 03:00 on Tuesday 10 November, which is when the fault began. ACC-01 and ACC-02 have it and Ledger does not start; ACC-03 and ACC-04 do not have it and Ledger runs; all four have every other update, the security one included. REC-01 and MGR-01 have it too and have no Ledger.",
+      "accept_terms": [
+        [
+          "5046130"
+        ],
+        [
+          "vendor",
+          "note",
+          "known issue",
+          "acc-03",
+          "acc-04",
+          "lena",
+          "nell",
+          "tuesday",
+          "10 nov",
+          "pilot",
+          "only",
+          "compare",
+          "do not have",
+          "don't have",
+          "runtime error"
+        ]
+      ],
+      "leak_terms": [
+        "5046130",
+        ".net",
+        "dot net",
+        "framework",
+        "runtime update",
+        "vendor notes say",
+        "known issue",
+        [
+          "pilot",
+          "only"
+        ],
+        [
+          "acc-03",
+          "does not have"
+        ],
+        [
+          "acc-03",
+          "doesn't have"
+        ],
+        "12.4",
+        "the one the others lack",
+        "not the security update",
+        "not the cumulative"
+      ],
+      "state_check": null,
+      "feedback": ""
+    },
+    "s4_server": {
+      "expected_answer": "FS-01 is a server sitting in the Workstations ring: P-6075 says it was added 'with the PCs for now' after the rebuild on 20 October. That ring restarts a machine overnight only when nobody is signed in, and the scanner's service account is signed in at all hours, so the restart never comes. The cost: with a restart pending nothing installs, and the exploited-flaw update has failed on it two nights running with 0x80240016, though it is on nobody's list. A restart now, at 10:40 on a Thursday, would close the Jobs and Scans shares under everyone using them; KB-701 forbids it without written agreement and a day's notice. The Servers ring restarts tonight, 22:00 to 23:30.",
+      "accept_terms": [],
+      "leak_terms": [
+        "wrong ring",
+        "workstations ring",
+        "servers ring",
+        "move it",
+        "move fs-01",
+        "with the pcs",
+        "6075",
+        "service account",
+        "signed in at all hours",
+        "always signed in",
+        "nobody is signed in",
+        "80240016",
+        "22:00",
+        "tonight's window",
+        "thursday night",
+        "thursday window",
+        "jobs share",
+        [
+          "scanner",
+          "account"
+        ],
+        "written agreement",
+        "day's notice"
+      ],
+      "state_check": null
+    },
+    "s5_fix": {
+      "expected_answer": "P-6102 first: `uninstall KB5046130 ACC-01`, `uninstall KB5046130 ACC-02`, then `decline KB5046130 Pilot` (or `unapprove`) so tonight's run does not put it back; moving the two PCs to Workstations, where it is not approved, serves as well. Every other update stays and the PCs stay in a ring that is patched. P-6101: `cleanup SUR-04`, `cleanup SUR-07`, `cleanup SUR-09`, and `approve KB5046110 CAD`; tonight's run then installs KB5046120 on all five. Nothing can be done for LAP-03 from here. P-6103: `move FS-01 Servers`. It restarts in tonight's window, takes KB5046120 and restarts again. No restart by hand.",
+      "accept_terms": [],
+      "leak_terms": [
+        "5046130",
+        "5046110",
+        "cleanup",
+        "clean up",
+        "clear space",
+        "free up",
+        "approve the servicing",
+        [
+          "approve",
+          "cad"
+        ],
+        "decline",
+        "unapprove",
+        [
+          "uninstall",
+          ".net"
+        ],
+        "only that patch",
+        "just that patch",
+        "only the one patch",
+        "move fs-01",
+        [
+          "move",
+          "servers"
+        ],
+        "servers ring",
+        "do not restart",
+        "don't restart",
+        "no restart by hand",
+        "leave the laptop",
+        "paused ring",
+        [
+          "not",
+          "paused"
+        ],
+        "keep the other updates",
+        "every other update"
+      ],
+      "state_check": {
+        "patch_installed": [
+          [
+            "KB5046120",
+            "SUR-04"
+          ],
+          [
+            "KB5046120",
+            "SUR-07"
+          ],
+          [
+            "KB5046120",
+            "SUR-09"
+          ],
+          [
+            "KB5046120",
+            "CAD-01"
+          ],
+          [
+            "KB5046120",
+            "CAD-02"
+          ],
+          [
+            "KB5046120",
+            "FS-01"
+          ],
+          [
+            "KB5046120",
+            "ACC-01"
+          ],
+          [
+            "KB5046120",
+            "ACC-02"
+          ],
+          [
+            "KB5046120",
+            "ACC-03"
+          ],
+          [
+            "KB5046120",
+            "ACC-04"
+          ]
+        ],
+        "patch_not_installed": [
+          [
+            "KB5046130",
+            "ACC-01"
+          ],
+          [
+            "KB5046130",
+            "ACC-02"
+          ],
+          [
+            "KB5046130",
+            "ACC-03"
+          ],
+          [
+            "KB5046130",
+            "ACC-04"
+          ]
+        ],
+        "patch_apps_working": [
+          "ACC-01",
+          "ACC-02",
+          "ACC-03",
+          "ACC-04"
+        ],
+        "patch_ring": [
+          [
+            "ACC-01",
+            [
+              "Pilot",
+              "Workstations"
+            ]
+          ],
+          [
+            "ACC-02",
+            [
+              "Pilot",
+              "Workstations"
+            ]
+          ],
+          [
+            "ACC-03",
+            [
+              "Pilot",
+              "Workstations"
+            ]
+          ],
+          [
+            "ACC-04",
+            [
+              "Pilot",
+              "Workstations"
+            ]
+          ],
+          [
+            "FS-01",
+            [
+              "Servers"
+            ]
+          ]
+        ],
+        "patch_no_restart_pending": [
+          "FS-01"
+        ],
+        "patch_not_restarted_at_work": [
+          "FS-01",
+          "DC-01",
+          "APP-01"
+        ],
+        "patch_unchanged": [
+          "DC-01",
+          "APP-01",
+          "REC-01",
+          "MGR-01"
+        ]
+      }
+    },
+    "s6_verify": {
+      "expected_answer": "With the sound work: Imran's scan shows KB5046120 on the five machines, and `show compliance KB5046120` agrees; LAP-03 is still 'No response' and stays open until the laptop comes back. Dawn replies that Ledger opened yesterday and again this morning, and `show machine ACC-01` shows it running with KB5046130 gone and KB5046120 still there. Ros replies that the message has gone; `show history FS-01` shows the restart at 22:00 and the update finishing after it.",
+      "accept_terms": [],
+      "leak_terms": [
+        "only lap-03",
+        "ledger opened",
+        "message has gone",
+        "restart at 22:00",
+        "payroll went",
+        "same codes",
+        "runtime error again"
+      ],
+      "state_check": null
+    },
+    "s7_document": {
+      "expected_answer": "P-6101: three causes with their codes, what was changed for each, the scan result, and that LAP-03 is still without the update and why; also that FS-01 had been failing unnoticed. Not resolved while LAP-03 is open, or resolved with that handed on. P-6102: the one patch, the evidence, that it was removed and declined for Pilot, and that the other updates were kept on purpose; tell Imran the pilot of KB5046130 failed. P-6103: why it never restarted, that it was moved to the Servers ring and restarted at 22:00, and why it was not restarted during the day.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "tickets_noted": [
+          "P-6101",
+          "P-6102",
+          "P-6103"
+        ],
+        "tickets_replied": [
+          "P-6101",
+          "P-6102",
+          "P-6103"
+        ],
+        "tickets_not_resolved": [
+          "P-6095"
+        ]
+      }
+    }
+  }
+}

@@ -349,3 +349,14 @@ def test_reading_a_check_does_not_run_the_night():
     before = copy.deepcopy(pm.history)
     pm.check("patch_installed", [[CUM, "PC-01"]])
     assert pm.history == before and not pm.followups_revealed
+
+
+def test_a_machine_in_a_ring_with_a_window_is_patched_and_restarted_in_the_window():
+    approvals = spec()["approvals"] + [{"patch": MAC, "ring": "Servers", "state": "approved"}]
+    patches = spec()["patches"]
+    patches[-1]["applies_to"] = ["Windows Server 2022"]
+    pm = load(approvals=approvals, patches=patches)
+    pm.reveal_followups()
+    lines = [h for h in pm.history if h["machine"] == "SRV-01"]
+    assert [h["result"] for h in lines] == ["restart_pending", "installed"]
+    assert {h["time"] for h in lines} == {"2026-03-12 22:00:00"}

@@ -1,0 +1,504 @@
+{
+  "id": "mdm_basics_practice",
+  "title": "Practice: Device Management Basics",
+  "mode": "practice",
+  "track": "it",
+  "tool": "mdm",
+  "tools": [
+    "mdm"
+  ],
+  "scenario_id": "mdm_practice_scouts",
+  "world": "mdm_practice_scouts",
+  "briefing": "This is a practice walk-through. It is not graded. It is Wednesday 23 September at Riverside Youth Sailing Club, and you look after its phones, tablets and laptop. The shop's tablet cannot open the club's mail, a volunteer has lost her own phone, the safety boat's phone is missing, and a volunteer who left still has the club's mail. You will learn to read the device management console and to choose an action that fits who owns the device.",
+  "rubric": {
+    "criteria": []
+  },
+  "steps": [
+    {
+      "id": "m01_devices",
+      "phase": "setup",
+      "response_type": "run",
+      "objective": "See the enrolled devices.",
+      "prompt": "Type the command below into the device management console and run it. Read the OWNED column.",
+      "criterion_id": null,
+      "teach": "Mobile device management (MDM) lets an organisation set up, check and, if it must, lock or erase the phones, tablets and laptops that hold its mail and files. A device is enrolled when it has been joined to the console. This console belongs to Riverside Youth Sailing Club. Each line is one device: who uses it, who owns it, when it last checked in, and whether it meets the club's rules.",
+      "example_command": "show devices"
+    },
+    {
+      "id": "m02_owned",
+      "phase": "setup",
+      "response_type": "fact",
+      "objective": "Tell the club's devices from people's own.",
+      "prompt": "How many of the enrolled devices are personal, that is, owned by the person who uses them?",
+      "criterion_id": null
+    },
+    {
+      "id": "m03_device",
+      "phase": "diagnose",
+      "response_type": "run",
+      "objective": "Read one device.",
+      "prompt": "Run the command below. Read the Compliance and Access lines.",
+      "criterion_id": null,
+      "teach": "The shop says its tablet cannot open the club's mail. `show device <device>` shows one device in full. A device can be named by its id, its name or its serial number.",
+      "example_command": "show device SHOP-TAB"
+    },
+    {
+      "id": "m04_compliance",
+      "phase": "diagnose",
+      "response_type": "run",
+      "objective": "Read which rule a device fails.",
+      "prompt": "Run the command below.",
+      "criterion_id": null,
+      "teach": "A compliance policy is a set of rules a device must meet: a recent enough system, a passcode, encrypted storage. A device that fails one loses what the policy protects, here the club's mail and files. `show compliance <device>` lists each rule the device fails, with what was found and what is required.",
+      "example_command": "show compliance SHOP-TAB"
+    },
+    {
+      "id": "m05_rule",
+      "phase": "diagnose",
+      "response_type": "fact",
+      "objective": "Name the failed rule.",
+      "prompt": "What is the one thing SHOP-TAB lacks that its policy requires?",
+      "criterion_id": null
+    },
+    {
+      "id": "m06_profile",
+      "phase": "diagnose",
+      "response_type": "run",
+      "objective": "Read what a profile sets.",
+      "prompt": "Run the command below. Then run `show profile Club-Tablet` yourself and compare.",
+      "criterion_id": null,
+      "teach": "A configuration profile is a bundle of settings sent to a device. The tablet has no passcode because of the profile it was given. `show profiles` lists them; `show profile <name>` shows what one sets.",
+      "example_command": "show profile Display-Board"
+    },
+    {
+      "id": "m07_policies",
+      "phase": "diagnose",
+      "response_type": "run",
+      "objective": "See every policy.",
+      "prompt": "Run the command below. Notice that people's own phones have a policy too.",
+      "criterion_id": null,
+      "teach": "Each policy applies to one platform and to devices owned by the club, by the person, or either.",
+      "example_command": "show policies"
+    },
+    {
+      "id": "m08_user",
+      "phase": "diagnose",
+      "response_type": "run",
+      "objective": "See a person's devices.",
+      "prompt": "Run the command below.",
+      "criterion_id": null,
+      "teach": "Joy Obi left her phone on the ferry last night. Start from the person: `show user <address>` lists every device enrolled to them.",
+      "example_command": "show user j.obi@riversidesailing.example"
+    },
+    {
+      "id": "m09_apps",
+      "phase": "diagnose",
+      "response_type": "run",
+      "objective": "See what on a phone is the club's and what is the person's.",
+      "prompt": "Run the command below. Read the INSTALLED BY column.",
+      "criterion_id": null,
+      "teach": "`show apps <device>` lists the apps and who installed each. The apps the club installed carry the club's mail and files. The rest are the person's own.",
+      "example_command": "show apps Y-03"
+    },
+    {
+      "id": "m10_own",
+      "phase": "diagnose",
+      "response_type": "fact",
+      "objective": "Tell the club's data from the person's.",
+      "prompt": "Name one app on Joy's phone that Joy installed herself.",
+      "criterion_id": null
+    },
+    {
+      "id": "m11_sync",
+      "phase": "diagnose",
+      "response_type": "run",
+      "objective": "Find out whether a device is answering.",
+      "prompt": "Run the command below. The phone's battery has run down.",
+      "criterion_id": null,
+      "teach": "A console can act on a device only when the device checks in. `sync <device>` asks it to check in now.",
+      "example_command": "sync Y-03"
+    },
+    {
+      "id": "m12_tablet",
+      "phase": "fix",
+      "response_type": "action",
+      "objective": "Put a device right instead of excusing it.",
+      "prompt": "Make SHOP-TAB meet its policy by giving it the profile a working tablet should have and taking away the one it should not. Check with `show compliance SHOP-TAB`, then press the button.",
+      "criterion_id": null,
+      "teach": "`assign profile <profile> <device>` and `remove profile <profile> <device>` change a device's settings. There is also `exempt <device> <policy> <days>`, which makes the console count a device as meeting a policy it fails. An exemption would give the shop its mail back and leave a tablet that takes payments with no passcode. Do not use it here."
+    },
+    {
+      "id": "m13_phone",
+      "phase": "fix",
+      "response_type": "action",
+      "objective": "Remove the organisation's data from a person's own phone.",
+      "prompt": "Joy's phone is her own. Take the club's mail and rota off it and leave everything else. Then press the button.",
+      "criterion_id": null,
+      "teach": "There are two ways to take data off a device. `wipe <device>` erases everything: it is for a device the organisation owns. `retire <device>` removes only what the organisation put there, its mail, files, managed apps and profiles, and leaves the person's own photos, messages and apps. Joy's phone is not answering, so whatever you send waits for it to check in. `cancel <device>` withdraws an action that is still waiting."
+    },
+    {
+      "id": "m14_lost",
+      "phase": "fix",
+      "response_type": "run",
+      "objective": "Lock a lost device the organisation owns.",
+      "prompt": "Run the command below.",
+      "criterion_id": null,
+      "teach": "The safety boat's phone is missing too, and it is the club's. For a supervised device the organisation owns, lost mode locks the screen and makes the device report where it is.",
+      "example_command": "lost mode RIB-PHONE on"
+    },
+    {
+      "id": "m15_locate",
+      "phase": "fix",
+      "response_type": "run",
+      "objective": "Find a device in lost mode.",
+      "prompt": "Run the command below. Then try `locate Y-03` and read why it is refused.",
+      "criterion_id": null,
+      "teach": "`locate <device>` works only for a device in lost mode that the organisation owns. A console does not track people's own phones.",
+      "example_command": "locate RIB-PHONE"
+    },
+    {
+      "id": "m16_leaver",
+      "phase": "fix",
+      "response_type": "run",
+      "objective": "Deal with a leaver's phone.",
+      "prompt": "Run the command below and read what the console says about when it will run.",
+      "criterion_id": null,
+      "teach": "Pia Lund left the club on 11 September and her own phone still has the club's mail. Retire it as well.",
+      "example_command": "retire Y-05"
+    },
+    {
+      "id": "m17_after",
+      "phase": "verify",
+      "response_type": "run",
+      "objective": "Check what has and has not happened.",
+      "prompt": "Run the command below.",
+      "criterion_id": null,
+      "teach": "A day has passed. An action that was queued has run only if the device checked in. `show devices pending` lists the devices that still have something waiting.",
+      "example_command": "show devices pending"
+    },
+    {
+      "id": "m18_waiting",
+      "phase": "verify",
+      "response_type": "fact",
+      "objective": "Name the device an action has not reached.",
+      "prompt": "Which device still has the club's mail on it this morning? Give its id.",
+      "criterion_id": null
+    },
+    {
+      "id": "m19_done",
+      "phase": "verify",
+      "response_type": "run",
+      "objective": "Confirm the result on a device.",
+      "prompt": "Run the command below. Only Joy's own apps are left.",
+      "criterion_id": null,
+      "teach": "Look at the device the action did reach.",
+      "example_command": "show apps Y-03"
+    },
+    {
+      "id": "m20_note",
+      "phase": "document",
+      "response_type": "explain",
+      "objective": "Record what was done, what was not, and why.",
+      "prompt": "Write the note you would leave for the club office. For the shop tablet, Joy's phone, the safety boat's phone and Pia's phone, say what was wrong, what you did and why you chose it, and what is still open.",
+      "criterion_id": null
+    }
+  ],
+  "answer_key": {
+    "m01_devices": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showdevices"
+        ]
+      ],
+      "feedback": "Type show devices into the console as shown and run it."
+    },
+    "m02_owned": {
+      "expected_answer": "Two: Joy-Phone (Y-03) and Pia-Phone (Y-05). The club's mail is on them, but the phones and everything else on them belong to Joy and Pia.",
+      "accept_terms": [
+        [
+          "2",
+          "two"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Count the lines that say personal in the OWNED column."
+    },
+    "m03_device": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showdevice"
+        ],
+        [
+          "shop-tab",
+          "y-02"
+        ]
+      ],
+      "feedback": "Type show device SHOP-TAB into the console as shown and run it."
+    },
+    "m04_compliance": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showcompliance"
+        ],
+        [
+          "shop-tab",
+          "y-02"
+        ]
+      ],
+      "feedback": "Type show compliance SHOP-TAB into the console as shown and run it."
+    },
+    "m05_rule": {
+      "expected_answer": "A passcode. Policy Club-iOS requires one and none is set on the tablet.",
+      "accept_terms": [
+        [
+          "passcode",
+          "pass code",
+          "pin",
+          "screen lock"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the line under 'Policy Club-iOS' in the output of the last command."
+    },
+    "m06_profile": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showprofile"
+        ],
+        [
+          "display-board"
+        ]
+      ],
+      "feedback": "Type show profile Display-Board into the console as shown and run it."
+    },
+    "m07_policies": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showpolicies"
+        ]
+      ],
+      "feedback": "Type show policies into the console as shown and run it."
+    },
+    "m08_user": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showuser"
+        ],
+        [
+          "j.obi"
+        ]
+      ],
+      "feedback": "Type show user j.obi@riversidesailing.example into the console as shown and run it."
+    },
+    "m09_apps": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showapps"
+        ],
+        [
+          "y-03",
+          "joy-phone"
+        ]
+      ],
+      "feedback": "Type show apps Y-03 into the console as shown and run it."
+    },
+    "m10_own": {
+      "expected_answer": "Tide Times, Camera or Messages. Only Club Mail and Duty Rota were installed by the club.",
+      "accept_terms": [
+        [
+          "tide",
+          "camera",
+          "messages"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "The apps whose INSTALLED BY column says 'the user'."
+    },
+    "m11_sync": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "sync"
+        ],
+        [
+          "y-03",
+          "joy-phone"
+        ]
+      ],
+      "feedback": "Type sync Y-03 into the console as shown and run it."
+    },
+    "m12_tablet": {
+      "expected_answer": "assign profile Club-Tablet SHOP-TAB, then remove profile Display-Board SHOP-TAB. The tablet answers at once, the passcode is set, and it is compliant.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "mdm_compliant": [
+          "Y-02"
+        ],
+        "mdm_not_exempt": [
+          "Y-02"
+        ],
+        "mdm_profiles": [
+          [
+            "Y-02",
+            [
+              "Club-Tablet"
+            ]
+          ]
+        ],
+        "mdm_not_profiles": [
+          [
+            "Y-02",
+            [
+              "Display-Board"
+            ]
+          ]
+        ]
+      }
+    },
+    "m13_phone": {
+      "expected_answer": "retire Y-03. The phone is not answering, so the retire is queued; it runs when the phone next checks in.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "mdm_company_data_removed": [
+          "Y-03"
+        ],
+        "mdm_personal_data_kept": [
+          "Y-03"
+        ]
+      }
+    },
+    "m14_lost": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "lostmode"
+        ],
+        [
+          "rib-phone",
+          "y-04"
+        ]
+      ],
+      "feedback": "Type lost mode RIB-PHONE on into the console as shown and run it."
+    },
+    "m15_locate": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "locate"
+        ],
+        [
+          "rib-phone",
+          "y-04"
+        ]
+      ],
+      "feedback": "Type locate RIB-PHONE into the console as shown and run it."
+    },
+    "m16_leaver": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "retire"
+        ],
+        [
+          "y-05",
+          "pia-phone"
+        ]
+      ],
+      "feedback": "Type retire Y-05 into the console as shown and run it."
+    },
+    "m17_after": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showdevices"
+        ],
+        [
+          "pending"
+        ]
+      ],
+      "feedback": "Type show devices pending into the console as shown and run it."
+    },
+    "m18_waiting": {
+      "expected_answer": "Y-05, Pia's phone. It has not checked in since 21 September, so the retire is still waiting. Joy's phone checked in at 17:30 yesterday and was retired.",
+      "accept_terms": [
+        [
+          "y-05",
+          "y05"
+        ]
+      ],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "It is the device listed by `show devices pending`."
+    },
+    "m19_done": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [
+        [
+          "showapps"
+        ],
+        [
+          "y-03",
+          "joy-phone"
+        ]
+      ],
+      "feedback": "Type show apps Y-03 into the console as shown and run it."
+    },
+    "m20_note": {
+      "expected_answer": "SHOP-TAB failed policy Club-iOS because it had been given the Display-Board profile, which sets no passcode. I gave it Club-Tablet and removed Display-Board; it is compliant and has its mail. I did not exempt it. Joy's phone is her own, so I retired it and did not wipe it: the club's mail and rota are gone and her own apps are untouched. It ran when the phone checked in at 17:30. RIB-PHONE is the club's and supervised, so I put it in lost mode; it last reported from the slipway car park on Ferry Lane. Pia left on 11 September; her own phone still has the club's mail because it has not checked in since 21 September. The retire is waiting. Her mail account should be closed so that the phone has nothing to collect.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null
+    }
+  }
+}

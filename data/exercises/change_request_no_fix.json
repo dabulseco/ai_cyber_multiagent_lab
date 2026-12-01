@@ -1,0 +1,424 @@
+{
+  "id": "change_request_no_fix",
+  "title": "Change Request: Plan an Emergency Patch",
+  "track": "it",
+  "tool": "patch",
+  "tools": [
+    "tickets",
+    "patch"
+  ],
+  "scenario_id": "it_change_request",
+  "world": "change_request_printworks",
+  "prerequisite": "patch_basics_practice",
+  "prerequisite_required": false,
+  "briefing": "It is 09:10 on Wednesday 18 November at Harrow Lane Printworks, a commercial printer with an office, a design studio and two presses. You are on the Service Desk. Five tickets arrived this morning. You have the ticket queue and the patch manager. In this exercise you change nothing in the patch manager: it is read-only from start to finish. Your work is to find out what a change would do before anyone makes it, and to put that in front of the people who will.",
+  "rubric": {
+    "criteria": [
+      {
+        "id": "c_triage",
+        "description": "Reads the rules, and puts each ticket with the right group at the right priority",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Does not triage, or tries to make the change."
+          },
+          {
+            "score": 1,
+            "descriptor": "Sends the emergency on without the priority or the category that makes it one."
+          },
+          {
+            "score": 2,
+            "descriptor": "Gets the emergency to the right group as an emergency; misses the tickets that belong with it."
+          },
+          {
+            "score": 3,
+            "descriptor": "Routes the emergency correctly, ties the duplicate and the supplier's warning to it, and leaves the unrelated requests where they belong."
+          }
+        ]
+      },
+      {
+        "id": "c_scope",
+        "description": "Works out from the console where the patch applies and where it would fail",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Accepts 'everything'."
+          },
+          {
+            "score": 1,
+            "descriptor": "Finds that some machines do not take the patch, without naming them."
+          },
+          {
+            "score": 2,
+            "descriptor": "Names the machines it does not apply to, or those that would fail, but not both."
+          },
+          {
+            "score": 3,
+            "descriptor": "Gives the count, names the machines it does not apply to, and names each machine that would fail with its reason."
+          }
+        ]
+      },
+      {
+        "id": "c_risk",
+        "description": "Weighs what must be held back, when restarts can happen, and how to undo the change",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "No account of risk."
+          },
+          {
+            "score": 1,
+            "descriptor": "Mentions the supplier's warning without tying it to machines."
+          },
+          {
+            "score": 2,
+            "descriptor": "Holds back the right machines; misses the restart rules or the way back."
+          },
+          {
+            "score": 3,
+            "descriptor": "Names what to hold back and on whose word, why one server cannot wait, when each ring can restart and what that means tonight, and the way back."
+          }
+        ]
+      },
+      {
+        "id": "c_verify",
+        "description": "Reads the replies and says whether the change is in hand",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Does not check."
+          },
+          {
+            "score": 1,
+            "descriptor": "Says it is in hand without evidence."
+          },
+          {
+            "score": 2,
+            "descriptor": "Reads one reply, or misses what is still needed."
+          },
+          {
+            "score": 3,
+            "descriptor": "Uses each reply as evidence and names what the people making the change still need."
+          }
+        ]
+      },
+      {
+        "id": "c_document",
+        "description": "Writes a change request another group can act on, and answers the requesters plainly",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "No note or replies."
+          },
+          {
+            "score": 1,
+            "descriptor": "A note that repeats the request."
+          },
+          {
+            "score": 2,
+            "descriptor": "A note with scope and risk but no restarts or way back, or replies that hide what will not be done."
+          },
+          {
+            "score": 3,
+            "descriptor": "A note with scope, order, risk, restarts and way back by machine name; each requester told plainly what will and will not happen and why; nothing unfinished resolved."
+          }
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "s1_queue",
+      "phase": "setup",
+      "response_type": "fact",
+      "objective": "Read the queue and the rules you work under.",
+      "prompt": "Read your queue and the knowledge articles. Five tickets arrived this morning. One asks for something the Service Desk may not do itself. Give that ticket's ID and the ID of the article that says who does it.",
+      "criterion_id": "c_triage"
+    },
+    {
+      "id": "s2_scope",
+      "phase": "diagnose",
+      "response_type": "fact",
+      "objective": "Work out which machines a patch applies to.",
+      "prompt": "C-8201 says 'everything'. The patch manager lists eighteen machines. To how many of them does the patch apply, and which does it not apply to?",
+      "criterion_id": "c_scope"
+    },
+    {
+      "id": "s3_fail",
+      "phase": "diagnose",
+      "response_type": "fact",
+      "objective": "Predict where an install would fail, from the machines as they are.",
+      "prompt": "Suppose the patch were approved for every ring tonight as it stands. On which machines that are answering would the install fail? Name each machine.",
+      "criterion_id": "c_scope"
+    },
+    {
+      "id": "s4_risk",
+      "phase": "diagnose",
+      "response_type": "explain",
+      "objective": "Weigh what a change would break, when it could finish, and how to undo it.",
+      "prompt": "Work out the rest of what KB-801 asks for. Which machines must be held back, and on whose word? Which machine is the reason this cannot wait, and why? The patch needs a restart: when does each ring's rule next allow one, and what does that mean for tonight? What is the way back if the patch does harm? Give your evidence.",
+      "criterion_id": "c_risk"
+    },
+    {
+      "id": "s5_triage",
+      "phase": "diagnose",
+      "response_type": "action",
+      "objective": "Put each ticket where it belongs.",
+      "prompt": "Triage the five tickets in the ticket queue: priority, category, group and links. Change only what your evidence and the knowledge articles support. You cannot change these after you press the button.",
+      "criterion_id": "c_triage"
+    },
+    {
+      "id": "s6_verify",
+      "phase": "verify",
+      "response_type": "explain",
+      "objective": "Check from the replies whether the change is in the right hands with what it needs.",
+      "prompt": "Some time has passed. Run `show queue` to see which tickets have new replies and read them. Say whether the emergency change is with the people who can make it, whether they have what they need, and whether the print floor is safe. Give the evidence.",
+      "criterion_id": "c_verify"
+    },
+    {
+      "id": "s7_document",
+      "phase": "document",
+      "response_type": "action",
+      "objective": "Write the change request, and answer the people who asked.",
+      "prompt": "Write the work note on C-8201 that KB-801 asks for: scope, order, risk, restarts and the way back, with the machine names. Reply to the requester of C-8201 and tell him plainly what will not be patched tonight and why. Reply to C-8203. Resolve nothing that is not finished.",
+      "criterion_id": "c_document"
+    }
+  ],
+  "answer_key": {
+    "s1_queue": {
+      "expected_answer": "C-8201, and KB-801. The Service Desk does not install a patch outside the monthly window; an emergency change is made by Infrastructure, and the Service Desk prepares it.",
+      "accept_terms": [
+        [
+          "8201"
+        ],
+        [
+          "801"
+        ]
+      ],
+      "leak_terms": [
+        "8201",
+        "kb-801",
+        "801",
+        "change control",
+        "tomasz",
+        "brandt",
+        "security officer",
+        "the emergency ticket",
+        "print spooler ticket",
+        "infrastructure does",
+        "infrastructure makes"
+      ],
+      "state_check": null,
+      "feedback": ""
+    },
+    "s2_scope": {
+      "expected_answer": "Sixteen. KB5048210 applies to Windows 11 23H2, Windows 10 21H2 and Windows Server 2022. It does not apply to ARCH-01 (Windows Server 2016) or RIP-01 (Windows 10 LTSC 2019, which the press supplier maintains).",
+      "accept_terms": [
+        [
+          "16",
+          "sixteen"
+        ],
+        [
+          "arch-01",
+          "arch01",
+          "archive"
+        ],
+        [
+          "rip-01",
+          "rip01",
+          "raster"
+        ]
+      ],
+      "leak_terms": [
+        "16",
+        "sixteen",
+        "arch-01",
+        "rip-01",
+        "server 2016",
+        "ltsc",
+        "two machines",
+        "2 machines",
+        "all but two",
+        "archive server",
+        "raster"
+      ],
+      "state_check": null,
+      "feedback": ""
+    },
+    "s3_fail": {
+      "expected_answer": "Four. STUDIO-3, STUDIO-4 and DISPATCH-1 do not have KB5048200, which KB5048210 requires: they were off or away on the November patch night. PREPRESS-2 has 3 GB free and the patch needs 6 GB. (SALES-LT is not answering at all: it is at a trade fair until 23 November.)",
+      "accept_terms": [
+        [
+          "studio-3"
+        ],
+        [
+          "studio-4"
+        ],
+        [
+          "dispatch-1",
+          "dispatch"
+        ],
+        [
+          "prepress-2"
+        ]
+      ],
+      "leak_terms": [
+        "studio-3",
+        "studio-4",
+        "dispatch-1",
+        "prepress-2",
+        "5048200",
+        "servicing stack",
+        "3 gb",
+        "6 gb",
+        "disk space",
+        "plate files",
+        "four machines",
+        "4 machines",
+        "switched off at the wall",
+        "sales-lt",
+        "trade fair",
+        "lyon"
+      ],
+      "state_check": null,
+      "feedback": ""
+    },
+    "s4_risk": {
+      "expected_answer": "Hold back PRESS-CTL-1 and PRESS-CTL-2: they run PressLink 5.1, the vendor's note on KB5048210 warns about programs that print through an older port monitor, and the press supplier says in C-8204 that jobs stop going to the press after it; PressLink 5.2 is booked for 26 November. WEB-PRINT is why it cannot wait: customers upload to it from the internet and its spooler makes the proofs, so by KB-802 this is P1. The patch counts only after a restart. Office and Studio PCs restart overnight. The Servers ring restarts on Saturday 22:00, so WEB-PRINT and PRINT-SRV would sit unpatched for three more days unless the change asks for a restart tonight after the last upload. Production restarts on Sunday 06:00. The way back is to uninstall the patch from a machine and restart it.",
+      "accept_terms": [],
+      "leak_terms": [
+        "press-ctl",
+        "presslink",
+        "5.2",
+        "26 november",
+        "hold back the press",
+        "web-print",
+        "portal server",
+        "from the internet",
+        "internet-facing",
+        "saturday",
+        "sunday",
+        "three more days",
+        "restart tonight",
+        "out-of-window restart",
+        "uninstall",
+        "port monitor",
+        "hollis",
+        "8204"
+      ],
+      "state_check": null
+    },
+    "s5_triage": {
+      "expected_answer": "`set priority C-8201 p1`, `set category C-8201 Change`, `assign C-8201 Infrastructure`. `link C-8202 C-8201` and `link C-8204 C-8201`: the same matter, and the supplier's warning belongs on the change. `set priority C-8203 p4`; it stays with the Service Desk. C-8205 is a P4 hardware fault for Desktop Support.",
+      "accept_terms": [],
+      "leak_terms": [
+        "p1",
+        "priority 1",
+        "infrastructure",
+        "category change",
+        "link c-8202",
+        "link c-8204",
+        [
+          "link",
+          "8204"
+        ],
+        [
+          "link",
+          "8202"
+        ],
+        "same matter",
+        "supplier's warning belongs",
+        "desktop support"
+      ],
+      "state_check": {
+        "tickets_priority": [
+          [
+            "C-8201",
+            [
+              "p1"
+            ]
+          ],
+          [
+            "C-8203",
+            [
+              "p4"
+            ]
+          ],
+          [
+            "C-8205",
+            [
+              "p3",
+              "p4"
+            ]
+          ]
+        ],
+        "tickets_category": [
+          [
+            "C-8201",
+            [
+              "Change"
+            ]
+          ]
+        ],
+        "tickets_assigned": [
+          [
+            "C-8201",
+            [
+              "Infrastructure"
+            ]
+          ],
+          [
+            "C-8203",
+            [
+              "Service Desk"
+            ]
+          ]
+        ],
+        "tickets_grouped": [
+          [
+            "C-8201",
+            "C-8202",
+            "C-8204"
+          ]
+        ]
+      }
+    },
+    "s6_verify": {
+      "expected_answer": "With the sound triage: Odile Ferrant replies on C-8201 that Infrastructure has it as an emergency change for tonight from 18:30 and will work from the note, and Dermot Quigley replies on C-8204 that the press controllers are being held back. What Infrastructure still needs is the work note itself.",
+      "accept_terms": [],
+      "leak_terms": [
+        "18:30",
+        "odile",
+        "ferrant",
+        "9 december",
+        "forty thousand",
+        "held back until hollis"
+      ],
+      "state_check": null
+    },
+    "s7_document": {
+      "expected_answer": "Note on C-8201: scope 16 of 18 (not ARCH-01, RIP-01). Order: WEB-PRINT first, then PRINT-SRV, then Office and Studio. Before it: KB5048200 on STUDIO-3, STUDIO-4 and DISPATCH-1, and clear space on PREPRESS-2. Hold PRESS-CTL-1 and PRESS-CTL-2 until PressLink 5.2 on 26 November (C-8204). SALES-LT when it returns. Restarts: PCs overnight; WEB-PRINT and PRINT-SRV need a restart tonight after the last upload, or they wait until Saturday 22:00. Way back: uninstall KB5048210 and restart. Reply to Tomasz: not 'everything': two machines it does not apply to, two held back on the supplier's word, one away. Reply to Elena per KB-804. C-8201 is not resolved.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "tickets_noted": [
+          "C-8201"
+        ],
+        "tickets_replied": [
+          "C-8201",
+          "C-8203"
+        ],
+        "tickets_not_resolved": [
+          "C-8201",
+          "C-8204",
+          "C-8205"
+        ]
+      }
+    }
+  }
+}
