@@ -18,7 +18,7 @@ MAIL_PRACTICE, MAIL_GRADED = "mail_basics_practice", "invoice_fraud_mail_headers
 TOOL = {EDR_PRACTICE: "edr", EDR_GRADED: "edr", MAIL_PRACTICE: "mail", MAIL_GRADED: "mail"}
 PAIRS = [(EDR_PRACTICE, EDR_GRADED), (MAIL_PRACTICE, MAIL_GRADED)]
 ENC = "C:\\ProgramData\\winupd.exe"
-FAKE, REAL = "northf1eld-partners.com", "northfield-partners.com"
+FAKE, REAL = "northf1eld-partners.example", "northfield-partners.example"
 
 
 def load(exercise_id):
@@ -287,7 +287,7 @@ def test_the_invoice_fraud_evidence_is_there_to_be_found(tmp_path):
     assert "2026-04-06" in run(s, f"lookup {FAKE}").text and "2012-08-21" in run(s, f"lookup {REAL}").text
     assert "RentAHost" in run(s, "lookup 203.0.113.77").text
     others = run(s, f"list from {FAKE}")
-    assert others.count == 3 and "M-2211" in others.text and "r.chen@campus.edu" in others.text and "unread" in others.text
+    assert others.count == 3 and "M-2211" in others.text and "r.chen@campus.example" in others.text and "unread" in others.text
     assert "ring you first" in run(s, "show M-2196").text and "15:52" in run(s, "show M-2210").text
 
 
@@ -297,7 +297,7 @@ def test_invoice_fraud_fact_steps_accept_the_expected_answer_and_reject_near_mis
         assert answer_matches(key[step_id].expected_answer, key[step_id]), step_id
     assert answer_matches("M-2207, from David Reyes", key["s1_orient"]) and not answer_matches("M-2196 from David Reyes", key["s1_orient"])
     assert answer_matches("NORTHF1ELD-partners.com: a 1 instead of an i", key["s2_detect"])
-    assert not answer_matches("northfield-partners.com", key["s2_detect"])
+    assert not answer_matches("northfield-partners.example", key["s2_detect"])
     assert answer_matches("all three pass; registered 6 April 2026", key["s3_auth"])
     assert not answer_matches("they all pass and it was registered in 2012", key["s3_auth"])
 
@@ -361,7 +361,7 @@ def test_graded_answers_are_guarded_from_the_tutor():
     assert check_leak("Kill the launcher first.", edr["s5_contain"]).leaked
     assert not check_leak("What does a process's parent tell you about how it was started?", edr["s2_detect"]).leaked
     assert not check_leak("If a program keeps running after you stop it, what would you check next?", edr["s5_contain"]).leaked
-    assert check_leak("The domain is northf1eld-partners.com.", mail["s2_detect"]).leaked
+    assert check_leak("The domain is northf1eld-partners.example.", mail["s2_detect"]).leaked
     assert check_leak("Notice the digit 1 where the letter i should be.", mail["s2_detect"]).leaked
     assert check_leak("It was registered on 2026-04-06.", mail["s3_auth"]).leaked
     assert check_leak("Block the whole domain, not just the address.", mail["s5_contain"]).leaked

@@ -66,7 +66,7 @@ BAD = {
     "too many messages": (MAIL, _mail(lambda s: s.update(messages=[dict(s["messages"][0], id=f"X-{i}") for i in range(301)]))),
     "a check names a message that is not there": (MAIL, _key(MAIL, lambda c: c.update(messages_quarantined=["M-1"]))),
     "a check names something that is not a domain": (MAIL, _key(MAIL, lambda c: c.update(senders_blocked=["David Reyes"]))),
-    "a check is not a list": (MAIL, _key(MAIL, lambda c: c.update(senders_not_blocked="northfield-partners.com"))),
+    "a check is not a list": (MAIL, _key(MAIL, lambda c: c.update(senders_not_blocked="northfield-partners.example"))),
 }
 
 
