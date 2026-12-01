@@ -46,7 +46,7 @@ PRACTICE_NOTE = "Practice walk-through. Not graded. Your instructor can see that
 STATE_KEYS = (
     "lab_session", "lab_chat", "lab_last_query", "lab_last_action", "lab_last_scan", "lab_last_firewall",
     "lab_last_edr", "lab_last_mail", "lab_last_pcap", "lab_last_vuln", "lab_last_attack", "lab_last_timeline",
-    "lab_last_directory", "lab_last_tickets", "lab_feedback", "lab_model_answer",
+    "lab_last_directory", "lab_last_tickets", "lab_last_netconfig", "lab_last_backup", "lab_feedback", "lab_model_answer",
 )
 # The consoles that print plain text: heading, hint, prompt and button for each.
 TEXT_CONSOLES = {
@@ -109,6 +109,18 @@ TEXT_CONSOLES = {
         "to list them. Example: `Get-ADUser j.smith -Properties *`.",
         "PS>", "Run directory command",
     ),
+    "netconfig": (
+        "Network configuration console",
+        "The organisation's networks, machines, DHCP scopes and DNS records. Type `help` to list the commands. Run a Windows tool "
+        "on a machine with `on <host>`, for example `on PC-07 ipconfig /all` or `on PC-07 ping 10.1.20.15`.",
+        "net>", "Run network command",
+    ),
+    "backup": (
+        "Backup console",
+        "The backup jobs, their runs, and the restore points with the files each one holds. Type `help` to list the commands. "
+        "Start with `show jobs` and `show points`. `find <text>` shows every copy of a file.",
+        "backup>", "Run backup command",
+    ),
 }
 LOCKED_NOTES = {
     "firewall": "The rules are read-only until the Defend phase.",
@@ -116,6 +128,8 @@ LOCKED_NOTES = {
     "mail": "Blocking senders and quarantining messages are locked until the Defend phase.",
     "vuln": "Triage is locked until the Defend phase.",
     "directory": "Changes to accounts and groups are locked until the Fix phase.",
+    "netconfig": "Changes to DHCP, DNS and machine settings are locked until the Fix phase.",
+    "backup": "Restores and changes to jobs are locked until the Fix phase.",
 }
 
 
@@ -360,7 +374,8 @@ def _answer_box(session: LabSession) -> None:
     def done_containing() -> None:
         if record(session.submit("done")):
             for key in ("lab_last_action", "lab_last_firewall", "lab_last_edr", "lab_last_mail", "lab_last_vuln", "lab_last_attack",
-                        "lab_last_timeline", "lab_last_directory", "lab_last_tickets"):
+                        "lab_last_timeline", "lab_last_directory", "lab_last_tickets", "lab_last_netconfig",
+                        "lab_last_backup"):
                 st.session_state.pop(key, None)
 
     def next_step() -> None:

@@ -12,10 +12,12 @@ from typing import Callable, Dict, List, Optional
 import time
 
 from core.lab.attack import run_attack
+from core.lab.backup import run_backup
 from core.lab.directory import run_directory
 from core.lab.edr import run_edr
 from core.lab.exercise import CHANGE_PHASES, NOTEBOOK_TOOLS, TOOL_SECTIONS, Exercise, Step, StepKey, answer_matches, command_matches
 from core.lab.mail import run_mail
+from core.lab.netconfig import run_netconfig
 from core.lab.pcap import run_pcap
 from core.lab.tickets import run_tickets
 from core.lab.timeline import run_timeline
@@ -95,6 +97,20 @@ STATE_CHECK_LABELS = {
     "tickets_replied": "a requester has not been sent a reply",
     "tickets_not_replied": "a reply was sent on a ticket that should not have been answered",
     "dir_not_expired": "an account is still past its end date",
+    "net_reaches": "a machine still cannot reach something it needs",
+    "net_resolves": "a name does not lead to the address it should",
+    "net_addressed": "a machine that should get its address automatically has no address from DHCP",
+    "net_keeps_address": "a machine that needs a particular address no longer has it",
+    "net_no_conflicts": "two machines have, or could be given, the same address",
+    "net_unchanged": "a machine that needed no change was changed",
+    "backup_restored": "something that was asked for has not been brought back in a good version",
+    "backup_in_place": "a file that was to go back in its place is not there in a good version",
+    "backup_not_overwritten": "a restore replaced a file that was not part of the request",
+    "backup_verified": "a restore point was relied on without being read back first",
+    "backup_protects": "something that should be backed up is not in any enabled job",
+    "backup_fresh": "something newly protected has not been backed up yet",
+    "backup_points_kept": "a restore point that was still needed was deleted",
+    "backup_jobs_unchanged": "a backup job that needed no change was changed",
 }
 
 
@@ -221,7 +237,8 @@ class LabSession:
             result = run_scan(text, section)
         else:  # everything can be read at any time, and changed once the student is defending
             run = {"firewall": run_firewall, "edr": run_edr, "mail": run_mail, "pcap": run_pcap, "vuln": run_vuln,
-                   "attack": run_attack, "timeline": run_timeline, "directory": run_directory, "tickets": run_tickets}[tool]
+                   "attack": run_attack, "timeline": run_timeline, "directory": run_directory, "tickets": run_tickets,
+                   "netconfig": run_netconfig, "backup": run_backup}[tool]
             result = run(text, section, changes_allowed=tool in NOTEBOOK_TOOLS or self.response_console_open)
         text = (text or "")[:LOGGED_COMMAND_CHARS]
         error = None if result.ok else result.text[:LOGGED_OUTPUT_CHARS]

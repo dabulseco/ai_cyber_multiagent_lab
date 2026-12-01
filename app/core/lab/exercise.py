@@ -22,13 +22,14 @@ CHANGE_PHASES = ("defend", "verify", "fix")  # when a student may change the org
 RESPONSE_TYPES = ("fact", "explain", "action", "run")
 MODES = ("graded", "practice")
 TOOLS = ("siem", "response", "scan", "firewall", "edr", "mail", "pcap", "vuln", "attack", "timeline",
-         "directory", "tickets")
+         "directory", "tickets", "netconfig", "backup")
 DEFAULT_TOOLS = ("siem", "response")  # exercises written before there was a choice
 NETWORK_TOOLS = ("scan", "firewall")
 FLOW_CHECKS = ("exposure_closed", "needed_connections_kept")
 # The part of the world file each tool reads, and the tool that can change what each state check looks at.
 TOOL_SECTIONS = {"scan": "network", "firewall": "network", "edr": "edr", "mail": "mail", "pcap": "capture", "vuln": "vulns",
-                 "attack": "attack", "timeline": "timeline", "directory": "directory", "tickets": "tickets"}
+                 "attack": "attack", "timeline": "timeline", "directory": "directory", "tickets": "tickets",
+                 "netconfig": "netconfig", "backup": "backup"}
 # The student's own record rather than the organisation's systems: open from the first step, not only from Defend or Fix.
 NOTEBOOK_TOOLS = ("attack", "timeline", "tickets")
 CHECK_TOOLS = {
@@ -46,6 +47,10 @@ CHECK_TOOLS = {
                                       "dir_not_expired")},
     **{name: "tickets" for name in ("tickets_priority", "tickets_category", "tickets_assigned", "tickets_grouped", "tickets_resolved",
                                     "tickets_not_resolved", "tickets_noted", "tickets_replied", "tickets_not_replied")},
+    **{name: "netconfig" for name in ("net_reaches", "net_resolves", "net_addressed", "net_keeps_address", "net_no_conflicts",
+                                      "net_unchanged")},
+    **{name: "backup" for name in ("backup_restored", "backup_in_place", "backup_not_overwritten", "backup_verified", "backup_protects", "backup_fresh",
+                                   "backup_points_kept", "backup_jobs_unchanged")},
 }
 
 
@@ -227,6 +232,9 @@ def answer_matches(answer: str, key: StepKey) -> bool:
 def _term_in(term: str, text: str) -> bool:
     """Whether the answer holds the term. A bare number must stand alone: 13 is not found inside 203.0.113.61 or 130."""
     if not term.isdigit():
+        if term[:1].isdigit() or term[-1:].isdigit():  # 192.168.10.1 is not found inside 192.168.10.12, nor n-12 inside n-120
+            pattern = ("(?<![\\d.])" if term[:1].isdigit() else "") + re.escape(term) + ("(?!\\d)" if term[-1:].isdigit() else "")
+            return re.search(pattern, text) is not None
         return term in text
     return re.search(rf"(?<!\d)(?<!\d\.){re.escape(term)}(?!\d)(?!\.\d)", text) is not None
 

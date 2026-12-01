@@ -1,0 +1,614 @@
+{
+ "id": "office_network_three_tickets",
+ "title": "Office Network: Work Three Connection Tickets",
+ "track": "it",
+ "tool": "netconfig",
+ "tools": [
+  "tickets",
+  "netconfig"
+ ],
+ "scenario_id": "it_office_network",
+ "world": "office_network_accounting",
+ "prerequisite": "netconfig_basics_practice",
+ "prerequisite_required": false,
+ "briefing": "It is 08:35 on Thursday 10 December at Castlegate Accountants, a firm of about thirty people on two floors, four days before the year-end returns are due. You are on the Service Desk. Three tickets are assigned to you. You have the ticket queue, which also holds the firm's knowledge articles, and the network configuration console, which can run the Windows network tools on any of the firm's PCs. Each ticket says what its writer thinks is wrong and what they want done. Find out what is actually wrong before you change anything. This lab uses the ticket queue as well as the network console: if you have not used it, do 'Practice: Ticket Queue Basics' first. Nothing here touches a real network.",
+ "rubric": {
+  "criteria": [
+   {
+    "id": "c_diagnose",
+    "description": "Finds the actual cause behind each reported symptom",
+    "weight": 1,
+    "levels": [
+     {
+      "score": 0,
+      "descriptor": "Does not use the tools, or guesses."
+     },
+     {
+      "score": 1,
+      "descriptor": "Takes each request at its word: a router to restart, a server that is down."
+     },
+     {
+      "score": 2,
+      "descriptor": "Finds one of the two causes, or finds both with a reveal."
+     },
+     {
+      "score": 3,
+      "descriptor": "Shows from the tools that the trainee PCs got no address because the scope is full, and that the server is up while its name leads to its old address."
+     }
+    ]
+   },
+   {
+    "id": "c_evidence",
+    "description": "Reasons from what a machine can and cannot reach to the setting that explains it",
+    "weight": 1,
+    "levels": [
+     {
+      "score": 0,
+      "descriptor": "Makes claims with no reference to a command's output or the address plan."
+     },
+     {
+      "score": 1,
+      "descriptor": "Accepts that the card is faulty, or blames the network in general."
+     },
+     {
+      "score": 2,
+      "descriptor": "Finds the gateway setting; what works, what fails, or why the address must stay is incomplete."
+     },
+     {
+      "score": 3,
+      "descriptor": "Shows that the station reaches its own network and nothing beyond, names the gateway setting and its right value from the plan, and says why the address must not change."
+     }
+    ]
+   },
+   {
+    "id": "c_fix",
+    "description": "Changes what removes the cause, and nothing else",
+    "weight": 1,
+    "levels": [
+     {
+      "score": 0,
+      "descriptor": "Makes no change, or changes a server's own settings."
+     },
+     {
+      "score": 1,
+      "descriptor": "Works around a cause: types addresses into PCs, adds a second record, or moves the station to DHCP."
+     },
+     {
+      "score": 2,
+      "descriptor": "Removes two of the three causes correctly, or all three with a change that breaks the address plan."
+     },
+     {
+      "score": 3,
+      "descriptor": "Makes room in the scope inside the plan, replaces the record's old address with the new one, and corrects the gateway while keeping the station's address."
+     }
+    ]
+   },
+   {
+    "id": "c_verify",
+    "description": "Checks whether each fix held, with evidence",
+    "weight": 1,
+    "levels": [
+     {
+      "score": 0,
+      "descriptor": "Does not look at what followed."
+     },
+     {
+      "score": 1,
+      "descriptor": "Says everything worked without citing anything, or does not notice a fix that failed."
+     },
+     {
+      "score": 2,
+      "descriptor": "Cites evidence for some tickets; a failed fix is noticed but not explained."
+     },
+     {
+      "score": 3,
+      "descriptor": "Cites a reply, a command's output or a log line for each ticket and, where a fix failed, explains the cause it missed."
+     }
+    ]
+   },
+   {
+    "id": "c_document",
+    "description": "Leaves tickets another technician could pick up",
+    "weight": 1,
+    "levels": [
+     {
+      "score": 0,
+      "descriptor": "Writes nothing, or resolves tickets with no note."
+     },
+     {
+      "score": 1,
+      "descriptor": "Notes say what was done but not why, or tickets are resolved although the problem remains."
+     },
+     {
+      "score": 2,
+      "descriptor": "Notes give cause and change for most tickets; requesters are not told why their request was not carried out."
+     },
+     {
+      "score": 3,
+      "descriptor": "Each ticket gives cause, change and check; each requester is told what was actually wrong; only fixed tickets are resolved."
+     }
+    ]
+   }
+  ]
+ },
+ "steps": [
+  {
+   "id": "s1_queue",
+   "phase": "setup",
+   "response_type": "fact",
+   "objective": "Read the queue and decide what comes first.",
+   "prompt": "Read your queue and the knowledge articles. Three tickets are assigned to you. Which one is stopping the most people from doing their main work right now? Give its ID and say how you know.",
+   "criterion_id": "c_diagnose"
+  },
+  {
+   "id": "s2_address",
+   "phase": "diagnose",
+   "response_type": "fact",
+   "objective": "Find the real cause behind a reported symptom.",
+   "prompt": "N-4101 asks for the router to be restarted. Run a network tool on one of the trainee PCs, then read the DHCP server's side. What kind of address do the trainee PCs have, and why were they not given a proper one?",
+   "criterion_id": "c_diagnose"
+  },
+  {
+   "id": "s3_name",
+   "phase": "diagnose",
+   "response_type": "fact",
+   "objective": "Tell a server that is down from a name that leads to the wrong place.",
+   "prompt": "N-4102 says the file server is down and asks for a restart. Find out whether the server is down. Then give two addresses: the one the name `files` leads to, and the one the file server actually has.",
+   "criterion_id": "c_diagnose"
+  },
+  {
+   "id": "s4_station",
+   "phase": "diagnose",
+   "response_type": "explain",
+   "objective": "Reason from what a machine can and cannot reach to the setting that explains it.",
+   "prompt": "N-4103 asks for a new network card. Use the network tools on SCAN-PC, its settings and the address plan. Explain what the station can reach and what it cannot, which one setting accounts for that, and what that setting should be. Say also what about this PC must stay exactly as it is, and why.",
+   "criterion_id": "c_evidence"
+  },
+  {
+   "id": "s5_fix",
+   "phase": "fix",
+   "response_type": "action",
+   "objective": "Make the changes the evidence and the procedures support, and no others.",
+   "prompt": "Make the changes you have decided on for your three tickets. Change only what your evidence and the knowledge articles support, and leave everything else as it is. Read each change back before you go on. You cannot change the network after you say you are done.",
+   "criterion_id": "c_fix"
+  },
+  {
+   "id": "s6_verify",
+   "phase": "verify",
+   "response_type": "explain",
+   "objective": "Check whether each fix held, from what the people and the systems now show.",
+   "prompt": "It is the next morning. Every PC has started up and asked for its address again. Run `show queue` to see which tickets have new replies and read them. Then check with the network tools and `show log`. For each of your three tickets say whether your change held, and cite a reply, a command's output or a log line as evidence. If something did not hold, say what you would do differently.",
+   "criterion_id": "c_verify"
+  },
+  {
+   "id": "s7_document",
+   "phase": "document",
+   "response_type": "action",
+   "objective": "Leave each ticket so that the next person does not have to ask.",
+   "prompt": "Document the work on your three tickets. On each, add a work note that gives the cause, what you changed and how you checked it. Reply to each requester: each of them asked for something you did not do, so tell them what was wrong and what you did instead. Resolve only the tickets whose problem is actually fixed. When the tickets say what you would want to read if you picked them up tomorrow, press the button.",
+   "criterion_id": "c_document"
+  }
+ ],
+ "answer_key": {
+  "s1_queue": {
+   "expected_answer": "N-4102. Helen Marsh reports that nobody can open the S: drive or the templates, and by 08:28 that is all 14 fee-earners, with the year-end returns due on Monday. KB-304 makes that P1: a whole team cannot do its main work. N-4101 is three trainees, who are sharing a screen, and N-4103 is one scanning station with a backlog.",
+   "accept_terms": [
+    [
+     "4102"
+    ]
+   ],
+   "leak_terms": [
+    "4102",
+    "14 fee",
+    "fourteen fee",
+    "helen",
+    "marsh",
+    "s: drive",
+    "file server",
+    "fee-earner",
+    "fee earner"
+   ],
+   "state_check": null,
+   "feedback": ""
+  },
+  "s2_address": {
+   "expected_answer": "Each trainee PC has a 169.254 address (169.254.41.112 on ACC-11) and no gateway: Windows made the address up because DHCP gave it none. `show dhcp` shows the Office scope with 30 of 30 addresses in use, and the DHCP log says 'no free address' for the three PCs every morning since Monday. `show leases Office` shows why: 19 leases, all running out on 1 January, belong to phones and laptops that are not the firm's. They date from the client seminar on 2 December, when the guest Wi-Fi was off and the visitors were put on the staff Wi-Fi (N-4095). The scope's lease time is 30 days, so those addresses stay on loan long after the visitors left. The router is not at fault and a restart would change nothing.",
+   "accept_terms": [
+    [
+     "169.254",
+     "apipa",
+     "autoconfig",
+     "automatic private",
+     "link-local",
+     "link local",
+     "self-assigned",
+     "self assigned",
+     "made up",
+     "made-up",
+     "no address",
+     "not given an address",
+     "no proper address",
+     "no real address"
+    ],
+    [
+     "scope is full",
+     "scope was full",
+     "pool is full",
+     "range is full",
+     "dhcp is full",
+     "it is full",
+     "scope full",
+     "pool full",
+     "full scope",
+     "full pool",
+     "full up",
+     "completely full",
+     "filled up",
+     "no free",
+     "30 of 30",
+     "30/30",
+     "all 30",
+     "all thirty",
+     "30 leases",
+     "exhaust",
+     "deplet",
+     "run out",
+     "ran out",
+     "used up",
+     "none left",
+     "no addresses left",
+     "no spare",
+     "every address",
+     "all in use",
+     "all the addresses",
+     "all of the addresses",
+     "all taken",
+     "no more addresses",
+     "nothing left",
+     "out of addresses",
+     "no room",
+     "nothing free",
+     "none free",
+     "none to give",
+     "none available",
+     "0 addresses",
+     "no addresses"
+    ]
+   ],
+   "leak_terms": [
+    "169.254",
+    "apipa",
+    "autoconfigur",
+    "30 of 30",
+    "no free address",
+    "scope is full",
+    "scope full",
+    "out of addresses",
+    "exhaust",
+    "deplet",
+    "seminar",
+    "visitors'",
+    "the visitors",
+    "n-4095",
+    "4095",
+    [
+     "leases",
+     "phones"
+    ],
+    "link-local",
+    "link local",
+    "no addresses left",
+    "no address left",
+    "pool is full",
+    "already leased",
+    "all leased",
+    "30 days",
+    "30-day",
+    "stale lease",
+    "old lease"
+   ],
+   "state_check": null,
+   "feedback": ""
+  },
+  "s3_name": {
+   "expected_answer": "The server is up: `on ACC-01 ping cg-fs01` gets four replies from 10.40.20.15. The name `files` leads to 10.40.10.15, where nothing answers. CG-FS01 was moved to the server room network on Saturday 5 December (change N-4090) and its address is now 10.40.20.15. Its own host record, cg-fs01, was changed that day. The record `files` still holds the address from before the move, and `templates` is another name for `files`, so it fails too. The S: drive is mapped by the name `files`. A restart would change nothing.",
+   "accept_terms": [
+    [
+     "10.40.10.15"
+    ],
+    [
+     "10.40.20.15"
+    ]
+   ],
+   "leak_terms": [
+    "10.40.10.15",
+    "10.40.20.15",
+    "old address",
+    "previous address",
+    "former address",
+    "moved to the server room",
+    "was moved",
+    "has moved",
+    "n-4090",
+    "4090",
+    [
+     "record",
+     "out of date"
+    ],
+    [
+     "record",
+     "stale"
+    ],
+    [
+     "record",
+     "not updated"
+    ],
+    [
+     "record",
+     "wrong address"
+    ],
+    [
+     "record",
+     "not changed"
+    ],
+    [
+     "files",
+     "record",
+     "change"
+    ],
+    "server is up",
+    "server is not down",
+    "server isn't down",
+    "never updated",
+    "not updated",
+    "wasn't updated",
+    "after the move",
+    "since the move",
+    "before the move"
+   ],
+   "state_check": null,
+   "feedback": ""
+  },
+  "s4_station": {
+   "expected_answer": "SCAN-PC reaches everything on its own network: `on SCAN-PC ping 10.40.10.21` (the floor 1 printer) replies, and both scanners deliver to it. It reaches nothing beyond. A ping to the document server, 10.40.20.20, gives 'Destination host unreachable' from SCAN-PC's own address, tracert stops before the first hop, and names fail because the DNS server is on the server network too. A card that carries traffic on its own network is not faulty. `show host SCAN-PC` (or ipconfig /all) shows a fixed address with the gateway 10.40.10.254. KB-301 says the gateway of the office network is 10.40.10.1, and no device holds .254. The contractor mistyped it at the rebuild. The gateway should be 10.40.10.1. The address 10.40.10.77 must stay: KB-301 keeps it for this PC because both scanners are set to deliver to it. Setting the PC to DHCP would mend the uploads and stop every scan arriving.",
+   "accept_terms": [],
+   "leak_terms": [
+    "10.40.10.254",
+    "254",
+    "router is .1",
+    [
+     "gateway",
+     "10.40.10.1"
+    ],
+    [
+     "gateway",
+     "wrong"
+    ],
+    [
+     "gateway",
+     "mistyped"
+    ],
+    [
+     "gateway",
+     "typo"
+    ],
+    [
+     "gateway",
+     "incorrect"
+    ],
+    [
+     "gateway",
+     "mistake"
+    ],
+    "mistyped",
+    "not the card",
+    "card is fine",
+    "card is not",
+    "nothing wrong with the card",
+    [
+     "keep",
+     "10.40.10.77"
+    ],
+    [
+     "stay",
+     "10.40.10.77"
+    ],
+    [
+     "keep",
+     ".77"
+    ],
+    [
+     "scanners",
+     "deliver"
+    ]
+   ],
+   "state_check": null
+  },
+  "s5_fix": {
+   "expected_answer": "N-4101: make room in the Office scope, inside the address plan. Either widen the range into the unused block (for example `set scope Office range 10.40.10.100 10.40.10.199`), or remove leases that belong to the seminar visitors' devices (`remove lease Office 10.40.10.111` and so on; three are enough), or both. Setting the lease time to the 8-day standard (`set scope Office lease 8d`) stops it happening again; it is good practice and is not checked. Not a fixed address typed into the trainee PCs (KB-302), and not a range that reaches below .100, where the fixed addresses are. N-4102: `remove record castlegate.example files 10.40.10.15` and `add record castlegate.example files A 10.40.20.15` (a CNAME to cg-fs01 is accepted too). Not a second record beside the old one, and no change to CG-FS01 itself (KB-305). N-4103: `set host SCAN-PC gateway 10.40.10.1`. Not DHCP: the PC must keep 10.40.10.77. The checks recorded for the instructor are each read as the network will be once every DHCP machine has asked for its address again: the three trainee PCs and all eleven staff PCs are set to DHCP and hold a lease; ACC-11 and ACC-01 reach `files`, and ACC-01 reaches `templates`; the name `files` leads to 10.40.20.15 and to nothing else; SCAN-PC reaches the document server and the internet and still has 10.40.10.77, and both scanners still reach it; no two devices on the Office or Servers network share an address and no fixed address lies inside what a scope can lease; CG-FS01, CG-DOCS, both printers and both scanners are as they were. Each check is all-or-nothing, so read the Network changes table on Instructor Review to see what was done. The network cannot be changed after this step.",
+   "accept_terms": [],
+   "leak_terms": [
+    "10.40.20.15",
+    [
+     "gateway",
+     "10.40.10.1"
+    ],
+    "10.40.10.199",
+    ".199",
+    [
+     "range",
+     "wider"
+    ],
+    [
+     "widen",
+     "range"
+    ],
+    [
+     "extend",
+     "range"
+    ],
+    [
+     "bigger",
+     "range"
+    ],
+    [
+     "remove",
+     "visitor"
+    ],
+    [
+     "remove",
+     "seminar"
+    ],
+    [
+     "leases",
+     "visitor"
+    ],
+    [
+     "leases",
+     "phones"
+    ],
+    [
+     "files",
+     "10.40"
+    ],
+    "not dhcp",
+    "do not use dhcp",
+    "don't use dhcp",
+    [
+     "keep",
+     "77"
+    ],
+    [
+     "remove",
+     "old record"
+    ],
+    "unused block",
+    "8 days",
+    "8d",
+    "stale lease",
+    [
+     "lease",
+     "guest"
+    ],
+    "router address",
+    "router's address",
+    [
+     "scan-pc",
+     "gateway"
+    ],
+    [
+     "scanning",
+     "gateway"
+    ]
+   ],
+   "state_check": {
+    "net_addressed": [
+     "ACC-11",
+     "ACC-12",
+     "ACC-13",
+     "RECEP-01",
+     "ACC-01",
+     "ACC-02",
+     "ACC-03",
+     "ACC-04",
+     "ACC-05",
+     "ACC-06",
+     "PART-01",
+     "PART-02",
+     "MEET-01",
+     "OFFMGR-01"
+    ],
+    "net_reaches": [
+     [
+      "ACC-11",
+      "files"
+     ],
+     [
+      "ACC-01",
+      "files"
+     ],
+     [
+      "ACC-01",
+      "templates"
+     ],
+     [
+      "SCAN-PC",
+      "10.40.20.20"
+     ],
+     [
+      "SCAN-PC",
+      "www.example.org"
+     ],
+     [
+      "SCAN-F1",
+      "10.40.10.77"
+     ],
+     [
+      "SCAN-F2",
+      "10.40.10.77"
+     ]
+    ],
+    "net_resolves": [
+     [
+      "ACC-01",
+      "files",
+      "10.40.20.15"
+     ]
+    ],
+    "net_keeps_address": [
+     [
+      "SCAN-PC",
+      "10.40.10.77"
+     ]
+    ],
+    "net_no_conflicts": [
+     "Office",
+     "Servers"
+    ],
+    "net_unchanged": [
+     "CG-FS01",
+     "CG-DOCS",
+     "PRN-F1",
+     "PRN-F2",
+     "SCAN-F1",
+     "SCAN-F2"
+    ]
+   }
+  },
+  "s6_verify": {
+   "expected_answer": "With the sound fix: Farah replies that all three trainees were online as soon as they switched on, `on ACC-11 ipconfig` shows an address in the Office range with the gateway 10.40.10.1, and the DHCP log shows three new leases at 08:31. Helen replies that the S: drive and the templates opened for everyone; `on ACC-01 ping files` gets replies from 10.40.20.15 and the DNS log shows the name answered with the new address. Colin replies that filing works, the licence was fetched and scans still arrive; `on SCAN-PC ping 10.40.20.20` replies. Other outcomes each show their cause. If the trainees were given addresses typed in by hand, they are online and Infrastructure asks why workstations have addresses outside the plan. If the range was widened over the fixed addresses, Infrastructure points out that DHCP will hand a printer's address to a laptop. If nothing made room in the scope, the log repeats 'no free address'. If a second `files` record was added beside the old one, or nothing was changed, the S: drive still fails. If the file server's own address was changed, nothing can reach it at all. If SCAN-PC was set to DHCP, it files to the document system but both scanners report 'destination not found', because its address changed. A good answer names the evidence for each ticket and, where a fix failed, the cause it missed.",
+   "accept_terms": [],
+   "leak_terms": [
+    "online straight away",
+    "typed in by hand",
+    "hand a laptop a printer",
+    "destination not found",
+    "without typing any numbers",
+    "nobody restarted",
+    "fetched its licence",
+    "3 new leases"
+   ],
+   "state_check": null
+  },
+  "s7_document": {
+   "expected_answer": "N-4101: cause (the Office scope was full: 30 of 30, 19 of them 30-day leases taken by seminar visitors on 2 December), change (range widened inside the plan, or the visitors' leases removed; lease time set to 8 days if done), check (trainee PCs have addresses in the Office range; Farah's reply). Tell Farah the router was not at fault. N-4102: cause (the name `files` still led to the server's address from before the move on 5 December), change (old record removed, `files` now 10.40.20.15; old and new value noted, as KB-303 asks), check (ping by name; Helen's reply). Tell Helen the server was never down and was not restarted. N-4103: cause (gateway typed as 10.40.10.254 at the rebuild), change (gateway set to 10.40.10.1, address left at 10.40.10.77), check (ping to the document server; Colin's reply). Tell Colin no card is needed. The checks recorded are: a work note of some length and a reply on each of the three tickets, and N-4104, which belongs to another technician, not resolved. Whether the student's own tickets are resolved is not checked: a student whose fix did not hold is right to leave that ticket open. Read the Tickets table on Instructor Review for the status, the notes and the replies. Their content is for you to judge.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": {
+    "tickets_noted": [
+     "N-4101",
+     "N-4102",
+     "N-4103"
+    ],
+    "tickets_replied": [
+     "N-4101",
+     "N-4102",
+     "N-4103"
+    ],
+    "tickets_not_resolved": [
+     "N-4104"
+    ]
+   }
+  }
+ }
+}

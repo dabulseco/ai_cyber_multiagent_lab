@@ -45,6 +45,9 @@ def _page(tmp_path, script_name):
     ("access_requests_careful", "Directory changes: what the student had changed", "change", "directory> Unlock-ADAccount r.alvarez"),
     ("access_requests_careful", "Tickets: what the student had changed", "notes", "tickets> show article KB-0104"),
     ("queue_triage_careful", "Tickets: what the student had changed", "linked_to", "tickets> assign Q-503 Network"),
+    ("office_network_careful", "Network changes: what the student had changed", "change", "netconfig> set host SCAN-PC gateway 10.40.10.1"),
+    ("office_network_careful", "Tickets: what the student had changed", "replies", "tickets> show article KB-301"),
+    ("restore_requests_careful", "Backup changes: what the student had changed", "detail", "backup> verify P-0325"),
 ])
 def test_the_review_page_shows_tool_output_and_the_state_left(tmp_path, script_name, heading, column, printed):
     text, tables = _page(tmp_path, script_name)

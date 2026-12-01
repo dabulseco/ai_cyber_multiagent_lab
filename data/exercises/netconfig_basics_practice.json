@@ -1,0 +1,579 @@
+{
+ "id": "netconfig_basics_practice",
+ "title": "Practice: Network Configuration Basics",
+ "mode": "practice",
+ "track": "it",
+ "tool": "netconfig",
+ "tools": [
+  "netconfig"
+ ],
+ "scenario_id": "netconfig_practice_bookshop",
+ "world": "netconfig_practice_bookshop",
+ "briefing": "This is a practice walk-through. It is not graded. It is Tuesday 6 October at Elm Row Books, and you look after the shop's network. The new till has no network, the tills cannot find the stock server by name, and the customer kiosk cannot search the stock. You will learn the network configuration console one command at a time, in the five phases of IT work: Set up, Diagnose, Fix, Verify, Document. Type every command yourself: reading it is not the same as running it.",
+ "rubric": {
+  "criteria": []
+ },
+ "steps": [
+  {
+   "id": "k01_hosts",
+   "phase": "setup",
+   "response_type": "run",
+   "objective": "See the machines the organisation looks after.",
+   "teach": "A network console is where an administrator sees every machine an organisation looks after and how each one is set up. This one belongs to Elm Row Books, a bookshop with a cafe. Three things are wrong this morning: the new till has no network, the tills cannot find the stock server by its name, and the customer kiosk cannot search the stock. You will find the cause of each before you change anything.",
+   "example_command": "show hosts",
+   "prompt": "Type the command below into the network console and run it. ADDRESSING says how each machine gets its address: automatic means it asks a DHCP server for one, and fixed means somebody typed the address in.",
+   "criterion_id": null
+  },
+  {
+   "id": "k02_segments",
+   "phase": "setup",
+   "response_type": "run",
+   "objective": "See the networks and the router that joins them.",
+   "teach": "The shop has two networks, joined by one router. A network is a range of addresses: 192.168.10.0/24 means 192.168.10.1 to 192.168.10.254, so everything on it starts with the same three numbers. Machines on the same network talk to each other directly. To reach any other network they hand their traffic to the router. The router's address on their own network is called their default gateway.",
+   "example_command": "show segments",
+   "prompt": "Run the command below.",
+   "criterion_id": null
+  },
+  {
+   "id": "k03_gateway",
+   "phase": "setup",
+   "response_type": "fact",
+   "objective": "Read a network's gateway.",
+   "prompt": "What is the router's address on the Shop network? It is the gateway every machine in the shop should use.",
+   "criterion_id": null
+  },
+  {
+   "id": "k04_noaddress",
+   "phase": "diagnose",
+   "response_type": "run",
+   "objective": "Read the address a machine has now.",
+   "teach": "Start with the till that has no network. The console can run the usual Windows network tools on a machine for you: write `on`, the machine's name, then the tool. `ipconfig` shows the address a machine has right now.",
+   "example_command": "on TILL-2 ipconfig",
+   "prompt": "Run the command below and read the address. An address that begins 169.254 was not given by anyone: Windows makes one up when it asks for an address and no DHCP server gives it one. A machine with a 169.254 address and no gateway can reach nothing.",
+   "criterion_id": null
+  },
+  {
+   "id": "k05_dhcp",
+   "phase": "diagnose",
+   "response_type": "run",
+   "objective": "See how full a DHCP scope is.",
+   "teach": "DHCP is the service that hands out addresses. A scope is the set of addresses it may hand out on one network. Each address handed out is a lease: a loan to one machine for a set time.",
+   "example_command": "show dhcp",
+   "prompt": "Run the command below and read IN USE for the Shop scope.",
+   "criterion_id": null
+  },
+  {
+   "id": "k06_leases",
+   "phase": "diagnose",
+   "response_type": "run",
+   "objective": "See who holds each lease.",
+   "teach": "Every address in the scope is on loan, so there was none left for TILL-2. Look at who holds them.",
+   "example_command": "show leases Shop",
+   "prompt": "Run the command below. Compare the NAME column with the machines you saw in `show hosts`.",
+   "criterion_id": null
+  },
+  {
+   "id": "k07_stale",
+   "phase": "diagnose",
+   "response_type": "fact",
+   "objective": "Find a lease held by a machine that has gone.",
+   "prompt": "One lease belongs to a machine that `show hosts` does not list. Which machine? `show host TILL-2` says what happened to it.",
+   "criterion_id": null
+  },
+  {
+   "id": "k08_pingip",
+   "phase": "diagnose",
+   "response_type": "run",
+   "objective": "Test whether one machine can reach another.",
+   "teach": "Next, the tills that cannot find the stock server. `ping` sends four small messages to an address and reports whether replies came back. Try the server's address first.",
+   "example_command": "on TILL-1 ping 192.168.20.8",
+   "prompt": "Run the command below. Four lines that start 'Reply from 192.168.20.8' mean TILL-1 can reach the server.",
+   "criterion_id": null
+  },
+  {
+   "id": "k09_pingname",
+   "phase": "diagnose",
+   "response_type": "run",
+   "objective": "Tell a network fault from a name fault.",
+   "teach": "People and programs use names, not addresses. Now ping the same server by its name.",
+   "example_command": "on TILL-1 ping stock-srv",
+   "prompt": "Run the command below. The address works and the name does not. So the path between the two machines is fine, and the fault is in turning the name into an address. That job belongs to DNS.",
+   "criterion_id": null
+  },
+  {
+   "id": "k10_nslookup",
+   "phase": "diagnose",
+   "response_type": "run",
+   "objective": "Ask DNS for a name, and see which server was asked.",
+   "teach": "`nslookup` asks a DNS server for the address behind a name, and shows which server it asked.",
+   "example_command": "on TILL-1 nslookup stock-srv",
+   "prompt": "Run the command below. The Address line under Server is the DNS server that TILL-1 asked. 'DNS request timed out' means nothing answered there.",
+   "criterion_id": null
+  },
+  {
+   "id": "k11_all",
+   "phase": "diagnose",
+   "response_type": "run",
+   "objective": "Read everything DHCP gave a machine.",
+   "teach": "`ipconfig /all` shows everything a machine was given by DHCP: its address, its gateway, the DNS servers to ask, and when the lease runs out.",
+   "example_command": "on TILL-1 ipconfig /all",
+   "prompt": "Run the command below and find the DNS Servers line.",
+   "criterion_id": null
+  },
+  {
+   "id": "k12_dnsaddr",
+   "phase": "diagnose",
+   "response_type": "fact",
+   "objective": "Compare what a machine was told with what is true.",
+   "prompt": "Run `show dns` to see where the DNS service really is. Then answer: which DNS server address was TILL-1 given?",
+   "criterion_id": null
+  },
+  {
+   "id": "k13_scope",
+   "phase": "diagnose",
+   "response_type": "run",
+   "objective": "Read what a scope hands out.",
+   "teach": "TILL-1 did not choose that DNS server. A machine set to DHCP is told which DNS servers to use by its scope, along with its address and its gateway. One wrong setting in a scope reaches every machine that uses it.",
+   "example_command": "show scope Shop",
+   "prompt": "Run the command below and read 'DNS handed out'.",
+   "criterion_id": null
+  },
+  {
+   "id": "k14_tracert",
+   "phase": "diagnose",
+   "response_type": "run",
+   "objective": "See how far traffic gets.",
+   "teach": "Last, the kiosk. `tracert` lists each router on the way to an address, in order. Where the list stops is where to look.",
+   "example_command": "on KIOSK tracert 192.168.20.8",
+   "prompt": "Run the command below. 'Transmit error' at the first hop means the kiosk could not even send: it does not know where to hand traffic that is meant for another network.",
+   "criterion_id": null
+  },
+  {
+   "id": "k15_kiosk",
+   "phase": "diagnose",
+   "response_type": "run",
+   "objective": "Read a machine's settings.",
+   "teach": "The kiosk has a fixed address, so nothing it uses came from DHCP: somebody typed in each setting.",
+   "example_command": "show host KIOSK",
+   "prompt": "Run the command below and read each setting.",
+   "criterion_id": null
+  },
+  {
+   "id": "k16_missing",
+   "phase": "diagnose",
+   "response_type": "fact",
+   "objective": "Find the setting that explains the symptom.",
+   "prompt": "Which of the kiosk's settings is missing?",
+   "criterion_id": null
+  },
+  {
+   "id": "k17_fix",
+   "phase": "fix",
+   "response_type": "action",
+   "objective": "Remove each cause with one change.",
+   "prompt": "Remove the scrapped till's lease, make the Shop scope hand out the right DNS server, and give the kiosk its gateway. Read each change back with a show command, then press the button.",
+   "criterion_id": null,
+   "teach": "Three changes, one for each cause.\n\nThe lease held by the scrapped till: `remove lease <scope> <address>` takes a lease back, so the address can go to another machine. Only remove a lease when you know the device has gone. (When a scope is simply too small, `set scope <name> range <first> <last>` makes it bigger. A range must never cover an address that some device holds as a fixed address.)\n\nThe DNS server the scope hands out: `set scope <name> dns <address>`.\n\nThe kiosk: `set host <name> gateway <address>`.\n\nIt would be quicker to type an address into TILL-2 by hand. Do not. An address typed into a machine is one that DHCP does not know about, and one day DHCP lends the same address to something else."
+  },
+  {
+   "id": "k18_renew",
+   "phase": "fix",
+   "response_type": "run",
+   "objective": "Make a machine ask DHCP again.",
+   "teach": "A machine keeps what DHCP gave it until it asks again. It asks by itself when half the lease time has gone, and at once when you run `ipconfig /renew` on it.",
+   "example_command": "on TILL-2 ipconfig /renew",
+   "prompt": "Run the command below. TILL-2 now has an address in the shop's range, and a gateway.",
+   "criterion_id": null
+  },
+  {
+   "id": "k19_record",
+   "phase": "fix",
+   "response_type": "action",
+   "objective": "Add a DNS record.",
+   "prompt": "Add a record so that the name `stock` leads to the stock server. Check it with `on TILL-1 nslookup stock 192.168.20.5`, then press the button.",
+   "criterion_id": null,
+   "teach": "One more request. The new till program looks for the stock server under the name `stock`, and there is no such name yet. DNS keeps its names in a zone, as records. `show zone elmrow.example` lists them. An A record gives a name an address. A CNAME record makes a name a second name for a machine that already has one, so there is only one address to keep right. `add record <zone> <name> CNAME <other name>` adds one."
+  },
+  {
+   "id": "k20_morning",
+   "phase": "verify",
+   "response_type": "run",
+   "objective": "Check that machines picked up the change.",
+   "teach": "Verify means looking, not assuming. It is now the next morning. Every machine set to DHCP has asked again overnight and has what the scope hands out now. The console is read-only from here.",
+   "example_command": "on TILL-1 ipconfig /all",
+   "prompt": "Run the command below and read DNS Servers.",
+   "criterion_id": null
+  },
+  {
+   "id": "k21_name",
+   "phase": "verify",
+   "response_type": "run",
+   "objective": "Check the thing the person wanted to do.",
+   "teach": "The best check is the thing the person wanted to do: reach the stock server by name, from a till, with nothing typed in by hand.",
+   "example_command": "on TILL-2 ping stock",
+   "prompt": "Run the command below.",
+   "criterion_id": null
+  },
+  {
+   "id": "k22_kiosk",
+   "phase": "verify",
+   "response_type": "run",
+   "objective": "Check a fix the same way the fault was found.",
+   "teach": "Check the kiosk the same way you found its fault.",
+   "example_command": "on KIOSK tracert stock-srv",
+   "prompt": "Run the command below and read the hops.",
+   "criterion_id": null
+  },
+  {
+   "id": "k23_hop",
+   "phase": "verify",
+   "response_type": "fact",
+   "objective": "Read a route.",
+   "prompt": "What is the first hop on the kiosk's way to the stock server?",
+   "criterion_id": null
+  },
+  {
+   "id": "k24_note",
+   "phase": "document",
+   "response_type": "explain",
+   "objective": "Record cause, change and check.",
+   "prompt": "Write the note you would leave for the shop's owner. For each of the three problems give the cause you found, what you changed and how you checked it. Say also why you did not type an address into TILL-2.",
+   "criterion_id": null
+  }
+ ],
+ "answer_key": {
+  "k01_hosts": {
+   "expected_answer": "The command is on screen.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": null,
+   "run_terms": [
+    [
+     "showhosts"
+    ]
+   ],
+   "feedback": "Type show hosts into the console as shown and run it."
+  },
+  "k02_segments": {
+   "expected_answer": "The command is on screen.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": null,
+   "run_terms": [
+    [
+     "showsegments"
+    ]
+   ],
+   "feedback": "Type show segments into the console as shown and run it."
+  },
+  "k03_gateway": {
+   "expected_answer": "192.168.10.1.",
+   "accept_terms": [
+    [
+     "192.168.10.1"
+    ]
+   ],
+   "leak_terms": [],
+   "state_check": null,
+   "feedback": "Read the ROUTER ADDRESS column on the Shop line of `show segments`."
+  },
+  "k04_noaddress": {
+   "expected_answer": "The command is on screen.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": null,
+   "run_terms": [
+    [
+     "ontill-2ipconfig"
+    ]
+   ],
+   "feedback": "Type on TILL-2 ipconfig into the console as shown and run it."
+  },
+  "k05_dhcp": {
+   "expected_answer": "The command is on screen.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": null,
+   "run_terms": [
+    [
+     "showdhcp"
+    ]
+   ],
+   "feedback": "Type show dhcp into the console as shown and run it."
+  },
+  "k06_leases": {
+   "expected_answer": "The command is on screen.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": null,
+   "run_terms": [
+    [
+     "showleasesshop"
+    ]
+   ],
+   "feedback": "Type show leases Shop into the console as shown and run it."
+  },
+  "k07_stale": {
+   "expected_answer": "TILL-0. It was scrapped on 2 October when TILL-2 took its place, but its lease on 192.168.10.51 runs until 9 October, so the address still counts as in use.",
+   "accept_terms": [
+    [
+     "till-0",
+     "till 0",
+     "till0"
+    ]
+   ],
+   "leak_terms": [],
+   "state_check": null,
+   "feedback": "Go down the NAME column of `show leases Shop` and find the name that `show hosts` does not have."
+  },
+  "k08_pingip": {
+   "expected_answer": "The command is on screen.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": null,
+   "run_terms": [
+    [
+     "ontill-1ping"
+    ],
+    [
+     "192.168.20.8"
+    ]
+   ],
+   "feedback": "Type on TILL-1 ping 192.168.20.8 into the console as shown and run it."
+  },
+  "k09_pingname": {
+   "expected_answer": "The command is on screen.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": null,
+   "run_terms": [
+    [
+     "ontill-1ping"
+    ],
+    [
+     "stock-srv"
+    ]
+   ],
+   "feedback": "Type on TILL-1 ping stock-srv into the console as shown and run it."
+  },
+  "k10_nslookup": {
+   "expected_answer": "The command is on screen.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": null,
+   "run_terms": [
+    [
+     "ontill-1nslookup"
+    ],
+    [
+     "stock-srv"
+    ]
+   ],
+   "feedback": "Type on TILL-1 nslookup stock-srv into the console as shown and run it."
+  },
+  "k11_all": {
+   "expected_answer": "The command is on screen.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": null,
+   "run_terms": [
+    [
+     "ontill-1ipconfig"
+    ],
+    [
+     "/all"
+    ]
+   ],
+   "feedback": "Type on TILL-1 ipconfig /all into the console as shown and run it."
+  },
+  "k12_dnsaddr": {
+   "expected_answer": "192.168.20.6. `show dns` says the DNS server is OFFICE-SRV at 192.168.20.5. 192.168.20.6 was the old server, switched off on 28 September, so every name lookup from the shop goes to a machine that is no longer there.",
+   "accept_terms": [
+    [
+     "192.168.20.6"
+    ]
+   ],
+   "leak_terms": [],
+   "state_check": null,
+   "feedback": "Read DNS Servers in `on TILL-1 ipconfig /all`, then compare it with the first line of `show dns`."
+  },
+  "k13_scope": {
+   "expected_answer": "The command is on screen.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": null,
+   "run_terms": [
+    [
+     "showscopeshop"
+    ]
+   ],
+   "feedback": "Type show scope Shop into the console as shown and run it."
+  },
+  "k14_tracert": {
+   "expected_answer": "The command is on screen.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": null,
+   "run_terms": [
+    [
+     "onkiosktracert"
+    ],
+    [
+     "192.168.20.8"
+    ]
+   ],
+   "feedback": "Type on KIOSK tracert 192.168.20.8 into the console as shown and run it."
+  },
+  "k15_kiosk": {
+   "expected_answer": "The command is on screen.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": null,
+   "run_terms": [
+    [
+     "showhostkiosk"
+    ]
+   ],
+   "feedback": "Type show host KIOSK into the console as shown and run it."
+  },
+  "k16_missing": {
+   "expected_answer": "The gateway. The kiosk has an address and a mask, so it can reach the tills on its own network. With no gateway it cannot hand anything to the router, and the stock server is on the other network.",
+   "accept_terms": [
+    [
+     "gateway",
+     "gate way"
+    ]
+   ],
+   "leak_terms": [],
+   "state_check": null,
+   "feedback": "Read down the output of `show host KIOSK`. One line says (none)."
+  },
+  "k17_fix": {
+   "expected_answer": "remove lease Shop 192.168.10.51; set scope Shop dns 192.168.20.5; set host KIOSK gateway 192.168.10.1.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": {
+    "net_addressed": [
+     "TILL-2",
+     "TILL-1",
+     "CARD-1",
+     "CARD-2",
+     "CAFE-TAB",
+     "ORDER-PAD"
+    ],
+    "net_resolves": [
+     [
+      "TILL-1",
+      "stock-srv",
+      "192.168.20.8"
+     ],
+     [
+      "TILL-2",
+      "stock-srv",
+      "192.168.20.8"
+     ]
+    ],
+    "net_reaches": [
+     [
+      "KIOSK",
+      "192.168.20.8"
+     ]
+    ],
+    "net_no_conflicts": [
+     "Shop"
+    ]
+   }
+  },
+  "k18_renew": {
+   "expected_answer": "The command is on screen.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": null,
+   "run_terms": [
+    [
+     "ontill-2ipconfig"
+    ],
+    [
+     "/renew"
+    ]
+   ],
+   "feedback": "Type on TILL-2 ipconfig /renew into the console as shown and run it."
+  },
+  "k19_record": {
+   "expected_answer": "add record elmrow.example stock CNAME stock-srv. An A record, add record elmrow.example stock A 192.168.20.8, also works.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": {
+    "net_resolves": [
+     [
+      "TILL-1",
+      "stock",
+      "192.168.20.8"
+     ]
+    ]
+   }
+  },
+  "k20_morning": {
+   "expected_answer": "The command is on screen.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": null,
+   "run_terms": [
+    [
+     "ontill-1ipconfig"
+    ],
+    [
+     "/all"
+    ]
+   ],
+   "feedback": "Type on TILL-1 ipconfig /all into the console as shown and run it."
+  },
+  "k21_name": {
+   "expected_answer": "The command is on screen.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": null,
+   "run_terms": [
+    [
+     "ontill-2ping"
+    ],
+    [
+     "stock"
+    ]
+   ],
+   "feedback": "Type on TILL-2 ping stock into the console as shown and run it."
+  },
+  "k22_kiosk": {
+   "expected_answer": "The command is on screen.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": null,
+   "run_terms": [
+    [
+     "onkiosktracert"
+    ],
+    [
+     "stock-srv"
+    ]
+   ],
+   "feedback": "Type on KIOSK tracert stock-srv into the console as shown and run it."
+  },
+  "k23_hop": {
+   "expected_answer": "192.168.10.1, the router's address on the shop network: the gateway you set. The second hop is the server itself, 192.168.20.8.",
+   "accept_terms": [
+    [
+     "192.168.10.1"
+    ]
+   ],
+   "leak_terms": [],
+   "state_check": null,
+   "feedback": "It is the address on line 1 of the tracert output."
+  },
+  "k24_note": {
+   "expected_answer": "TILL-2 had no address because the Shop scope's six addresses were all on loan, one of them to TILL-0, which was scrapped on 2 October. I removed that lease; TILL-2 renewed and got 192.168.10.51. The tills could not find servers by name because the Shop scope was handing out the old DNS server, 192.168.20.6, which was switched off on 28 September. I set the scope to hand out 192.168.20.5; after the tills renewed, `ping stock` from TILL-2 gets replies. The kiosk had a fixed address with no gateway, so it could reach the shop network and nothing else. I set its gateway to 192.168.10.1; tracert from the kiosk now reaches the stock server in two hops. I also added the name `stock` for the stock server. I did not type an address into TILL-2 because DHCP would not know about it and could lend the same address to another machine.",
+   "accept_terms": [],
+   "leak_terms": [],
+   "state_check": null
+  }
+ }
+}
