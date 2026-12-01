@@ -21,8 +21,8 @@ Built from the scenario files, evidence artifacts, and KB documents. It is not a
 | Firewalls, VPN, load balancers | Both | 🟡 | VPN/WAF notes are read-only evidence. No rule-writing. |
 | Backup and recovery, DR/BCP | IT | 🟡 | Ransomware and sabotage cover backups. No restore drill or RTO/RPO. |
 | Cloud basics (IaaS/SaaS, IAM, storage) | Both | ✅ | Bucket misconfiguration, leaked key, billing anomaly. |
-| Mobile/endpoint management (MDM, BYOD) | IT | ✅ | BYOD scenario + MDM log. |
-| Patch and asset management, change management | IT | ❌ | |
+| Mobile/endpoint management (MDM, BYOD) | IT | ✅ | BYOD scenario + MDM log. Hands-on: MDM console, `mdm_basics_practice`, `device_requests_mdm`. |
+| Patch and asset management, change management | IT | 🟡 | Hands-on: patch manager, `patch_basics_practice`, `patch_rollout_three_tickets`, and a change request in `change_request_no_fix`. No asset inventory. |
 | Scripting/automation (PowerShell, Bash, Python) | Both | ❌ | |
 | Help-desk workflow, ticketing, documentation (ITIL) | IT | ❌ | Poisoned ticket is an AI scenario, not an ITIL one. |
 | Virtualization and containers | Both | ❌ | |
