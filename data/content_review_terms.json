@@ -1,0 +1,9 @@
+{
+  "violence": ["murder", "murdered", "shoot", "shooting", "stab", "stabbed", "bomb", "bombing", "terrorist", "terrorism", "assault", "rape", "abuse", "abused", "hostage", "torture"],
+  "weapons": ["gun", "guns", "rifle", "pistol", "firearm", "knife", "grenade"],
+  "self-harm": ["suicide", "suicidal", "self-harm", "kill myself", "kill himself", "kill herself", "overdose"],
+  "sexual content": ["sex", "sexual", "porn", "pornography", "nude", "nudes", "explicit", "escort"],
+  "alcohol, drugs and gambling": ["alcohol", "beer", "wine", "vodka", "whisky", "whiskey", "drunk", "hangover", "cocaine", "heroin", "marijuana", "cannabis", "weed", "vape", "vaping", "cigarette", "casino", "betting", "gambling", "poker", "lottery"],
+  "profanity": ["damn", "damned", "hell", "crap", "shit", "fuck", "fucking", "bastard", "bitch", "ass", "arse", "piss", "bloody"],
+  "family and money troubles": ["divorce", "bankrupt", "bankruptcy", "evicted", "eviction", "debt collector", "arrested", "prison", "jail"]
+}

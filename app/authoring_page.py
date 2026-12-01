@@ -1,21 +1,27 @@
 """Authoring page (instructor): set up a class and export it as one package file.
 
-Four parts: the class settings, the rubrics, the tutor's knowledge base, and the
-package students load. Steps, answer keys and worlds are edited as files, not here.
+Five parts: the class settings, the rubrics, the tutor's knowledge base, the content
+review, and the package students load. Steps, answer keys and worlds are edited as files, not here.
 """
 from __future__ import annotations
 
+from dataclasses import replace
+from datetime import date
 from pathlib import Path
 from typing import Dict, List, Optional
 import copy
 
+import pandas as pd
 import streamlit as st
 
 from core.lab.exercise import Exercise, list_exercises
 from core.package.bundle import KB_DIR, build_package, read_package
+from core.package.content_review import (
+    content_hash, load_terms, review, review_status, reviewed_by, sign_off, texts_of, unreviewed,
+)
 from core.package.kb import ALLOWED_SUFFIXES, flagged_files, kb_files, reindex, remove_kb_file, save_kb_upload
 from core.package.rubric_edit import save_rubric, validate_rubric
-from core.package.settings import LADDER_LEVELS, LabSettings, load_settings, save_settings
+from core.package.settings import LADDER_LEVELS, LabSettings, high_school_preset, load_settings, save_settings
 from core.textsafe import plain
 from core.tutor.ladder import LEVEL_NAMES, LadderConfig
 
@@ -59,7 +65,8 @@ def _settings_tab(data_dir: Path) -> None:
         new = LabSettings(
             title=settings.title, track=state["au_track"], audience=state["au_audience"], ladders=ladders,
             allow_cloud_models=bool(state["au_cloud"]), require_practice=bool(state["au_practice"]),
-            exercise_ids=None, package_hash=None,
+            exercise_ids=None, package_hash=None, show_expert_pages=bool(state["au_expert"]),
+            student_model=str(state.get("au_student_model") or ""), require_privacy_ack=bool(state["au_ack"]),
         )
         try:
             save_settings(data_dir, new)
@@ -67,6 +74,24 @@ def _settings_tab(data_dir: Path) -> None:
         except (ValueError, OSError) as exc:
             st.session_state["au_settings_msg"] = ("error", f"The settings were not saved: {exc}")
 
+    def high_school() -> None:
+        new, changed = high_school_preset(replace(settings, package_hash=None))
+        try:
+            save_settings(data_dir, new)
+            # The form's widgets keep what they last showed, so they are set to the saved values here.
+            st.session_state.update(au_audience=new.audience, au_cloud=new.allow_cloud_models, au_practice=new.require_practice,
+                                    au_ack=new.require_privacy_ack, au_expert=new.show_expert_pages)
+            st.session_state["au_settings_msg"] = ("ok", " ".join(changed) if changed else
+                                                   "These settings are already set up for a high school class. Nothing was changed.")
+        except (ValueError, OSError) as exc:
+            st.session_state["au_settings_msg"] = ("error", f"The settings were not saved: {exc}")
+
+    st.button("Set up for a high school class", key="au_hs", on_click=high_school)
+    st.caption(
+        "One step for a younger class: class level High school, models that run off this device off, practice required, "
+        "students tick that they have read what is saved, and the older pages hidden. It changes nothing else, and every one "
+        "of these can be changed again below."
+    )
     _message("au_settings_msg")
     with st.form("au_settings_form"):
         st.selectbox("Track", list(TRACK_LABELS), index=list(TRACK_LABELS).index(settings.track),
@@ -77,6 +102,14 @@ def _settings_tab(data_dir: Path) -> None:
         st.checkbox("Allow models that run off this device (cloud models)", value=settings.allow_cloud_models, key="au_cloud")
         st.checkbox("Students must finish the practice walk-through before a graded lab", value=settings.require_practice,
                     key="au_practice")
+        st.checkbox("Students must tick that they have read what is saved about them before they start",
+                    value=settings.require_privacy_ack, key="au_ack")
+        st.checkbox("Show the older pages on student copies (Scenario Lab, Crew Run, Guided Walkthrough, RAG Control)",
+                    value=settings.show_expert_pages, key="au_expert")
+        st.caption("A student copy always shows Home and the Hands-On Lab, and never an instructor page.")
+        st.text_input("Model for students (leave empty to let each student choose)", value=settings.student_model, max_chars=80,
+                      key="au_student_model")
+        st.caption("Used on a student's computer when that model is installed there. Otherwise the student is told and chooses.")
         for name, label in LADDER_AUDIENCES.items():
             ladder = settings.ladders[name]
             with st.expander(f"Hint timing: {label}"):
@@ -266,6 +299,61 @@ def _kb_tab(project_root: Path, db_dir: str) -> None:
 
 # ---- package --------------------------------------------------------------------------
 
+# ---- content review ------------------------------------------------------------------
+
+REVIEW_NOTE = (
+    "This lists everything in an exercise that can reach a student's screen, and points at words and patterns worth a look. "
+    "It does not judge: a flag means \"look here\", and most flags in a security lab are harmless. It cannot tell you that an "
+    "exercise suits your class. Read the text, then sign."
+)
+
+
+def _review_tab(project_root: Path, exercises: List[Exercise]) -> None:
+    data_dir = project_root / "data"
+    st.caption(REVIEW_NOTE)
+    if not exercises:
+        st.info("No exercises are installed.")
+        return
+    by_title = {ex.title: ex for ex in sorted(exercises, key=lambda ex: (ex.mode != "practice", ex.title))}
+    st.selectbox("Exercise", list(by_title), key="au_review_exercise")
+    exercise = by_title[st.session_state.get("au_review_exercise") or next(iter(by_title))]
+    texts = texts_of(project_root, exercise)
+    text_hash = content_hash(texts)
+    report = review(texts, load_terms(data_dir))
+    status = review_status(data_dir, exercise.id, text_hash)
+    entry = reviewed_by(data_dir, exercise.id) if status != "not reviewed" else None
+    st.text(f"Review: {status}" + (f" (signed {plain(str(entry.get('reviewer', '')))}, {plain(str(entry.get('date', '')))})" if entry else ""))
+    if entry and entry.get("note"):
+        st.caption(f"Note: {plain(str(entry['note']))}")
+    grade = "not measured (no prose)" if report.reading_grade is None else f"about school grade {report.reading_grade:g}"
+    st.text(f"Reading level of the instructions: {grade}, from {report.word_count} words. An estimate from sentence and word length.")
+    if report.flags:
+        st.text(f"Worth a look: {len(report.flags)}" + (" (more were found than are listed)" if report.truncated else ""))
+        st.dataframe(pd.DataFrame(report.flags, columns=["category", "found", "where", "excerpt"]), hide_index=True)
+    else:
+        st.text("Worth a look: nothing was flagged. That is not the same as suitable.")
+    with st.expander(f"Everything a student can be shown ({len(texts)} pieces of text)"):
+        for where, text in texts[:400]:
+            st.caption(plain(where))
+            st.text(text[:3000])
+        if len(texts) > 400:
+            st.caption(f"{len(texts) - 400} more pieces are in the world file: data/worlds/{plain(exercise.world)}/world.json")
+
+    def sign() -> None:
+        try:
+            sign_off(data_dir, exercise.id, text_hash, st.session_state.get("au_review_initials", ""),
+                     st.session_state.get("au_review_note", ""), date.today().isoformat())
+            st.session_state["au_review_msg"] = ("ok", f"Marked as reviewed: {exercise.title}")
+        except (ValueError, OSError) as exc:
+            st.session_state["au_review_msg"] = ("error", str(exc))
+
+    st.text_input("Your initials", max_chars=40, key="au_review_initials")
+    st.text_input("Note (optional)", max_chars=300, key="au_review_note")
+    st.button("Mark as reviewed", type="primary", key="au_review_sign", on_click=sign)
+    st.caption("The sign-off is for this exercise as it now stands. It stops counting if the exercise or its world is changed.")
+    _message("au_review_msg")
+
+
 def _package_tab(project_root: Path, exercises: List[Exercise], export_dir: Path) -> None:
     settings, _ = load_settings(project_root / "data")
     by_title = {ex.title: ex for ex in exercises}
@@ -277,8 +365,32 @@ def _package_tab(project_root: Path, exercises: List[Exercise], export_dir: Path
     st.multiselect("Exercises to include", list(by_title), default=[t for t, ex in by_title.items() if ex.mode != "practice"],
                    key="au_pkg_exercises")
 
+    by_id = {ex.id: ex for ex in exercises}
+    chosen = [by_title[title] for title in st.session_state.get("au_pkg_exercises", []) if title in by_title]
+    carried = chosen + [by_id[ex.prerequisite] for ex in chosen if ex.prerequisite in by_id and by_id[ex.prerequisite] not in chosen]
+    waiting = unreviewed(project_root / "data", carried, project_root)
+    high_school = settings.audience == "high_school"
+    if waiting:
+        listed = "; ".join(plain(title) for title in waiting)
+        st.warning(
+            f"These exercises have not been reviewed as they now stand: {listed}. See the Content review tab. "
+            + ("A package for a high school class is not built until each one is." if high_school else
+               "The package can still be built.")
+        )
+    elif carried:
+        st.caption("Every exercise in this package has been reviewed as it now stands.")
+
     def build() -> None:
         ids = [by_title[title].id for title in st.session_state.get("au_pkg_exercises", [])]
+        picked = [by_id[i] for i in ids]
+        needed = picked + [by_id[ex.prerequisite] for ex in picked if ex.prerequisite in by_id and by_id[ex.prerequisite] not in picked]
+        missing = unreviewed(project_root / "data", needed, project_root)
+        if high_school and missing:
+            st.session_state.pop("au_pkg_built", None)
+            st.session_state["au_pkg_msg"] = ("error", "The package was not built. This class is a high school class, and these "
+                                              "exercises have not been reviewed as they now stand: "
+                                              + "; ".join(plain(title) for title in missing) + ". Review them on the Content review tab.")
+            return
         try:
             path = build_package(project_root, ids, settings, export_dir, st.session_state.get("au_pkg_title", ""))
             info = read_package(path)  # prove a student's computer will accept it
@@ -311,12 +423,15 @@ def authoring_page(project_root: Path, db_dir: str, export_dir: Optional[Path] =
     export_dir = Path(export_dir) if export_dir else project_root / "exports" / "packages"
     st.subheader("Authoring")
     exercises = list_exercises(project_root / "data" / "exercises")
-    settings_tab, rubric_tab, kb_tab, package_tab = st.tabs(["Class settings", "Rubrics", "Tutor knowledge base", "Package"])
+    settings_tab, rubric_tab, kb_tab, review_tab, package_tab = st.tabs(
+        ["Class settings", "Rubrics", "Tutor knowledge base", "Content review", "Package"])
     with settings_tab:
         _settings_tab(project_root / "data")
     with rubric_tab:
         _rubric_tab(project_root / "data" / "exercises", exercises)
     with kb_tab:
         _kb_tab(project_root, db_dir)
+    with review_tab:
+        _review_tab(project_root, exercises)
     with package_tab:
         _package_tab(project_root, exercises, export_dir)
