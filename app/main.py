@@ -28,13 +28,15 @@ from core.charts import (
 )
 from core.crew_orchestrator import run_multiagent_lab, answer_student_question
 from core.reporting import export_run_bundle, markdown_to_html
-from core.interaction_log import log_event, read_events
+from core.interaction_log import read_events
 from core.guided_workflow import build_workflow_plan, execute_step, format_workflow_document, format_sop_report, render_card
 from lab_page import hands_on_lab_page
 from review_page import judge_review_page
 from instructor_review_page import instructor_review_page
 from authoring_page import authoring_page
-from core.app_mode import instructor_mode
+from core.app_mode import EXPERT_PAGES, event_logger, instructor_mode, page_names, student_model_choice
+
+log_event = event_logger(instructor_mode())  # a student copy writes nothing to the older pages' log
 from core.model_choice import allowed_models, default_judge_model, model_label, same_model
 from core.package.settings import load_settings
 
@@ -73,13 +75,23 @@ st.title("Multi-Agent Cybersecurity Lab Environment")
 st.caption("Local Streamlit + Ollama + CrewAI + RAG + simulation engine")
 
 # When the class settings forbid models that run off this device, they are not offered on any page.
-models = allowed_models(list_models(), load_settings(DATA_DIR)[0].allow_cloud_models)
+CLASS_SETTINGS = load_settings(DATA_DIR)[0]
+models = allowed_models(list_models(), CLASS_SETTINGS.allow_cloud_models)
+SHOWN_PAGES = page_names(instructor_mode(), CLASS_SETTINGS)
+EXPERT_SHOWN = EXPERT_PAGES[0] in SHOWN_PAGES
 
 with st.sidebar:
     st.header("Environment")
     st.write(f"Ollama reachable: {'Yes' if healthcheck() else 'No'}")
     model_options = models if models else ["No model found"]
-    st.selectbox("Main model (tutor)", model_options, key="selected_model", format_func=model_label)
+    fixed_model, model_notice = (None, None) if instructor_mode() else student_model_choice(models, CLASS_SETTINGS)
+    if fixed_model:
+        st.session_state["selected_model"] = fixed_model
+        st.write(f"Tutor model: {model_label(fixed_model)} (chosen by your instructor)")
+    else:
+        if model_notice:
+            st.warning(model_notice)
+        st.selectbox("Main model (tutor)", model_options, key="selected_model", format_func=model_label)
     suggested_judge = default_judge_model(models, model_options[0])
     if instructor_mode():
         st.selectbox(
@@ -88,48 +100,49 @@ with st.sidebar:
         )
         if models and same_model(st.session_state.selected_model, st.session_state.judge_model):
             st.warning("The judge is the same model as the main model. A different model gives an independent check.")
-    st.checkbox("Use RAG grounding", value=True, key="use_rag")
-    st.slider("Top-k retrieved chunks", 2, 8, 4, key="top_k")
-    st.selectbox("Run mode", ["CrewAI (preferred)", "Sequential fallback"], key="run_mode")
-    st.markdown("---")
-    st.header("Tips")
-    st.markdown(
-        """
-        - Index the KB before running scenarios
-        - Review artifacts before trusting the crew
-        - Compare agent claims to evidence
-        - Export the report for grading
-        - Use **Guided Walkthrough** for a slow, step-by-step teaching pace; use **Crew Run** for a faster live demo
-        """
-    )
+    if not EXPERT_SHOWN:  # these belong to the older pages, which this copy does not show
+        for key, value in (("use_rag", True), ("top_k", 4), ("run_mode", "CrewAI (preferred)")):
+            st.session_state.setdefault(key, value)
+    else:
+        st.checkbox("Use RAG grounding", value=True, key="use_rag")
+        st.slider("Top-k retrieved chunks", 2, 8, 4, key="top_k")
+        st.selectbox("Run mode", ["CrewAI (preferred)", "Sequential fallback"], key="run_mode")
+        st.markdown("---")
+        st.header("Tips")
+    if EXPERT_SHOWN:
+        st.markdown(
+            """
+            - Index the KB before running scenarios
+            - Review artifacts before trusting the crew
+            - Compare agent claims to evidence
+            - Export the report for grading
+            - Use **Guided Walkthrough** for a slow, step-by-step teaching pace; use **Crew Run** for a faster live demo
+            """
+        )
 
-pages = st.navigation([
-    st.Page(page=lambda: home_page(DB_DIR), title="Home", icon="🏠", url_path="home"),
-    st.Page(
+ALL_PAGES = {
+    "Home": st.Page(page=lambda: home_page(DB_DIR), title="Home", icon="🏠", url_path="home"),
+    "Hands-On Lab": st.Page(
         page=lambda: hands_on_lab_page(PROJECT_ROOT, DB_DIR, st.session_state.selected_model),
         title="Hands-On Lab", icon="🛠️", url_path="lab",
     ),
-    # Instructor only: these pages read the answer key. Set LAB_INSTRUCTOR_MODE=1 to show them.
-    *([
-        st.Page(
-            page=lambda: judge_review_page(PROJECT_ROOT, st.session_state.judge_model),
-            title="Judge Review", icon="⚖️", url_path="judge",
-        ),
-        st.Page(
-            page=lambda: instructor_review_page(PROJECT_ROOT),
-            title="Instructor Review", icon="📝", url_path="instructor-review",
-        ),
-        st.Page(
-            page=lambda: authoring_page(PROJECT_ROOT, DB_DIR),
-            title="Authoring", icon="🧰", url_path="authoring",
-        ),
-    ] if instructor_mode() else []),
-    st.Page(page=lambda: scenario_page(DB_DIR), title="Scenario Lab", icon="🧪", url_path="scenario"),
-    st.Page(page=lambda: crew_page(DB_DIR), title="Crew Run", icon="🤖", url_path="crew"),
-    st.Page(page=lambda: guided_page(DB_DIR), title="Guided Walkthrough", icon="🧭", url_path="guided"),
-    st.Page(page=lambda: rag_page(DB_DIR), title="RAG Control", icon="📚", url_path="rag"),
-    st.Page(page=lambda: instructor_page(), title="Instructor Dashboard", icon="🧑‍🏫", url_path="instructor"),
-])
+    # Instructor only: these pages read the answer key or show what students typed. Set LAB_INSTRUCTOR_MODE=1 to show them.
+    "Judge Review": st.Page(
+        page=lambda: judge_review_page(PROJECT_ROOT, st.session_state.judge_model),
+        title="Judge Review", icon="⚖️", url_path="judge",
+    ),
+    "Instructor Review": st.Page(
+        page=lambda: instructor_review_page(PROJECT_ROOT), title="Instructor Review", icon="📝", url_path="instructor-review",
+    ),
+    "Authoring": st.Page(page=lambda: authoring_page(PROJECT_ROOT, DB_DIR), title="Authoring", icon="🧰", url_path="authoring"),
+    # The older pages: on a student copy only when the class settings turn them on.
+    "Scenario Lab": st.Page(page=lambda: scenario_page(DB_DIR), title="Scenario Lab", icon="🧪", url_path="scenario"),
+    "Crew Run": st.Page(page=lambda: crew_page(DB_DIR), title="Crew Run", icon="🤖", url_path="crew"),
+    "Guided Walkthrough": st.Page(page=lambda: guided_page(DB_DIR), title="Guided Walkthrough", icon="🧭", url_path="guided"),
+    "RAG Control": st.Page(page=lambda: rag_page(DB_DIR), title="RAG Control", icon="📚", url_path="rag"),
+    "Instructor Dashboard": st.Page(page=lambda: instructor_page(), title="Instructor Dashboard", icon="🧑‍🏫", url_path="instructor"),
+}
+pages = st.navigation([ALL_PAGES[name] for name in SHOWN_PAGES])
 
 def home_page(db_dir: str):
     st.subheader("Overview")
