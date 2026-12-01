@@ -38,8 +38,10 @@ PROSE = ("title", "briefing", "prompt", "objective", "teaching text")
 STEP_PARTS = (("objective", "objective"), ("prompt", "prompt"), ("teach", "teaching text"), ("example_command", "example command"))
 KEY_PARTS = (("expected_answer", "model answer"), ("feedback", "feedback"))
 RESERVED = re.compile(r"(^|\.)(example|test|invalid|localhost|local|lan|internal)$|(^|\.)example\.(com|org|net)$", re.IGNORECASE)
-EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+)")
-WEB = re.compile(r"(?:https?://|\bwww\.)([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+)", re.IGNORECASE)
+# The name before the @ is bounded and must start where no name character comes before it, so that a long unbroken run of
+# letters (a key, a hash, base64) is not searched again from every one of its characters.
+EMAIL = re.compile(r"(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]{1,64}@([A-Za-z0-9-]{1,63}(?:\.[A-Za-z0-9-]{1,63}){1,8})")
+WEB = re.compile(r"(?:https?://|\bwww\.)([A-Za-z0-9-]{1,63}(?:\.[A-Za-z0-9-]{1,63}){1,8})", re.IGNORECASE)
 PHONE = re.compile(r"(?<![\w.])(?:\+\d{1,3}[ .-])?(?:\(\d{3}\)[ .-]?|\d{3}[ .-])\d{3}[ .-]\d{4}(?![\w.-]*\d)")
 WORD = re.compile(r"[A-Za-z][A-Za-z'-]*")
 SENTENCE_END = re.compile(r"[.!?]+")
@@ -52,12 +54,21 @@ class Report:
     reading_grade: Optional[float] = None  # a school grade (Flesch-Kincaid); None when there is no prose to measure
     word_count: int = 0
     truncated: bool = False  # more flags were found than are listed
+    partial: bool = False  # the exercise holds more text than the review reads
+    partial_note: str = ""
 
 
 # ---- what a student can be shown -------------------------------------------------------------------
 
+LIMIT = "review limit"  # where: the entry that says the review did not read everything
+
+
 def _clip(value) -> str:
     return value[:MAX_TEXT_CHARS] if isinstance(value, str) else ""
+
+
+def _too_long(value) -> bool:
+    return isinstance(value, str) and len(value) > MAX_TEXT_CHARS
 
 
 def _read(path: Path):
@@ -119,18 +130,63 @@ def student_texts(exercise_path: Path, world_dir: Path) -> List[Tuple[str, str]]
     if not isinstance(world, dict):
         texts.append(("world file", "The world file could not be read."))
         world = {}
-    room = max(0, MAX_TEXTS - len(texts) - 1)
-    texts += [(f"world: {place}", text) for place, text in _strings(world, room)]
+    cut: List[str] = []  # what was not read in full
+    room = max(0, MAX_TEXTS - len(texts) - 2)
+    found = _strings(world, room + 1)
+    if len(found) > room:
+        cut.append(f"world.json holds more than {room} pieces of text")
+        found = found[:room]
+    if any(len(text) >= MAX_TEXT_CHARS for _, text in found) or any(len(text) >= MAX_TEXT_CHARS for _, text in texts):
+        cut.append(f"a piece of text is longer than {MAX_TEXT_CHARS} characters")
+    texts += [(f"world: {place}", text) for place, text in found]
     events = world.get("events_file")
     if isinstance(events, str) and re.fullmatch(r"[A-Za-z0-9_.-]{1,80}", events):
         try:
             with (world_dir / events).open(encoding="utf-8", errors="replace") as f:
                 text = f.read(MAX_TEXT_CHARS)
+                if f.read(1):
+                    cut.append(f"{events} is longer than {MAX_TEXT_CHARS} characters")
             if text.strip():
                 texts.append((f"world: {events}", text))
         except OSError:
             texts.append((f"world: {events}", "The events file could not be read."))
+    if cut:
+        texts.append((LIMIT, "Only part of this exercise was read: " + "; ".join(cut) + ". The rest was not scanned and is not "
+                             "listed here. Read those files yourself before you sign."))
     return texts[:MAX_TEXTS + 1]
+
+
+def fingerprint(exercise_path: Path, world_dir: Path) -> str:
+    """What a sign-off is tied to: the exercise's student-visible wording in full, and every byte of every file in its world.
+
+    Unlike the listing above it has no limits, so text the review did not read still ends a sign-off when it changes.
+    A change to the rubric or to the terms that accept an answer does not.
+    """
+    digest = hashlib.sha256()
+    exercise = _read(exercise_path)
+    exercise = exercise if isinstance(exercise, dict) else {"unreadable": True}
+    steps = exercise.get("steps") if isinstance(exercise.get("steps"), list) else []
+    keys = exercise.get("answer_key") if isinstance(exercise.get("answer_key"), dict) else {}
+    seen = {
+        "unreadable": exercise.get("unreadable", False), "title": exercise.get("title"), "briefing": exercise.get("briefing"),
+        "steps": [{name: step.get(name) for name, _ in (("id", ""),) + STEP_PARTS} for step in steps if isinstance(step, dict)],
+        "answers": {sid: {name: key.get(name) for name, _ in KEY_PARTS} for sid, key in sorted(keys.items(), key=lambda item: str(item[0]))
+                    if isinstance(key, dict)},
+    }
+    digest.update(json.dumps(seen, sort_keys=True, default=str, ensure_ascii=True).encode("utf-8"))
+    try:
+        files = sorted(p for p in Path(world_dir).rglob("*") if p.is_file())
+    except OSError:
+        files = []
+    for path in files:
+        digest.update(b"\x00" + path.relative_to(world_dir).as_posix().encode("utf-8") + b"\x00")
+        try:
+            with path.open("rb") as f:
+                for block in iter(lambda: f.read(1 << 20), b""):
+                    digest.update(block)
+        except OSError:
+            digest.update(b"unreadable")
+    return digest.hexdigest()
 
 
 def content_hash(texts: List[Tuple[str, str]]) -> str:
@@ -204,6 +260,8 @@ def review(texts: List[Tuple[str, str]], terms: Dict[str, List[str]]) -> Report:
                 break
         if report.truncated:
             break
+    limit = next((text for where, text in texts if where == LIMIT), "")
+    report.partial, report.partial_note = bool(limit), limit
     prose = [text for where, text in texts if not where.startswith("world") and where.rsplit(": ", 1)[-1] in PROSE]
     report.reading_grade, report.word_count = _reading(prose)
     return report
@@ -257,7 +315,12 @@ def texts_of(project_root: Path, exercise) -> List[Tuple[str, str]]:
     return student_texts(root / "data" / "exercises" / f"{exercise.id}.json", root / "data" / "worlds" / exercise.world)
 
 
+def fingerprint_of(project_root: Path, exercise) -> str:
+    root = Path(project_root)
+    return fingerprint(root / "data" / "exercises" / f"{exercise.id}.json", root / "data" / "worlds" / exercise.world)
+
+
 def unreviewed(data_dir: Path, exercises, project_root: Path) -> List[str]:
     """The titles of the exercises that have no sign-off matching their text as it now stands."""
     return [ex.title for ex in exercises
-            if review_status(data_dir, ex.id, content_hash(texts_of(project_root, ex))) != "reviewed"]
+            if review_status(data_dir, ex.id, fingerprint_of(project_root, ex)) != "reviewed"]

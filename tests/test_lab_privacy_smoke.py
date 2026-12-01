@@ -53,7 +53,8 @@ def _said(at):
 def test_the_notice_says_what_is_saved_and_in_which_folder(project):
     at = _page(project)
     said = _said(at)
-    for words in ("This session is saved to a file on this computer.", "every command you run", str(project / "logs" / "sessions"),
+    for words in ("This session is saved to files on this computer.", "every command you run", str(project / "logs" / "sessions"),
+                  str(project / "exports" / "turnin"), "types your ID",
                   "Who reads it: your instructor", "does not ask for your name"):
         assert plain(words) in said, words
     assert not any(c.label == READ_IT for c in at.checkbox)  # only when the class settings ask for it

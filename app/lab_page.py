@@ -198,7 +198,7 @@ def _load_package(project_root: Path, db_dir: str) -> None:
             show.get(kind, st.info)(plain(line))  # titles and file names come from the package: show them as written
 
 
-def _start_form(project_root: Path, db_dir: str, model: str, log_dir: Path) -> None:
+def _start_form(project_root: Path, db_dir: str, model: str, log_dir: Path, export_dir: Optional[Path] = None) -> None:
     settings, settings_warning = load_settings(project_root / "data")
     if settings_warning:
         st.warning(settings_warning)
@@ -211,7 +211,7 @@ def _start_form(project_root: Path, db_dir: str, model: str, log_dir: Path) -> N
         return
     if settings.package_hash:
         st.caption(f"Class package: {plain(settings.title or 'untitled')} ({plain(settings.package_hash[:12])})")
-    notice = privacy_notice(log_dir, OLLAMA_URL, model)
+    notice = privacy_notice(log_dir, OLLAMA_URL, model, export_dir)
     st.info(notice[0])
     with st.expander("What is saved about you, and who reads it", expanded=settings.require_privacy_ack):
         for line in notice[1:]:
@@ -490,7 +490,7 @@ def hands_on_lab_page(
             "and a tutor coaches you with questions along the way."
         )
         _load_package(project_root, db_dir)
-        _start_form(project_root, db_dir, model, log_dir)
+        _start_form(project_root, db_dir, model, log_dir, export_dir)
         _recover_earlier_sessions(log_dir, export_dir)
         return
 

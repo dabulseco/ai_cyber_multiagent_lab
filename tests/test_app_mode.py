@@ -85,3 +85,26 @@ def test_a_student_copy_writes_nothing_to_the_older_pages_log_and_an_instructor_
     assert not list(tmp_path.rglob("*"))
     event_logger(True)(tmp_path, {"event_type": "question_asked", "question": "why?"})
     assert (tmp_path / "logs" / "interactions.jsonl").exists()
+
+
+# ---- found in the final review ---------------------------------------------------------------------
+
+def _home_text(at):
+    return " ".join(str(e.value) for group in (at.markdown, at.caption, at.info, at.expander) for e in group
+                    if hasattr(e, "value")) + " ".join(str(e.label) for e in at.expander)
+
+
+def test_home_on_a_student_copy_points_at_the_lab_and_shows_none_of_the_older_pages_scenarios(monkeypatch):
+    text = _home_text(_app(monkeypatch, instructor=False))
+    assert "Hands-On Lab" in text
+    assert "multi-agent crew" not in text and "Available scenarios" not in text and "campus.edu" not in text
+
+
+def test_home_on_an_instructor_copy_still_lists_the_scenarios(monkeypatch):
+    text = _home_text(_app(monkeypatch, instructor=True))
+    assert "Available scenarios" in text and "multi-agent crew" in text
+
+
+def test_the_app_does_not_send_usage_statistics_to_streamlit():
+    config = (ROOT / ".streamlit" / "config.toml").read_text(encoding="utf-8")
+    assert "gatherUsageStats = false" in config and "[browser]" in config

@@ -145,6 +145,21 @@ ALL_PAGES = {
 pages = st.navigation([ALL_PAGES[name] for name in SHOWN_PAGES])
 
 def home_page(db_dir: str):
+    if not EXPERT_SHOWN:
+        # A student copy without the older pages: their scenarios are not part of the class and have not been reviewed for it.
+        st.subheader("Welcome")
+        st.markdown(
+            """
+            This is a lab for learning IT support and cybersecurity by doing the work yourself.
+
+            Open **Hands-On Lab** in the menu. You will run commands in simulated tools, decide what to do,
+            and answer questions about what you found. A tutor is there to coach you with questions. It will not give you the answers.
+
+            Start with a **practice** walk-through if one is listed for your exercise: it teaches the commands the lab uses.
+            Use the student ID your instructor gave you, not your name.
+            """
+        )
+        return
     st.subheader("Overview")
     st.markdown(
         """

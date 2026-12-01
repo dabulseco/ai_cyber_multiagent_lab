@@ -192,7 +192,7 @@ def _review(at, title, initials="DB"):
 
 
 def test_the_content_review_lists_what_students_see_and_takes_a_sign_off(project):
-    from core.package.content_review import content_hash, review_status, texts_of
+    from core.package.content_review import fingerprint_of, review_status
 
     lab = load_exercise(project / "data" / "exercises" / f"{MDM_LAB}.json")
     at = _run(project)
@@ -204,7 +204,7 @@ def test_the_content_review_lists_what_students_see_and_takes_a_sign_off(project
     assert "Enter your initials" in _said(refused) and not (project / "data" / "content_review.json").exists()
     done = _review(refused, lab.title)
     assert "Review: reviewed" in _said(done)
-    assert review_status(project / "data", lab.id, content_hash(texts_of(project, lab))) == "reviewed"
+    assert review_status(project / "data", lab.id, fingerprint_of(project, lab)) == "reviewed"
     world = project / "data" / "worlds" / lab.world / "world.json"
     world.write_text(world.read_text(encoding="utf-8").replace("41 bus", "17 bus"), encoding="utf-8")
     changed = _run(project)

@@ -17,7 +17,7 @@ import streamlit as st
 from core.lab.exercise import Exercise, list_exercises
 from core.package.bundle import KB_DIR, build_package, read_package
 from core.package.content_review import (
-    content_hash, load_terms, review, review_status, reviewed_by, sign_off, texts_of, unreviewed,
+    LIMIT, fingerprint_of, load_terms, review, review_status, reviewed_by, sign_off, texts_of, unreviewed,
 )
 from core.package.kb import ALLOWED_SUFFIXES, flagged_files, kb_files, reindex, remove_kb_file, save_kb_upload
 from core.package.rubric_edit import save_rubric, validate_rubric
@@ -318,7 +318,7 @@ def _review_tab(project_root: Path, exercises: List[Exercise]) -> None:
     st.selectbox("Exercise", list(by_title), key="au_review_exercise")
     exercise = by_title[st.session_state.get("au_review_exercise") or next(iter(by_title))]
     texts = texts_of(project_root, exercise)
-    text_hash = content_hash(texts)
+    text_hash = fingerprint_of(project_root, exercise)
     report = review(texts, load_terms(data_dir))
     status = review_status(data_dir, exercise.id, text_hash)
     entry = reviewed_by(data_dir, exercise.id) if status != "not reviewed" else None
@@ -327,6 +327,8 @@ def _review_tab(project_root: Path, exercises: List[Exercise]) -> None:
         st.caption(f"Note: {plain(str(entry['note']))}")
     grade = "not measured (no prose)" if report.reading_grade is None else f"about school grade {report.reading_grade:g}"
     st.text(f"Reading level of the instructions: {grade}, from {report.word_count} words. An estimate from sentence and word length.")
+    if report.partial:
+        st.warning(plain(report.partial_note))
     if report.flags:
         st.text(f"Worth a look: {len(report.flags)}" + (" (more were found than are listed)" if report.truncated else ""))
         st.dataframe(pd.DataFrame(report.flags, columns=["category", "found", "where", "excerpt"]), hide_index=True)
@@ -334,7 +336,9 @@ def _review_tab(project_root: Path, exercises: List[Exercise]) -> None:
         st.text("Worth a look: nothing was flagged. That is not the same as suitable.")
     with st.expander(f"Everything a student can be shown ({len(texts)} pieces of text)"):
         for where, text in texts[:400]:
-            st.caption(plain(where))
+            if where == LIMIT:
+                continue
+            st.caption(plain(where) + (f" (the first 3,000 of {len(text):,} characters; the whole text was scanned)" if len(text) > 3000 else ""))
             st.text(text[:3000])
         if len(texts) > 400:
             st.caption(f"{len(texts) - 400} more pieces are in the world file: data/worlds/{plain(exercise.world)}/world.json")
@@ -350,7 +354,8 @@ def _review_tab(project_root: Path, exercises: List[Exercise]) -> None:
     st.text_input("Your initials", max_chars=40, key="au_review_initials")
     st.text_input("Note (optional)", max_chars=300, key="au_review_note")
     st.button("Mark as reviewed", type="primary", key="au_review_sign", on_click=sign)
-    st.caption("The sign-off is for this exercise as it now stands. It stops counting if the exercise or its world is changed.")
+    st.caption("The sign-off is for this exercise as it now stands. It stops counting if its wording, or any file in its world "
+               "folder, is changed. Your knowledge-base documents are not part of this review: read those yourself.")
     _message("au_review_msg")
 
 

@@ -51,7 +51,7 @@ def test_a_model_on_another_machine_is_named_as_such_and_a_cloud_model_says_it_l
 def test_the_notice_says_what_is_saved_where_and_who_reads_it(tmp_path):
     lines = privacy_notice(tmp_path / "logs" / "sessions", "http://localhost:11434", "llama3.1:8b")
     text = " ".join(lines)
-    assert lines[0].startswith("This session is saved to a file on this computer.")
+    assert lines[0].startswith("This session is saved to files on this computer.")
     for words in ("student ID", "command", "answer", "question", "tutor", "time", str(Path("logs") / "sessions"), "instructor",
                   "this computer", "no account", "name"):
         assert words in text, words
@@ -60,3 +60,14 @@ def test_the_notice_says_what_is_saved_where_and_who_reads_it(tmp_path):
 
 def test_the_notice_never_raises_on_odd_inputs():
     assert privacy_notice(None, None, None) and privacy_notice("", "::::", 7)
+
+
+# ---- found in the final review ---------------------------------------------------------------------
+
+def test_the_notice_names_the_turn_in_folder_too_and_says_who_else_can_open_a_session(tmp_path):
+    lines = privacy_notice(tmp_path / "logs" / "sessions", "http://localhost:11434", "llama3.1:8b", tmp_path / "exports" / "turnin")
+    text = " ".join(lines)
+    assert str(Path("exports") / "turnin") in text and str(Path("logs") / "sessions") in text
+    assert "types your ID" in text and "shared computer" in text
+    assert "Nothing is sent anywhere" not in text and "does not send your work anywhere else" in text
+    assert 4 <= len(lines) <= 8

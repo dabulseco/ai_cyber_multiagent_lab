@@ -1,2 +1,6 @@
 [server]
 fileWatcherType = "none"
+
+[browser]
+# The lab tells students that nothing but their questions to the tutor leaves the computer.
+gatherUsageStats = false
