@@ -341,7 +341,7 @@ def test_every_check_can_be_read_and_a_malformed_one_cannot(name, good, bad):
     pm = load()
     assert name in CHECKS and pm.valid_check(name, good) and pm.check(name, good) in (True, False)
     assert not pm.valid_check(name, bad) and pm.check(name, bad) is None
-    assert len(CHECKS) == 9
+    assert len(CHECKS) == 10
 
 
 def test_reading_a_check_does_not_run_the_night():
@@ -360,3 +360,36 @@ def test_a_machine_in_a_ring_with_a_window_is_patched_and_restarted_in_the_windo
     lines = [h for h in pm.history if h["machine"] == "SRV-01"]
     assert [h["result"] for h in lines] == ["restart_pending", "installed"]
     assert {h["time"] for h in lines} == {"2026-03-12 22:00:00"}
+
+
+# ---- found in the final review ---------------------------------------------------------------------
+
+def test_a_section_can_say_that_no_night_passes_before_verify():
+    pm = load(overnight_run=False)
+    run(pm, f"approve {SSU} Pilot")
+    assert pm.check("patch_installed", [[CUM, "PC-01"]]) is False  # nothing will install it before the Verify step looks
+    before = len(pm.history)
+    assert pm.reveal_followups() == 0 and len(pm.history) == before
+    assert SSU not in pm.machine("PC-01").installed and not pm.machine("PC-06").online
+    assert not run(pm, f"install {SSU} PC-01").ok  # changes still end when Verify begins
+    with pytest.raises(ValueError):
+        load(overnight_run="no")
+
+
+def test_a_patch_taken_off_by_hand_is_recorded_even_when_the_night_puts_it_back():
+    machines = spec()["machines"]
+    machines[0]["installed"] = [OLD, SSU, CUM]
+    pm = load(machines=machines, approvals=spec()["approvals"] + [{"patch": SSU, "ring": "Pilot", "state": "approved"}])
+    assert pm.check("patch_not_removed", [[CUM, "PC-01"]]) is True and pm.check("patch_unchanged", ["PC-01"]) is True
+    assert run(pm, f"uninstall {CUM} PC-01").ok
+    assert pm.check("patch_installed", [[CUM, "PC-01"]]) is True  # tonight's run installs it again
+    assert pm.check("patch_not_removed", [[CUM, "PC-01"]]) is False and pm.check("patch_unchanged", ["PC-01"]) is False
+    assert pm.check("patch_not_removed", [[SSU, "PC-01"]]) is True
+    assert pm.valid_check("patch_not_removed", [[CUM, "PC-01"]]) and not pm.valid_check("patch_not_removed", [[CUM, "nobody"]])
+    assert "patch_not_removed" in CHECKS and len(CHECKS) == 10
+
+
+@pytest.mark.parametrize("days", [[["mon"]], [{"day": "mon"}], [1]])
+def test_work_days_that_are_not_text_are_refused_at_load_as_any_other_mistake(days):
+    with pytest.raises(ValueError):
+        load(work_hours={"start": "08:00", "end": "18:00", "days": days})

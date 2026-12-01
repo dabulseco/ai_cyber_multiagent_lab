@@ -216,3 +216,15 @@ def test_in_an_exercise_with_no_fix_step_every_change_is_refused_on_every_step_a
     assert seen == ["diagnose", "diagnose", "verify", "document", "document"]
     assert s.world.patch.snapshot() == [] and s.world.mdm.snapshot() == []
     assert "no Fix phase" in MSG_NO_FIX
+
+
+def test_an_exercise_with_no_fix_step_that_opens_on_verify_is_read_only_from_its_first_command(project):
+    data = _exercise(ALL_TOOLS, doc=DOC_CHECK, no_fix=True)
+    data["steps"] = data["steps"][2:]  # verify, document, document: nothing has ended the changes yet
+    data["answer_key"] = {step["id"]: data["answer_key"][step["id"]] for step in data["steps"]}
+    s = start(project, data)
+    assert s.step.phase == "verify"
+    for text in PATCH_CHANGES:
+        assert s.run_tool("patch", text).text == MSG_NO_FIX, text
+    assert s.run_tool("mdm", f"wipe {SAM}").text == MSG_NO_FIX
+    assert s.world.patch.snapshot() == [] and s.world.mdm.snapshot() == []

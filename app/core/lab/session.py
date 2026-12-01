@@ -122,6 +122,7 @@ STATE_CHECK_LABELS = {
     "backup_jobs_unchanged": "a backup job that needed no change was changed",
     "patch_installed": "a patch that is needed is still not installed on a machine",
     "patch_not_installed": "a patch is on a machine where it does harm",
+    "patch_not_removed": "a patch that was needed was taken off a machine by hand",
     "patch_apps_working": "a program on a machine does not start",
     "patch_no_restart_pending": "a machine is still waiting for a restart",
     "patch_not_restarted_at_work": "a machine was restarted during working hours",
@@ -267,7 +268,10 @@ class LabSession:
             run = {"firewall": run_firewall, "edr": run_edr, "mail": run_mail, "pcap": run_pcap, "vuln": run_vuln,
                    "attack": run_attack, "timeline": run_timeline, "directory": run_directory, "tickets": run_tickets,
                    "netconfig": run_netconfig, "backup": run_backup, "patch": run_patch, "mdm": run_mdm}[tool]
-            result = run(text, section, changes_allowed=tool in NOTEBOOK_TOOLS or self.response_console_open)
+            allowed = tool in NOTEBOOK_TOOLS or self.response_console_open
+            if tool in ("patch", "mdm") and not has_change_phase(self.exercise):
+                allowed = False  # with no Fix step these are read-only on every step, whichever step comes first
+            result = run(text, section, changes_allowed=allowed)
             if result.text in PHASE_REFUSALS and not has_change_phase(self.exercise):
                 result = ToolResult(False, MSG_NO_FIX)  # "until the Fix phase" would promise a phase that never comes
         text = (text or "")[:LOGGED_COMMAND_CHARS]

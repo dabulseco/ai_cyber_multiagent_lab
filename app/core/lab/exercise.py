@@ -51,7 +51,7 @@ CHECK_TOOLS = {
                                       "net_unchanged")},
     **{name: "backup" for name in ("backup_restored", "backup_in_place", "backup_not_overwritten", "backup_verified", "backup_protects", "backup_fresh",
                                    "backup_points_kept", "backup_jobs_unchanged")},
-    **{name: "patch" for name in ("patch_installed", "patch_not_installed", "patch_apps_working", "patch_no_restart_pending",
+    **{name: "patch" for name in ("patch_installed", "patch_not_installed", "patch_not_removed", "patch_apps_working", "patch_no_restart_pending",
                                   "patch_not_restarted_at_work", "patch_approved", "patch_not_approved", "patch_ring", "patch_unchanged")},
     **{name: "mdm" for name in ("mdm_company_data_removed", "mdm_personal_data_kept", "mdm_wiped", "mdm_locked", "mdm_compliant",
                                 "mdm_not_exempt", "mdm_profiles", "mdm_not_profiles", "mdm_records_kept", "mdm_unchanged")},

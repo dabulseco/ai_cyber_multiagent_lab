@@ -42,7 +42,7 @@ CLASSES = ("security", "critical", "update", "driver")
 SEVERITIES = ("critical", "important", "moderate", "low")
 RESTART_RULES = ("overnight", "window", "never")
 RESULTS = ("installed", "failed", "restart_pending", "not_applicable")
-PAIR_CHECKS = ("patch_installed", "patch_not_installed")
+PAIR_CHECKS = ("patch_installed", "patch_not_installed", "patch_not_removed")
 APPROVAL_CHECKS = ("patch_approved", "patch_not_approved")
 MACHINE_CHECKS = ("patch_apps_working", "patch_no_restart_pending", "patch_not_restarted_at_work", "patch_unchanged")
 CHECKS = PAIR_CHECKS + APPROVAL_CHECKS + MACHINE_CHECKS + ("patch_ring",)
@@ -135,10 +135,11 @@ class Machine:
     stopped: Dict[str, str] = field(default_factory=dict)  # lower-case program name -> when it stopped starting
     cleaned: bool = False
     restarted_by_hand: List[str] = field(default_factory=list)  # the times a student restarted it
+    removed_by_hand: List[str] = field(default_factory=list)  # the patches a student uninstalled, in order
 
     def state(self) -> tuple:
         return (self.ring, tuple(sorted(self.installed)), tuple(sorted(self.pending)), self.pending_restart, self.cleaned,
-                len(self.restarted_by_hand))
+                len(self.restarted_by_hand), tuple(self.removed_by_hand))
 
 
 # ---- small readers ---------------------------------------------------------------------------
@@ -189,6 +190,7 @@ class PatchManager:
         self.now = ""
         self.after = ""
         self.work_hours: dict = {}
+        self.overnight_run = True  # false in a world where the Verify step looks before any night has passed
         self.rings: List[Ring] = []
         self.machines: List[Machine] = []
         self.patches: List[Patch] = []
@@ -213,6 +215,7 @@ class PatchManager:
         if self.after <= self.now:
             raise ValueError("patch: 'after' must be later than 'now'")
         self.work_hours = self._work_hours(spec.get("work_hours"))
+        self.overnight_run = _flag(spec, "overnight_run", "the section", True)
         for name, most in (("rings", MAX_RINGS), ("machines", MAX_MACHINES), ("patches", MAX_PATCHES)):
             if not isinstance(spec.get(name), list) or not 1 <= len(spec[name]) <= most:
                 raise ValueError(f"the patch section needs one to {most} {name}")
@@ -244,7 +247,8 @@ class PatchManager:
         return self
 
     def _work_hours(self, raw) -> dict:
-        if not isinstance(raw, dict) or not isinstance(raw.get("days"), list) or not raw["days"] or set(raw["days"]) - set(DAYS):
+        if (not isinstance(raw, dict) or not isinstance(raw.get("days"), list) or not raw["days"]
+                or not all(isinstance(day, str) and day in DAYS for day in raw["days"])):
             raise ValueError("patch: work_hours needs a start, an end and days such as mon, tue")
         start, end = _clock(raw.get("start"), "work_hours: start"), _clock(raw.get("end"), "work_hours: end")
         if start >= end:
@@ -466,6 +470,8 @@ class PatchManager:
 
     def _night(self) -> int:
         """What happens between now and the Verify step. Gives back how many history lines it wrote."""
+        if not self.overnight_run:
+            return 0
         before = len(self.history)
         day = datetime.strptime(self.after, TIME_FORMAT)
         stamp = max(self.now, f"{day:%Y-%m-%d} 03:00:00") if f"{day:%Y-%m-%d} 03:00:00" < self.after else self.after
@@ -529,6 +535,8 @@ class PatchManager:
         then = self._after()
         if name == "patch_installed":
             return all(then.patch(p).id in then.machine(m).installed for p, m in value)
+        if name == "patch_not_removed":  # taken off by hand, whether or not the night put it back
+            return all(then.patch(p).id not in then.machine(m).removed_by_hand for p, m in value)
         if name == "patch_not_installed":
             return all(then.patch(p).id not in then.machine(m).installed + then.machine(m).pending for p, m in value)
         if name in APPROVAL_CHECKS:
@@ -748,6 +756,8 @@ def _show(pm: PatchManager, words: List[str], raw: List[str]) -> ToolResult:
         table = [(h["time"], h["machine"], h["patch"], h["result"].replace("_", " "), h["code"] or "-", h["message"] or "-") for _, h in rows]
         return ToolResult(True, clip(_table(("TIME", "MACHINE", "PATCH", "RESULT", "CODE", "MESSAGE"), table)), count=len(table))
     if words[1:] == ["schedule"]:
+        if pm.followups_revealed or not pm.overnight_run:
+            return ToolResult(True, "No run is waiting. `show history` lists what has been tried.", count=0)
         lines = [f"Tonight's run (it is now {pm.now}):"]
         for ring in pm.rings:
             members = [m for m in pm.machines if m.ring == ring.name]
@@ -824,6 +834,7 @@ def _uninstall(pm: PatchManager, raw: List[str]) -> ToolResult:
     if needed_by:
         raise _Mistake(f"Error: {patch.id} cannot be removed from {m.name} while {', '.join(needed_by)} is installed, which requires it.")
     (m.installed if patch.id in m.installed else m.pending).remove(patch.id)
+    m.removed_by_hand.append(patch.id)
     pm._settle_apps(m, pm.now)
     pm.log(pm.now, patch, m, "not_applicable", "", "Uninstalled by hand.")
     pm.record(m.name, f"uninstall {patch.id}")

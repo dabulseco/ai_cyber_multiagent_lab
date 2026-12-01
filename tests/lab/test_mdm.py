@@ -327,3 +327,9 @@ def test_every_check_can_be_read_and_a_malformed_one_cannot(name, good, bad):
     assert name in CHECKS and dm.valid_check(name, good) and dm.check(name, good) in (True, False)
     assert not dm.valid_check(name, bad) and dm.check(name, bad) is None
     assert len(CHECKS) == 10
+
+
+@pytest.mark.parametrize("access", [[["mail"]], [{"a": 1}], [1]])
+def test_an_access_list_that_is_not_text_is_refused_at_load_as_any_other_mistake(access):
+    with pytest.raises(ValueError):
+        load(access=access)

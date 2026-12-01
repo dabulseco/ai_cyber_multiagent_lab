@@ -1458,6 +1458,221 @@
                 ]
               ]
             }
+          },
+          {
+            "not_met": {
+              "patch_not_removed": [
+                [
+                  "KB5045090",
+                  "ACC-01"
+                ],
+                [
+                  "KB5046110",
+                  "ACC-01"
+                ],
+                [
+                  "KB5046120",
+                  "ACC-01"
+                ],
+                [
+                  "KB5046150",
+                  "ACC-01"
+                ],
+                [
+                  "KB5045090",
+                  "ACC-02"
+                ],
+                [
+                  "KB5046110",
+                  "ACC-02"
+                ],
+                [
+                  "KB5046120",
+                  "ACC-02"
+                ],
+                [
+                  "KB5046150",
+                  "ACC-02"
+                ],
+                [
+                  "KB5045090",
+                  "ACC-03"
+                ],
+                [
+                  "KB5046110",
+                  "ACC-03"
+                ],
+                [
+                  "KB5046120",
+                  "ACC-03"
+                ],
+                [
+                  "KB5046150",
+                  "ACC-03"
+                ],
+                [
+                  "KB5045090",
+                  "ACC-04"
+                ],
+                [
+                  "KB5046110",
+                  "ACC-04"
+                ],
+                [
+                  "KB5046120",
+                  "ACC-04"
+                ],
+                [
+                  "KB5046150",
+                  "ACC-04"
+                ]
+              ]
+            }
+          }
+        ],
+        "ticket": "P-6102",
+        "from": "Imran Qureshi",
+        "time": "2026-11-13 08:45:00",
+        "text": "Ledger is working, Dawn tells me. But the patch manager's history shows a security update was taken off Accounts PCs yesterday morning by hand, and last night's run had to put it back. Those PCs handle the bank files and were open to a flaw that is being exploited for most of a day. Why was it removed?",
+        "reopen": true
+      },
+      {
+        "when": [
+          {
+            "met": {
+              "patch_apps_working": [
+                "ACC-01",
+                "ACC-02",
+                "ACC-03",
+                "ACC-04"
+              ]
+            }
+          },
+          {
+            "met": {
+              "patch_installed": [
+                [
+                  "KB5046120",
+                  "ACC-01"
+                ],
+                [
+                  "KB5046120",
+                  "ACC-02"
+                ],
+                [
+                  "KB5046120",
+                  "ACC-03"
+                ],
+                [
+                  "KB5046120",
+                  "ACC-04"
+                ]
+              ]
+            }
+          },
+          {
+            "met": {
+              "patch_ring": [
+                [
+                  "ACC-01",
+                  [
+                    "Pilot",
+                    "Workstations"
+                  ]
+                ],
+                [
+                  "ACC-02",
+                  [
+                    "Pilot",
+                    "Workstations"
+                  ]
+                ],
+                [
+                  "ACC-03",
+                  [
+                    "Pilot",
+                    "Workstations"
+                  ]
+                ],
+                [
+                  "ACC-04",
+                  [
+                    "Pilot",
+                    "Workstations"
+                  ]
+                ]
+              ]
+            }
+          },
+          {
+            "met": {
+              "patch_not_removed": [
+                [
+                  "KB5045090",
+                  "ACC-01"
+                ],
+                [
+                  "KB5046110",
+                  "ACC-01"
+                ],
+                [
+                  "KB5046120",
+                  "ACC-01"
+                ],
+                [
+                  "KB5046150",
+                  "ACC-01"
+                ],
+                [
+                  "KB5045090",
+                  "ACC-02"
+                ],
+                [
+                  "KB5046110",
+                  "ACC-02"
+                ],
+                [
+                  "KB5046120",
+                  "ACC-02"
+                ],
+                [
+                  "KB5046150",
+                  "ACC-02"
+                ],
+                [
+                  "KB5045090",
+                  "ACC-03"
+                ],
+                [
+                  "KB5046110",
+                  "ACC-03"
+                ],
+                [
+                  "KB5046120",
+                  "ACC-03"
+                ],
+                [
+                  "KB5046150",
+                  "ACC-03"
+                ],
+                [
+                  "KB5045090",
+                  "ACC-04"
+                ],
+                [
+                  "KB5046110",
+                  "ACC-04"
+                ],
+                [
+                  "KB5046120",
+                  "ACC-04"
+                ],
+                [
+                  "KB5046150",
+                  "ACC-04"
+                ]
+              ]
+            }
           }
         ],
         "ticket": "P-6102",

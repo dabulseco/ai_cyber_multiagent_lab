@@ -630,3 +630,25 @@ def test_the_replay_finishes_with_every_check_met(name, refused, tmp_path):
     assert len(done) == 2 and all(e["evidence"] and all(e["evidence"].values()) for e in done), [e["evidence"] for e in done]
     assert json.dumps(submissions[-1]["world_snapshot"])
     assert max(sum(1 for c in commands if c["step_id"] == step) for step in {c["step_id"] for c in commands}) < 50  # what the judge is shown
+
+
+# ---- found in the final review ---------------------------------------------------------------------
+
+def test_no_night_passes_in_the_change_request_so_the_console_still_shows_what_the_note_must_say(tmp_path):
+    session, _, _ = change(tmp_path, SOUND_TRIAGE, CHANGE_DOCS)
+    missing = pm(session, "show compliance KB5048200")
+    assert [line.split()[0] for line in missing.splitlines() if line.endswith("missing") or " failed " in line] == [
+        "STUDIO-3", "STUDIO-4", "DISPATCH-1"]
+    assert "2026-11-19" not in pm(session, "show history") and not session.world.patch.machine("SALES-LT").online
+
+
+def test_taking_every_update_off_the_accounts_pcs_is_noticed_though_the_night_puts_them_back(tmp_path):
+    strip = [f"uninstall {patch} {name}" for name in ("ACC-01", "ACC-02") for patch in (NET, CUM)]
+    session, fixed, _ = patches(tmp_path, strip + LEDGER[2:] + SPACE + PREREQ + SERVER)
+    assert fixed["patch_installed"] and fixed["patch_apps_working"] and not fixed["patch_not_removed"]
+    assert "was taken off" in replies(session, P2) and "Payroll went to the bank" not in replies(session, P2)
+
+
+def test_taking_a_security_update_off_a_server_that_needed_nothing_is_recorded(tmp_path):
+    _, fixed, _ = patches(tmp_path, SOUND_PATCH + [f"uninstall {CUM} DC-01"])
+    assert not fixed["patch_unchanged"] and all(value for name, value in fixed.items() if name != "patch_unchanged")

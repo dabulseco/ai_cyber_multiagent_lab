@@ -206,7 +206,8 @@ class DeviceManager:
         for raw in spec["devices"]:
             self.devices.append(self._device(raw))
         access = spec.get("access", [])
-        if not isinstance(access, list) or set(access) - set(ACCESS) or len(set(access)) != len(access):
+        if (not isinstance(access, list) or not all(isinstance(a, str) and a in ACCESS for a in access)
+                or len(set(access)) != len(access)):
             raise ValueError(f"mdm: 'access' must list what a device that is not compliant loses, from: {', '.join(ACCESS)}")
         self.access = [a for a in ACCESS if a in access]
         exemptions, log = spec.get("exemptions", []), spec.get("log", [])
