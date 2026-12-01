@@ -7,7 +7,7 @@ gets the same simulators and the same checks.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 import json
@@ -24,6 +24,7 @@ AUDIENCES = ("student_chooses", "college", "high_school")
 HINT_STYLES = ("concise", "elaborate")
 LADDER_LEVELS = 5
 MAX_TITLE_CHARS = 80
+MAX_MODEL_CHARS = 80
 
 
 @dataclass
@@ -36,6 +37,9 @@ class LabSettings:
     require_practice: bool = False
     exercise_ids: Optional[List[str]] = None  # None: every installed exercise
     package_hash: Optional[str] = None
+    show_expert_pages: bool = False  # a student copy shows the older pages (Scenario Lab, Crew Run, Guided Walkthrough, RAG Control)
+    student_model: str = ""  # the model a student copy uses when it is installed there; empty: the student chooses
+    require_privacy_ack: bool = False  # a student ticks that they have read what is saved before a session starts
 
 
 def to_dict(settings: LabSettings) -> dict:
@@ -52,6 +56,9 @@ def to_dict(settings: LabSettings) -> dict:
         "require_practice": settings.require_practice,
         "exercise_ids": settings.exercise_ids,
         "package_hash": settings.package_hash,
+        "show_expert_pages": settings.show_expert_pages,
+        "student_model": settings.student_model,
+        "require_privacy_ack": settings.require_privacy_ack,
     }
 
 
@@ -97,9 +104,12 @@ def from_dict(data) -> LabSettings:
     ladders = dict(PRESETS)
     for name, raw in raw_ladders.items():
         ladders[name] = _ladder(name, raw)
-    for name in ("allow_cloud_models", "require_practice"):
+    for name in ("allow_cloud_models", "require_practice", "show_expert_pages", "require_privacy_ack"):
         if not isinstance(data.get(name, False), bool):
             raise ValueError(f"{name}: must be true or false")
+    student_model = data.get("student_model", "")
+    if not isinstance(student_model, str) or len(student_model.strip()) > MAX_MODEL_CHARS or not student_model.strip().isprintable():
+        raise ValueError(f"student_model: must be a model name of at most {MAX_MODEL_CHARS} characters, or empty")
     exercise_ids = data.get("exercise_ids")
     if exercise_ids is not None and (
         not isinstance(exercise_ids, list) or not all(isinstance(x, str) and x for x in exercise_ids)
@@ -112,7 +122,26 @@ def from_dict(data) -> LabSettings:
         title=title.strip()[:MAX_TITLE_CHARS], track=track, audience=audience, ladders=ladders,
         allow_cloud_models=data.get("allow_cloud_models", True), require_practice=data.get("require_practice", False),
         exercise_ids=list(exercise_ids) if exercise_ids is not None else None, package_hash=package_hash,
+        show_expert_pages=data.get("show_expert_pages", False), student_model=student_model.strip(),
+        require_privacy_ack=data.get("require_privacy_ack", False),
     )
+
+
+def high_school_preset(settings: LabSettings) -> Tuple[LabSettings, List[str]]:
+    """The settings for a high school class, and a plain line for each value this changed.
+
+    It sets how the lab treats a younger class and nothing about what the class is taught: the track, the title,
+    the hint timing, the exercises and the students' model are left as they are.
+    """
+    wanted = (
+        ("audience", "high_school", "Class level set to High school."),
+        ("allow_cloud_models", False, "Models that run off this device turned off."),
+        ("require_practice", True, "Students must finish the practice walk-through before a graded lab."),
+        ("require_privacy_ack", True, "Students must tick that they have read what is saved before they start."),
+        ("show_expert_pages", False, "The older pages (Scenario Lab, Crew Run, Guided Walkthrough, RAG Control) hidden on student copies."),
+    )
+    changed = [line for name, value, line in wanted if getattr(settings, name) != value]
+    return replace(settings, **{name: value for name, value, _ in wanted}), changed
 
 
 def load_settings(data_dir: Path) -> Tuple[LabSettings, Optional[str]]:
@@ -124,8 +153,9 @@ def load_settings(data_dir: Path) -> Tuple[LabSettings, Optional[str]]:
         return from_dict(json.loads(path.read_text(encoding="utf-8"))), None
     except (OSError, ValueError, RecursionError) as exc:
         reason = str(exc) if isinstance(exc, ValueError) and not isinstance(exc, json.JSONDecodeError) else "the file is damaged"
-        # The instructor's choices cannot be read, so the cautious choice is made: nothing leaves this device.
-        return LabSettings(allow_cloud_models=False), (
+        # The instructor's choices cannot be read, so the cautious choice is made: nothing leaves this device,
+        # the older pages stay hidden, and the student is asked to read what is saved.
+        return LabSettings(allow_cloud_models=False, show_expert_pages=False, require_privacy_ack=True), (
             f"The class settings file could not be used ({reason}). The standard settings are in use, and models that "
             "run off this device are turned off until it is fixed. Tell your instructor."
         )
