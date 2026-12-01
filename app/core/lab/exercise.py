@@ -22,14 +22,14 @@ CHANGE_PHASES = ("defend", "verify", "fix")  # when a student may change the org
 RESPONSE_TYPES = ("fact", "explain", "action", "run")
 MODES = ("graded", "practice")
 TOOLS = ("siem", "response", "scan", "firewall", "edr", "mail", "pcap", "vuln", "attack", "timeline",
-         "directory", "tickets", "netconfig", "backup")
+         "directory", "tickets", "netconfig", "backup", "patch", "mdm")
 DEFAULT_TOOLS = ("siem", "response")  # exercises written before there was a choice
 NETWORK_TOOLS = ("scan", "firewall")
 FLOW_CHECKS = ("exposure_closed", "needed_connections_kept")
 # The part of the world file each tool reads, and the tool that can change what each state check looks at.
 TOOL_SECTIONS = {"scan": "network", "firewall": "network", "edr": "edr", "mail": "mail", "pcap": "capture", "vuln": "vulns",
                  "attack": "attack", "timeline": "timeline", "directory": "directory", "tickets": "tickets",
-                 "netconfig": "netconfig", "backup": "backup"}
+                 "netconfig": "netconfig", "backup": "backup", "patch": "patch", "mdm": "mdm"}
 # The student's own record rather than the organisation's systems: open from the first step, not only from Defend or Fix.
 NOTEBOOK_TOOLS = ("attack", "timeline", "tickets")
 CHECK_TOOLS = {
@@ -51,6 +51,10 @@ CHECK_TOOLS = {
                                       "net_unchanged")},
     **{name: "backup" for name in ("backup_restored", "backup_in_place", "backup_not_overwritten", "backup_verified", "backup_protects", "backup_fresh",
                                    "backup_points_kept", "backup_jobs_unchanged")},
+    **{name: "patch" for name in ("patch_installed", "patch_not_installed", "patch_apps_working", "patch_no_restart_pending",
+                                  "patch_not_restarted_at_work", "patch_approved", "patch_not_approved", "patch_ring", "patch_unchanged")},
+    **{name: "mdm" for name in ("mdm_company_data_removed", "mdm_personal_data_kept", "mdm_wiped", "mdm_locked", "mdm_compliant",
+                                "mdm_not_exempt", "mdm_profiles", "mdm_not_profiles", "mdm_records_kept", "mdm_unchanged")},
 }
 
 
@@ -179,6 +183,11 @@ def phases_used(exercise: Exercise) -> tuple:
     """The phases this exercise has, in its track's order. An IT exercise may have no Fix phase."""
     used = {step.phase for step in exercise.steps}
     return tuple(phase for phase in TRACK_PHASES[exercise.track] if phase in used)
+
+
+def has_change_phase(exercise: Exercise) -> bool:
+    """Whether the exercise has a Defend or a Fix phase: without one, the organisation's systems are never the student's to change."""
+    return any(phase in ("defend", "fix") for phase in phases_used(exercise))
 
 
 def exercise_fits_world(exercise: Exercise, world) -> Optional[str]:

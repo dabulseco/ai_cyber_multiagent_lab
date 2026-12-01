@@ -12,10 +12,15 @@ from typing import Callable, Dict, List, Optional
 import time
 
 from core.lab.attack import run_attack
+from core.lab import mdm as mdm_console
+from core.lab import patch as patch_console
 from core.lab.backup import run_backup
 from core.lab.directory import run_directory
 from core.lab.edr import run_edr
-from core.lab.exercise import CHANGE_PHASES, NOTEBOOK_TOOLS, TOOL_SECTIONS, Exercise, Step, StepKey, answer_matches, command_matches
+from core.lab.exercise import (CHANGE_PHASES, NOTEBOOK_TOOLS, TOOL_SECTIONS, Exercise, Step, StepKey, answer_matches, command_matches,
+                               has_change_phase)
+from core.lab.mdm import run_mdm
+from core.lab.patch import run_patch
 from core.lab.mail import run_mail
 from core.lab.netconfig import run_netconfig
 from core.lab.pcap import run_pcap
@@ -35,6 +40,10 @@ LOGGED_OUTPUT_ROWS = 20
 MIN_EXPLANATION_CHARS = 40
 
 MSG_LOCKED = "Error: the response console is locked until the Defend phase."
+MSG_NO_FIX = ("Error: this exercise has no Fix phase, so this console is read-only from start to finish. You can read everything. "
+              "What you find goes into the tickets.")
+# What the patch manager and the MDM console say when they turn a change away because of the phase.
+PHASE_REFUSALS = (patch_console.LOCKED, patch_console.ACTED_ON, mdm_console.LOCKED, mdm_console.ACTED_ON)
 MSG_ENDED = "Error: this session has ended."
 MSG_NO_TOOL = "Error: this exercise does not use that tool."
 LOGGED_OUTPUT_CHARS = 4000
@@ -111,6 +120,25 @@ STATE_CHECK_LABELS = {
     "backup_fresh": "something newly protected has not been backed up yet",
     "backup_points_kept": "a restore point that was still needed was deleted",
     "backup_jobs_unchanged": "a backup job that needed no change was changed",
+    "patch_installed": "a patch that is needed is still not installed on a machine",
+    "patch_not_installed": "a patch is on a machine where it does harm",
+    "patch_apps_working": "a program on a machine does not start",
+    "patch_no_restart_pending": "a machine is still waiting for a restart",
+    "patch_not_restarted_at_work": "a machine was restarted during working hours",
+    "patch_approved": "a patch that is needed is not approved for a ring",
+    "patch_not_approved": "a patch is approved for a ring where it does harm",
+    "patch_ring": "a machine is not in a ring that suits it",
+    "patch_unchanged": "a machine that needed no change was changed",
+    "mdm_company_data_removed": "the organisation's data is still on a device it should have left",
+    "mdm_personal_data_kept": "a device was wiped, or will be, with its owner's own things on it",
+    "mdm_wiped": "a device that had to be erased has not been",
+    "mdm_locked": "a device that should be locked is not",
+    "mdm_compliant": "a device still does not meet its policy",
+    "mdm_not_exempt": "a device was let off a policy instead of being put right",
+    "mdm_profiles": "a device does not have a profile it needs",
+    "mdm_not_profiles": "a device still has a profile that is wrong for it",
+    "mdm_records_kept": "a device's record was deleted from the console",
+    "mdm_unchanged": "a device that needed no change was changed",
 }
 
 
@@ -238,8 +266,10 @@ class LabSession:
         else:  # everything can be read at any time, and changed once the student is defending
             run = {"firewall": run_firewall, "edr": run_edr, "mail": run_mail, "pcap": run_pcap, "vuln": run_vuln,
                    "attack": run_attack, "timeline": run_timeline, "directory": run_directory, "tickets": run_tickets,
-                   "netconfig": run_netconfig, "backup": run_backup}[tool]
+                   "netconfig": run_netconfig, "backup": run_backup, "patch": run_patch, "mdm": run_mdm}[tool]
             result = run(text, section, changes_allowed=tool in NOTEBOOK_TOOLS or self.response_console_open)
+            if result.text in PHASE_REFUSALS and not has_change_phase(self.exercise):
+                result = ToolResult(False, MSG_NO_FIX)  # "until the Fix phase" would promise a phase that never comes
         text = (text or "")[:LOGGED_COMMAND_CHARS]
         error = None if result.ok else result.text[:LOGGED_OUTPUT_CHARS]
         self.command_history.append(

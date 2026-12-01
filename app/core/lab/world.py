@@ -23,9 +23,13 @@ from core.lab.edr import CHECKS as EDR_CHECKS
 from core.lab.edr import Endpoints
 from core.lab.mail import CHECKS as MAIL_CHECKS
 from core.lab.mail import Mailbox
+from core.lab.mdm import CHECKS as MDM_CHECKS
+from core.lab.mdm import DeviceManager
 from core.lab.netconfig import CHECKS as NETCONFIG_CHECKS
 from core.lab.netconfig import NetConfig
 from core.lab.network import Network, _net, port_range
+from core.lab.patch import CHECKS as PATCH_CHECKS
+from core.lab.patch import PatchManager
 from core.lab.pcap import Capture
 from core.lab.tickets import CHECKS as TICKET_CHECKS
 from core.lab.tickets import TicketQueue
@@ -88,7 +92,10 @@ class World:
                  capture: Optional[Capture] = None, vulns: Optional[VulnReport] = None,
                  attack: Optional[AttackBoard] = None, timeline: Optional[Timeline] = None,
                  directory: Optional[Directory] = None, tickets: Optional[TicketQueue] = None,
-                 netconfig: Optional[NetConfig] = None, backup: Optional[Backups] = None):
+                 netconfig: Optional[NetConfig] = None, backup: Optional[Backups] = None,
+                 patch: Optional[PatchManager] = None, mdm: Optional[DeviceManager] = None):
+        self.patch = patch  # only worlds for the patch manager have one
+        self.mdm = mdm  # only worlds for the MDM console have one
         self.netconfig = netconfig  # only worlds for the network configuration console have one
         self.backup = backup  # only worlds for the backup console have one
         self.directory = directory  # only worlds for the directory console have one
@@ -131,6 +138,8 @@ class World:
             tickets=TicketQueue.from_spec(spec["tickets"]) if "tickets" in spec else None,
             netconfig=NetConfig.from_spec(spec["netconfig"]) if "netconfig" in spec else None,
             backup=Backups.from_spec(spec["backup"]) if "backup" in spec else None,
+            patch=PatchManager.from_spec(spec["patch"]) if "patch" in spec else None,
+            mdm=DeviceManager.from_spec(spec["mdm"]) if "mdm" in spec else None,
         )
         # A reply on a ticket can depend on any tool's state, so the whole world has to be able to read its conditions.
         for name, value in (world.tickets.conditions() if world.tickets is not None else []):
@@ -203,7 +212,7 @@ class World:
         extra = self.tickets.reveal_followups(self._holds) if self.tickets is not None else 0
         extra += sum(section.reveal_followups()
                      for section in (self.edr, self.mail, self.vulns, self.attack, self.timeline, self.directory,
-                                     self.netconfig, self.backup)
+                                     self.netconfig, self.backup, self.patch, self.mdm)
                      if section is not None)
         if self.followups_revealed:
             return extra
@@ -227,7 +236,8 @@ class World:
     def _sections(self):
         return ((EDR_CHECKS, self.edr), (MAIL_CHECKS, self.mail), (VULN_CHECKS, self.vulns), (ATTACK_CHECKS, self.attack),
                 (TIMELINE_CHECKS, self.timeline), (DIRECTORY_CHECKS, self.directory), (TICKET_CHECKS, self.tickets),
-                (NETCONFIG_CHECKS, self.netconfig), (BACKUP_CHECKS, self.backup))
+                (NETCONFIG_CHECKS, self.netconfig), (BACKUP_CHECKS, self.backup), (PATCH_CHECKS, self.patch),
+                (MDM_CHECKS, self.mdm))
 
     def can_check(self, name, value) -> bool:
         """Whether this world can read the check: it knows the name, and the value names only things the world has."""
@@ -300,4 +310,8 @@ class World:
             snap["network_changes"] = self.netconfig.snapshot()
         if self.backup is not None:
             snap["backup_changes"] = self.backup.snapshot()
+        if self.patch is not None:
+            snap["patch_changes"] = self.patch.snapshot()
+        if self.mdm is not None:
+            snap["device_changes"] = self.mdm.snapshot()
         return snap

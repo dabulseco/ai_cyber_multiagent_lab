@@ -21,7 +21,8 @@ STATE_TABLES = {"edr_hosts": ("edr", "Machines"), "mail_state": ("mail", "Mail")
                 "attack_map": ("attack", "ATT&CK map"), "timeline_entries": ("timeline", "Timeline"),
                 "timeline_clocks": ("timeline", "Clock settings"), "directory_changes": ("directory", "Directory changes"),
                 "ticket_state": ("tickets", "Tickets"), "network_changes": ("netconfig", "Network changes"),
-                "backup_changes": ("backup", "Backup changes")}
+                "backup_changes": ("backup", "Backup changes"), "patch_changes": ("patch", "Patch changes"),
+                "device_changes": ("mdm", "Device changes")}
 
 
 @dataclass
