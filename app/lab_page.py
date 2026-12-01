@@ -13,14 +13,16 @@ import pandas as pd
 import streamlit as st
 
 from core.lab.exercise import CHANGE_PHASES, PHASE_LABELS, has_change_phase, list_exercises, phases_used
+from core.lab.privacy import FIRST_LINE, privacy_notice
 from core.lab.session import LabSession
 from core.lab.session_log import SessionLog, completed_exercise_ids, export_bundle, find_sessions
+from core.lab.student_id import id_problem, may_be_a_name
 from core.lab.world import World
 from core.model_choice import is_cloud_model
 from core.package.kb import load_package_bytes
 from core.textsafe import plain
 from core.package.settings import ladder_for, load_settings, visible_exercises
-from core.ollama_client import chat
+from core.ollama_client import OLLAMA_URL, chat
 from core.tutor.agent import TutorAgent
 from core.tutor.retrieval import make_search_fn
 
@@ -36,10 +38,9 @@ SOURCE_LABELS = {
     "fallback": "standard prompt",
     "error": "tutor unavailable",
 }
-PRIVACY_NOTE = (
-    "This session is saved to a file on this computer. You turn that file in. "
-    "Nothing is sent anywhere except to the model server your instructor configured."
-)
+PRIVACY_NOTE = FIRST_LINE
+NOT_MY_NAME = "This is the ID my instructor gave me. It is not my name."
+READ_IT = "I have read what is saved and who reads it."
 CLOUD_WARNING = "This model runs off this device. Your questions to the tutor will leave this computer."
 CLOUD_BLOCKED = "Your instructor has turned off models that run off this device. Choose a different model in the sidebar."
 AUDIENCE_LABELS = {"college": "College", "high_school": "High school"}
@@ -197,7 +198,7 @@ def _load_package(project_root: Path, db_dir: str) -> None:
             show.get(kind, st.info)(plain(line))  # titles and file names come from the package: show them as written
 
 
-def _start_form(project_root: Path, db_dir: str, model: str, log_dir: Path) -> None:
+def _start_form(project_root: Path, db_dir: str, model: str, log_dir: Path, export_dir: Optional[Path] = None) -> None:
     settings, settings_warning = load_settings(project_root / "data")
     if settings_warning:
         st.warning(settings_warning)
@@ -210,7 +211,11 @@ def _start_form(project_root: Path, db_dir: str, model: str, log_dir: Path) -> N
         return
     if settings.package_hash:
         st.caption(f"Class package: {plain(settings.title or 'untitled')} ({plain(settings.package_hash[:12])})")
-    st.info(PRIVACY_NOTE)
+    notice = privacy_notice(log_dir, OLLAMA_URL, model, export_dir)
+    st.info(notice[0])
+    with st.expander("What is saved about you, and who reads it", expanded=settings.require_privacy_ack):
+        for line in notice[1:]:
+            st.markdown(f"- {plain(line)}")
     cloud_blocked = is_cloud_model(model) and not settings.allow_cloud_models
     if cloud_blocked:
         st.error(CLOUD_BLOCKED)
@@ -224,8 +229,20 @@ def _start_form(project_root: Path, db_dir: str, model: str, log_dir: Path) -> N
 
     def start() -> None:
         student_id = (st.session_state.get("lab_student_id") or "").strip()
-        if not student_id:
-            st.session_state["lab_start_error"] = "Enter your student ID to start."
+        problem = id_problem(st.session_state.get("lab_student_id"))
+        if problem:
+            st.session_state["lab_start_error"] = problem
+            return
+        if may_be_a_name(student_id) and not st.session_state.get("lab_not_my_name"):
+            st.session_state["lab_start_error"] = (
+                "Student IDs normally have a number in them, and this one has none. Do not use your name. "
+                "If this is the ID your instructor gave you, tick the box under the ID and start again."
+            )
+            return
+        if settings.require_privacy_ack and not st.session_state.get("lab_privacy_ack"):
+            st.session_state["lab_start_error"] = (
+                'Read "What is saved about you, and who reads it" above, tick the box to say you have, and start again.'
+            )
             return
         if cloud_blocked:
             st.session_state["lab_start_error"] = CLOUD_BLOCKED
@@ -254,7 +271,10 @@ def _start_form(project_root: Path, db_dir: str, model: str, log_dir: Path) -> N
         st.session_state["lab_chat"] = []
 
     with st.form("lab_start_form"):
-        st.text_input("Student ID (the one your instructor gave you)", key="lab_student_id")
+        st.text_input("Student ID (the one your instructor gave you, not your name or email)", key="lab_student_id")
+        st.checkbox(NOT_MY_NAME, key="lab_not_my_name", help="Needed only when your ID has no number in it.")
+        if settings.require_privacy_ack:
+            st.checkbox(READ_IT, key="lab_privacy_ack")
         st.selectbox("Exercise", list(by_title), key="lab_exercise_title")
         if not audience_fixed:
             st.selectbox("Class level", list(AUDIENCES), key="lab_audience")
@@ -470,7 +490,7 @@ def hands_on_lab_page(
             "and a tutor coaches you with questions along the way."
         )
         _load_package(project_root, db_dir)
-        _start_form(project_root, db_dir, model, log_dir)
+        _start_form(project_root, db_dir, model, log_dir, export_dir)
         _recover_earlier_sessions(log_dir, export_dir)
         return
 

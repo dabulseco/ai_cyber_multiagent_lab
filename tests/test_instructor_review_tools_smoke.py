@@ -36,7 +36,7 @@ def _page(tmp_path, script_name):
 @pytest.mark.parametrize("script_name, heading, column, printed", [
     ("ot_exposure_careful", "Firewall rules at the student's last answer", "action", "firewall> show rule 60"),
     ("ransomware_edr_careful", "Machines: what the student had changed", "isolated", "edr> kill process bkp01 3344"),
-    ("invoice_fraud_careful", "Mail: what the student had changed", "kind", "mail> block sender northf1eld-partners.com"),
+    ("invoice_fraud_careful", "Mail: what the student had changed", "kind", "mail> block sender northf1eld-partners.example"),
     ("supply_chain_careful", "Triage: what the student had changed", "priority", "vuln> find package reportgen-utils"),
     ("insider_exfil_careful", "Firewall rules at the student's last answer", "action", "pcap> show 711"),
     ("leaked_key_careful", "ATT&CK map: what the student had changed", "technique", "attack> map O-05 T1078.004 initial-access"),

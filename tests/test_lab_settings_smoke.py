@@ -36,6 +36,9 @@ def _start(project, model="llama3.1:8b", title=GRADED):
     assert not at.exception
     next(t for t in at.text_input if t.key == "lab_student_id").input("s-1")
     next(s for s in at.selectbox if s.key == "lab_exercise_title").select(title)
+    for box in at.checkbox:  # the class, or a damaged settings file, may ask the student to tick that they read what is saved
+        if box.key == "lab_privacy_ack":
+            box.check()
     next(b for b in at.button if b.label == "Start session").click().run(timeout=30)
     assert not at.exception
     return at

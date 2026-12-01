@@ -12,6 +12,7 @@ submissions/
 grades/
 kb_instructor/
 data/lab_settings.json
+data/content_review.json
 data/exercises/_history/
 data/.staging_*/
 data/_package_history/

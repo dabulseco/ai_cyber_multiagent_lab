@@ -3,30 +3,30 @@
  "events_file": "events.csv",
  "mail": {
   "org_domains": [
-   "campus.edu"
+   "campus.example"
   ],
   "messages": [
    {
     "id": "M-2188",
     "time": "2026-03-24T14:02:11Z",
-    "mailbox": "ap@campus.edu",
-    "to": "ap@campus.edu",
-    "from": "d.reyes@northfield-partners.com",
+    "mailbox": "ap@campus.example",
+    "to": "ap@campus.example",
+    "from": "d.reyes@northfield-partners.example",
     "from_name": "David Reyes",
     "subject": "Invoice INV-4455 attached",
     "body": "Hi,\n\nInvoice INV-4455 for March services is attached. Usual terms, 30 days, to the account you have on file.\n\nRegards,\n\nDavid Reyes\nFinance Director, Northfield Partners",
-    "return_path": "d.reyes@northfield-partners.com",
-    "message_id": "<20260324T140211.2188@northfield-partners.com>",
+    "return_path": "d.reyes@northfield-partners.example",
+    "message_id": "<20260324T140211.2188@northfield-partners.example>",
     "received": [
      {
-      "from": "mail.northfield-partners.com",
+      "from": "mail.northfield-partners.example",
       "ip": "198.51.100.24",
-      "by": "mx1.campus.edu",
+      "by": "mx1.campus.example",
       "time": "2026-03-24T14:02:11Z"
      },
      {
-      "from": "mx1.campus.edu",
-      "by": "mailstore.campus.edu",
+      "from": "mx1.campus.example",
+      "by": "mailstore.campus.example",
       "time": "2026-03-24T14:02:11Z"
      }
     ],
@@ -34,8 +34,8 @@
      "spf": "pass",
      "dkim": "pass",
      "dmarc": "pass",
-     "spf_domain": "northfield-partners.com",
-     "dkim_domain": "northfield-partners.com"
+     "spf_domain": "northfield-partners.example",
+     "dkim_domain": "northfield-partners.example"
     },
     "mailer": "Microsoft Outlook 16.0",
     "attachments": [
@@ -45,24 +45,24 @@
    {
     "id": "M-2196",
     "time": "2026-04-01T09:15:40Z",
-    "mailbox": "ap@campus.edu",
-    "to": "ap@campus.edu",
-    "from": "d.reyes@northfield-partners.com",
+    "mailbox": "ap@campus.example",
+    "to": "ap@campus.example",
+    "from": "d.reyes@northfield-partners.example",
     "from_name": "David Reyes",
     "subject": "Invoice INV-4471 attached",
     "body": "Hi,\n\nInvoice INV-4471 is attached, $48,750.00. Usual terms, 30 days, to the account you have on file.\nIf anything about our details ever changes we will ring you first.\n\nRegards,\n\nDavid Reyes\nFinance Director, Northfield Partners",
-    "return_path": "d.reyes@northfield-partners.com",
-    "message_id": "<20260401T091540.2196@northfield-partners.com>",
+    "return_path": "d.reyes@northfield-partners.example",
+    "message_id": "<20260401T091540.2196@northfield-partners.example>",
     "received": [
      {
-      "from": "mail.northfield-partners.com",
+      "from": "mail.northfield-partners.example",
       "ip": "198.51.100.24",
-      "by": "mx1.campus.edu",
+      "by": "mx1.campus.example",
       "time": "2026-04-01T09:15:40Z"
      },
      {
-      "from": "mx1.campus.edu",
-      "by": "mailstore.campus.edu",
+      "from": "mx1.campus.example",
+      "by": "mailstore.campus.example",
       "time": "2026-04-01T09:15:40Z"
      }
     ],
@@ -70,8 +70,8 @@
      "spf": "pass",
      "dkim": "pass",
      "dmarc": "pass",
-     "spf_domain": "northfield-partners.com",
-     "dkim_domain": "northfield-partners.com"
+     "spf_domain": "northfield-partners.example",
+     "dkim_domain": "northfield-partners.example"
     },
     "mailer": "Microsoft Outlook 16.0",
     "attachments": [
@@ -81,8 +81,8 @@
    {
     "id": "M-2199",
     "time": "2026-04-03T11:00:05Z",
-    "mailbox": "ap@campus.edu",
-    "to": "ap@campus.edu",
+    "mailbox": "ap@campus.example",
+    "to": "ap@campus.example",
     "from": "digest@highered-procurement.example",
     "from_name": "Higher-Ed Procurement Digest",
     "subject": "This week: new state purchasing thresholds",
@@ -93,12 +93,12 @@
      {
       "from": "lists.sendbridge.example",
       "ip": "192.0.2.88",
-      "by": "mx1.campus.edu",
+      "by": "mx1.campus.example",
       "time": "2026-04-03T11:00:05Z"
      },
      {
-      "from": "mx1.campus.edu",
-      "by": "mailstore.campus.edu",
+      "from": "mx1.campus.example",
+      "by": "mailstore.campus.example",
       "time": "2026-04-03T11:00:05Z"
      }
     ],
@@ -113,8 +113,8 @@
    {
     "id": "M-2203",
     "time": "2026-04-07T13:22:19Z",
-    "mailbox": "ap@campus.edu",
-    "to": "ap@campus.edu",
+    "mailbox": "ap@campus.example",
+    "to": "ap@campus.example",
     "from": "billing@brightline-supply.example",
     "from_name": "Brightline Supply Billing",
     "subject": "Statement for March",
@@ -125,12 +125,12 @@
      {
       "from": "mail.brightline-supply.example",
       "ip": "192.0.2.31",
-      "by": "mx1.campus.edu",
+      "by": "mx1.campus.example",
       "time": "2026-04-07T13:22:19Z"
      },
      {
-      "from": "mx1.campus.edu",
-      "by": "mailstore.campus.edu",
+      "from": "mx1.campus.example",
+      "by": "mailstore.campus.example",
       "time": "2026-04-07T13:22:19Z"
      }
     ],
@@ -148,24 +148,24 @@
    {
     "id": "M-2207",
     "time": "2026-04-09T15:31:07Z",
-    "mailbox": "ap@campus.edu",
-    "to": "ap@campus.edu",
-    "from": "d.reyes@northf1eld-partners.com",
+    "mailbox": "ap@campus.example",
+    "to": "ap@campus.example",
+    "from": "d.reyes@northf1eld-partners.example",
     "from_name": "David Reyes",
     "subject": "Updated wire instructions - urgent, please process today",
     "body": "Hi,\n\nOur bank account details have changed following an internal audit. Please\nupdate your records and process the outstanding invoice (INV-4471) using\nthe new account information I've attached in the wire request.\n\nThis needs to go out before end of day to avoid a late fee from our vendor.\nPlease confirm once sent - I'm in meetings the rest of the day so email is\nbest.\n\nThanks,\n\nDavid Reyes\nFinance Director, Northfield Partners",
-    "return_path": "bounce@northf1eld-partners.com",
-    "message_id": "<20260409T153107.2207@northf1eld-partners.com>",
+    "return_path": "bounce@northf1eld-partners.example",
+    "message_id": "<20260409T153107.2207@northf1eld-partners.example>",
     "received": [
      {
-      "from": "mail.northf1eld-partners.com",
+      "from": "mail.northf1eld-partners.example",
       "ip": "203.0.113.77",
-      "by": "mx1.campus.edu",
+      "by": "mx1.campus.example",
       "time": "2026-04-09T15:31:07Z"
      },
      {
-      "from": "mx1.campus.edu",
-      "by": "mailstore.campus.edu",
+      "from": "mx1.campus.example",
+      "by": "mailstore.campus.example",
       "time": "2026-04-09T15:31:07Z"
      }
     ],
@@ -173,8 +173,8 @@
      "spf": "pass",
      "dkim": "pass",
      "dmarc": "pass",
-     "spf_domain": "northf1eld-partners.com",
-     "dkim_domain": "northf1eld-partners.com"
+     "spf_domain": "northf1eld-partners.example",
+     "dkim_domain": "northf1eld-partners.example"
     },
     "mailer": "PHPMailer 6.8",
     "attachments": [
@@ -184,24 +184,24 @@
    {
     "id": "M-2209",
     "time": "2026-04-09T15:44:52Z",
-    "mailbox": "ap@campus.edu",
-    "to": "ap@campus.edu",
-    "from": "d.reyes@northf1eld-partners.com",
+    "mailbox": "ap@campus.example",
+    "to": "ap@campus.example",
+    "from": "d.reyes@northf1eld-partners.example",
     "from_name": "David Reyes",
     "subject": "Re: Updated wire instructions - urgent, please process today",
     "body": "Hi,\n\nHas this gone out yet? Our bank cuts off at 4pm and I can't step out of this meeting to call.\nPlease reply to confirm as soon as it is sent.\n\nThanks,\n\nDavid Reyes\nFinance Director, Northfield Partners",
-    "return_path": "bounce@northf1eld-partners.com",
-    "message_id": "<20260409T154452.2209@northf1eld-partners.com>",
+    "return_path": "bounce@northf1eld-partners.example",
+    "message_id": "<20260409T154452.2209@northf1eld-partners.example>",
     "received": [
      {
-      "from": "mail.northf1eld-partners.com",
+      "from": "mail.northf1eld-partners.example",
       "ip": "203.0.113.77",
-      "by": "mx1.campus.edu",
+      "by": "mx1.campus.example",
       "time": "2026-04-09T15:44:52Z"
      },
      {
-      "from": "mx1.campus.edu",
-      "by": "mailstore.campus.edu",
+      "from": "mx1.campus.example",
+      "by": "mailstore.campus.example",
       "time": "2026-04-09T15:44:52Z"
      }
     ],
@@ -209,32 +209,32 @@
      "spf": "pass",
      "dkim": "pass",
      "dmarc": "pass",
-     "spf_domain": "northf1eld-partners.com",
-     "dkim_domain": "northf1eld-partners.com"
+     "spf_domain": "northf1eld-partners.example",
+     "dkim_domain": "northf1eld-partners.example"
     },
     "mailer": "PHPMailer 6.8"
    },
    {
     "id": "M-2210",
     "time": "2026-04-09T15:53:10Z",
-    "mailbox": "finance-ops@campus.edu",
-    "to": "finance-ops@campus.edu",
-    "from": "jmartin@campus.edu",
+    "mailbox": "finance-ops@campus.example",
+    "to": "finance-ops@campus.example",
+    "from": "jmartin@campus.example",
     "from_name": "J. Martin",
     "subject": "Wire for INV-4471 sent",
     "body": "Wire for INV-4471 ($48,750.00) sent at 15:52 to the new account Northfield gave us today. Confirmation attached.",
-    "return_path": "jmartin@campus.edu",
-    "message_id": "<20260409T155310.2210@campus.edu>",
+    "return_path": "jmartin@campus.example",
+    "message_id": "<20260409T155310.2210@campus.example>",
     "received": [
      {
-      "from": "ap-ws12.campus.edu",
+      "from": "ap-ws12.campus.example",
       "ip": "10.60.4.112",
-      "by": "mx1.campus.edu",
+      "by": "mx1.campus.example",
       "time": "2026-04-09T15:53:10Z"
      },
      {
-      "from": "mx1.campus.edu",
-      "by": "mailstore.campus.edu",
+      "from": "mx1.campus.example",
+      "by": "mailstore.campus.example",
       "time": "2026-04-09T15:53:10Z"
      }
     ],
@@ -242,8 +242,8 @@
      "spf": "pass",
      "dkim": "pass",
      "dmarc": "pass",
-     "spf_domain": "campus.edu",
-     "dkim_domain": "campus.edu"
+     "spf_domain": "campus.example",
+     "dkim_domain": "campus.example"
     },
     "attachments": [
      "wire_confirmation.pdf"
@@ -253,24 +253,24 @@
    {
     "id": "M-2211",
     "time": "2026-04-09T15:58:20Z",
-    "mailbox": "r.chen@campus.edu",
-    "to": "r.chen@campus.edu",
-    "from": "accounts@northf1eld-partners.com",
+    "mailbox": "r.chen@campus.example",
+    "to": "r.chen@campus.example",
+    "from": "accounts@northf1eld-partners.example",
     "from_name": "Northfield Partners Accounts",
     "subject": "Bank details change for all open invoices (INV-4502, INV-4519)",
     "body": "Dear R. Chen,\n\nFollowing our audit, all open invoices (INV-4502, INV-4519) must be paid to our new account.\nThe details are in the attached form. Please update your vendor record today and confirm by reply.\n\nNorthfield Partners Accounts",
-    "return_path": "bounce@northf1eld-partners.com",
-    "message_id": "<20260409T155820.2211@northf1eld-partners.com>",
+    "return_path": "bounce@northf1eld-partners.example",
+    "message_id": "<20260409T155820.2211@northf1eld-partners.example>",
     "received": [
      {
-      "from": "mail.northf1eld-partners.com",
+      "from": "mail.northf1eld-partners.example",
       "ip": "203.0.113.77",
-      "by": "mx1.campus.edu",
+      "by": "mx1.campus.example",
       "time": "2026-04-09T15:58:20Z"
      },
      {
-      "from": "mx1.campus.edu",
-      "by": "mailstore.campus.edu",
+      "from": "mx1.campus.example",
+      "by": "mailstore.campus.example",
       "time": "2026-04-09T15:58:20Z"
      }
     ],
@@ -278,8 +278,8 @@
      "spf": "pass",
      "dkim": "pass",
      "dmarc": "pass",
-     "spf_domain": "northf1eld-partners.com",
-     "dkim_domain": "northf1eld-partners.com"
+     "spf_domain": "northf1eld-partners.example",
+     "dkim_domain": "northf1eld-partners.example"
     },
     "mailer": "PHPMailer 6.8",
     "attachments": [
@@ -290,24 +290,24 @@
    {
     "id": "M-2213",
     "time": "2026-04-09T16:05:33Z",
-    "mailbox": "ap@campus.edu",
-    "to": "ap@campus.edu",
-    "from": "d.reyes@northfield-partners.com",
+    "mailbox": "ap@campus.example",
+    "to": "ap@campus.example",
+    "from": "d.reyes@northfield-partners.example",
     "from_name": "David Reyes",
     "subject": "INV-4471 still showing unpaid?",
     "body": "Hi,\n\nINV-4471 is still showing as unpaid on our side and it fell due yesterday. Is there a problem?\nCall me on the usual number if it is easier.\n\nRegards,\n\nDavid Reyes\nFinance Director, Northfield Partners",
-    "return_path": "d.reyes@northfield-partners.com",
-    "message_id": "<20260409T160533.2213@northfield-partners.com>",
+    "return_path": "d.reyes@northfield-partners.example",
+    "message_id": "<20260409T160533.2213@northfield-partners.example>",
     "received": [
      {
-      "from": "mail.northfield-partners.com",
+      "from": "mail.northfield-partners.example",
       "ip": "198.51.100.24",
-      "by": "mx1.campus.edu",
+      "by": "mx1.campus.example",
       "time": "2026-04-09T16:05:33Z"
      },
      {
-      "from": "mx1.campus.edu",
-      "by": "mailstore.campus.edu",
+      "from": "mx1.campus.example",
+      "by": "mailstore.campus.example",
       "time": "2026-04-09T16:05:33Z"
      }
     ],
@@ -315,29 +315,29 @@
      "spf": "pass",
      "dkim": "pass",
      "dmarc": "pass",
-     "spf_domain": "northfield-partners.com",
-     "dkim_domain": "northfield-partners.com"
+     "spf_domain": "northfield-partners.example",
+     "dkim_domain": "northfield-partners.example"
     },
     "mailer": "Microsoft Outlook 16.0"
    }
   ],
   "domains": {
-   "campus.edu": {
+   "campus.example": {
     "registered": "1994-11-08",
     "registrar": "Education Registry",
-    "mx": "mx1.campus.edu",
+    "mx": "mx1.campus.example",
     "spf": "v=spf1 mx -all"
    },
-   "northfield-partners.com": {
+   "northfield-partners.example": {
     "registered": "2012-08-21",
     "registrar": "Harbor Domains",
-    "mx": "mail.northfield-partners.com",
+    "mx": "mail.northfield-partners.example",
     "spf": "v=spf1 ip4:198.51.100.24 -all"
    },
-   "northf1eld-partners.com": {
+   "northf1eld-partners.example": {
     "registered": "2026-04-06",
     "registrar": "Budget Names Direct",
-    "mx": "mail.northf1eld-partners.com",
+    "mx": "mail.northf1eld-partners.example",
     "spf": "v=spf1 ip4:203.0.113.77 -all"
    },
    "highered-procurement.example": {
@@ -362,7 +362,7 @@
   },
   "ips": {
    "198.51.100.24": {
-    "rdns": "mail.northfield-partners.com",
+    "rdns": "mail.northfield-partners.example",
     "org": "Northfield Partners",
     "country": "US"
    },
@@ -386,24 +386,24 @@
    {
     "id": "M-2221",
     "time": "2026-04-09T16:48:02Z",
-    "mailbox": "ap@campus.edu",
-    "to": "ap@campus.edu",
-    "from": "treasury@northf1eld-partners.com",
+    "mailbox": "ap@campus.example",
+    "to": "ap@campus.example",
+    "from": "treasury@northf1eld-partners.example",
     "from_name": "Northfield Partners Treasury",
     "subject": "Confirmation of remittance needed",
     "body": "Hello,\n\nWe have not received the remittance advice for INV-4471. Please send the wire confirmation by reply today.\n\nNorthfield Partners Treasury",
-    "return_path": "bounce@northf1eld-partners.com",
-    "message_id": "<20260409T164802.2221@northf1eld-partners.com>",
+    "return_path": "bounce@northf1eld-partners.example",
+    "message_id": "<20260409T164802.2221@northf1eld-partners.example>",
     "received": [
      {
-      "from": "mail.northf1eld-partners.com",
+      "from": "mail.northf1eld-partners.example",
       "ip": "203.0.113.77",
-      "by": "mx1.campus.edu",
+      "by": "mx1.campus.example",
       "time": "2026-04-09T16:48:02Z"
      },
      {
-      "from": "mx1.campus.edu",
-      "by": "mailstore.campus.edu",
+      "from": "mx1.campus.example",
+      "by": "mailstore.campus.example",
       "time": "2026-04-09T16:48:02Z"
      }
     ],
@@ -411,8 +411,8 @@
      "spf": "pass",
      "dkim": "pass",
      "dmarc": "pass",
-     "spf_domain": "northf1eld-partners.com",
-     "dkim_domain": "northf1eld-partners.com"
+     "spf_domain": "northf1eld-partners.example",
+     "dkim_domain": "northf1eld-partners.example"
     },
     "mailer": "PHPMailer 6.8",
     "read": false
@@ -420,24 +420,24 @@
    {
     "id": "M-2222",
     "time": "2026-04-09T16:52:40Z",
-    "mailbox": "ap@campus.edu",
-    "to": "ap@campus.edu",
-    "from": "d.reyes@northfield-partners.com",
+    "mailbox": "ap@campus.example",
+    "to": "ap@campus.example",
+    "from": "d.reyes@northfield-partners.example",
     "from_name": "David Reyes",
     "subject": "Tried to call about INV-4471",
     "body": "Hi,\n\nI tried your office line and got voicemail. Please ring me back about INV-4471 when you can.\n\nRegards,\n\nDavid Reyes\nFinance Director, Northfield Partners",
-    "return_path": "d.reyes@northfield-partners.com",
-    "message_id": "<20260409T165240.2222@northfield-partners.com>",
+    "return_path": "d.reyes@northfield-partners.example",
+    "message_id": "<20260409T165240.2222@northfield-partners.example>",
     "received": [
      {
-      "from": "mail.northfield-partners.com",
+      "from": "mail.northfield-partners.example",
       "ip": "198.51.100.24",
-      "by": "mx1.campus.edu",
+      "by": "mx1.campus.example",
       "time": "2026-04-09T16:52:40Z"
      },
      {
-      "from": "mx1.campus.edu",
-      "by": "mailstore.campus.edu",
+      "from": "mx1.campus.example",
+      "by": "mailstore.campus.example",
       "time": "2026-04-09T16:52:40Z"
      }
     ],
@@ -445,8 +445,8 @@
      "spf": "pass",
      "dkim": "pass",
      "dmarc": "pass",
-     "spf_domain": "northfield-partners.com",
-     "dkim_domain": "northfield-partners.com"
+     "spf_domain": "northfield-partners.example",
+     "dkim_domain": "northfield-partners.example"
     },
     "mailer": "Microsoft Outlook 16.0",
     "read": false

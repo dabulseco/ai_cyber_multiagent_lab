@@ -9,6 +9,7 @@ from core.lab.exercise import load_exercise
 from core.package.bundle import build_package, read_package
 from core.package.kb import flagged_files, load_package_bytes, save_kb_upload
 from core.package.settings import LabSettings, load_settings
+from core.textsafe import plain
 
 ROOT = Path(__file__).resolve().parents[1]
 GRADED = "credential_theft_vpn_siem"
@@ -152,3 +153,88 @@ def test_a_bad_package_from_a_student_is_refused_with_a_plain_reason(tmp_path):
     outcome = load_package_bytes(b"not a zip", tmp_path / "student", "db", indexer=lambda r, d: (True, ""))
     assert outcome.ok is False and "Nothing was changed" in outcome.lines[0][1]
     assert not (tmp_path / "student").exists()
+
+
+# ---- step 6: a student copy's settings, the high school button, and the content review -----------------
+
+MDM_LAB, MDM_PRACTICE = "device_requests_mdm", "mdm_basics_practice"
+
+
+def _said(at):
+    return " ".join(str(e.value) for group in (at.success, at.error, at.warning, at.caption, at.text, at.markdown) for e in group)
+
+
+def test_the_settings_for_a_student_copy_are_saved_with_the_rest(project):
+    at = _run(project)
+    _widget(at.checkbox, "au_expert").check()
+    _widget(at.checkbox, "au_ack").check()
+    _widget(at.text_input, "au_student_model").input("llama3.1:8b")
+    _click(at, "Save class settings")
+    settings, warning = load_settings(project / "data")
+    assert warning is None and (settings.show_expert_pages, settings.require_privacy_ack, settings.student_model) == (True, True, "llama3.1:8b")
+
+
+def test_the_high_school_button_sets_the_class_up_and_says_what_it_changed(project):
+    at = _click(_run(project), "Set up for a high school class")
+    settings, _ = load_settings(project / "data")
+    assert (settings.audience, settings.allow_cloud_models, settings.require_practice, settings.require_privacy_ack, settings.show_expert_pages) == (
+        "high_school", False, True, True, False)
+    said = _said(at)
+    assert "Class level set to High school." in said and "Models that run off this device turned off." in said
+    again = _click(at, "Set up for a high school class")
+    assert "already set up for a high school class" in _said(again)
+
+
+def _review(at, title, initials="DB"):
+    _widget(at.selectbox, "au_review_exercise").select(title).run(timeout=60)
+    _widget(at.text_input, "au_review_initials").input(initials)
+    return _click(at, "Mark as reviewed")
+
+
+def test_the_content_review_lists_what_students_see_and_takes_a_sign_off(project):
+    from core.package.content_review import fingerprint_of, review_status
+
+    lab = load_exercise(project / "data" / "exercises" / f"{MDM_LAB}.json")
+    at = _run(project)
+    _widget(at.selectbox, "au_review_exercise").select(lab.title).run(timeout=60)
+    said = _said(at)
+    assert "Review: not reviewed" in said and "Reading level" in said and "does not judge" in said
+    assert any("Brightwell Home Care" in str(e.value) for e in at.text)  # the text students see is there to be read
+    refused = _click(at, "Mark as reviewed")
+    assert "Enter your initials" in _said(refused) and not (project / "data" / "content_review.json").exists()
+    done = _review(refused, lab.title)
+    assert "Review: reviewed" in _said(done)
+    assert review_status(project / "data", lab.id, fingerprint_of(project, lab)) == "reviewed"
+    world = project / "data" / "worlds" / lab.world / "world.json"
+    world.write_text(world.read_text(encoding="utf-8").replace("41 bus", "17 bus"), encoding="utf-8")
+    changed = _run(project)
+    _widget(changed.selectbox, "au_review_exercise").select(lab.title).run(timeout=60)
+    assert "Review: changed since review" in _said(changed)
+
+
+def _choose(at, titles):
+    _widget(at.multiselect, "au_pkg_exercises").set_value(titles).run(timeout=60)
+    return at
+
+
+def test_a_package_for_a_high_school_class_is_not_built_until_its_exercises_are_reviewed(project):
+    from core.package.settings import high_school_preset, save_settings
+
+    save_settings(project / "data", high_school_preset(LabSettings())[0])
+    lab = load_exercise(project / "data" / "exercises" / f"{MDM_LAB}.json")
+    practice = load_exercise(project / "data" / "exercises" / f"{MDM_PRACTICE}.json")
+    at = _click(_choose(_run(project), [lab.title]), "Build package")
+    said = _said(at)
+    assert "The package was not built" in said and plain(lab.title) in said and plain(practice.title) in said and "Content review" in said
+    assert not list((project / "packages").glob("*.zip")) if (project / "packages").exists() else True
+    at = _review(_review(at, lab.title), practice.title)
+    built = _click(_choose(at, [lab.title]), "Build package")
+    assert "Package built" in _said(built) and len(list((project / "packages").glob("*.zip"))) == 1
+
+
+def test_a_package_for_another_class_is_built_with_a_warning_about_what_is_not_reviewed(project):
+    lab = load_exercise(project / "data" / "exercises" / f"{MDM_LAB}.json")
+    at = _choose(_run(project), [lab.title])
+    assert "not been reviewed" in _said(at)
+    built = _click(at, "Build package")
+    assert "Package built" in _said(built)
