@@ -306,7 +306,7 @@
       "accept_terms": [],
       "leak_terms": [
         "198.51.100.73",
-        ["key", "refused"],
+        "key was refused",
         "held for approval",
         ["denied", "account"],
         ["remov", "comment"]

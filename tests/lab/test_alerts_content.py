@@ -567,7 +567,9 @@ def test_ordinary_tutoring_is_not_blocked_by_the_leak_terms():
     key = exercise(GRADED).answer_key
     for step in ("s2_settle", "s3_decide", "s5_case"):
         for line in ("Which index might hold the logs you need?", "What would settle this alert?",
-                     "Try stats count by index to see what the SIEM holds.", "A quick reminder: a close needs a reason."):
+                     "Try stats count by index to see what the SIEM holds.", "A quick reminder: a close needs a reason.",
+                     "A reminder: run the search first", "As a reminder, read the alert before you decide.",
+                     "a reminder to read the logs"):
             assert not check_leak(line, key[step]).leaked, (step, line)
 
 
@@ -585,6 +587,26 @@ def test_the_practice_queue_shows_a_harmless_high_alert_and_says_so():
     assert not answer_matches("8 alerts, and MU-05 is the highest", key["p02_count"])
     assert "Removable drive plugged in" in steps["p04_rule"].example_command
     assert answer_matches("It counts removable drives, each one on its own, and one is enough.", key["p05_threshold"])
+
+
+def test_the_practice_teaches_reading_a_rule_window_and_threshold_greater_than_one():
+    ex = exercise(PRACTICE)
+    rules = {r["name"].lower(): r for r in spec(PRACTICE_WORLD)["alerts"]["rules"]}
+    taught = []
+    for i, step in enumerate(ex.steps):
+        if step.response_type != "run" or not step.example_command.lower().startswith("show rule "):
+            continue
+        rule = rules[step.example_command[len("show rule "):].strip().lower()]
+        threshold = int(re.match(r"\d+", rule["threshold"]).group())
+        window = re.match(r"\d+", rule["window"])
+        if threshold <= 1 or not window:
+            continue
+        fact = next(s for s in ex.steps[i + 1:] if s.response_type == "fact")
+        groups = ex.answer_key[fact.id].accept_terms
+        assert [str(threshold)] in groups, (fact.id, groups)  # the threshold number itself is required
+        assert any(window.group() in g for g in groups), (fact.id, groups)  # and so is the window
+        taught.append(fact.id)
+    assert taught
 
 
 def test_the_contain_prompt_does_not_say_that_nobody_acts_on_an_escalation():

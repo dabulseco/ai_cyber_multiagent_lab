@@ -224,6 +224,7 @@ def test_the_defend_objective_does_not_name_the_fix():
     ("s5_reach", "The briefing says 142 flats; what did the agent reach?"),
     ("s7_known", "Who would the company records blame?"),
     ("s9_verify", "Which calls were refused, and which went through?"),
+    ("s9_verify", "Which key calls were refused?"),
 ])
 def test_ordinary_tutoring_is_not_blocked_by_the_leak_terms(step, line):
     assert not check_leak(line, exercise(GRADED).answer_key[step]).leaked

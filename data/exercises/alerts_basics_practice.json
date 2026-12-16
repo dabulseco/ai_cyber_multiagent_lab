@@ -96,13 +96,13 @@
       "criterion_id": null
     },
     {
-      "id": "p10_alert5",
+      "id": "p10_rule5",
       "phase": "detect",
       "response_type": "run",
-      "objective": "Open the next alert.",
-      "teach": "Now we do one together. MU-05 says one address had many card payments declined in the online shop. The question is whether any of its payments went through.",
-      "example_command": "show alert MU-05",
-      "prompt": "Open MU-05 and read its fields.",
+      "objective": "Read the rule behind the next alert.",
+      "teach": "Now we do one together. MU-05 says one address had many card payments declined in the online shop. The question is whether any of its payments went through. First read the rule that raised it. Its window and its threshold tell you how far over the line the count went. A count just over the threshold can be one customer with a bad card. A count far over it, inside the window, is something else.",
+      "example_command": "show rule Declined card payments from one address",
+      "prompt": "Read the rule behind MU-05 with the command below. Note its window and its threshold.",
       "criterion_id": null
     },
     {
@@ -119,8 +119,8 @@
       "id": "p12_counts",
       "phase": "detect",
       "response_type": "fact",
-      "objective": "Read a count.",
-      "prompt": "How many of that address's payments were declined, and how many were accepted?",
+      "objective": "Read a count against the rule's threshold.",
+      "prompt": "How many of that address's payments were declined, and how many were accepted? Over what window does the rule count, and how many does it take to raise an alert?",
       "criterion_id": null
     },
     {
@@ -261,13 +261,13 @@
         "alerts_reasoned": ["MU-01"]
       }
     },
-    "p10_alert5": {
+    "p10_rule5": {
       "expected_answer": "The command is on screen.",
       "accept_terms": [],
       "leak_terms": [],
       "state_check": null,
-      "run_terms": [["showalert"], ["mu-05"]],
-      "feedback": "Type show alert MU-05 into the alert queue as shown and run it."
+      "run_terms": [["showrule"], ["declined"]],
+      "feedback": "Type show rule Declined card payments from one address into the alert queue as shown and run it."
     },
     "p11_siem5": {
       "expected_answer": "The command is on screen. It gives one row for declined and one for accepted.",
@@ -278,11 +278,11 @@
       "feedback": "Type the search into the SIEM console as shown, with every | part, and run it."
     },
     "p12_counts": {
-      "expected_answer": "34 declined and 6 accepted, all donations of 1.00.",
-      "accept_terms": [["34"], ["6", "six"]],
+      "expected_answer": "34 declined and 6 accepted, all donations of 1.00. The rule counts over 30 minutes and needs 15 or more, so 34 is more than twice the threshold.",
+      "accept_terms": [["34"], ["6", "six"], ["30", "half an hour", "half-hour"], ["15"]],
       "leak_terms": [],
       "state_check": null,
-      "feedback": "Read the count column of your last search: one row is declined, the other accepted."
+      "feedback": "Read the count column of your last search: one row is declined, the other accepted. Then read the Over and Threshold lines of the rule from show rule."
     },
     "p13_small": {
       "expected_answer": "198.51.100.66, and no other address: search index=shop uri=/donate?amount=1.00 status=accepted | stats count by src_ip gives one row, 198.51.100.66 with 6.",
