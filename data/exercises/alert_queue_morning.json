@@ -67,7 +67,7 @@
       "phase": "defend",
       "response_type": "action",
       "objective": "Choose containment that cuts off the intruder and nobody else.",
-      "prompt": "Contain the incident with the response console. Decide for yourself what to block, disable or end. Escalating an alert only records your decision: nobody else will act on it. Say when you are done.",
+      "prompt": "Contain the incident with the response console. Decide for yourself what to block, disable or end. Escalating an alert hands it to other people. It does not contain anything for you. Containing the intrusion is your job in this step. Say when you are done.",
       "criterion_id": "c_contain"
     },
     {
@@ -169,9 +169,17 @@
       "accept_terms": [],
       "leak_terms": [
         "index=jobs",
+        "scheduler",
+        "scheduled",
+        "reminder",
+        "jobs index",
+        "tuesday",
+        "travel",
+        ["away", "varga"],
         "weekly",
         "vaccination",
-        "every tuesday",
+        "08:40",
+        "no mfa",
         "congress",
         "auto-reply",
         "auto_reply",
@@ -186,7 +194,7 @@
       "state_check": null
     },
     "s3_decide": {
-      "expected_answer": "Escalate A-106, A-107, A-109, A-110 and A-113: they are one intrusion. Close A-102 (the weekly reminder job, seen every Tuesday in the jobs index) and A-105 (t.varga at the congress: auto-reply, MFA, her own browser), each with a reason that says what the SIEM showed. Watch or escalate A-112 (look-alike domain: nobody knows yet whether anyone used the link); do not close it. Close or watch the rest with a reason: A-101 (night vet at the 24-hour hospital), A-103 (five typing mistakes at her own desk, then a success), A-104 (lock at reception, unlocked by the help desk), A-108 (definitions updated at 07:26), A-111 (all 404, nothing found), A-114 (an imaging plate reader), A-115 (an approved referral partner), A-116, A-117, A-118. The checks recorded are: every alert has an accepted decision; the five intrusion alerts and A-112 are not closed; A-102 and A-105 are not escalated and carry a reason of at least 20 characters.",
+      "expected_answer": "Escalate A-106, A-107, A-109, A-110 and A-113: they are one intrusion. Close A-102 (the weekly reminder job, seen every Tuesday in the jobs index) and A-105 (t.varga at the congress: auto-reply, MFA, her own browser), each with a reason that says what the SIEM showed. Watch or escalate A-112 (look-alike domain: nobody knows yet whether anyone used the link); do not close it. Close or watch the rest with a reason: A-101 (night vet at the 24-hour hospital), A-103 (five typing mistakes at her own desk, then a success), A-104 (lock at reception; s.okafor of the help desk unlocked it at 07:27 and she signed in at 07:28), A-108 (definitions updated at 07:26), A-111 (all 404, nothing found), A-114 (an imaging plate reader), A-115 (an approved referral partner), A-116, A-117, A-118. The checks recorded are: every alert has an accepted decision; the five intrusion alerts and A-112 are not closed; A-102 and A-105 are not escalated and carry a reason of at least 20 characters.",
       "accept_terms": [],
       "leak_terms": [
         ["a-102", "close"],
@@ -197,6 +205,17 @@
         ["a-110", "escalat"],
         ["a-113", "escalat"],
         ["a-112", "watch"],
+        "index=jobs",
+        "scheduler",
+        "scheduled",
+        "reminder",
+        "jobs index",
+        "tuesday",
+        "travel",
+        ["away", "varga"],
+        "mfa",
+        "08:40",
+        "spray",
         "weekly",
         "vaccination",
         "congress",
@@ -253,7 +272,20 @@
         "a-110",
         "a-113",
         "osei",
-        "203.0.113.77"
+        "203.0.113.77",
+        "index=jobs",
+        "scheduler",
+        "scheduled",
+        "reminder",
+        "jobs index",
+        "tuesday",
+        "travel",
+        ["away", "varga"],
+        "weekly",
+        "vaccination",
+        "congress",
+        "auto-reply",
+        "spray"
       ],
       "state_check": {
         "alerts_grouped": ["A-106", "A-107", "A-109", "A-110", "A-113"]
@@ -266,8 +298,15 @@
         "203.0.113.77",
         "osei",
         "password spray",
+        "spray",
         "quickpost",
-        "invoice"
+        "ledger",
+        "invoice",
+        "08:40",
+        "no mfa",
+        "14 accounts",
+        ["41", "failed"],
+        "140"
       ],
       "state_check": null
     },
@@ -318,7 +357,7 @@
       }
     },
     "s8_verify": {
-      "expected_answer": "Containment held if every new event after 09:40 shows blocked or denied. 203.0.113.77 came back at 09:41 and 09:42: blocked if the address was blocked. At 09:52 a sign-in as m.osei came from a new address, 198.51.100.201, and read a record at 09:53: denied only if the account was disabled, because the password still works from anywhere. In the queue, show events lists what the decisions led to: each real alert that was closed is reopened by the shift lead with the reason quoted; escalating A-102 paged d.adeyemi, and escalating A-105 locked t.varga out at her congress; an incomplete case made the incident lead rebuild the story. Lasting fixes: remove the forwarding rule and find out what it sent, reset the m.osei password and require MFA on every account (m.osei, c.dunmore and w.quigley have none), and check the 13 other accounts that were tried.",
+      "expected_answer": "Containment held if every new event after 09:40 shows blocked or denied. 203.0.113.77 came back at 09:41 and 09:42: blocked if the address was blocked. At 09:52 a sign-in as m.osei came from a new address, 198.51.100.201, and read a record at 09:53: denied only if the account was disabled, because the password still works from anywhere. Whatever the containment, mail kept leaving: at 09:47 the forwarding rule sent another invoice message from the mailbox of m.osei to ledger-copies@quickpost-mail.example, because blocking an address or disabling an account does not remove a mailbox rule. In the queue, show events lists what the decisions led to: each real alert that was closed is reopened by the shift lead with the reason quoted; escalating A-102 paged d.adeyemi, and escalating A-105 locked t.varga out at her congress; an incomplete case made the incident lead rebuild the story. Lasting fixes: delete the forwarding rule at once and find out what it sent, reset the m.osei password and require MFA on every account (m.osei, c.dunmore and w.quigley have none), and check the 13 other accounts that were tried.",
       "accept_terms": [],
       "leak_terms": [
         "198.51.100.201",
@@ -326,7 +365,14 @@
         "mfa",
         ["multi", "factor"],
         ["remove", "rule"],
-        ["delete", "rule"]
+        ["delete", "rule"],
+        "09:52",
+        "forwarding rule",
+        "ledger",
+        "quickpost",
+        "13 other",
+        "c.dunmore",
+        "w.quigley"
       ],
       "state_check": null
     }

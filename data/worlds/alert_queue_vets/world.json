@@ -41,6 +41,7 @@
   "followups": [
     {"timestamp": "2026-11-10T09:41:12Z", "index": "auth", "src_ip": "203.0.113.77", "user": "m.osei", "host": "signin.kestrelvale.example", "uri": "/signin", "action": "password", "bytes": "0", "user_agent": "Mozilla/5.0 (X11; Linux x86_64)"},
     {"timestamp": "2026-11-10T09:42:30Z", "index": "records", "src_ip": "203.0.113.77", "user": "m.osei", "host": "records.kestrelvale.example", "uri": "/clients/C-31545", "action": "read", "bytes": "0", "user_agent": "Mozilla/5.0 (X11; Linux x86_64)"},
+    {"timestamp": "2026-11-10T09:47:20Z", "index": "mail", "src_ip": "10.20.1.70", "user": "-", "host": "mail.kestrelvale.example", "uri": "/forward?mailbox=m.osei&to=ledger-copies@quickpost-mail.example&subject=invoice-INV-20418", "action": "forward", "bytes": "48113", "user_agent": "-"},
     {"timestamp": "2026-11-10T09:52:40Z", "index": "auth", "src_ip": "198.51.100.201", "user": "m.osei", "host": "signin.kestrelvale.example", "uri": "/signin", "action": "password", "bytes": "0", "user_agent": "Mozilla/5.0 (X11; Linux x86_64)"},
     {"timestamp": "2026-11-10T09:53:15Z", "index": "records", "src_ip": "198.51.100.201", "user": "m.osei", "host": "records.kestrelvale.example", "uri": "/clients/C-31556", "action": "read", "bytes": "0", "user_agent": "Mozilla/5.0 (X11; Linux x86_64)"}
   ],
@@ -103,6 +104,8 @@
        "summary": "Certificate for records.kestrelvale.example ends in 12 days", "fields": {"ends": "2026-11-22", "days left": "12"}}
     ],
     "followups": [
+      {"when": {"met": {"alerts_decided": [["A-109", ["new", "closed", "watching", "escalated"]]]}},
+       "event": {"time": "2026-11-10T09:47:20Z", "text": "The mail server forwarded another message about an invoice from the mailbox of m.osei to ledger-copies@quickpost-mail.example. The rule in A-109 still runs: blocking an address or disabling an account does not remove a mailbox rule. Someone has to delete it."}},
       {"when": {"not_met": {"alerts_not_closed": ["A-106"]}}, "quote": "A-106",
        "event": {"time": "2026-11-10T10:05:00Z", "text": "The shift lead reopened A-106. The address in it tried 14 accounts and got into one of them, m.osei, at 07:15:10."}},
       {"when": {"not_met": {"alerts_not_closed": ["A-107"]}}, "quote": "A-107",

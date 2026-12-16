@@ -198,7 +198,8 @@ def noise(rng: random.Random) -> list[tuple]:
             rows.append((later.strftime("%Y-%m-%dT%H:%M:%SZ"), "mail", DESKS[user], user, MAIL, "/inbox", "read", "success",
                          str(rng.randrange(20000, 90000)), agent))
     for user in READERS:
-        base = datetime(2026, 11, 10, 7, 50) if user not in ("k.jansen", "j.mwangi") else datetime(2026, 11, 10, 6, 0)
+        # Day staff start at 07:50; the night vet is already at work; j.mwangi starts once she has signed in at 06:48.
+        base = {"k.jansen": datetime(2026, 11, 10, 6, 0), "j.mwangi": datetime(2026, 11, 10, 6, 49)}.get(user, datetime(2026, 11, 10, 7, 50))
         start = base + timedelta(seconds=rng.randrange(40 * 60))
         rows.append((start.strftime("%Y-%m-%dT%H:%M:%SZ"), "records", DESKS[user], user, RECORDS, "/signin", "signin", "success", "0", WIN))
         for _ in range(rng.randrange(6, 16)):

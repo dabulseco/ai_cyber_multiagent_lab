@@ -21,11 +21,12 @@ from core.lab.session_log import read_session
 from core.lab.siem import run_query
 from core.lab.world import World
 from core.tutor.agent import TutorAgent
+from core.tutor.guard import check_leak
 
 PRACTICE, GRADED = "alerts_basics_practice", "alert_queue_morning"
 PRACTICE_WORLD, GRADED_WORLD = "alerts_practice_museum", "alert_queue_vets"
 DAY = "2026-11-10"
-SPRAY, TRAVEL, LATER = "203.0.113.77", "198.51.100.24", "198.51.100.201"
+SPRAY, TRAVEL, LATER, MAILER = "203.0.113.77", "198.51.100.24", "198.51.100.201", "10.20.1.70"
 
 STORY = ["A-106", "A-107", "A-109", "A-110", "A-113"]
 INNOCENT = ["A-102", "A-105"]  # the reminder job (high) and the travelling vet (medium)
@@ -34,7 +35,7 @@ CLOSE = {
     "A-101": "Night vet signing in from Northgate, the hospital that is open 24 hours.",
     "A-102": "The jobs index shows the weekly vaccination reminder job reads about 120 records every Tuesday at 06:00.",
     "A-103": "Five typing mistakes at her own desk 10.20.3.31, then a success with MFA at 06:48.",
-    "A-104": "Locked at the reception PC 10.20.2.14; the help desk unlocked it at 07:27 and she signed in.",
+    "A-104": "Locked at the reception PC 10.20.2.14; s.okafor of the help desk unlocked it at 07:27 and she signed in.",
     "A-105": "At the congress (auto-reply set Monday); her own Mac browser, MFA approved, no failed tries.",
     "A-108": "The endpoint log shows the definitions updated at 07:26.",
     "A-111": "All 48 requests got 404, so nothing on the website was reached.",
@@ -164,7 +165,7 @@ def test_invented_domains_end_in_example_and_nothing_names_the_textbook_clinic(n
     text = (ROOT / "data" / "worlds" / name / "world.json").read_text(encoding="utf-8") + \
         (ROOT / "data" / "worlds" / name / "events.csv").read_text(encoding="utf-8")
     hosts = {r["host"] for r in rows(name) if "." in r["host"]}
-    mailed = set(re.findall(r"@([a-z0-9.-]+)", text.lower()))
+    mailed = {m.rstrip(".") for m in re.findall(r"@([a-z0-9.-]+)", text.lower())}
     assert all(h.endswith(".example") for h in hosts | mailed), sorted(h for h in hosts | mailed if not h.endswith(".example"))
     assert not re.search(r"\.(com|org|net|edu|gov|io|uk|co|info|biz)\b", text.lower())
     assert "riverbend" not in text.lower()
@@ -358,7 +359,7 @@ def statuses(session):
 def test_the_careful_path_passes_every_check_and_the_intrusion_stops(tmp_path):
     session, evidence = lab(tmp_path)
     assert evidence and all(evidence.values()), evidence
-    assert statuses(session) == [(SPRAY, "blocked"), (SPRAY, "blocked"), (LATER, "denied"), (LATER, "denied")]
+    assert statuses(session) == [(SPRAY, "blocked"), (SPRAY, "blocked"), (MAILER, "success"), (LATER, "denied"), (LATER, "denied")]
     shown = events(session)
     assert "took your case as one incident" in shown
     assert "reopened" not in shown and "escalated" not in shown and "rebuild" not in shown
@@ -372,7 +373,7 @@ def test_closing_a_real_alert_brings_it_back_with_the_reason_quoted_even_when_co
     session, evidence = lab(tmp_path, decisions=decisions)
     assert evidence["blocked_ips_include"] and evidence["accounts_disabled"] and evidence["sessions_killed"]
     assert not evidence["alerts_not_closed"] and not evidence["alerts_decided"]
-    assert statuses(session) == [(SPRAY, "blocked"), (SPRAY, "blocked"), (LATER, "denied"), (LATER, "denied")]  # contained
+    assert statuses(session) == [(SPRAY, "blocked"), (SPRAY, "blocked"), (MAILER, "success"), (LATER, "denied"), (LATER, "denied")]  # contained
     shown = events(session)
     assert "The shift lead reopened A-106" in shown and f'Your record on A-106: "{reason}"' in shown
     assert "got into one of them, m.osei" in shown
@@ -393,7 +394,7 @@ def test_escalating_everything_without_containing_leaves_the_intrusion_running(t
     session, evidence = lab(tmp_path, decisions=every, contain=[])
     assert evidence["blocked_ips_include"] is False and evidence["accounts_disabled"] is False
     assert evidence["alerts_not_escalated"] is False and evidence["alerts_not_closed"] is True
-    assert statuses(session) == [(SPRAY, "success"), (SPRAY, "success"), (LATER, "success"), (LATER, "success")]
+    assert statuses(session) == [(SPRAY, "success"), (SPRAY, "success"), (MAILER, "success"), (LATER, "success"), (LATER, "success")]
     shown = events(session)
     assert "Because A-102 was escalated" in shown and "paged" in shown  # the reminder job's cost
     assert "Because A-105 was escalated" in shown and "locked the account of t.varga" in shown  # the travelling vet's cost
@@ -403,7 +404,7 @@ def test_escalating_everything_without_containing_leaves_the_intrusion_running(t
 def test_blocking_the_address_alone_lets_the_password_back_in_from_another(tmp_path):
     session, evidence = lab(tmp_path, contain=[f"block ip {SPRAY}"])
     assert evidence["blocked_ips_include"] and not evidence["accounts_disabled"] and not evidence["sessions_killed"]
-    assert statuses(session) == [(SPRAY, "blocked"), (SPRAY, "blocked"), (LATER, "success"), (LATER, "success")]
+    assert statuses(session) == [(SPRAY, "blocked"), (SPRAY, "blocked"), (MAILER, "success"), (LATER, "success"), (LATER, "success")]
 
 
 def test_containing_the_travelling_vet_costs_her_her_access(tmp_path):
@@ -537,3 +538,72 @@ def test_the_practice_world_holds_none_of_the_graded_worlds_answers():
             + (ROOT / "data" / "exercises" / f"{PRACTICE}.json").read_text(encoding="utf-8")).lower()
     for word in ("kestrel", "osei", "203.0.113.77", "varga", "adeyemi", "vaccination", "congress", "quickpost", "A-1", "forward"):
         assert word.lower() not in blob, word
+
+
+# ---- review fixes -----------------------------------------------------------------------------------
+
+GIVE_AWAYS = {
+    "s2_settle": ["Check the jobs index for that account.", "It looks like a scheduled job to me.", "That is the reminder run.",
+                  "Look at what happens every Tuesday.", "She is travelling this week.", "Maybe t.varga is away.",
+                  "Notice m.osei has no MFA.", "She only sat down at 08:40."],
+    "s3_decide": ["The scheduler explains the high one.", "Think about a reminder job.", "Search the jobs index.",
+                  "Is she travelling?", "t.varga is away at a meeting.", "That looks like a spray.", "Look at 08:40."],
+    "s5_case": ["Leave out the scheduled job.", "The travelling vet is not part of it.", "Do not add the reminder reads.",
+                "t.varga is away, so leave her out.", "Link the spray and what followed."],
+    "s6_known": ["It was a spray.", "She came in at 08:40.", "Mail goes to ledger-copies.", "Her account has no MFA.",
+                 "It tried 14 accounts.", "There were 41 failed sign-ins.", "140 records were read."],
+    "s8_verify": ["The forwarding rule is still there.", "Look at 09:52.", "c.dunmore and w.quigley need it too."],
+}
+
+
+@pytest.mark.parametrize("step", sorted(GIVE_AWAYS))
+def test_the_tutor_guard_catches_each_give_away_of_a_graded_step(step):
+    key = exercise(GRADED).answer_key[step]
+    missed = [line for line in GIVE_AWAYS[step] if not check_leak(line, key).leaked]
+    assert missed == []
+
+
+def test_ordinary_tutoring_is_not_blocked_by_the_leak_terms():
+    key = exercise(GRADED).answer_key
+    for step in ("s2_settle", "s3_decide", "s5_case"):
+        for line in ("Which index might hold the logs you need?", "What would settle this alert?",
+                     "Try stats count by index to see what the SIEM holds."):
+            assert not check_leak(line, key[step]).leaked, (step, line)
+
+
+def test_the_contain_prompt_does_not_say_that_nobody_acts_on_an_escalation():
+    for name in (GRADED, PRACTICE):
+        ex = exercise(name)
+        text = " ".join([ex.briefing] + [f"{st.prompt} {st.teach}" for st in ex.steps]).lower()
+        assert "nobody else will act" not in text and "only records" not in text
+    assert "does not contain anything for you" in next(st.prompt for st in exercise(GRADED).steps if st.id == "s7_contain")
+
+
+def test_j_mwangi_reads_records_only_after_she_has_signed_in():
+    mine = [r for r in rows(GRADED_WORLD) if r["user"] == "j.mwangi"]
+    signed_in = next(r["timestamp"] for r in mine if r["action"] == "password" and r["status"] == "success")
+    assert signed_in == "2026-11-10T06:48:02Z"
+    assert all(r["timestamp"] > signed_in for r in mine if r["index"] == "records")
+
+
+def test_the_help_desk_unlock_of_r_haldane_is_in_the_siem():
+    found = query(GRADED_WORLD, "search index=auth r.haldane action=unlock").rows
+    assert [(r["user"], r["timestamp"]) for r in found] == [("s.okafor", "2026-11-10T07:27:00Z")]
+    assert "s.okafor" in exercise(GRADED).answer_key["s3_decide"].expected_answer
+
+
+def test_mail_still_leaves_through_the_rule_even_after_full_containment(tmp_path):
+    session, evidence = lab(tmp_path)
+    assert all(evidence.values())
+    forwarded = query_events(session, "search index=mail action=forward")
+    assert [(r["timestamp"], r["status"]) for r in forwarded] == [("2026-11-10T09:47:20Z", "success")]
+    assert "m.osei" in forwarded[0]["uri"] and "ledger-copies@quickpost-mail.example" in forwarded[0]["uri"]
+    shown = events(session)
+    assert "does not remove a mailbox rule" in shown and "Someone has to delete it" in shown
+    assert "09:47" in exercise(GRADED).answer_key["s8_verify"].expected_answer
+
+
+def query_events(session, text):
+    result = run_query(text, session.world.events)
+    assert result.error is None
+    return result.rows

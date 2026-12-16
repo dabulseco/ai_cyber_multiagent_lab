@@ -87,7 +87,7 @@
     },
     {
       "do": "alerts",
-      "text": "close A-104 Locked at the reception PC 10.20.2.14; the help desk unlocked it at 07:27 and she signed in."
+      "text": "close A-104 Locked at the reception PC 10.20.2.14; s.okafor of the help desk unlocked it at 07:27 and she signed in."
     },
     {
       "do": "alerts",
@@ -211,7 +211,7 @@
     },
     {
       "do": "submit",
-      "text": "It held. At 09:41 and 09:42 203.0.113.77 came back and was blocked. At 09:52 and 09:53 a sign-in and a record read as m.osei came from a new address, 198.51.100.201, and were denied because the account is disabled; blocking the address alone would not have stopped that. In the queue, the incident lead took my case as one incident, and no real alert was reopened. Next time I would ask for the forwarding rule to be removed at once and check what it sent, reset m.osei's password and turn on MFA for her, c.dunmore and w.quigley, and check the 13 other accounts that were tried."
+      "text": "It held. At 09:41 and 09:42 203.0.113.77 came back and was blocked. At 09:52 and 09:53 a sign-in and a record read as m.osei came from a new address, 198.51.100.201, and were denied because the account is disabled; blocking the address alone would not have stopped that. In the queue, the incident lead took my case as one incident, and no real alert was reopened. But mail still left: at 09:47 the forwarding rule sent another invoice message to ledger-copies@quickpost-mail.example, because no block or disable removes a mailbox rule. Next time I would ask for the forwarding rule to be deleted at once and check what it sent, reset m.osei's password and turn on MFA for her, c.dunmore and w.quigley, and check the 13 other accounts that were tried."
     }
   ]
 }
