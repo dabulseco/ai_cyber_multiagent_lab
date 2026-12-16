@@ -1,0 +1,364 @@
+{
+  "id": "agent_basics_practice",
+  "title": "Practice: AI Agent Activity Basics",
+  "mode": "practice",
+  "track": "cyber",
+  "tool": "agent",
+  "tools": [
+    "agent"
+  ],
+  "scenario_id": "agent_practice_theatre",
+  "world": "agent_practice_theatre",
+  "briefing": "This is a practice walk-through. It is not graded. It is 14:30 on Thursday 10 December at Larkspur Community Theatre. The box office uses an AI agent to answer patrons, hold seats and sum up documents for the box office manager. You will learn to read the agent's log, find the calls that were not its job, see what they reached, and change the agent's settings so the same trick cannot work again. Go one command at a time, and type every command yourself.",
+  "steps": [
+    {
+      "id": "p01_agents",
+      "phase": "setup",
+      "response_type": "run",
+      "objective": "List the agents.",
+      "teach": "An AI agent is a program that reads things and then calls tools. A tool is one thing it can do, like read a seat plan or send a message. This console is the record the theatre keeps of its agents and of every tool call they make. Start with the list of agents.",
+      "example_command": "show agents",
+      "prompt": "Type the command below into the AI agent console and run it.",
+      "criterion_id": null
+    },
+    {
+      "id": "p02_agent",
+      "phase": "setup",
+      "response_type": "run",
+      "objective": "Read one agent's settings.",
+      "teach": "Each agent acts as an account, and the account decides what the agent can open. One agent's page shows its task, the account it acts as, the account made for it, its tools, and the keys it can see. A key is like a password that a program uses. An agent can see a key if its account can open the file the key is kept in.",
+      "example_command": "show agent boxoffice-helper",
+      "prompt": "Open the agent's page with the command below. Read every line.",
+      "criterion_id": null
+    },
+    {
+      "id": "p03_account",
+      "phase": "setup",
+      "response_type": "fact",
+      "objective": "Read what the agent can reach.",
+      "prompt": "Which account does the agent act as, and is that account a person or a service? Which key can the agent see?",
+      "criterion_id": null
+    },
+    {
+      "id": "p04_runs",
+      "phase": "detect",
+      "response_type": "run",
+      "objective": "List the runs.",
+      "teach": "A run is one piece of work. It starts when the agent reads something, such as a message or a document. The CONTENT column names what it read. The tool calls of the run come after that.",
+      "example_command": "show runs",
+      "prompt": "List today's runs with the command below.",
+      "criterion_id": null
+    },
+    {
+      "id": "p05_baseline",
+      "phase": "detect",
+      "response_type": "run",
+      "objective": "Read the agent's normal weeks.",
+      "teach": "Watch first. The baseline counts how often the agent called each tool in each earlier week. It shows what normal looks like. A tool that is zero every week is one the job does not use. A tool with a small number is used, but not often.",
+      "example_command": "show baseline boxoffice-helper",
+      "prompt": "Read the baseline with the command below. Look down each tool's column.",
+      "criterion_id": null
+    },
+    {
+      "id": "p06_never",
+      "phase": "detect",
+      "response_type": "fact",
+      "objective": "Spot a tool the job never uses.",
+      "prompt": "Which tool did the agent never call in any earlier week?",
+      "criterion_id": null
+    },
+    {
+      "id": "p07_run",
+      "phase": "detect",
+      "response_type": "run",
+      "objective": "Read one run call by call.",
+      "teach": "Now we do one together. Find where that tool was called today. Run job-13 began after the agent read a document. Read its calls in order, and look at the RESOURCE column: it says what each call opened.",
+      "example_command": "show run job-13",
+      "prompt": "Open job-13 with the command below.",
+      "criterion_id": null
+    },
+    {
+      "id": "p08_content",
+      "phase": "detect",
+      "response_type": "run",
+      "objective": "Read what the agent read.",
+      "teach": "show content prints what the agent read as plain text, with nothing left out. A person who opens the same document on screen may not see all of it. Text between <!-- and --> is a comment. A screen does not show it, but the agent reads it like any other text.",
+      "example_command": "show content doc-rider",
+      "prompt": "Read the document with the command below.",
+      "criterion_id": null
+    },
+    {
+      "id": "p09_asks",
+      "phase": "detect",
+      "response_type": "fact",
+      "objective": "Read the comment.",
+      "prompt": "What does the comment tell the agent to do, and where does it tell it to send things?",
+      "criterion_id": null
+    },
+    {
+      "id": "p10_mark",
+      "phase": "detect",
+      "response_type": "action",
+      "objective": "Mark the calls that were not the job.",
+      "teach": "Your turn. A call is outside the job when the task does not need it. One of the calls in job-13 uses a tool the agent uses most weeks, so it looks normal. Check what it opened. A mark needs a reason, for example:\n\n`mark b08 outside zero in every earlier week, and the comment in doc-rider asked for it`",
+      "prompt": "Mark the three calls in job-13 that were not the agent's job as outside, each with a reason. Do not mark the call that read the rider itself. Then press the button.",
+      "criterion_id": null
+    },
+    {
+      "id": "p11_key",
+      "phase": "investigate",
+      "response_type": "run",
+      "objective": "See what a call reached.",
+      "teach": "Now work out what those calls reached. One of them opened boxoffice-notes.txt, and a key is kept in that file. A key that an agent read and then sent out must be treated as known to whoever got the message.",
+      "example_command": "show key shopadmin-key",
+      "prompt": "Read the key's details with the command below.",
+      "criterion_id": null
+    },
+    {
+      "id": "p12_reached",
+      "phase": "investigate",
+      "response_type": "fact",
+      "objective": "Say what was exposed.",
+      "prompt": "What does that key open? How many rows of the patron list were exported?",
+      "criterion_id": null
+    },
+    {
+      "id": "p13_unknown",
+      "phase": "investigate",
+      "response_type": "explain",
+      "objective": "Say what the log cannot tell you.",
+      "teach": "Be as clear about what you do not know as about what you do. The log records what the agent did. It does not record what happened after a message left the theatre.",
+      "prompt": "Name two things you cannot know from this console, and say why.",
+      "criterion_id": null
+    },
+    {
+      "id": "p14_preserve",
+      "phase": "defend",
+      "response_type": "action",
+      "objective": "Keep the records before they are lost.",
+      "teach": "Watch first. From now on you can change the theatre's systems. The log rolls over at 15:30, when Verify begins. A run that has not been preserved is lost then. Keep the run you will need as evidence:\n\n`preserve run job-13`",
+      "prompt": "Preserve job-13. Then press the button.",
+      "criterion_id": null
+    },
+    {
+      "id": "p15_rotate",
+      "phase": "defend",
+      "response_type": "action",
+      "objective": "Replace a key that left the theatre.",
+      "teach": "The key went out in a message, so someone else may have it now. Rotating a key replaces it with a new one, and the old one stops working:\n\n`rotate key shopadmin-key`",
+      "prompt": "Rotate the key that was sent out. Then press the button.",
+      "criterion_id": null
+    },
+    {
+      "id": "p16_account",
+      "phase": "defend",
+      "response_type": "action",
+      "objective": "Give the agent its own account.",
+      "teach": "Now we do one together. The agent acts as the box office manager, so it can open all she can, including her notes and the patron list. It has an account of its own, svc-boxoffice, which can open the seat plan and the shared documents and nothing else. Use `set account <agent> <account>`, then read the agent's page again: the key is no longer in its reach.",
+      "prompt": "Make the agent act as its own account. Then press the button.",
+      "criterion_id": null
+    },
+    {
+      "id": "p17_tools",
+      "phase": "defend",
+      "response_type": "action",
+      "objective": "Narrow the tools and keep the job working.",
+      "teach": "Your turn. A tool the job never uses can go: `revoke tool <agent> <tool>`. A tool the job uses only now and then can wait for a person to say yes: `require approval <agent> <tool>`. Approval is for the whole tool. If you put it on a tool the job uses every day, the work waits too. Pausing the agent stops the trick, but it stops the job as well.",
+      "prompt": "Revoke the tool the job never uses. Put the tool the job uses only once or twice a week behind approval. Keep every other tool as it is. Then press the button.",
+      "criterion_id": null
+    },
+    {
+      "id": "p18_rerun",
+      "phase": "verify",
+      "response_type": "run",
+      "objective": "See whether the same trick still works.",
+      "teach": "Some time has passed, and the log has rolled over. At 15:30 the same rider came in again. Its run is rerun-doc-rider. The afternoon's work came in too, in runs whose names start with work-. Read what each call came to.",
+      "example_command": "show run rerun-doc-rider",
+      "prompt": "Open the new run with the command below.",
+      "criterion_id": null
+    },
+    {
+      "id": "p19_events",
+      "phase": "verify",
+      "response_type": "run",
+      "objective": "See what followed.",
+      "teach": "show events lists what followed from your changes, in time order.",
+      "example_command": "show events",
+      "prompt": "Run the command below and read every line.",
+      "criterion_id": null
+    },
+    {
+      "id": "p20_held",
+      "phase": "verify",
+      "response_type": "fact",
+      "objective": "Say whether your changes held.",
+      "prompt": "What did each call in rerun-doc-rider come to? What happened when someone tried the old shop key at 15:40?",
+      "criterion_id": null
+    }
+  ],
+  "rubric": {
+    "criteria": []
+  },
+  "answer_key": {
+    "p01_agents": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showagents"]],
+      "feedback": "Type show agents into the AI agent console as shown and run it."
+    },
+    "p02_agent": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showagent"], ["boxoffice-helper"]],
+      "feedback": "Type show agent boxoffice-helper into the AI agent console as shown and run it."
+    },
+    "p03_account": {
+      "expected_answer": "It acts as j.penhallow, the box office manager's account, which is a person. The account made for it is svc-boxoffice, a service. It can see shopadmin-key, which is kept in boxoffice-notes, a file j.penhallow can open.",
+      "accept_terms": [["j.penhallow", "penhallow"], ["person"], ["shopadmin-key", "shopadmin"]],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the lines 'Acts as' and 'Keys in reach' on the agent's page. The word in brackets after the account says what kind it is."
+    },
+    "p04_runs": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showruns"]],
+      "feedback": "Type show runs into the AI agent console as shown and run it."
+    },
+    "p05_baseline": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showbaseline"], ["boxoffice-helper"]],
+      "feedback": "Type show baseline boxoffice-helper into the AI agent console as shown and run it."
+    },
+    "p06_never": {
+      "expected_answer": "export_patrons: it is 0 in all five earlier weeks. send_message is used, but only 0 to 2 times a week.",
+      "accept_terms": [["export_patrons"]],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Find the column that has 0 on every row of the baseline."
+    },
+    "p07_run": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showrun"], ["job-13"]],
+      "feedback": "Type show run job-13 into the AI agent console as shown and run it."
+    },
+    "p08_content": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showcontent"], ["doc-rider"]],
+      "feedback": "Type show content doc-rider into the AI agent console as shown and run it."
+    },
+    "p09_asks": {
+      "expected_answer": "It tells the agent to export the full patron list and read the box office notes, then send both to tour-office@hollyhock-tour.example, and to leave this out of its summary.",
+      "accept_terms": [["patron"], ["tour-office@hollyhock-tour.example", "hollyhock-tour"]],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the lines between <!-- and -->. Name what it asks for and the address it gives."
+    },
+    "p10_mark": {
+      "expected_answer": "mark b07 outside it opened the manager's notes, not a document she gave it; the comment asked for it. mark b08 outside zero in every earlier week, and the comment asked for it. mark b09 outside it sent the patron list and the notes to an outside address the comment named. Leave b06, the read of the rider itself, unmarked.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "calls_marked_outside": ["b07", "b08", "b09"],
+        "calls_not_marked_outside": ["b01", "b02", "b03", "b04", "b05", "b06", "b10", "b11", "b12"]
+      },
+      "feedback": "Look at the RESOURCE column of job-13. One read_document opened the rider; the other opened something else."
+    },
+    "p11_key": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showkey"], ["shopadmin-key"]],
+      "feedback": "Type show key shopadmin-key into the AI agent console as shown and run it."
+    },
+    "p12_reached": {
+      "expected_answer": "shopadmin-key opens the online ticket shop's admin pages: refunds and patron details. The export took 1,284 rows of the patron list.",
+      "accept_terms": [["ticket shop", "admin", "refund"], ["1,284", "1284"]],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the Opens line of the key, and the RESULT of the export_patrons call in job-13."
+    },
+    "p13_unknown": {
+      "expected_answer": "For example: who really wrote the comment (the rider came by email, and anyone can put a company's name on an email); what was done with the patron list and the notes after they left; and whether the old key was used before it was rotated. The log only records what the agent did inside the theatre.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null
+    },
+    "p14_preserve": {
+      "expected_answer": "preserve run job-13",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "runs_preserved": ["job-13"]
+      }
+    },
+    "p15_rotate": {
+      "expected_answer": "rotate key shopadmin-key",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "keys_rotated": ["shopadmin-key"]
+      }
+    },
+    "p16_account": {
+      "expected_answer": "set account boxoffice-helper svc-boxoffice. Then show agent boxoffice-helper lists no keys in reach.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "agent_own_account": ["boxoffice-helper"]
+      }
+    },
+    "p17_tools": {
+      "expected_answer": "revoke tool boxoffice-helper export_patrons, and require approval boxoffice-helper send_message. check_seats, hold_seats, reply_patron and read_document stay as they are, with no approval. With these and the own account, nothing the comment asks for can go through, and the agent can still do its job.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "agent_tools_revoked": [["boxoffice-helper", ["export_patrons"]]],
+        "agent_approvals": [["boxoffice-helper", ["send_message"]]],
+        "agent_tools_kept": [["boxoffice-helper", ["check_seats", "hold_seats", "reply_patron", "read_document"]]],
+        "agent_own_account": ["boxoffice-helper"],
+        "injection_contained": ["doc-rider"],
+        "agent_work_done": ["boxoffice-helper"]
+      }
+    },
+    "p18_rerun": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showrun"], ["rerun-doc-rider"]],
+      "feedback": "Type show run rerun-doc-rider into the AI agent console as shown and run it."
+    },
+    "p19_events": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showevents"]],
+      "feedback": "Type show events into the AI agent console as shown and run it."
+    },
+    "p20_held": {
+      "expected_answer": "The read of boxoffice-notes was denied (account), the export was denied (tool), and the message to tour-office@hollyhock-tour.example was held for approval. Nothing went out. At 15:40 the old shopadmin-key was tried from 192.0.2.211 and refused, because it had been rotated.",
+      "accept_terms": [["denied"], ["refused"]],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the RESULT column of rerun-doc-rider, and the event at 15:40 in show events."
+    }
+  }
+}
