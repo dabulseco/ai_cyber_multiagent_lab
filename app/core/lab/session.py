@@ -11,6 +11,8 @@ from dataclasses import dataclass, field, replace
 from typing import Callable, Dict, List, Optional
 import time
 
+from core.lab.agent import run_agent
+from core.lab.alerts import run_alerts
 from core.lab.attack import run_attack
 from core.lab import mdm as mdm_console
 from core.lab import patch as patch_console
@@ -140,6 +142,21 @@ STATE_CHECK_LABELS = {
     "mdm_not_profiles": "a device still has a profile that is wrong for it",
     "mdm_records_kept": "a device's record was deleted from the console",
     "mdm_unchanged": "a device that needed no change was changed",
+    "alerts_decided": "an alert has not been given the decision it needs",
+    "alerts_not_closed": "an alert that matters was closed",
+    "alerts_not_escalated": "an alert that did not need it was escalated",
+    "alerts_grouped": "alerts that belong to one incident are not linked into one case",
+    "alerts_reasoned": "an alert was closed or put on watch without a reason that says why",
+    "calls_marked_outside": "a tool call that was not the agent's job is not marked",
+    "calls_not_marked_outside": "a tool call that was the agent's job was marked as outside it",
+    "agent_tools_revoked": "an agent still has a tool it should not have",
+    "agent_tools_kept": "an agent lost a tool its work needs",
+    "agent_approvals": "an agent can use a tool without a person approving it first",
+    "keys_rotated": "a key that was exposed has not been replaced",
+    "agent_own_account": "an agent still acts as a person's account instead of its own",
+    "runs_preserved": "the records of a run were not kept before the log rolled over",
+    "injection_contained": "something an agent read can still make it act against the organisation",
+    "agent_work_done": "an agent's normal work no longer gets done",
 }
 
 
@@ -267,7 +284,7 @@ class LabSession:
         else:  # everything can be read at any time, and changed once the student is defending
             run = {"firewall": run_firewall, "edr": run_edr, "mail": run_mail, "pcap": run_pcap, "vuln": run_vuln,
                    "attack": run_attack, "timeline": run_timeline, "directory": run_directory, "tickets": run_tickets,
-                   "netconfig": run_netconfig, "backup": run_backup, "patch": run_patch, "mdm": run_mdm}[tool]
+                   "netconfig": run_netconfig, "backup": run_backup, "patch": run_patch, "mdm": run_mdm, "alerts": run_alerts, "agent": run_agent}[tool]
             allowed = tool in NOTEBOOK_TOOLS or self.response_console_open
             if tool in ("patch", "mdm") and not has_change_phase(self.exercise):
                 allowed = False  # with no Fix step these are read-only on every step, whichever step comes first

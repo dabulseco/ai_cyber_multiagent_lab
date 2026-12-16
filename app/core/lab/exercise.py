@@ -22,16 +22,16 @@ CHANGE_PHASES = ("defend", "verify", "fix")  # when a student may change the org
 RESPONSE_TYPES = ("fact", "explain", "action", "run")
 MODES = ("graded", "practice")
 TOOLS = ("siem", "response", "scan", "firewall", "edr", "mail", "pcap", "vuln", "attack", "timeline",
-         "directory", "tickets", "netconfig", "backup", "patch", "mdm")
+         "directory", "tickets", "netconfig", "backup", "patch", "mdm", "alerts", "agent")
 DEFAULT_TOOLS = ("siem", "response")  # exercises written before there was a choice
 NETWORK_TOOLS = ("scan", "firewall")
 FLOW_CHECKS = ("exposure_closed", "needed_connections_kept")
 # The part of the world file each tool reads, and the tool that can change what each state check looks at.
 TOOL_SECTIONS = {"scan": "network", "firewall": "network", "edr": "edr", "mail": "mail", "pcap": "capture", "vuln": "vulns",
                  "attack": "attack", "timeline": "timeline", "directory": "directory", "tickets": "tickets",
-                 "netconfig": "netconfig", "backup": "backup", "patch": "patch", "mdm": "mdm"}
+                 "netconfig": "netconfig", "backup": "backup", "patch": "patch", "mdm": "mdm", "alerts": "alerts", "agent": "agents"}
 # The student's own record rather than the organisation's systems: open from the first step, not only from Defend or Fix.
-NOTEBOOK_TOOLS = ("attack", "timeline", "tickets")
+NOTEBOOK_TOOLS = ("attack", "timeline", "tickets", "alerts")
 CHECK_TOOLS = {
     "exposure_closed": "firewall", "needed_connections_kept": "firewall",
     "hosts_isolated": "edr", "hosts_kept_online": "edr", "processes_stopped": "edr",
@@ -55,6 +55,10 @@ CHECK_TOOLS = {
                                   "patch_not_restarted_at_work", "patch_approved", "patch_not_approved", "patch_ring", "patch_unchanged")},
     **{name: "mdm" for name in ("mdm_company_data_removed", "mdm_personal_data_kept", "mdm_wiped", "mdm_locked", "mdm_compliant",
                                 "mdm_not_exempt", "mdm_profiles", "mdm_not_profiles", "mdm_records_kept", "mdm_unchanged")},
+    **{name: "alerts" for name in ("alerts_decided", "alerts_not_closed", "alerts_not_escalated", "alerts_grouped", "alerts_reasoned")},
+    **{name: "agent" for name in ("calls_marked_outside", "calls_not_marked_outside", "agent_tools_revoked", "agent_tools_kept",
+                                  "agent_approvals", "keys_rotated", "agent_own_account", "runs_preserved", "injection_contained",
+                                  "agent_work_done")},
 }
 
 

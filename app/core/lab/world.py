@@ -13,6 +13,10 @@ import csv
 import ipaddress
 import json
 
+from core.lab.agent import CHECKS as AGENT_CHECKS
+from core.lab.agent import AgentConsole
+from core.lab.alerts import CHECKS as ALERT_CHECKS
+from core.lab.alerts import AlertQueue
 from core.lab.attack import CHECKS as ATTACK_CHECKS
 from core.lab.attack import AttackBoard
 from core.lab.backup import CHECKS as BACKUP_CHECKS
@@ -93,7 +97,10 @@ class World:
                  attack: Optional[AttackBoard] = None, timeline: Optional[Timeline] = None,
                  directory: Optional[Directory] = None, tickets: Optional[TicketQueue] = None,
                  netconfig: Optional[NetConfig] = None, backup: Optional[Backups] = None,
-                 patch: Optional[PatchManager] = None, mdm: Optional[DeviceManager] = None):
+                 patch: Optional[PatchManager] = None, mdm: Optional[DeviceManager] = None,
+                 alerts: Optional[AlertQueue] = None, agents: Optional[AgentConsole] = None):
+        self.alerts = alerts  # only worlds for the alert queue have one
+        self.agents = agents  # only worlds for the AI agent console have one
         self.patch = patch  # only worlds for the patch manager have one
         self.mdm = mdm  # only worlds for the MDM console have one
         self.netconfig = netconfig  # only worlds for the network configuration console have one
@@ -140,11 +147,16 @@ class World:
             backup=Backups.from_spec(spec["backup"]) if "backup" in spec else None,
             patch=PatchManager.from_spec(spec["patch"]) if "patch" in spec else None,
             mdm=DeviceManager.from_spec(spec["mdm"]) if "mdm" in spec else None,
+            alerts=AlertQueue.from_spec(spec["alerts"]) if "alerts" in spec else None,
+            agents=AgentConsole.from_spec(spec["agents"]) if "agents" in spec else None,
         )
         # A reply on a ticket can depend on any tool's state, so the whole world has to be able to read its conditions.
         for name, value in (world.tickets.conditions() if world.tickets is not None else []):
             if not world.can_check(name, value):
                 raise ValueError(f"tickets: a follow-up depends on the check '{name[:40]}', which this world cannot read")
+        for name, value in (world.alerts.conditions() if world.alerts is not None else []):
+            if not world.can_check(name, value):
+                raise ValueError(f"alerts: a follow-up depends on the check '{name[:40]}', which this world cannot read")
         return world
 
     # ---- response actions -------------------------------------------------
@@ -210,9 +222,10 @@ class World:
         """Append the attacker's next moves once. Their outcome depends on the current state."""
         # Replies on tickets are decided first, on the state the student left, before any other tool moves on.
         extra = self.tickets.reveal_followups(self._holds) if self.tickets is not None else 0
+        extra += self.alerts.reveal_followups(self._holds) if self.alerts is not None else 0
         extra += sum(section.reveal_followups()
                      for section in (self.edr, self.mail, self.vulns, self.attack, self.timeline, self.directory,
-                                     self.netconfig, self.backup, self.patch, self.mdm)
+                                     self.netconfig, self.backup, self.patch, self.mdm, self.agents)
                      if section is not None)
         if self.followups_revealed:
             return extra
@@ -237,7 +250,7 @@ class World:
         return ((EDR_CHECKS, self.edr), (MAIL_CHECKS, self.mail), (VULN_CHECKS, self.vulns), (ATTACK_CHECKS, self.attack),
                 (TIMELINE_CHECKS, self.timeline), (DIRECTORY_CHECKS, self.directory), (TICKET_CHECKS, self.tickets),
                 (NETCONFIG_CHECKS, self.netconfig), (BACKUP_CHECKS, self.backup), (PATCH_CHECKS, self.patch),
-                (MDM_CHECKS, self.mdm))
+                (MDM_CHECKS, self.mdm), (ALERT_CHECKS, self.alerts), (AGENT_CHECKS, self.agents))
 
     def can_check(self, name, value) -> bool:
         """Whether this world can read the check: it knows the name, and the value names only things the world has."""
@@ -314,4 +327,10 @@ class World:
             snap["patch_changes"] = self.patch.snapshot()
         if self.mdm is not None:
             snap["device_changes"] = self.mdm.snapshot()
+        if self.alerts is not None:
+            snap["alert_decisions"] = self.alerts.snapshot()
+        if self.agents is not None:
+            built = self.agents.snapshot()
+            snap["agent_marks"], snap["agent_settings"] = built["marks"], built["settings"]
+            snap["agent_keys"], snap["agent_preserved"] = built["keys"], built["preserved"]
         return snap
