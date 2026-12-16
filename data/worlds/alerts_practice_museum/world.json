@@ -27,7 +27,7 @@
        "summary": "6 donations of 1.00 in one hour", "fields": {"donations of 1.00 accepted": "6", "in the hour up to": "09:50", "usual number in an hour": "0 or 1"}},
       {"id": "MU-07", "time": "2026-10-24T10:05:00Z", "rule": "Website certificate ending soon", "severity": "low", "entity": "shop.fernhill-museum.example",
        "summary": "The online shop's certificate ends in 9 days", "fields": {"ends": "2026-11-02", "days left": "9"}},
-      {"id": "MU-08", "time": "2026-10-24T10:20:00Z", "rule": "Removable drive plugged in", "severity": "low", "entity": "KIOSK-1",
+      {"id": "MU-08", "time": "2026-10-24T10:20:00Z", "rule": "Removable drive plugged in", "severity": "high", "entity": "KIOSK-1",
        "summary": "Removable drive on KIOSK-1", "fields": {"device": "memory card reader", "computer": "the visitor kiosk in the main hall", "result": "allowed"}}
     ],
     "followups": [

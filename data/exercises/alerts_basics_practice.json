@@ -35,7 +35,7 @@
       "phase": "setup",
       "response_type": "run",
       "objective": "List the rules.",
-      "teach": "Every alert was raised by a rule. Severity is set by the rule, before anyone has looked. A high alert can be harmless, and a low one can matter a lot. To judge an alert you need to know what its rule counts.",
+      "teach": "Every alert was raised by a rule. Severity is set by the rule, before anyone has looked. A high alert can be harmless, and a low one can matter a lot. This queue has one of each. To judge an alert you need to know what its rule counts.",
       "example_command": "show rules",
       "prompt": "List the rules with the command below.",
       "criterion_id": null
@@ -46,7 +46,7 @@
       "response_type": "run",
       "objective": "Read one rule in full.",
       "teach": "A rule says what it counts, over how long, and how many it takes to raise an alert. It does not say what the count means. That is your job.",
-      "example_command": "show rule Declined card payments from one address",
+      "example_command": "show rule Removable drive plugged in",
       "prompt": "Read the rule behind the highest-severity alert with the command below.",
       "criterion_id": null
     },
@@ -55,7 +55,7 @@
       "phase": "setup",
       "response_type": "fact",
       "objective": "Read a rule's threshold.",
-      "prompt": "What does that rule count, over how many minutes, and how many does it take to raise an alert?",
+      "prompt": "What does that rule count, over what window, and how many does it take to raise an alert?",
       "criterion_id": null
     },
     {
@@ -200,8 +200,8 @@
       "feedback": "Type show queue into the alert queue as shown and run it."
     },
     "p02_count": {
-      "expected_answer": "8 alerts. MU-05 is the only medium one; the others are low or info.",
-      "accept_terms": [["8", "eight"], ["mu-05", "mu05"]],
+      "expected_answer": "8 alerts. MU-08 is the only high one; MU-05 is medium and the others are low or info.",
+      "accept_terms": [["8", "eight"], ["mu-08", "mu08"]],
       "leak_terms": [],
       "state_check": null,
       "feedback": "Count the lines under the heading. Then read the SEVERITY column: info is lowest, then low, medium, high and critical."
@@ -219,12 +219,12 @@
       "accept_terms": [],
       "leak_terms": [],
       "state_check": null,
-      "run_terms": [["showrule"], ["declined"]],
-      "feedback": "Type show rule Declined card payments from one address into the alert queue as shown and run it."
+      "run_terms": [["showrule"], ["removable"]],
+      "feedback": "Type show rule Removable drive plugged in into the alert queue as shown and run it."
     },
     "p05_threshold": {
-      "expected_answer": "It counts declined card payments from one address, over 30 minutes. It takes 15 or more to raise an alert.",
-      "accept_terms": [["declined"], ["30"], ["15"]],
+      "expected_answer": "It counts removable drives plugged into any museum computer, each drive on its own. One drive is enough to raise an alert, so every drive anyone plugs in raises a high alert, whatever the drive is.",
+      "accept_terms": [["drive"], ["1", "one", "each", "single", "every", "any"]],
       "leak_terms": [],
       "state_check": null,
       "feedback": "Read the Counts, Over and Threshold lines of the rule."

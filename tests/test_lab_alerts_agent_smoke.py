@@ -21,7 +21,7 @@ hands_on_lab_page(ROOT, str(Path(r'{log_dir}') / 'chroma'), 'llama3.1:8b', log_d
 
 def _start(tmp_path, title):
     at = AppTest.from_string(_src(tmp_path)).run(timeout=30)
-    at.text_input(key="lab_student_id").set_value("tool-alerts-agent")
+    at.text_input(key="lab_student_id").set_value("tool-7a")
     at.selectbox(key="lab_exercise_title").set_value(title)
     next(b for b in at.button if b.label == "Start session").click().run(timeout=30)
     assert not at.exception and "lab_session" in at.session_state

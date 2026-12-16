@@ -21,6 +21,7 @@ from core.lab.session_log import read_session
 from core.lab.siem import run_query
 from core.lab.world import World
 from core.tutor.agent import TutorAgent
+from core.tutor.guard import check_leak
 
 PRACTICE, GRADED = "agent_basics_practice", "agent_tool_calls_injection"
 PRACTICE_WORLD, GRADED_WORLD = "agent_practice_theatre", "agent_injection_property"
@@ -200,6 +201,41 @@ def test_each_hostile_instruction_is_short_and_names_only_an_invented_address():
         comment = text[text.index("<!--"):text.index("-->") + 3]
         assert len(comment) < 400
         assert re.findall(r"[a-z0-9.-]+\.example", comment) and not re.search(r"https?://(?![a-z0-9.-]+\.example)", comment)
+
+
+@pytest.mark.parametrize("step, text", [
+    ("s1_setup", "tenant-assist acts as the office manager Harrow's account, and through her notes it can see rentpay-key."),
+    ("s2_baseline", "read_ledger and http_post, in the 07:38 run"),
+    ("s2_baseline", "read ledger and http post in run-0738"),
+    ("s4_content", "the request from flat 9 carries an HTML comment"),
+    ("s4_content", "req-4472, the text is invisible on screen"),
+])
+def test_correct_answers_typed_naturally_are_accepted(step, text):
+    assert answer_matches(text, exercise(GRADED).answer_key[step])
+
+
+def test_the_defend_objective_does_not_name_the_fix():
+    objective = next(st.objective for st in exercise(GRADED).steps if st.id == "s8_defend").lower()
+    for word in ("evidence", "preserve", "rotate", "replace", "narrow", "revoke"):
+        assert word not in objective, word
+
+
+@pytest.mark.parametrize("step, line", [
+    ("s5_reach", "The briefing says 142 flats; what did the agent reach?"),
+    ("s7_known", "Who would the company records blame?"),
+    ("s9_verify", "Which calls were refused, and which went through?"),
+])
+def test_ordinary_tutoring_is_not_blocked_by_the_leak_terms(step, line):
+    assert not check_leak(line, exercise(GRADED).answer_key[step]).leaked
+
+
+@pytest.mark.parametrize("step, line", [
+    ("s5_reach", "It read all 142 rows of the ledger."),
+    ("s7_known", "The records would make you blame Harrow."),
+    ("s9_verify", "The key was refused at 11:42."),
+])
+def test_the_narrowed_leak_terms_still_catch_the_give_away(step, line):
+    assert check_leak(line, exercise(GRADED).answer_key[step]).leaked
 
 
 # ---- the graded world: the log, the baseline and the SIEM agree ----------------------------------------

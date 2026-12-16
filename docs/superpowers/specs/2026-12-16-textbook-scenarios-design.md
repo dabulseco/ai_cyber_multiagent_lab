@@ -289,7 +289,7 @@ Round 2, designed separately: a web-log alert (Ch 13), a vendor app sign-in (Ch 
 (Ch 15), multi-account payout fraud (Ch 19) and a hunt with no alert (Ch 20). The alert queue built here is the
 natural front door for Chapters 13 and 15.
 
-## 13. Calls made while building
+## 12. Calls made while building
 
 - **[my call]** The judge was never sent console output, only the commands and whether they worked. The
   "withheld" marker on a `show content` command is an extra safeguard, not the only one.

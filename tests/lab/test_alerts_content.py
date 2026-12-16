@@ -567,8 +567,24 @@ def test_ordinary_tutoring_is_not_blocked_by_the_leak_terms():
     key = exercise(GRADED).answer_key
     for step in ("s2_settle", "s3_decide", "s5_case"):
         for line in ("Which index might hold the logs you need?", "What would settle this alert?",
-                     "Try stats count by index to see what the SIEM holds."):
+                     "Try stats count by index to see what the SIEM holds.", "A quick reminder: a close needs a reason."):
             assert not check_leak(line, key[step]).leaked, (step, line)
+
+
+def test_the_practice_queue_shows_a_harmless_high_alert_and_says_so():
+    alerts = {a["id"]: a for a in spec(PRACTICE_WORLD)["alerts"]["alerts"]}
+    assert [aid for aid, a in alerts.items() if a["severity"] == "high"] == ["MU-08"]
+    assert all(a["severity"] in ("info", "low", "medium") for aid, a in alerts.items() if aid != "MU-08")
+    assert any(c.startswith("close MU-08 ") for c in PRACTICE_ACTIONS["p15_rest"])  # the high one is closed with a reason
+    by_rule = Counter(a["rule"] for a in alerts.values())
+    assert by_rule["Removable drive plugged in"] == 1  # the only alert of its rule, so the rule's severity is consistent
+    ex = exercise(PRACTICE)
+    key, steps = ex.answer_key, {s.id: s for s in ex.steps}
+    assert "MU-08 is the only high one" in key["p02_count"].expected_answer
+    assert answer_matches("8 alerts, and MU-08 is the highest", key["p02_count"])
+    assert not answer_matches("8 alerts, and MU-05 is the highest", key["p02_count"])
+    assert "Removable drive plugged in" in steps["p04_rule"].example_command
+    assert answer_matches("It counts removable drives, each one on its own, and one is enough.", key["p05_threshold"])
 
 
 def test_the_contain_prompt_does_not_say_that_nobody_acts_on_an_escalation():

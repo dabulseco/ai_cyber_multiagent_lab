@@ -15,7 +15,7 @@ repository at commit `74c1cd5`.
 
 - **Textbook side:** the front page, all 28 chapters and the nine back-matter pages were read. The external
   links are source citations (CISA, NIST, DOIs) and were not crawled.
-- **Lab side:** the 29 exercises in `data/exercises/` (33 since the update below), the 12 tabletop scenarios in `data/incidents/`, the
+- **Lab side:** the 29 exercises in `data/exercises/` (33 since the update above), the 12 tabletop scenarios in `data/incidents/`, the
   five knowledge-base documents in `kb/`, and the README.
 - **Ratings are a judgment.** They compare each chapter's learning objectives and headings with the exercise
   descriptions, backed by keyword searches of the lab's data. Chapter body text was not read in full.
