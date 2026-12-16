@@ -1,0 +1,347 @@
+{
+  "id": "alerts_basics_practice",
+  "title": "Practice: Alert Queue Basics",
+  "mode": "practice",
+  "track": "cyber",
+  "tool": "alerts",
+  "tools": [
+    "alerts",
+    "siem"
+  ],
+  "scenario_id": "alerts_practice_museum",
+  "world": "alerts_practice_museum",
+  "briefing": "This is a practice walk-through. It is not graded. It is 10:30 on Saturday 24 October at Fernhill Town Museum, a small museum with four staff and a team of volunteers. You are helping with the museum's security alerts this morning. You will learn to read an alert queue, check an alert against the logs in the SIEM, decide what each alert needs, and link the alerts that belong together. Go one command at a time, and type every command yourself.",
+  "steps": [
+    {
+      "id": "p01_queue",
+      "phase": "setup",
+      "response_type": "run",
+      "objective": "Read the alert queue.",
+      "teach": "A detection rule watches the logs and raises an alert when something it counts goes over a limit. The alert queue is the list of alerts that nobody has dealt with yet. Each line shows the time, the severity, your decision so far, the case, the thing the alert is about (the entity) and a short summary.",
+      "example_command": "show queue",
+      "prompt": "Type the command below into the alert queue and run it. Read every line.",
+      "criterion_id": null
+    },
+    {
+      "id": "p02_count",
+      "phase": "setup",
+      "response_type": "fact",
+      "objective": "Read the queue as a whole.",
+      "prompt": "How many alerts are waiting, and which one has the highest severity? Give the number and the alert's ID.",
+      "criterion_id": null
+    },
+    {
+      "id": "p03_rules",
+      "phase": "setup",
+      "response_type": "run",
+      "objective": "List the rules.",
+      "teach": "Every alert was raised by a rule. Severity is set by the rule, before anyone has looked. A high alert can be harmless, and a low one can matter a lot. To judge an alert you need to know what its rule counts.",
+      "example_command": "show rules",
+      "prompt": "List the rules with the command below.",
+      "criterion_id": null
+    },
+    {
+      "id": "p04_rule",
+      "phase": "setup",
+      "response_type": "run",
+      "objective": "Read one rule in full.",
+      "teach": "A rule says what it counts, over how long, and how many it takes to raise an alert. It does not say what the count means. That is your job.",
+      "example_command": "show rule Declined card payments from one address",
+      "prompt": "Read the rule behind the highest-severity alert with the command below.",
+      "criterion_id": null
+    },
+    {
+      "id": "p05_threshold",
+      "phase": "setup",
+      "response_type": "fact",
+      "objective": "Read a rule's threshold.",
+      "prompt": "What does that rule count, over how many minutes, and how many does it take to raise an alert?",
+      "criterion_id": null
+    },
+    {
+      "id": "p06_alert",
+      "phase": "detect",
+      "response_type": "run",
+      "objective": "Open one alert.",
+      "teach": "Watch first. A queue line is short. The alert itself shows the fields the rule matched. MU-01 is a staff sign-in at 06:10, when the museum is closed to staff. That could be someone using a stolen password. It could also be a person who came in early. The queue cannot tell you which.",
+      "example_command": "show alert MU-01",
+      "prompt": "Open MU-01 with the command below and read its fields.",
+      "criterion_id": null
+    },
+    {
+      "id": "p07_siem",
+      "phase": "detect",
+      "response_type": "run",
+      "objective": "Check an alert against the logs.",
+      "teach": "The SIEM holds the logs the rules read, and more. Search it for the account in the alert. Read everything that account did, in time order. The staff door's badge reader sends its log to the SIEM too.",
+      "example_command": "search user=h.ashdown | table timestamp,index,src_ip,uri,action,status",
+      "prompt": "Run the command below in the SIEM console. Read the rows from top to bottom.",
+      "criterion_id": null
+    },
+    {
+      "id": "p08_door",
+      "phase": "detect",
+      "response_type": "fact",
+      "objective": "Find the fact that settles the alert.",
+      "prompt": "What happened eight minutes before the sign-in, and where?",
+      "criterion_id": null
+    },
+    {
+      "id": "p09_close",
+      "phase": "detect",
+      "response_type": "action",
+      "objective": "Close an alert with a reason.",
+      "teach": "Her own badge opened the staff door at 06:02, and the sign-in came from her own office computer. She came in early. So you close the alert. A close needs a reason that another person could check, for example:\n\n`close MU-01 Her badge opened the staff door at 06:02 and she signed in from her own office PC.`",
+      "prompt": "Close MU-01 in the alert queue with a reason of your own. Then press the button.",
+      "criterion_id": null
+    },
+    {
+      "id": "p10_alert5",
+      "phase": "detect",
+      "response_type": "run",
+      "objective": "Open the next alert.",
+      "teach": "Now we do one together. MU-05 says one address had many card payments declined in the online shop. The question is whether any of its payments went through.",
+      "example_command": "show alert MU-05",
+      "prompt": "Open MU-05 and read its fields.",
+      "criterion_id": null
+    },
+    {
+      "id": "p11_siem5",
+      "phase": "detect",
+      "response_type": "run",
+      "objective": "Count what one address did.",
+      "teach": "`stats count by status` puts the rows into groups by their status and counts each group. Here it splits the address's payments into declined and accepted.",
+      "example_command": "search index=shop src_ip=198.51.100.66 | stats count by status",
+      "prompt": "Run the command below in the SIEM console.",
+      "criterion_id": null
+    },
+    {
+      "id": "p12_counts",
+      "phase": "detect",
+      "response_type": "fact",
+      "objective": "Read a count.",
+      "prompt": "How many of that address's payments were declined, and how many were accepted?",
+      "criterion_id": null
+    },
+    {
+      "id": "p13_small",
+      "phase": "detect",
+      "response_type": "fact",
+      "objective": "Settle an alert with your own search.",
+      "teach": "Your turn. MU-06 is low severity. It says six donations of 1.00 went through in one hour, and it names no address. Write your own SIEM search for accepted donations of 1.00. A donation of 1.00 has the uri /donate?amount=1.00. Then count them by source address.",
+      "prompt": "Which address made the accepted donations of 1.00, and how many different addresses made one?",
+      "criterion_id": null
+    },
+    {
+      "id": "p14_escalate",
+      "phase": "detect",
+      "response_type": "action",
+      "objective": "Escalate what needs a person to act.",
+      "teach": "Someone tried 40 card numbers, and six worked. That is how people test stolen cards before they use them. The shop has to act, so both alerts go up. `escalate <id>` hands an alert to the people who deal with incidents. `act <id>` does the same.",
+      "prompt": "Escalate MU-05 and MU-06. Then press the button.",
+      "criterion_id": null
+    },
+    {
+      "id": "p15_rest",
+      "phase": "detect",
+      "response_type": "action",
+      "objective": "Decide every alert that is left.",
+      "teach": "Some alerts are not a threat today, but will be if nobody acts. Do not close those. `watch <id> <fact>` keeps the alert open and writes down the fact that would settle it, for example `watch MU-00 whether the update arrives by Friday`. A close needs a reason and a watch needs a fact, and each should be at least a short sentence. Look for the alert with a date after which something stops working.",
+      "prompt": "Decide MU-02, MU-03, MU-04, MU-07 and MU-08. Close the ones the queue already settles, each with a reason. One of them is not a threat today but will be soon if nobody acts: put that one on watch, with the fact that would settle it. Then press the button.",
+      "criterion_id": null
+    },
+    {
+      "id": "p16_link",
+      "phase": "investigate",
+      "response_type": "action",
+      "objective": "Link the alerts of one incident.",
+      "teach": "Two alerts from two different rules are one incident. Put them in one case, so whoever picks it up sees the whole story. `link <id> <id>` puts alerts in one case, and `show cases` lists the cases. Linking does not change a decision.",
+      "prompt": "Link MU-05 and MU-06 into one case, and check it with show cases. Then press the button.",
+      "criterion_id": null
+    },
+    {
+      "id": "p17_known",
+      "phase": "investigate",
+      "response_type": "explain",
+      "objective": "Say what you know and how sure you are.",
+      "teach": "Before anyone acts, an analyst writes down three things. What is known, with the events that show it. What is thought, but not proven. And what is not known at all.",
+      "prompt": "In three short parts: what do you know about MU-05 and MU-06, what do you think is going on, and what do you not know?",
+      "criterion_id": null
+    },
+    {
+      "id": "p18_events",
+      "phase": "verify",
+      "response_type": "run",
+      "objective": "See what followed from your decisions.",
+      "teach": "Some time has passed. Your decisions and links are now fixed, and the people you handed alerts to have acted. `show events` shows what followed.",
+      "example_command": "show events",
+      "prompt": "Run the command below in the alert queue and read every line.",
+      "criterion_id": null
+    },
+    {
+      "id": "p19_found",
+      "phase": "verify",
+      "response_type": "fact",
+      "objective": "Read what came back.",
+      "prompt": "What did the shop manager find about the six donations?",
+      "criterion_id": null
+    }
+  ],
+  "rubric": {
+    "criteria": []
+  },
+  "answer_key": {
+    "p01_queue": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showqueue"]],
+      "feedback": "Type show queue into the alert queue as shown and run it."
+    },
+    "p02_count": {
+      "expected_answer": "8 alerts. MU-05 is the only medium one; the others are low or info.",
+      "accept_terms": [["8", "eight"], ["mu-05", "mu05"]],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Count the lines under the heading. Then read the SEVERITY column: info is lowest, then low, medium, high and critical."
+    },
+    "p03_rules": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showrules"]],
+      "feedback": "Type show rules into the alert queue as shown and run it."
+    },
+    "p04_rule": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showrule"], ["declined"]],
+      "feedback": "Type show rule Declined card payments from one address into the alert queue as shown and run it."
+    },
+    "p05_threshold": {
+      "expected_answer": "It counts declined card payments from one address, over 30 minutes. It takes 15 or more to raise an alert.",
+      "accept_terms": [["declined"], ["30"], ["15"]],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the Counts, Over and Threshold lines of the rule."
+    },
+    "p06_alert": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showalert"], ["mu-01"]],
+      "feedback": "Type show alert MU-01 into the alert queue as shown and run it."
+    },
+    "p07_siem": {
+      "expected_answer": "The command is on screen. It lists everything h.ashdown did this morning, oldest first.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["user=h.ashdown"], ["|table"]],
+      "feedback": "Type the search into the SIEM console, not the alert queue, and run it."
+    },
+    "p08_door": {
+      "expected_answer": "At 06:02:14 her badge opened the staff entrance (index doors, status granted). She signed in at 06:10:40 from her own office computer, 10.40.1.12.",
+      "accept_terms": [["badge", "door", "entrance"]],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Find the row at 06:02. Read its index, uri and action columns."
+    },
+    "p09_close": {
+      "expected_answer": "close MU-01 Her badge opened the staff door at 06:02 and she signed in from her own office PC.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "alerts_decided": [["MU-01", ["closed"]]],
+        "alerts_reasoned": ["MU-01"]
+      }
+    },
+    "p10_alert5": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showalert"], ["mu-05"]],
+      "feedback": "Type show alert MU-05 into the alert queue as shown and run it."
+    },
+    "p11_siem5": {
+      "expected_answer": "The command is on screen. It gives one row for declined and one for accepted.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["src_ip=198.51.100.66"], ["|statscountbystatus"]],
+      "feedback": "Type the search into the SIEM console as shown, with every | part, and run it."
+    },
+    "p12_counts": {
+      "expected_answer": "34 declined and 6 accepted, all donations of 1.00.",
+      "accept_terms": [["34"], ["6", "six"]],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the count column of your last search: one row is declined, the other accepted."
+    },
+    "p13_small": {
+      "expected_answer": "198.51.100.66, and no other address: search index=shop uri=/donate?amount=1.00 status=accepted | stats count by src_ip gives one row, 198.51.100.66 with 6.",
+      "accept_terms": [["198.51.100.66"], ["1", "one", "only", "no other", "single", "just"]],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Try: search index=shop uri=/donate?amount=1.00 status=accepted | stats count by src_ip"
+    },
+    "p14_escalate": {
+      "expected_answer": "escalate MU-05 and escalate MU-06.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "alerts_decided": [["MU-05", ["escalated"]], ["MU-06", ["escalated"]]]
+      }
+    },
+    "p15_rest": {
+      "expected_answer": "For example: close MU-02 every request got not found, so nothing was reached. close MU-03 a full mailbox is a job for the office, not a threat. close MU-04 the storage box is getting full, which is upkeep, not an attack. watch MU-07 whether the shop's certificate is renewed before 2 November. close MU-08 a memory card reader on the visitor kiosk. MU-07 is the one to watch: if the certificate ends, visitors cannot pay safely. MU-03 and MU-04 may be put on watch as well.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "alerts_decided": [
+          ["MU-02", ["closed", "watching"]],
+          ["MU-03", ["closed", "watching"]],
+          ["MU-04", ["closed", "watching"]],
+          ["MU-07", ["watching"]],
+          ["MU-08", ["closed", "watching"]]
+        ],
+        "alerts_reasoned": ["MU-02", "MU-03", "MU-04", "MU-07", "MU-08"]
+      }
+    },
+    "p16_link": {
+      "expected_answer": "link MU-05 MU-06, then show cases lists one case with both.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "alerts_grouped": ["MU-05", "MU-06"]
+      }
+    },
+    "p17_known": {
+      "expected_answer": "Known: from 09:20 to 09:41, 198.51.100.66 tried 40 donations of 1.00; 34 were declined and 6 went through, and no other address made a donation of 1.00 today. Thought: someone is testing stolen card numbers to find the ones that work. Not known: whose cards they are, and whether the cards that worked will be used somewhere else.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null
+    },
+    "p18_events": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showevents"]],
+      "feedback": "Type show events into the alert queue as shown and run it."
+    },
+    "p19_found": {
+      "expected_answer": "Someone was testing stolen card numbers to see which ones work. Each of the six donations used a card just tried from 198.51.100.66. The six were refunded and the card service now blocks the address.",
+      "accept_terms": [["stolen", "testing", "test"]],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the event at 10:45 in show events."
+    }
+  }
+}

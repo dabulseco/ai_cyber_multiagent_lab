@@ -1,0 +1,714 @@
+timestamp,index,src_ip,user,host,uri,action,status,bytes,user_agent
+2026-10-13T02:00:00Z,jobs,10.20.1.16,svc_backup,sched.kestrelvale.example,/jobs/nightly-backup,run,success,0,scheduler/2.4
+2026-10-13T06:00:00Z,jobs,10.20.1.15,d.adeyemi,sched.kestrelvale.example,/jobs/weekly-vaccination-reminders?records=118,run,success,0,scheduler/2.4
+2026-10-14T02:00:00Z,jobs,10.20.1.16,svc_backup,sched.kestrelvale.example,/jobs/nightly-backup,run,success,0,scheduler/2.4
+2026-10-15T02:00:00Z,jobs,10.20.1.16,svc_backup,sched.kestrelvale.example,/jobs/nightly-backup,run,success,0,scheduler/2.4
+2026-10-16T02:00:00Z,jobs,10.20.1.16,svc_backup,sched.kestrelvale.example,/jobs/nightly-backup,run,success,0,scheduler/2.4
+2026-10-17T02:00:00Z,jobs,10.20.1.16,svc_backup,sched.kestrelvale.example,/jobs/nightly-backup,run,success,0,scheduler/2.4
+2026-10-18T02:00:00Z,jobs,10.20.1.16,svc_backup,sched.kestrelvale.example,/jobs/nightly-backup,run,success,0,scheduler/2.4
+2026-10-19T02:00:00Z,jobs,10.20.1.16,svc_backup,sched.kestrelvale.example,/jobs/nightly-backup,run,success,0,scheduler/2.4
+2026-10-20T02:00:00Z,jobs,10.20.1.16,svc_backup,sched.kestrelvale.example,/jobs/nightly-backup,run,success,0,scheduler/2.4
+2026-10-20T06:00:00Z,jobs,10.20.1.15,d.adeyemi,sched.kestrelvale.example,/jobs/weekly-vaccination-reminders?records=121,run,success,0,scheduler/2.4
+2026-10-21T02:00:00Z,jobs,10.20.1.16,svc_backup,sched.kestrelvale.example,/jobs/nightly-backup,run,success,0,scheduler/2.4
+2026-10-22T02:00:00Z,jobs,10.20.1.16,svc_backup,sched.kestrelvale.example,/jobs/nightly-backup,run,success,0,scheduler/2.4
+2026-10-23T02:00:00Z,jobs,10.20.1.16,svc_backup,sched.kestrelvale.example,/jobs/nightly-backup,run,success,0,scheduler/2.4
+2026-10-24T02:00:00Z,jobs,10.20.1.16,svc_backup,sched.kestrelvale.example,/jobs/nightly-backup,run,success,0,scheduler/2.4
+2026-10-25T02:00:00Z,jobs,10.20.1.16,svc_backup,sched.kestrelvale.example,/jobs/nightly-backup,run,success,0,scheduler/2.4
+2026-10-26T02:00:00Z,jobs,10.20.1.16,svc_backup,sched.kestrelvale.example,/jobs/nightly-backup,run,success,0,scheduler/2.4
+2026-10-27T02:00:00Z,jobs,10.20.1.16,svc_backup,sched.kestrelvale.example,/jobs/nightly-backup,run,success,0,scheduler/2.4
+2026-10-27T06:00:00Z,jobs,10.20.1.15,d.adeyemi,sched.kestrelvale.example,/jobs/weekly-vaccination-reminders?records=119,run,success,0,scheduler/2.4
+2026-10-28T02:00:00Z,jobs,10.20.1.16,svc_backup,sched.kestrelvale.example,/jobs/nightly-backup,run,success,0,scheduler/2.4
+2026-10-29T02:00:00Z,jobs,10.20.1.16,svc_backup,sched.kestrelvale.example,/jobs/nightly-backup,run,success,0,scheduler/2.4
+2026-10-30T02:00:00Z,jobs,10.20.1.16,svc_backup,sched.kestrelvale.example,/jobs/nightly-backup,run,success,0,scheduler/2.4
+2026-10-31T02:00:00Z,jobs,10.20.1.16,svc_backup,sched.kestrelvale.example,/jobs/nightly-backup,run,success,0,scheduler/2.4
+2026-11-01T02:00:00Z,jobs,10.20.1.16,svc_backup,sched.kestrelvale.example,/jobs/nightly-backup,run,success,0,scheduler/2.4
+2026-11-01T03:00:00Z,jobs,10.20.1.15,d.adeyemi,sched.kestrelvale.example,/jobs/monthly-statements,run,success,0,scheduler/2.4
+2026-11-02T02:00:00Z,jobs,10.20.1.16,svc_backup,sched.kestrelvale.example,/jobs/nightly-backup,run,success,0,scheduler/2.4
+2026-11-03T02:00:00Z,jobs,10.20.1.16,svc_backup,sched.kestrelvale.example,/jobs/nightly-backup,run,success,0,scheduler/2.4
+2026-11-03T06:00:00Z,jobs,10.20.1.15,d.adeyemi,sched.kestrelvale.example,/jobs/weekly-vaccination-reminders?records=122,run,success,0,scheduler/2.4
+2026-11-04T02:00:00Z,jobs,10.20.1.16,svc_backup,sched.kestrelvale.example,/jobs/nightly-backup,run,success,0,scheduler/2.4
+2026-11-05T02:00:00Z,jobs,10.20.1.16,svc_backup,sched.kestrelvale.example,/jobs/nightly-backup,run,success,0,scheduler/2.4
+2026-11-06T02:00:00Z,jobs,10.20.1.16,svc_backup,sched.kestrelvale.example,/jobs/nightly-backup,run,success,0,scheduler/2.4
+2026-11-07T02:00:00Z,jobs,10.20.1.16,svc_backup,sched.kestrelvale.example,/jobs/nightly-backup,run,success,0,scheduler/2.4
+2026-11-08T02:00:00Z,jobs,10.20.1.16,svc_backup,sched.kestrelvale.example,/jobs/nightly-backup,run,success,0,scheduler/2.4
+2026-11-09T02:00:00Z,jobs,10.20.1.16,svc_backup,sched.kestrelvale.example,/jobs/nightly-backup,run,success,0,scheduler/2.4
+2026-11-09T16:55:12Z,auth,10.20.3.12,t.varga,signin.kestrelvale.example,/signin,password,success,0,Mozilla/5.0 (Macintosh)
+2026-11-09T16:55:20Z,auth,10.20.3.12,t.varga,signin.kestrelvale.example,/signin/mfa,mfa,success,0,Mozilla/5.0 (Macintosh)
+2026-11-09T17:40:03Z,mail,10.20.3.12,t.varga,mail.kestrelvale.example,/settings/auto-reply?until=2026-11-13&note=away-at-the-small-animal-congress,auto_reply_on,success,0,Mozilla/5.0 (Macintosh)
+2026-11-10T02:00:00Z,jobs,10.20.1.16,svc_backup,sched.kestrelvale.example,/jobs/nightly-backup,run,success,0,scheduler/2.4
+2026-11-10T05:52:14Z,auth,10.20.5.22,k.jansen,signin.kestrelvale.example,/signin,password,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T05:52:21Z,auth,10.20.5.22,k.jansen,signin.kestrelvale.example,/signin/mfa,mfa,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:00:00Z,jobs,10.20.1.15,d.adeyemi,sched.kestrelvale.example,/jobs/weekly-vaccination-reminders?records=120,run,success,0,scheduler/2.4
+2026-11-10T06:00:02Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/signin,signin,success,0,scheduler/2.4
+2026-11-10T06:00:05Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20100,read,success,2100,scheduler/2.4
+2026-11-10T06:00:08Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20107,read,success,2137,scheduler/2.4
+2026-11-10T06:00:12Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20114,read,success,2174,scheduler/2.4
+2026-11-10T06:00:15Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20121,read,success,2211,scheduler/2.4
+2026-11-10T06:00:19Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20128,read,success,2248,scheduler/2.4
+2026-11-10T06:00:22Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20135,read,success,2285,scheduler/2.4
+2026-11-10T06:00:26Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20142,read,success,2322,scheduler/2.4
+2026-11-10T06:00:29Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20149,read,success,2359,scheduler/2.4
+2026-11-10T06:00:33Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20156,read,success,2396,scheduler/2.4
+2026-11-10T06:00:36Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20163,read,success,2433,scheduler/2.4
+2026-11-10T06:00:40Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20170,read,success,2470,scheduler/2.4
+2026-11-10T06:00:43Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20177,read,success,2507,scheduler/2.4
+2026-11-10T06:00:47Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20184,read,success,2544,scheduler/2.4
+2026-11-10T06:00:50Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20191,read,success,2581,scheduler/2.4
+2026-11-10T06:00:54Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20198,read,success,2618,scheduler/2.4
+2026-11-10T06:00:57Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20205,read,success,2655,scheduler/2.4
+2026-11-10T06:01:01Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20212,read,success,2692,scheduler/2.4
+2026-11-10T06:01:05Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20219,read,success,2729,scheduler/2.4
+2026-11-10T06:01:08Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20226,read,success,2766,scheduler/2.4
+2026-11-10T06:01:12Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20233,read,success,2803,scheduler/2.4
+2026-11-10T06:01:15Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20240,read,success,2840,scheduler/2.4
+2026-11-10T06:01:19Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20247,read,success,2877,scheduler/2.4
+2026-11-10T06:01:22Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20254,read,success,2914,scheduler/2.4
+2026-11-10T06:01:26Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20261,read,success,2951,scheduler/2.4
+2026-11-10T06:01:29Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20268,read,success,2988,scheduler/2.4
+2026-11-10T06:01:33Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20275,read,success,2125,scheduler/2.4
+2026-11-10T06:01:36Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20282,read,success,2162,scheduler/2.4
+2026-11-10T06:01:40Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20289,read,success,2199,scheduler/2.4
+2026-11-10T06:01:43Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20296,read,success,2236,scheduler/2.4
+2026-11-10T06:01:47Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20303,read,success,2273,scheduler/2.4
+2026-11-10T06:01:50Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20310,read,success,2310,scheduler/2.4
+2026-11-10T06:01:54Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20317,read,success,2347,scheduler/2.4
+2026-11-10T06:01:57Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20324,read,success,2384,scheduler/2.4
+2026-11-10T06:02:01Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20331,read,success,2421,scheduler/2.4
+2026-11-10T06:02:05Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20338,read,success,2458,scheduler/2.4
+2026-11-10T06:02:08Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20345,read,success,2495,scheduler/2.4
+2026-11-10T06:02:12Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20352,read,success,2532,scheduler/2.4
+2026-11-10T06:02:15Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20359,read,success,2569,scheduler/2.4
+2026-11-10T06:02:19Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20366,read,success,2606,scheduler/2.4
+2026-11-10T06:02:22Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20373,read,success,2643,scheduler/2.4
+2026-11-10T06:02:26Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20380,read,success,2680,scheduler/2.4
+2026-11-10T06:02:29Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20387,read,success,2717,scheduler/2.4
+2026-11-10T06:02:33Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20394,read,success,2754,scheduler/2.4
+2026-11-10T06:02:36Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20401,read,success,2791,scheduler/2.4
+2026-11-10T06:02:40Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20408,read,success,2828,scheduler/2.4
+2026-11-10T06:02:43Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20415,read,success,2865,scheduler/2.4
+2026-11-10T06:02:47Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20422,read,success,2902,scheduler/2.4
+2026-11-10T06:02:50Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20429,read,success,2939,scheduler/2.4
+2026-11-10T06:02:54Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20436,read,success,2976,scheduler/2.4
+2026-11-10T06:02:57Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20443,read,success,2113,scheduler/2.4
+2026-11-10T06:03:01Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20450,read,success,2150,scheduler/2.4
+2026-11-10T06:03:05Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20457,read,success,2187,scheduler/2.4
+2026-11-10T06:03:08Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20464,read,success,2224,scheduler/2.4
+2026-11-10T06:03:12Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20471,read,success,2261,scheduler/2.4
+2026-11-10T06:03:15Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20478,read,success,2298,scheduler/2.4
+2026-11-10T06:03:19Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20485,read,success,2335,scheduler/2.4
+2026-11-10T06:03:22Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20492,read,success,2372,scheduler/2.4
+2026-11-10T06:03:26Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20499,read,success,2409,scheduler/2.4
+2026-11-10T06:03:29Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20506,read,success,2446,scheduler/2.4
+2026-11-10T06:03:33Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20513,read,success,2483,scheduler/2.4
+2026-11-10T06:03:36Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20520,read,success,2520,scheduler/2.4
+2026-11-10T06:03:40Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20527,read,success,2557,scheduler/2.4
+2026-11-10T06:03:43Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20534,read,success,2594,scheduler/2.4
+2026-11-10T06:03:47Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20541,read,success,2631,scheduler/2.4
+2026-11-10T06:03:50Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20548,read,success,2668,scheduler/2.4
+2026-11-10T06:03:54Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20555,read,success,2705,scheduler/2.4
+2026-11-10T06:03:57Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20562,read,success,2742,scheduler/2.4
+2026-11-10T06:04:01Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20569,read,success,2779,scheduler/2.4
+2026-11-10T06:04:05Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20576,read,success,2816,scheduler/2.4
+2026-11-10T06:04:08Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20583,read,success,2853,scheduler/2.4
+2026-11-10T06:04:12Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20590,read,success,2890,scheduler/2.4
+2026-11-10T06:04:15Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20597,read,success,2927,scheduler/2.4
+2026-11-10T06:04:19Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20604,read,success,2964,scheduler/2.4
+2026-11-10T06:04:22Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20611,read,success,2101,scheduler/2.4
+2026-11-10T06:04:26Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20618,read,success,2138,scheduler/2.4
+2026-11-10T06:04:29Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20625,read,success,2175,scheduler/2.4
+2026-11-10T06:04:33Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20632,read,success,2212,scheduler/2.4
+2026-11-10T06:04:36Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20639,read,success,2249,scheduler/2.4
+2026-11-10T06:04:40Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20646,read,success,2286,scheduler/2.4
+2026-11-10T06:04:43Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20653,read,success,2323,scheduler/2.4
+2026-11-10T06:04:47Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20660,read,success,2360,scheduler/2.4
+2026-11-10T06:04:50Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20667,read,success,2397,scheduler/2.4
+2026-11-10T06:04:54Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20674,read,success,2434,scheduler/2.4
+2026-11-10T06:04:57Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20681,read,success,2471,scheduler/2.4
+2026-11-10T06:05:01Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20688,read,success,2508,scheduler/2.4
+2026-11-10T06:05:05Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20695,read,success,2545,scheduler/2.4
+2026-11-10T06:05:08Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20702,read,success,2582,scheduler/2.4
+2026-11-10T06:05:12Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20709,read,success,2619,scheduler/2.4
+2026-11-10T06:05:15Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20716,read,success,2656,scheduler/2.4
+2026-11-10T06:05:19Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20723,read,success,2693,scheduler/2.4
+2026-11-10T06:05:22Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20730,read,success,2730,scheduler/2.4
+2026-11-10T06:05:26Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20737,read,success,2767,scheduler/2.4
+2026-11-10T06:05:29Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20744,read,success,2804,scheduler/2.4
+2026-11-10T06:05:33Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20751,read,success,2841,scheduler/2.4
+2026-11-10T06:05:36Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20758,read,success,2878,scheduler/2.4
+2026-11-10T06:05:40Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20765,read,success,2915,scheduler/2.4
+2026-11-10T06:05:43Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20772,read,success,2952,scheduler/2.4
+2026-11-10T06:05:47Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20779,read,success,2989,scheduler/2.4
+2026-11-10T06:05:50Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20786,read,success,2126,scheduler/2.4
+2026-11-10T06:05:54Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20793,read,success,2163,scheduler/2.4
+2026-11-10T06:05:57Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20800,read,success,2200,scheduler/2.4
+2026-11-10T06:06:01Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20807,read,success,2237,scheduler/2.4
+2026-11-10T06:06:05Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20814,read,success,2274,scheduler/2.4
+2026-11-10T06:06:08Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20821,read,success,2311,scheduler/2.4
+2026-11-10T06:06:12Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20828,read,success,2348,scheduler/2.4
+2026-11-10T06:06:15Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20835,read,success,2385,scheduler/2.4
+2026-11-10T06:06:19Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20842,read,success,2422,scheduler/2.4
+2026-11-10T06:06:22Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20849,read,success,2459,scheduler/2.4
+2026-11-10T06:06:26Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20856,read,success,2496,scheduler/2.4
+2026-11-10T06:06:29Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20863,read,success,2533,scheduler/2.4
+2026-11-10T06:06:33Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20870,read,success,2570,scheduler/2.4
+2026-11-10T06:06:36Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20877,read,success,2607,scheduler/2.4
+2026-11-10T06:06:40Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20884,read,success,2644,scheduler/2.4
+2026-11-10T06:06:43Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20891,read,success,2681,scheduler/2.4
+2026-11-10T06:06:47Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20898,read,success,2718,scheduler/2.4
+2026-11-10T06:06:50Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20905,read,success,2755,scheduler/2.4
+2026-11-10T06:06:54Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20912,read,success,2792,scheduler/2.4
+2026-11-10T06:06:57Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20919,read,success,2829,scheduler/2.4
+2026-11-10T06:07:01Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20926,read,success,2866,scheduler/2.4
+2026-11-10T06:07:05Z,records,10.20.1.15,d.adeyemi,records.kestrelvale.example,/clients/C-20933,read,success,2903,scheduler/2.4
+2026-11-10T06:09:04Z,web,203.0.113.9,-,www.kestrelvale.example,/,get,200,71909,Mozilla/5.0 (Macintosh)
+2026-11-10T06:09:50Z,records,10.20.5.22,k.jansen,records.kestrelvale.example,/signin,signin,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:10:40Z,web,203.0.113.9,-,www.kestrelvale.example,/our-vets,get,200,87170,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:13:20Z,records,10.20.5.22,k.jansen,records.kestrelvale.example,/clients/C-14260,read,success,2612,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:14:07Z,web,198.51.100.47,-,www.kestrelvale.example,/contact,get,200,80538,Mozilla/5.0 (Mobile)
+2026-11-10T06:14:46Z,records,10.20.5.22,k.jansen,records.kestrelvale.example,/clients/C-37182,read,success,2697,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:15:04Z,web,198.51.100.47,-,www.kestrelvale.example,/book,get,200,14075,Mozilla/5.0 (Macintosh)
+2026-11-10T06:15:50Z,web,203.0.113.9,-,www.kestrelvale.example,/our-vets,get,200,52782,Mozilla/5.0 (Macintosh)
+2026-11-10T06:17:08Z,records,10.20.5.22,k.jansen,records.kestrelvale.example,/clients/C-35707,read,success,3910,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:21:02Z,records,10.20.5.22,k.jansen,records.kestrelvale.example,/clients/C-14613,read,success,3173,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:21:53Z,web,198.51.100.47,-,www.kestrelvale.example,/contact,get,200,59744,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:25:10Z,records,10.20.5.22,k.jansen,records.kestrelvale.example,/clients/C-20769,read,success,2659,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:25:17Z,web,198.51.100.47,-,www.kestrelvale.example,/opening-hours,get,200,33649,Mozilla/5.0 (Mobile)
+2026-11-10T06:26:38Z,web,203.0.113.204,-,www.kestrelvale.example,/opening-hours,get,200,52816,Mozilla/5.0 (Mobile)
+2026-11-10T06:28:28Z,records,10.20.5.22,k.jansen,records.kestrelvale.example,/clients/C-34038,read,success,3583,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:29:48Z,records,10.20.5.22,k.jansen,records.kestrelvale.example,/clients/C-23200,update,success,3441,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:33:20Z,records,10.20.5.22,k.jansen,records.kestrelvale.example,/clients/C-19757,read,success,1834,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:33:52Z,web,203.0.113.204,-,www.kestrelvale.example,/,get,200,43203,Mozilla/5.0 (Mobile)
+2026-11-10T06:34:41Z,web,198.51.100.163,-,www.kestrelvale.example,/book,get,200,14468,Mozilla/5.0 (Macintosh)
+2026-11-10T06:38:00Z,web,192.0.2.230,-,www.kestrelvale.example,/emergency,get,200,65109,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:38:39Z,records,10.20.3.31,j.mwangi,records.kestrelvale.example,/signin,signin,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:39:29Z,records,10.20.5.22,k.jansen,records.kestrelvale.example,/clients/C-27689,update,success,4075,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:40:10Z,auth,10.20.2.14,r.haldane,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:40:52Z,web,192.0.2.61,-,www.kestrelvale.example,/contact,get,200,77346,Mozilla/5.0 (Mobile)
+2026-11-10T06:42:17Z,records,10.20.3.31,j.mwangi,records.kestrelvale.example,/clients/C-13480,read,success,3607,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:43:13Z,web,203.0.113.204,-,www.kestrelvale.example,/,get,200,63813,Mozilla/5.0 (Macintosh)
+2026-11-10T06:44:00Z,records,10.20.5.22,k.jansen,records.kestrelvale.example,/clients/C-39334,read,success,2821,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:44:10Z,auth,10.20.3.31,j.mwangi,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:44:34Z,records,10.20.3.31,j.mwangi,records.kestrelvale.example,/clients/C-19701,read,success,4058,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:44:52Z,auth,10.20.3.31,j.mwangi,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:45:30Z,auth,10.20.2.14,r.haldane,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:45:40Z,auth,10.20.3.31,j.mwangi,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:46:13Z,records,10.20.5.22,k.jansen,records.kestrelvale.example,/clients/C-13932,update,success,2334,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:46:31Z,auth,10.20.3.31,j.mwangi,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:46:41Z,web,192.0.2.61,-,www.kestrelvale.example,/our-vets,get,200,50768,Mozilla/5.0 (Mobile)
+2026-11-10T06:47:30Z,auth,10.20.3.31,j.mwangi,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:48:02Z,auth,10.20.3.31,j.mwangi,signin.kestrelvale.example,/signin,password,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:48:10Z,auth,10.20.3.31,j.mwangi,signin.kestrelvale.example,/signin/mfa,mfa,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:48:14Z,web,192.0.2.61,-,www.kestrelvale.example,/pet-insurance,get,200,59938,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:48:21Z,records,10.20.3.31,j.mwangi,records.kestrelvale.example,/clients/C-22447,read,success,2966,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:49:29Z,records,10.20.5.22,k.jansen,records.kestrelvale.example,/clients/C-17158,update,success,2960,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:50:42Z,records,10.20.3.31,j.mwangi,records.kestrelvale.example,/clients/C-10835,read,success,2383,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:51:02Z,auth,10.20.2.14,r.haldane,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:55:04Z,web,192.0.2.61,-,www.kestrelvale.example,/emergency,get,200,52252,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:55:26Z,records,10.20.3.31,j.mwangi,records.kestrelvale.example,/clients/C-39489,update,success,2095,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:55:55Z,web,198.51.100.47,-,www.kestrelvale.example,/pet-insurance,get,200,82906,Mozilla/5.0 (Macintosh)
+2026-11-10T06:56:15Z,auth,10.20.2.14,r.haldane,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:56:55Z,web,203.0.113.204,-,www.kestrelvale.example,/our-vets,get,200,18649,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:57:45Z,records,10.20.3.31,j.mwangi,records.kestrelvale.example,/clients/C-27978,read,success,3539,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T06:58:05Z,auth,203.0.113.77,a.brennan,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T06:58:30Z,auth,203.0.113.77,b.castillo,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T06:58:55Z,auth,203.0.113.77,c.dunmore,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T06:59:20Z,auth,203.0.113.77,e.fairweather,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T06:59:45Z,auth,203.0.113.77,f.goh,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:00:10Z,auth,203.0.113.77,g.ellison,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:00:35Z,auth,203.0.113.77,h.iqbal,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:00:40Z,auth,10.20.2.14,r.haldane,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T07:01:00Z,auth,203.0.113.77,l.kowalski,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:01:25Z,auth,203.0.113.77,n.lindgren,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:01:50Z,auth,203.0.113.77,p.moreau,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:02:15Z,auth,203.0.113.77,s.nakamura,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:02:40Z,auth,203.0.113.77,w.quigley,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:02:57Z,web,198.51.100.163,-,www.kestrelvale.example,/our-vets,get,200,69263,Mozilla/5.0 (Mobile)
+2026-11-10T07:03:05Z,auth,203.0.113.77,y.rahman,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:03:11Z,records,10.20.3.31,j.mwangi,records.kestrelvale.example,/clients/C-25428,read,success,3097,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T07:03:30Z,auth,203.0.113.77,m.osei,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:03:55Z,auth,203.0.113.77,a.brennan,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:04:20Z,auth,203.0.113.77,b.castillo,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:04:40Z,auth,10.20.2.14,r.haldane,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T07:04:41Z,auth,10.20.2.14,r.haldane,signin.kestrelvale.example,/signin,lockout,locked,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T07:04:45Z,auth,203.0.113.77,c.dunmore,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:05:10Z,auth,203.0.113.77,e.fairweather,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:05:35Z,auth,203.0.113.77,f.goh,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:06:00Z,auth,203.0.113.77,g.ellison,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:06:25Z,auth,203.0.113.77,h.iqbal,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:06:50Z,auth,203.0.113.77,l.kowalski,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:07:15Z,auth,203.0.113.77,n.lindgren,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:07:40Z,auth,203.0.113.77,p.moreau,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:08:05Z,auth,203.0.113.77,s.nakamura,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:08:20Z,auth,198.51.100.24,t.varga,signin.kestrelvale.example,/signin,password,success,0,Mozilla/5.0 (Macintosh)
+2026-11-10T07:08:21Z,web,192.0.2.230,-,www.kestrelvale.example,/book,get,200,38286,Mozilla/5.0 (Macintosh)
+2026-11-10T07:08:30Z,auth,203.0.113.77,w.quigley,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:08:34Z,auth,198.51.100.24,t.varga,signin.kestrelvale.example,/signin/mfa,mfa,success,0,Mozilla/5.0 (Macintosh)
+2026-11-10T07:08:37Z,records,10.20.3.31,j.mwangi,records.kestrelvale.example,/clients/C-32086,update,success,3126,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T07:08:55Z,auth,203.0.113.77,y.rahman,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:09:00Z,web,203.0.113.9,-,www.kestrelvale.example,/emergency,get,200,12048,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T07:09:10Z,mail,198.51.100.24,t.varga,mail.kestrelvale.example,/inbox,read,success,48210,Mozilla/5.0 (Macintosh)
+2026-11-10T07:09:10Z,web,198.51.100.47,-,www.kestrelvale.example,/opening-hours,get,200,22616,Mozilla/5.0 (Macintosh)
+2026-11-10T07:09:20Z,auth,203.0.113.77,m.osei,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:09:44Z,records,10.20.3.31,j.mwangi,records.kestrelvale.example,/clients/C-38042,update,success,3367,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T07:09:45Z,auth,203.0.113.77,a.brennan,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:10:10Z,auth,203.0.113.77,b.castillo,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:10:12Z,web,203.0.113.204,-,www.kestrelvale.example,/our-vets,get,200,40274,Mozilla/5.0 (Mobile)
+2026-11-10T07:10:35Z,auth,203.0.113.77,c.dunmore,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:11:00Z,auth,203.0.113.77,e.fairweather,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:11:25Z,auth,203.0.113.77,f.goh,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:11:50Z,auth,203.0.113.77,g.ellison,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:12:15Z,auth,203.0.113.77,h.iqbal,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:12:40Z,auth,203.0.113.77,l.kowalski,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:12:40Z,records,198.51.100.24,t.varga,records.kestrelvale.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh)
+2026-11-10T07:13:05Z,auth,203.0.113.77,n.lindgren,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:13:05Z,records,198.51.100.24,t.varga,records.kestrelvale.example,/clients/C-31877,read,success,3320,Mozilla/5.0 (Macintosh)
+2026-11-10T07:13:30Z,auth,203.0.113.77,p.moreau,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:13:55Z,auth,203.0.113.77,s.nakamura,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:14:12Z,records,198.51.100.24,t.varga,records.kestrelvale.example,/clients/C-31902,read,success,2890,Mozilla/5.0 (Macintosh)
+2026-11-10T07:14:20Z,auth,203.0.113.77,w.quigley,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:14:45Z,auth,203.0.113.77,y.rahman,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:15:10Z,auth,203.0.113.77,m.osei,signin.kestrelvale.example,/signin,password,success,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:15:54Z,web,192.0.2.230,-,www.kestrelvale.example,/opening-hours,get,200,69235,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T07:16:02Z,mail,203.0.113.77,m.osei,mail.kestrelvale.example,/inbox,read,success,61204,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:16:37Z,web,203.0.113.9,-,www.kestrelvale.example,/emergency,get,200,61687,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T07:17:25Z,web,203.0.113.204,-,www.kestrelvale.example,/opening-hours,get,200,35002,Mozilla/5.0 (Macintosh)
+2026-11-10T07:18:17Z,web,198.51.100.47,-,www.kestrelvale.example,/opening-hours,get,200,59981,Mozilla/5.0 (Mobile)
+2026-11-10T07:20:18Z,web,198.51.100.163,-,www.kestrelvale.example,/book,get,200,34151,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T07:21:00Z,endpoint,10.20.2.30,-,RECEP-02,/av/definitions?age=3-days,av_check,stale,0,endpoint-agent/7.2
+2026-11-10T07:22:40Z,mail,203.0.113.77,m.osei,mail.kestrelvale.example,/rules/new?forward-to=ledger-copies@quickpost-mail.example&match=invoice,new_rule,success,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:26:40Z,endpoint,10.20.2.30,-,RECEP-02,/av/definitions?age=0-days,av_update,success,0,endpoint-agent/7.2
+2026-11-10T07:27:00Z,auth,10.20.1.50,s.okafor,signin.kestrelvale.example,/admin/unlock?account=r.haldane,unlock,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T07:28:10Z,auth,10.20.2.14,r.haldane,signin.kestrelvale.example,/signin,password,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T07:28:18Z,auth,10.20.2.14,r.haldane,signin.kestrelvale.example,/signin/mfa,mfa,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T07:29:26Z,web,192.0.2.230,-,www.kestrelvale.example,/our-vets,get,200,84197,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T07:30:00Z,web,192.0.2.150,-,www.kestrelvale.example,/backup.zip,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:30:10Z,web,192.0.2.150,-,www.kestrelvale.example,/admin/,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:30:20Z,web,192.0.2.150,-,www.kestrelvale.example,/old/,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:30:30Z,web,192.0.2.150,-,www.kestrelvale.example,/config.bak,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:30:40Z,web,192.0.2.150,-,www.kestrelvale.example,/.git/config,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:30:50Z,web,192.0.2.150,-,www.kestrelvale.example,/db.sql,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:31:00Z,web,192.0.2.150,-,www.kestrelvale.example,/test/,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:31:05Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/signin,signin,success,0,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:31:10Z,web,192.0.2.150,-,www.kestrelvale.example,/upload/,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:31:20Z,web,192.0.2.150,-,www.kestrelvale.example,/site.tar.gz,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:31:30Z,web,192.0.2.150,-,www.kestrelvale.example,/phpinfo,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:31:40Z,web,192.0.2.150,-,www.kestrelvale.example,/private/,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:31:50Z,web,192.0.2.150,-,www.kestrelvale.example,/staff/login.old,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:31:55Z,web,192.0.2.230,-,www.kestrelvale.example,/contact,get,200,32027,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T07:32:00Z,web,192.0.2.150,-,www.kestrelvale.example,/backup.zip,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:32:10Z,web,192.0.2.150,-,www.kestrelvale.example,/admin/,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:32:20Z,web,192.0.2.150,-,www.kestrelvale.example,/old/,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:32:30Z,web,192.0.2.150,-,www.kestrelvale.example,/config.bak,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:32:40Z,web,192.0.2.150,-,www.kestrelvale.example,/.git/config,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:32:50Z,web,192.0.2.150,-,www.kestrelvale.example,/db.sql,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:33:00Z,web,192.0.2.150,-,www.kestrelvale.example,/test/,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:33:02Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30001,read,success,2400,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:33:09Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30012,read,success,2453,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:33:10Z,web,192.0.2.150,-,www.kestrelvale.example,/upload/,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:33:17Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30023,read,success,2506,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:33:20Z,web,192.0.2.150,-,www.kestrelvale.example,/site.tar.gz,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:33:25Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30034,read,success,2559,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:33:30Z,web,192.0.2.150,-,www.kestrelvale.example,/phpinfo,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:33:33Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30045,read,success,2612,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:33:40Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30056,read,success,2665,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:33:40Z,web,192.0.2.150,-,www.kestrelvale.example,/private/,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:33:48Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30067,read,success,2718,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:33:50Z,web,192.0.2.150,-,www.kestrelvale.example,/staff/login.old,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:33:56Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30078,read,success,2771,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:34:00Z,web,192.0.2.150,-,www.kestrelvale.example,/backup.zip,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:34:04Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30089,read,success,2824,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:34:10Z,web,192.0.2.150,-,www.kestrelvale.example,/admin/,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:34:11Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30100,read,success,2877,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:34:19Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30111,read,success,2930,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:34:20Z,web,192.0.2.150,-,www.kestrelvale.example,/old/,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:34:27Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30122,read,success,2983,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:34:30Z,web,192.0.2.150,-,www.kestrelvale.example,/config.bak,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:34:35Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30133,read,success,3036,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:34:40Z,web,192.0.2.150,-,www.kestrelvale.example,/.git/config,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:34:43Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30144,read,success,3089,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:34:50Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30155,read,success,3142,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:34:50Z,web,192.0.2.150,-,www.kestrelvale.example,/db.sql,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:34:58Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30166,read,success,3195,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:35:00Z,web,192.0.2.150,-,www.kestrelvale.example,/test/,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:35:04Z,web,198.51.100.163,-,www.kestrelvale.example,/contact,get,200,25075,Mozilla/5.0 (Macintosh)
+2026-11-10T07:35:06Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30177,read,success,3248,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:35:10Z,web,192.0.2.150,-,www.kestrelvale.example,/upload/,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:35:14Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30188,read,success,3301,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:35:20Z,web,192.0.2.150,-,www.kestrelvale.example,/site.tar.gz,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:35:21Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30199,read,success,3354,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:35:29Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30210,read,success,3407,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:35:30Z,web,192.0.2.150,-,www.kestrelvale.example,/phpinfo,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:35:37Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30221,read,success,3460,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:35:40Z,web,192.0.2.150,-,www.kestrelvale.example,/private/,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:35:45Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30232,read,success,2413,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:35:50Z,web,192.0.2.150,-,www.kestrelvale.example,/staff/login.old,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:35:52Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30243,read,success,2466,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:36:00Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30254,read,success,2519,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:36:00Z,web,192.0.2.150,-,www.kestrelvale.example,/backup.zip,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:36:08Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30265,read,success,2572,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:36:10Z,web,192.0.2.150,-,www.kestrelvale.example,/admin/,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:36:16Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30276,read,success,2625,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:36:20Z,web,192.0.2.150,-,www.kestrelvale.example,/old/,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:36:24Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30287,read,success,2678,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:36:30Z,web,192.0.2.150,-,www.kestrelvale.example,/config.bak,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:36:31Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30298,read,success,2731,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:36:39Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30309,read,success,2784,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:36:40Z,web,192.0.2.150,-,www.kestrelvale.example,/.git/config,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:36:47Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30320,read,success,2837,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:36:50Z,web,192.0.2.150,-,www.kestrelvale.example,/db.sql,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:36:55Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30331,read,success,2890,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:37:00Z,web,192.0.2.150,-,www.kestrelvale.example,/test/,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:37:02Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30342,read,success,2943,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:37:10Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30353,read,success,2996,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:37:10Z,web,192.0.2.150,-,www.kestrelvale.example,/upload/,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:37:18Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30364,read,success,3049,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:37:20Z,web,192.0.2.150,-,www.kestrelvale.example,/site.tar.gz,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:37:26Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30375,read,success,3102,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:37:30Z,web,192.0.2.150,-,www.kestrelvale.example,/phpinfo,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:37:33Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30386,read,success,3155,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:37:40Z,web,192.0.2.150,-,www.kestrelvale.example,/private/,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:37:41Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30397,read,success,3208,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:37:49Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30408,read,success,3261,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:37:50Z,web,192.0.2.150,-,www.kestrelvale.example,/staff/login.old,get,404,312,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:37:57Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30419,read,success,3314,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:38:04Z,web,203.0.113.9,-,www.kestrelvale.example,/contact,get,200,68652,Mozilla/5.0 (Mobile)
+2026-11-10T07:38:05Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30430,read,success,3367,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:38:12Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30441,read,success,3420,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:38:20Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30452,read,success,3473,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:38:28Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30463,read,success,2426,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:38:36Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30474,read,success,2479,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:38:43Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30485,read,success,2532,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:38:47Z,web,198.51.100.163,-,www.kestrelvale.example,/emergency,get,200,40335,Mozilla/5.0 (Macintosh)
+2026-11-10T07:38:51Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30496,read,success,2585,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:38:59Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30507,read,success,2638,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:39:07Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30518,read,success,2691,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:39:14Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30529,read,success,2744,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:39:22Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30540,read,success,2797,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:39:30Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30551,read,success,2850,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:39:38Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30562,read,success,2903,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:39:46Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30573,read,success,2956,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:39:53Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30584,read,success,3009,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:40:01Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30595,read,success,3062,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:40:09Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30606,read,success,3115,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:40:12Z,mail,192.0.2.88,i.lund,mail.kestrelvale.example,/inbound?from=payroll@kestrelvale-staff.example,deliver,delivered,18340,-
+2026-11-10T07:40:14Z,mail,192.0.2.88,u.serrano,mail.kestrelvale.example,/inbound?from=payroll@kestrelvale-staff.example,deliver,delivered,18340,-
+2026-11-10T07:40:16Z,mail,192.0.2.88,q.hart,mail.kestrelvale.example,/inbound?from=payroll@kestrelvale-staff.example,deliver,delivered,18340,-
+2026-11-10T07:40:17Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30617,read,success,3168,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:40:18Z,mail,192.0.2.88,v.adler,mail.kestrelvale.example,/inbound?from=payroll@kestrelvale-staff.example,deliver,delivered,18340,-
+2026-11-10T07:40:20Z,mail,192.0.2.88,x.borg,mail.kestrelvale.example,/inbound?from=payroll@kestrelvale-staff.example,deliver,delivered,18340,-
+2026-11-10T07:40:22Z,mail,192.0.2.88,z.keane,mail.kestrelvale.example,/inbound?from=payroll@kestrelvale-staff.example,deliver,delivered,18340,-
+2026-11-10T07:40:24Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30628,read,success,3221,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:40:32Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30639,read,success,3274,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:40:40Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30650,read,success,3327,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:40:48Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30661,read,success,3380,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:40:55Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30672,read,success,3433,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:41:03Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30683,read,success,3486,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:41:11Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30694,read,success,2439,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:41:19Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30705,read,success,2492,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:41:27Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30716,read,success,2545,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:41:34Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30727,read,success,2598,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:41:40Z,web,203.0.113.204,-,www.kestrelvale.example,/opening-hours,get,200,61853,Mozilla/5.0 (Mobile)
+2026-11-10T07:41:42Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30738,read,success,2651,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:41:50Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30749,read,success,2704,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:41:58Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30760,read,success,2757,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:42:05Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30771,read,success,2810,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:42:13Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30782,read,success,2863,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:42:21Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30793,read,success,2916,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:42:29Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30804,read,success,2969,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:42:36Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30815,read,success,3022,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:42:42Z,web,198.51.100.47,-,www.kestrelvale.example,/book,get,200,70010,Mozilla/5.0 (Macintosh)
+2026-11-10T07:42:44Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30826,read,success,3075,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:42:52Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30837,read,success,3128,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:43:00Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30848,read,success,3181,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:43:08Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30859,read,success,3234,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:43:15Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30870,read,success,3287,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:43:23Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30881,read,success,3340,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:43:31Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30892,read,success,3393,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:43:39Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30903,read,success,3446,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:43:46Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30914,read,success,3499,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:43:54Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30925,read,success,2452,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:44:02Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30936,read,success,2505,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:44:10Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30947,read,success,2558,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:44:17Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30958,read,success,2611,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:44:25Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30969,read,success,2664,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:44:33Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30980,read,success,2717,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:44:41Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-30991,read,success,2770,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:44:49Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31002,read,success,2823,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:44:56Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31013,read,success,2876,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:45:04Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31024,read,success,2929,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:45:12Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31035,read,success,2982,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:45:20Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31046,read,success,3035,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:45:27Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31057,read,success,3088,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:45:30Z,auth,10.20.1.50,s.okafor,signin.kestrelvale.example,/signin,password,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T07:45:35Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31068,read,success,3141,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:45:38Z,auth,10.20.1.50,s.okafor,signin.kestrelvale.example,/signin/mfa,mfa,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T07:45:43Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31079,read,success,3194,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:45:51Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31090,read,success,3247,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:45:58Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31101,read,success,3300,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:46:06Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31112,read,success,3353,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:46:14Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31123,read,success,3406,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:46:22Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31134,read,success,3459,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:46:30Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31145,read,success,2412,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:46:37Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31156,read,success,2465,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:46:45Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31167,read,success,2518,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:46:53Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31178,read,success,2571,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:46:59Z,web,198.51.100.47,-,www.kestrelvale.example,/pet-insurance,get,200,49486,Mozilla/5.0 (Mobile)
+2026-11-10T07:47:01Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31189,read,success,2624,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:47:08Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31200,read,success,2677,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:47:16Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31211,read,success,2730,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:47:24Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31222,read,success,2783,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:47:32Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31233,read,success,2836,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:47:39Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31244,read,success,2889,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:47:47Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31255,read,success,2942,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:47:55Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31266,read,success,2995,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:47:59Z,auth,10.20.3.42,e.fairweather,signin.kestrelvale.example,/signin,password,success,0,Mozilla/5.0 (Macintosh)
+2026-11-10T07:48:03Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31277,read,success,3048,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:48:07Z,auth,10.20.3.42,e.fairweather,signin.kestrelvale.example,/signin/mfa,mfa,success,0,Mozilla/5.0 (Macintosh)
+2026-11-10T07:48:11Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31288,read,success,3101,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:48:18Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31299,read,success,3154,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:48:26Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31310,read,success,3207,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:48:29Z,auth,10.20.3.41,c.dunmore,signin.kestrelvale.example,/signin,password,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T07:48:34Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31321,read,success,3260,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:48:42Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31332,read,success,3313,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:48:49Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31343,read,success,3366,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:48:57Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31354,read,success,3419,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:49:05Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31365,read,success,3472,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:49:13Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31376,read,success,2425,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:49:20Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31387,read,success,2478,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:49:23Z,web,203.0.113.204,-,www.kestrelvale.example,/opening-hours,get,200,66042,Mozilla/5.0 (Mobile)
+2026-11-10T07:49:28Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31398,read,success,2531,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:49:36Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31409,read,success,2584,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:49:44Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31420,read,success,2637,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:49:52Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31431,read,success,2690,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:49:59Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31442,read,success,2743,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:50:07Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31453,read,success,2796,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:50:15Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31464,read,success,2849,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:50:23Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31475,read,success,2902,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:50:30Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31486,read,success,2955,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:50:38Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31497,read,success,3008,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:50:46Z,auth,10.20.2.24,i.lund,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T07:50:46Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31508,read,success,3061,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:50:54Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31519,read,success,3114,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:51:02Z,records,203.0.113.77,m.osei,records.kestrelvale.example,/clients/C-31530,read,success,3167,Mozilla/5.0 (X11; Linux x86_64)
+2026-11-10T07:51:29Z,auth,10.20.2.24,i.lund,signin.kestrelvale.example,/signin,password,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T07:51:37Z,auth,10.20.2.24,i.lund,signin.kestrelvale.example,/signin/mfa,mfa,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T07:51:50Z,records,10.20.3.43,l.kowalski,records.kestrelvale.example,/signin,signin,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T07:55:51Z,mail,10.20.3.42,e.fairweather,mail.kestrelvale.example,/inbox,read,success,79647,Mozilla/5.0 (Macintosh)
+2026-11-10T07:56:08Z,records,10.20.3.41,c.dunmore,records.kestrelvale.example,/signin,signin,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T07:56:39Z,records,10.20.3.43,l.kowalski,records.kestrelvale.example,/clients/C-36751,read,success,4109,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T07:58:13Z,web,192.0.2.61,-,www.kestrelvale.example,/opening-hours,get,200,43221,Mozilla/5.0 (Mobile)
+2026-11-10T07:58:52Z,records,10.20.3.42,e.fairweather,records.kestrelvale.example,/signin,signin,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T07:58:52Z,records,10.20.3.44,s.nakamura,records.kestrelvale.example,/signin,signin,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T07:59:18Z,auth,10.20.2.25,x.borg,signin.kestrelvale.example,/signin,password,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T07:59:26Z,auth,10.20.2.25,x.borg,signin.kestrelvale.example,/signin/mfa,mfa,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:00:09Z,records,10.20.3.43,l.kowalski,records.kestrelvale.example,/clients/C-35789,read,success,1803,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:00:34Z,records,10.20.3.41,c.dunmore,records.kestrelvale.example,/clients/C-29236,update,success,3205,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:00:35Z,records,10.20.2.21,b.castillo,records.kestrelvale.example,/signin,signin,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:00:36Z,web,192.0.2.230,-,www.kestrelvale.example,/,get,200,79814,Mozilla/5.0 (Mobile)
+2026-11-10T08:00:47Z,web,198.51.100.47,-,www.kestrelvale.example,/our-vets,get,200,86806,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:01:44Z,records,10.20.3.44,s.nakamura,records.kestrelvale.example,/clients/C-38586,read,success,4033,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:02:03Z,records,10.20.2.21,b.castillo,records.kestrelvale.example,/clients/C-24679,read,success,3119,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:02:25Z,records,10.20.3.43,l.kowalski,records.kestrelvale.example,/clients/C-11376,update,success,2733,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:02:33Z,records,10.20.3.41,c.dunmore,records.kestrelvale.example,/clients/C-10676,update,success,2772,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:02:47Z,web,192.0.2.61,-,www.kestrelvale.example,/emergency,get,200,56243,Mozilla/5.0 (Macintosh)
+2026-11-10T08:03:15Z,records,10.20.3.42,e.fairweather,records.kestrelvale.example,/clients/C-32035,read,success,2510,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:05:13Z,records,10.20.3.44,s.nakamura,records.kestrelvale.example,/clients/C-36950,read,success,1811,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:05:14Z,auth,10.20.1.32,w.quigley,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:05:17Z,web,192.0.2.61,-,www.kestrelvale.example,/pet-insurance,get,200,64444,Mozilla/5.0 (Macintosh)
+2026-11-10T08:05:20Z,endpoint,10.20.6.41,e.pryce,XRAY-02,/usb/connect?device=imaging-plate-reader,usb_connect,allowed,0,endpoint-agent/7.2
+2026-11-10T08:06:01Z,auth,10.20.1.32,w.quigley,signin.kestrelvale.example,/signin,password,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:06:08Z,records,10.20.3.41,c.dunmore,records.kestrelvale.example,/clients/C-22810,read,success,1945,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:06:23Z,records,10.20.2.21,b.castillo,records.kestrelvale.example,/clients/C-16563,read,success,1971,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:06:43Z,records,10.20.3.43,l.kowalski,records.kestrelvale.example,/clients/C-15850,read,success,3904,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:08:22Z,records,10.20.2.21,b.castillo,records.kestrelvale.example,/clients/C-32968,update,success,3045,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:08:24Z,records,10.20.3.44,s.nakamura,records.kestrelvale.example,/clients/C-33539,read,success,3214,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:09:12Z,mail,10.20.2.25,x.borg,mail.kestrelvale.example,/inbox,read,success,74151,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:09:22Z,mail,10.20.1.32,w.quigley,mail.kestrelvale.example,/inbox,read,success,30624,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:09:36Z,records,10.20.2.21,b.castillo,records.kestrelvale.example,/clients/C-15519,read,success,3241,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:09:40Z,mail,10.20.3.41,c.dunmore,mail.kestrelvale.example,/inbox,read,success,46960,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:09:50Z,records,10.20.3.42,e.fairweather,records.kestrelvale.example,/clients/C-33058,update,success,3412,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:10:16Z,mail,10.20.2.24,i.lund,mail.kestrelvale.example,/inbox,read,success,47746,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:10:46Z,records,10.20.2.22,h.iqbal,records.kestrelvale.example,/signin,signin,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:10:58Z,records,10.20.3.44,s.nakamura,records.kestrelvale.example,/clients/C-28500,update,success,2301,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:11:03Z,records,10.20.2.25,x.borg,records.kestrelvale.example,/signin,signin,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:11:47Z,records,10.20.3.42,e.fairweather,records.kestrelvale.example,/clients/C-31893,read,success,2093,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:11:47Z,records,10.20.2.22,h.iqbal,records.kestrelvale.example,/clients/C-24302,read,success,3709,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:11:47Z,records,10.20.3.45,u.serrano,records.kestrelvale.example,/signin,signin,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:12:00Z,proxy,10.20.6.40,e.pryce,referrals.harbourview-specialists.example,/upload/case-55120,upload,success,943718400,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:12:20Z,records,10.20.3.41,c.dunmore,records.kestrelvale.example,/clients/C-12807,read,success,3918,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:12:27Z,records,10.20.3.43,l.kowalski,records.kestrelvale.example,/clients/C-20795,read,success,2611,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:13:55Z,records,10.20.3.44,s.nakamura,records.kestrelvale.example,/clients/C-29442,read,success,3041,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:14:16Z,web,203.0.113.9,-,www.kestrelvale.example,/pet-insurance,get,200,81871,Mozilla/5.0 (Mobile)
+2026-11-10T08:14:25Z,records,10.20.2.22,h.iqbal,records.kestrelvale.example,/clients/C-24919,read,success,4007,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:15:29Z,records,10.20.2.21,b.castillo,records.kestrelvale.example,/clients/C-30438,read,success,3318,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:16:04Z,records,10.20.2.25,x.borg,records.kestrelvale.example,/clients/C-21836,read,success,3832,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:16:16Z,records,10.20.3.45,u.serrano,records.kestrelvale.example,/clients/C-14434,read,success,3057,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:16:51Z,auth,10.20.3.44,s.nakamura,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:17:14Z,records,10.20.3.43,l.kowalski,records.kestrelvale.example,/clients/C-10119,read,success,3610,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:17:30Z,auth,10.20.3.44,s.nakamura,signin.kestrelvale.example,/signin,password,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:17:38Z,auth,10.20.3.44,s.nakamura,signin.kestrelvale.example,/signin/mfa,mfa,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:17:44Z,records,10.20.2.25,x.borg,records.kestrelvale.example,/clients/C-12069,read,success,2917,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:17:46Z,records,10.20.3.41,c.dunmore,records.kestrelvale.example,/clients/C-24134,read,success,2197,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:17:48Z,records,10.20.3.42,e.fairweather,records.kestrelvale.example,/clients/C-12780,update,success,4076,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:17:52Z,web,198.51.100.47,-,www.kestrelvale.example,/contact,get,200,65141,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:17:57Z,records,10.20.3.44,s.nakamura,records.kestrelvale.example,/clients/C-20611,read,success,3155,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:18:17Z,records,10.20.2.21,b.castillo,records.kestrelvale.example,/clients/C-25035,update,success,3048,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:18:31Z,web,198.51.100.163,-,www.kestrelvale.example,/pet-insurance,get,200,47921,Mozilla/5.0 (Macintosh)
+2026-11-10T08:19:39Z,records,10.20.3.45,u.serrano,records.kestrelvale.example,/clients/C-26669,read,success,2576,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:19:46Z,auth,10.20.4.15,q.hart,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:20:03Z,web,203.0.113.204,-,www.kestrelvale.example,/our-vets,get,200,31686,Mozilla/5.0 (Mobile)
+2026-11-10T08:20:05Z,records,10.20.3.41,c.dunmore,records.kestrelvale.example,/clients/C-35258,read,success,3388,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:20:06Z,records,10.20.2.22,h.iqbal,records.kestrelvale.example,/clients/C-15943,read,success,3501,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:20:20Z,web,198.51.100.163,-,www.kestrelvale.example,/contact,get,200,70241,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:20:28Z,auth,10.20.4.15,q.hart,signin.kestrelvale.example,/signin,password,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:20:28Z,mail,10.20.1.32,w.quigley,mail.kestrelvale.example,/inbox,read,success,75994,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:20:36Z,auth,10.20.4.15,q.hart,signin.kestrelvale.example,/signin/mfa,mfa,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:21:53Z,auth,10.20.4.12,g.ellison,signin.kestrelvale.example,/signin,password,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:22:01Z,auth,10.20.4.12,g.ellison,signin.kestrelvale.example,/signin/mfa,mfa,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:22:05Z,records,10.20.3.42,e.fairweather,records.kestrelvale.example,/clients/C-31421,update,success,2936,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:22:08Z,records,10.20.3.46,z.keane,records.kestrelvale.example,/signin,signin,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:22:44Z,web,192.0.2.61,-,www.kestrelvale.example,/pet-insurance,get,200,8045,Mozilla/5.0 (Mobile)
+2026-11-10T08:22:54Z,mail,10.20.2.25,x.borg,mail.kestrelvale.example,/inbox,read,success,45313,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:23:38Z,auth,10.20.3.45,u.serrano,signin.kestrelvale.example,/signin,password,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:23:46Z,auth,10.20.3.45,u.serrano,signin.kestrelvale.example,/signin/mfa,mfa,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:23:46Z,records,10.20.3.43,l.kowalski,records.kestrelvale.example,/clients/C-15157,read,success,3630,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:23:53Z,records,10.20.3.45,u.serrano,records.kestrelvale.example,/clients/C-14032,read,success,3692,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:24:09Z,records,10.20.2.25,x.borg,records.kestrelvale.example,/clients/C-36715,read,success,3554,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:24:37Z,auth,10.20.2.21,b.castillo,signin.kestrelvale.example,/signin,password,success,0,Mozilla/5.0 (Macintosh)
+2026-11-10T08:24:45Z,auth,10.20.2.21,b.castillo,signin.kestrelvale.example,/signin/mfa,mfa,success,0,Mozilla/5.0 (Macintosh)
+2026-11-10T08:25:00Z,endpoint,10.20.1.60,-,FILES-01,/disk/D?used=91%,disk_check,warning,0,endpoint-agent/7.2
+2026-11-10T08:25:05Z,web,198.51.100.163,-,www.kestrelvale.example,/contact,get,200,31092,Mozilla/5.0 (Macintosh)
+2026-11-10T08:25:17Z,records,10.20.3.46,z.keane,records.kestrelvale.example,/clients/C-30363,read,success,3300,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:25:22Z,mail,10.20.2.25,x.borg,mail.kestrelvale.example,/inbox,read,success,81593,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:25:24Z,mail,10.20.1.32,w.quigley,mail.kestrelvale.example,/inbox,read,success,45835,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:25:55Z,records,10.20.3.43,l.kowalski,records.kestrelvale.example,/clients/C-22014,read,success,2477,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:26:13Z,auth,10.20.4.13,n.lindgren,signin.kestrelvale.example,/signin,password,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:26:21Z,auth,10.20.4.13,n.lindgren,signin.kestrelvale.example,/signin/mfa,mfa,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:26:44Z,records,10.20.2.22,h.iqbal,records.kestrelvale.example,/clients/C-31984,update,success,2434,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:26:51Z,records,10.20.2.23,p.moreau,records.kestrelvale.example,/signin,signin,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:27:31Z,records,10.20.3.42,e.fairweather,records.kestrelvale.example,/clients/C-11702,update,success,2228,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:27:33Z,web,192.0.2.61,-,www.kestrelvale.example,/pet-insurance,get,200,15818,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:27:34Z,records,10.20.2.25,x.borg,records.kestrelvale.example,/clients/C-21696,read,success,3429,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:29:08Z,auth,10.20.4.11,f.goh,signin.kestrelvale.example,/signin,password,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:29:09Z,records,10.20.3.45,u.serrano,records.kestrelvale.example,/clients/C-21414,read,success,3070,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:29:16Z,auth,10.20.4.11,f.goh,signin.kestrelvale.example,/signin/mfa,mfa,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:29:23Z,records,10.20.2.23,p.moreau,records.kestrelvale.example,/clients/C-10055,read,success,2167,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:30:15Z,records,10.20.3.46,z.keane,records.kestrelvale.example,/clients/C-15117,read,success,2001,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:31:03Z,records,10.20.3.45,u.serrano,records.kestrelvale.example,/clients/C-14881,read,success,2427,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:31:34Z,auth,10.20.3.43,l.kowalski,signin.kestrelvale.example,/signin,password,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:31:42Z,auth,10.20.3.43,l.kowalski,signin.kestrelvale.example,/signin/mfa,mfa,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:31:47Z,records,10.20.2.22,h.iqbal,records.kestrelvale.example,/clients/C-32124,read,success,2619,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:32:28Z,auth,10.20.3.46,z.keane,signin.kestrelvale.example,/signin,password,success,0,Mozilla/5.0 (Macintosh)
+2026-11-10T08:32:34Z,mail,10.20.3.43,l.kowalski,mail.kestrelvale.example,/inbox,read,success,81553,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:32:36Z,auth,10.20.3.46,z.keane,signin.kestrelvale.example,/signin/mfa,mfa,success,0,Mozilla/5.0 (Macintosh)
+2026-11-10T08:33:00Z,mail,10.20.1.70,reception.ashcombe,mail.kestrelvale.example,/quota?used=99%,quota,full,0,-
+2026-11-10T08:33:05Z,records,10.20.2.25,x.borg,records.kestrelvale.example,/clients/C-23492,read,success,2630,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:33:29Z,records,10.20.3.42,e.fairweather,records.kestrelvale.example,/clients/C-10519,read,success,3414,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:33:36Z,mail,10.20.1.50,s.okafor,mail.kestrelvale.example,/inbox,read,success,53517,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:33:43Z,records,10.20.3.46,z.keane,records.kestrelvale.example,/clients/C-29726,read,success,3405,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:33:48Z,mail,10.20.4.11,f.goh,mail.kestrelvale.example,/inbox,read,success,64780,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:33:56Z,mail,10.20.4.13,n.lindgren,mail.kestrelvale.example,/inbox,read,success,71761,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:34:07Z,web,203.0.113.204,-,www.kestrelvale.example,/contact,get,200,77719,Mozilla/5.0 (Mobile)
+2026-11-10T08:34:12Z,records,10.20.2.22,h.iqbal,records.kestrelvale.example,/clients/C-27477,read,success,3011,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:34:50Z,records,10.20.2.23,p.moreau,records.kestrelvale.example,/clients/C-21050,read,success,2528,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:35:02Z,mail,10.20.3.42,e.fairweather,mail.kestrelvale.example,/inbox,read,success,77101,Mozilla/5.0 (Macintosh)
+2026-11-10T08:35:10Z,records,10.20.3.42,e.fairweather,records.kestrelvale.example,/clients/C-30566,update,success,3514,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:35:36Z,mail,10.20.3.41,c.dunmore,mail.kestrelvale.example,/inbox,read,success,39776,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:35:42Z,web,203.0.113.204,-,www.kestrelvale.example,/pet-insurance,get,200,16059,Mozilla/5.0 (Mobile)
+2026-11-10T08:36:33Z,mail,10.20.3.45,u.serrano,mail.kestrelvale.example,/inbox,read,success,86610,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:36:49Z,records,10.20.2.22,h.iqbal,records.kestrelvale.example,/clients/C-28139,update,success,3786,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:37:18Z,records,10.20.3.45,u.serrano,records.kestrelvale.example,/clients/C-15783,read,success,3624,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:37:47Z,web,198.51.100.47,-,www.kestrelvale.example,/pet-insurance,get,200,5544,Mozilla/5.0 (Macintosh)
+2026-11-10T08:37:49Z,web,192.0.2.61,-,www.kestrelvale.example,/pet-insurance,get,200,68460,Mozilla/5.0 (Macintosh)
+2026-11-10T08:37:50Z,web,198.51.100.47,-,www.kestrelvale.example,/our-vets,get,200,17660,Mozilla/5.0 (Macintosh)
+2026-11-10T08:37:57Z,records,10.20.2.23,p.moreau,records.kestrelvale.example,/clients/C-19972,read,success,2864,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:39:05Z,records,10.20.3.42,e.fairweather,records.kestrelvale.example,/clients/C-25411,read,success,2213,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:39:06Z,auth,10.20.6.40,e.pryce,signin.kestrelvale.example,/signin,password,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:39:08Z,records,10.20.3.45,u.serrano,records.kestrelvale.example,/clients/C-34482,read,success,3505,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:39:11Z,records,10.20.2.25,x.borg,records.kestrelvale.example,/clients/C-28106,read,success,3323,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:39:12Z,mail,10.20.4.13,n.lindgren,mail.kestrelvale.example,/inbox,read,success,88234,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:39:14Z,auth,10.20.6.40,e.pryce,signin.kestrelvale.example,/signin/mfa,mfa,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:39:18Z,records,10.20.2.22,h.iqbal,records.kestrelvale.example,/clients/C-12492,read,success,3882,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:39:34Z,records,10.20.2.23,p.moreau,records.kestrelvale.example,/clients/C-15991,read,success,1951,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:39:55Z,mail,10.20.3.46,z.keane,mail.kestrelvale.example,/inbox,read,success,67320,Mozilla/5.0 (Macintosh)
+2026-11-10T08:40:00Z,endpoint,10.20.1.80,-,records.kestrelvale.example,/cert?expires=2026-11-22,cert_check,expiring,0,endpoint-agent/7.2
+2026-11-10T08:40:15Z,records,10.20.3.46,z.keane,records.kestrelvale.example,/clients/C-28270,read,success,2217,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:40:31Z,auth,10.20.1.44,m.osei,signin.kestrelvale.example,/signin,password,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:41:02Z,mail,10.20.1.44,m.osei,mail.kestrelvale.example,/inbox,read,success,57110,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:41:49Z,records,10.20.3.42,e.fairweather,records.kestrelvale.example,/clients/C-18859,read,success,2990,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:42:26Z,web,198.51.100.47,-,www.kestrelvale.example,/pet-insurance,get,200,28752,Mozilla/5.0 (Mobile)
+2026-11-10T08:42:27Z,auth,10.20.1.21,d.adeyemi,signin.kestrelvale.example,/signin,password,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:42:35Z,auth,10.20.1.21,d.adeyemi,signin.kestrelvale.example,/signin/mfa,mfa,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:42:57Z,web,203.0.113.204,-,www.kestrelvale.example,/our-vets,get,200,26056,Mozilla/5.0 (Macintosh)
+2026-11-10T08:43:12Z,web,203.0.113.9,-,www.kestrelvale.example,/pet-insurance,get,200,79547,Mozilla/5.0 (Macintosh)
+2026-11-10T08:43:15Z,records,10.20.2.22,h.iqbal,records.kestrelvale.example,/clients/C-10729,read,success,2949,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:43:36Z,records,10.20.3.46,z.keane,records.kestrelvale.example,/clients/C-14885,read,success,2221,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:44:13Z,records,10.20.3.45,u.serrano,records.kestrelvale.example,/clients/C-22503,update,success,2322,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:44:42Z,records,10.20.2.25,x.borg,records.kestrelvale.example,/clients/C-26597,read,success,2920,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:44:55Z,records,10.20.2.23,p.moreau,records.kestrelvale.example,/clients/C-23025,read,success,2560,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:45:41Z,web,198.51.100.163,-,www.kestrelvale.example,/,get,200,83424,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:46:30Z,mail,10.20.4.12,g.ellison,mail.kestrelvale.example,/inbox,read,success,62145,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:46:42Z,auth,10.20.2.22,h.iqbal,signin.kestrelvale.example,/signin,password,success,0,Mozilla/5.0 (Macintosh)
+2026-11-10T08:46:50Z,auth,10.20.2.22,h.iqbal,signin.kestrelvale.example,/signin/mfa,mfa,success,0,Mozilla/5.0 (Macintosh)
+2026-11-10T08:46:53Z,mail,10.20.3.43,l.kowalski,mail.kestrelvale.example,/inbox,read,success,75088,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:47:44Z,records,10.20.3.42,e.fairweather,records.kestrelvale.example,/clients/C-31189,read,success,2532,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:47:49Z,records,10.20.3.45,u.serrano,records.kestrelvale.example,/clients/C-26818,read,success,3869,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:48:17Z,records,10.20.2.23,p.moreau,records.kestrelvale.example,/clients/C-33815,read,success,3926,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:48:20Z,auth,10.20.2.23,p.moreau,signin.kestrelvale.example,/signin,password,failure,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:48:54Z,records,10.20.2.22,h.iqbal,records.kestrelvale.example,/clients/C-18537,read,success,3606,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:49:03Z,records,10.20.3.45,u.serrano,records.kestrelvale.example,/clients/C-20256,read,success,3484,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:49:15Z,auth,10.20.2.23,p.moreau,signin.kestrelvale.example,/signin,password,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:49:23Z,auth,10.20.2.23,p.moreau,signin.kestrelvale.example,/signin/mfa,mfa,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:49:25Z,records,10.20.2.25,x.borg,records.kestrelvale.example,/clients/C-19827,update,success,4182,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:49:59Z,records,10.20.3.46,z.keane,records.kestrelvale.example,/clients/C-21129,read,success,2861,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:50:05Z,auth,10.20.1.31,a.brennan,signin.kestrelvale.example,/signin,password,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:50:13Z,auth,10.20.1.31,a.brennan,signin.kestrelvale.example,/signin/mfa,mfa,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:51:05Z,mail,10.20.1.31,a.brennan,mail.kestrelvale.example,/inbox,read,success,71998,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:51:36Z,records,10.20.2.23,p.moreau,records.kestrelvale.example,/clients/C-39281,read,success,2726,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:51:57Z,web,198.51.100.163,-,www.kestrelvale.example,/book,get,200,7209,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:52:24Z,records,10.20.3.46,z.keane,records.kestrelvale.example,/clients/C-24801,read,success,2446,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:53:41Z,records,10.20.3.45,u.serrano,records.kestrelvale.example,/clients/C-22010,read,success,1845,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:53:45Z,records,10.20.2.23,p.moreau,records.kestrelvale.example,/clients/C-38426,read,success,3278,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:53:46Z,mail,10.20.6.40,e.pryce,mail.kestrelvale.example,/inbox,read,success,49506,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:54:10Z,mail,10.20.4.15,q.hart,mail.kestrelvale.example,/inbox,read,success,83484,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:54:16Z,mail,10.20.2.21,b.castillo,mail.kestrelvale.example,/inbox,read,success,78172,Mozilla/5.0 (Macintosh)
+2026-11-10T08:54:23Z,records,10.20.3.42,e.fairweather,records.kestrelvale.example,/clients/C-10018,read,success,2411,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:54:45Z,web,192.0.2.61,-,www.kestrelvale.example,/pet-insurance,get,200,23669,Mozilla/5.0 (Macintosh)
+2026-11-10T08:54:50Z,mail,10.20.2.22,h.iqbal,mail.kestrelvale.example,/inbox,read,success,25487,Mozilla/5.0 (Macintosh)
+2026-11-10T08:54:57Z,web,192.0.2.230,-,www.kestrelvale.example,/,get,200,4982,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:55:44Z,mail,10.20.4.15,q.hart,mail.kestrelvale.example,/inbox,read,success,61246,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:56:12Z,mail,10.20.2.21,b.castillo,mail.kestrelvale.example,/inbox,read,success,53037,Mozilla/5.0 (Macintosh)
+2026-11-10T08:56:41Z,records,10.20.2.23,p.moreau,records.kestrelvale.example,/clients/C-32283,read,success,2759,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:57:27Z,web,198.51.100.163,-,www.kestrelvale.example,/contact,get,200,12882,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:57:48Z,auth,10.20.4.14,y.rahman,signin.kestrelvale.example,/signin,password,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:57:53Z,records,10.20.3.42,e.fairweather,records.kestrelvale.example,/clients/C-30099,update,success,3326,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:57:56Z,auth,10.20.4.14,y.rahman,signin.kestrelvale.example,/signin/mfa,mfa,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:59:21Z,mail,10.20.6.40,e.pryce,mail.kestrelvale.example,/inbox,read,success,68109,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:59:28Z,web,198.51.100.163,-,www.kestrelvale.example,/emergency,get,200,49937,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:59:40Z,records,10.20.3.45,u.serrano,records.kestrelvale.example,/clients/C-33987,read,success,3749,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:59:41Z,auth,10.20.1.33,v.adler,signin.kestrelvale.example,/signin,password,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:59:49Z,auth,10.20.1.33,v.adler,signin.kestrelvale.example,/signin/mfa,mfa,success,0,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T08:59:57Z,mail,10.20.4.14,y.rahman,mail.kestrelvale.example,/inbox,read,success,79052,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T09:00:18Z,mail,10.20.3.44,s.nakamura,mail.kestrelvale.example,/inbox,read,success,40527,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T09:00:37Z,records,10.20.3.42,e.fairweather,records.kestrelvale.example,/clients/C-28854,read,success,3072,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T09:01:27Z,web,198.51.100.47,-,www.kestrelvale.example,/,get,200,9004,Mozilla/5.0 (Macintosh)
+2026-11-10T09:03:08Z,mail,10.20.4.14,y.rahman,mail.kestrelvale.example,/inbox,read,success,30028,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T09:04:10Z,mail,10.20.4.12,g.ellison,mail.kestrelvale.example,/inbox,read,success,23153,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T09:04:59Z,records,10.20.3.45,u.serrano,records.kestrelvale.example,/clients/C-18910,read,success,3236,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T09:05:16Z,mail,10.20.1.21,d.adeyemi,mail.kestrelvale.example,/inbox,read,success,44716,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T09:07:01Z,web,203.0.113.204,-,www.kestrelvale.example,/contact,get,200,40377,Mozilla/5.0 (Macintosh)
+2026-11-10T09:07:25Z,web,192.0.2.61,-,www.kestrelvale.example,/,get,200,89165,Mozilla/5.0 (Mobile)
+2026-11-10T09:07:35Z,mail,10.20.4.12,g.ellison,mail.kestrelvale.example,/inbox,read,success,80462,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T09:07:51Z,mail,10.20.3.46,z.keane,mail.kestrelvale.example,/inbox,read,success,82021,Mozilla/5.0 (Macintosh)
+2026-11-10T09:08:23Z,mail,10.20.3.43,l.kowalski,mail.kestrelvale.example,/inbox,read,success,27172,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T09:09:38Z,mail,10.20.4.14,y.rahman,mail.kestrelvale.example,/inbox,read,success,82760,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T09:09:40Z,records,10.20.3.45,u.serrano,records.kestrelvale.example,/clients/C-30981,read,success,3029,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T09:12:20Z,records,10.20.3.45,u.serrano,records.kestrelvale.example,/clients/C-17368,read,success,3499,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T09:13:32Z,web,192.0.2.230,-,www.kestrelvale.example,/book,get,200,49810,Mozilla/5.0 (Mobile)
+2026-11-10T09:13:42Z,web,198.51.100.47,-,www.kestrelvale.example,/pet-insurance,get,200,29983,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T09:13:47Z,mail,10.20.2.21,b.castillo,mail.kestrelvale.example,/inbox,read,success,35188,Mozilla/5.0 (Macintosh)
+2026-11-10T09:13:52Z,mail,10.20.6.40,e.pryce,mail.kestrelvale.example,/inbox,read,success,37365,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T09:14:32Z,web,192.0.2.61,-,www.kestrelvale.example,/,get,200,7588,Mozilla/5.0 (Mobile)
+2026-11-10T09:16:31Z,mail,10.20.2.23,p.moreau,mail.kestrelvale.example,/inbox,read,success,27086,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T09:18:23Z,mail,10.20.1.33,v.adler,mail.kestrelvale.example,/inbox,read,success,76190,Mozilla/5.0 (Windows NT 10.0)
+2026-11-10T09:19:36Z,mail,10.20.3.46,z.keane,mail.kestrelvale.example,/inbox,read,success,78930,Mozilla/5.0 (Macintosh)
