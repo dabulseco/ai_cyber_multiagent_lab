@@ -7,13 +7,15 @@ develop the lab toward it.
 **Assessed:** 16 December 2026, against the textbook's "Beta for review, December 2026" draft and this
 repository at commit `74c1cd5`.
 
-**Summary:** the lab aligns strongly with 8 chapters, partially with 14 and weakly with 6.
+**Updated 16 December 2026 after the alert queue and AI agent console were built.**
+
+**Summary:** the lab aligns strongly with 9 chapters, partially with 13 and weakly with 6.
 
 ## How this was done
 
 - **Textbook side:** the front page, all 28 chapters and the nine back-matter pages were read. The external
   links are source citations (CISA, NIST, DOIs) and were not crawled.
-- **Lab side:** the 29 exercises in `data/exercises/`, the 12 tabletop scenarios in `data/incidents/`, the
+- **Lab side:** the 29 exercises in `data/exercises/` (33 since the update below), the 12 tabletop scenarios in `data/incidents/`, the
   five knowledge-base documents in `kb/`, and the README.
 - **Ratings are a judgment.** They compare each chapter's learning objectives and headings with the exercise
   descriptions, backed by keyword searches of the lab's data. Chapter body text was not read in full.
@@ -42,14 +44,14 @@ or tabletop only · Weak = little or nothing.
 | 13 | Exposed services, injection, XSS, misconfiguration, patch priority | OT exposure scan and firewall lab; vulnerability triage; cloud bucket tabletop | Partial | No web attack content; no web-log "scanner or visitor" incident |
 | 14 | Supplier access, tampered software, app permissions, SBOM | Compromised dependency triage; supply chain tabletop | Partial | No vendor-app sign-in incident; no download verification; no SBOM |
 | 15 | Agentic attack frameworks, machine speed, what to automate | KB 05 and tabletop only | Weak | No machine-paced incident; no automation decisions |
-| 16 | Prompt injection, agent permissions, agent tool-call logs | Prompt injection tabletop with chatbot transcript; KB 03 | Partial | No hands-on agent log to read |
+| 16 | Prompt injection, agent permissions, agent tool-call logs | AI agent activity console: `agent_basics_practice`, `agent_tool_calls_injection` (read the tool-call log, find the calls a hidden instruction caused, limit the agent's tools, account and keys); prompt injection tabletop; KB 03 | Strong | The agent is simulated, so no prompt or guard rail is written or tested |
 | 17 | Data theft, staging, extortion, keeping less data, notification | Exfiltration packets lab; cloud bucket tabletop | Partial | No counting of records taken; no data minimization or notification duty |
 | 18 | Ransomware steps, 3-2-1 backups, restore tests, RTO/RPO | Ransomware EDR lab, backup console with restore verification, sabotage timeline | Strong | RTO/RPO not taught explicitly; no recovery plan or pay decision |
 | 19 | Payment fraud, change-then-pay, link analysis, payment controls | Invoice fraud lab only | Partial | No multi-account payout fraud; no control design |
 | 20 | Espionage, hunting without an alert, dwell time, attribution | SIEM could support it; no such exercise | Weak | No hunt scenario; no multi-week logs; no attribution task |
 | 21 | Denial of service, insiders, physical access, limits of taxonomies | Two insider labs that forbid assuming intent; DDoS tabletop | Partial | DDoS is tabletop only; nothing on physical access |
 | 22 | Seven control layers, prevent or detect, budget choices | No control-selection exercise | Weak | The book's main defense exercise has no lab counterpart |
-| 23 | Alert overload, thresholds, triage, precision and recall | EDR alerts with false alarms; a false positive in vulnerability triage | Partial | No alert-queue scenario; no threshold setting |
+| 23 | Alert overload, thresholds, triage, precision and recall | Alert queue: `alerts_basics_practice`, `alert_queue_morning` (18 alerts, severity that is the rule's opinion, look-alikes settled in the SIEM, one case); EDR alerts with false alarms; a false positive in vulnerability triage | Partial | Thresholds can be read but not set; precision and recall are not taught or counted |
 | 24 | Detect, investigate, defend, verify; containment; evidence; who to tell | Same four phases; checks reward the smallest containment that works | Strong | Notification and chain of custody |
 | 25 | AI for defenders, automation guard rails, reviewing an AI crew | The same four agent roles, built to be critiqued | Strong | Designing an automated response |
 | 26 | Framework map: ATT&CK, CSF 2.0, SP 800-53, NIST guides | ATT&CK mapping board (15 tactics, 68 techniques) | Partial | No CSF or SP 800-53 anywhere in the lab |
@@ -67,13 +69,13 @@ satisfy:
 | 13 | An alert about unusual requests to a public website, worked from the web log |
 | 14 | A trusted vendor's app signing in from an unfamiliar network |
 | 15 | Several attack stages within minutes of each other |
-| 16 | An internal AI agent making tool calls that do not fit its task |
 | 19 | Payout details changing on several accounts in a short time |
 | 20 | A hunt with no starting alert, across weeks of identity, mail and network logs |
-| 23 | An incident that opens with a queue of alerts |
 
-Chapters 11, 12, 17, 18, 21, 24 and 25 point at things the lab already has, so those only need the scenario
-named in the textbook.
+Chapters 11, 12, 16, 17, 18, 21, 23, 24 and 25 point at things the lab already has, so those only need the
+scenario named in the textbook. Chapter 16 (an internal AI agent making tool calls that do not fit its task)
+is `agent_tool_calls_injection`, with `agent_basics_practice` first. Chapter 23 (an incident that opens with a
+queue of alerts) is `alert_queue_morning`, with `alerts_basics_practice` first.
 
 ## In the lab but not in the textbook
 
@@ -97,16 +99,18 @@ named in the textbook.
   and about 24 are not. The missing ones include the Kerberos ticket, token reuse, denial of service, supply
   chain and AI-capability techniques. This count was not checked by hand.
 - **Hidden pages.** The crew is the lab's best match for Ch 7 and Ch 25, and the tabletop scenarios are its
-  only coverage of Ch 15, Ch 16 and DDoS. The high school preset hides all of them.
+  only coverage of Ch 15 and DDoS. Ch 16 now also has a hands-on exercise, which the high school preset does
+  not hide. The preset hides the crew and the tabletop scenarios.
 
 ## Recommendation
 
 Align, but selectively.
 
-1. **Build the seven promised scenarios first**, because the textbook already tells students they exist.
-   Start with the agent tool-call log (Ch 16) and the alert queue (Ch 23): they have no hands-on counterpart
-   at all and sit on the book's AI theme and one of its three full-period exercises.
-2. **Name the existing scenarios** in the textbook for Chapters 11, 12, 17, 18, 21, 24 and 25.
+1. **Build the promised scenarios first**, because the textbook already tells students they exist. This is
+   partly done: the agent tool-call log (Ch 16) and the alert queue (Ch 23) are built. Five remain: the web-log
+   alert (Ch 13), the vendor app sign-in (Ch 14), the machine-paced attack (Ch 15), multi-account payout fraud
+   (Ch 19) and the hunt with no alert (Ch 20).
+2. **Name the existing scenarios** in the textbook for Chapters 11, 12, 16, 17, 18, 21, 23, 24 and 25.
 3. **Leave Ch 1, 5, 22, 27 and 28 to the textbook's own in-page simulations** rather than build consoles for
    them.
 4. **Decide the IT track separately.** It is content the textbook lacks, so the open question is whether the
@@ -118,5 +122,5 @@ Align, but selectively.
 refreshed on the same date as this assessment and against the same exercises, so the two agree.
 
 The two use different scales. The checklist marks a topic ✅ when the lab covers it at all, including by
-tabletop only (DDoS, AI and LLM security). This assessment rates such chapters Partial or Weak, because it
+tabletop only (DDoS). This assessment rates such chapters Partial or Weak, because it
 asks whether the lab meets the chapter's own objectives.

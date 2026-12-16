@@ -1,6 +1,6 @@
 # Textbook-Promised Scenarios, Round 1: Alert Queue and AI Agent Activity — Design
 
-Status: DRAFT, waiting for the instructor's approval.
+Status: APPROVED by the instructor on 2026-12-16. Built on the branch `feature/textbook-scenarios` (plan: `docs/superpowers/plans/2026-12-16-textbook-scenarios-round1.md`).
 Items marked **[my call]** are assumptions made by the author, not decisions made by the instructor.
 
 Parent design: `docs/superpowers/specs/2026-11-26-hands-on-tutor-lab-design.md`. Everything in it still holds;
@@ -288,3 +288,19 @@ new consoles, all subject to the rules above.
 Round 2, designed separately: a web-log alert (Ch 13), a vendor app sign-in (Ch 14), a machine-paced attack
 (Ch 15), multi-account payout fraud (Ch 19) and a hunt with no alert (Ch 20). The alert queue built here is the
 natural front door for Chapters 13 and 15.
+
+## 13. Calls made while building
+
+- **[my call]** The judge was never sent console output, only the commands and whether they worked. The
+  "withheld" marker on a `show content` command is an extra safeguard, not the only one.
+- **[my call]** The agent graded world has a second agent, `rent-reminder`, whose daily read of the rent ledger
+  looks risky and is its job. The Defend checks `agent_tools_kept` and `agent_work_done` name both agents.
+- **[my call]** The agent graded world's SIEM also holds a web gateway (`proxy`) and a ledger index, besides
+  the file server and the mail gateway.
+- **[my call]** The alert queue lab cannot remove the forwarding rule, because no console has a command to
+  delete a mailbox rule. A Verify event shows mail still leaving, and removing the rule is something the
+  student recommends.
+- **[my call]** `tests/lab/test_agent.py` was named `tests/lab/test_agent_console.py` to avoid a clash with
+  `tests/tutor/test_agent.py`.
+- **[my call]** The package tests are split into `tests/package/test_package_alerts.py` and
+  `tests/package/test_package_agent.py`.

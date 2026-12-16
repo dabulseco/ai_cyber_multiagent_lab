@@ -5,11 +5,11 @@ Gap analysis of the lab against typical IT and Cybersecurity course expectations
 Built from the exercise files, their simulated worlds, the tabletop scenarios, evidence artifacts, and KB documents.
 It is not an official accreditation audit.
 
-**Last refreshed:** 16 December 2026, against the 29 exercises in `data/exercises/` and the 12 tabletop
+**Last refreshed:** 16 December 2026, against the 33 exercises in `data/exercises/` and the 12 tabletop
 scenarios in `data/incidents/`. For the chapter-by-chapter comparison with the companion textbook, see
 `TEXTBOOK_ALIGNMENT.md`.
 
-**Summary:** Students now *operate* simulated tools on both tracks: fourteen consoles, each with a practice
+**Summary:** Students now *operate* simulated tools on both tracks: sixteen consoles, each with a practice
 walk-through and at least one graded exercise. The lab is strong on incident analysis, response and everyday
 IT administration. What remains missing is mostly conceptual or needs real infrastructure: cryptography, web
 application security, governance and compliance, scripting, and offensive work.
@@ -52,8 +52,9 @@ students by default. A topic covered by tabletop only is marked as such in the n
 | Secrets management | Both | ✅ | Hands-on: `leaked_key_attack_mapping`. |
 | DDoS and availability | Both | ✅ | Tabletop only: traffic-spike scenario. |
 | OT/ICS security | CY | ✅ | Hands-on: `ot_exposure_scan_firewall`. Beyond typical course coverage. |
-| AI/LLM security (prompt injection, agentic threats) | CY | ✅ | Tabletop only: two scenarios + KB 03 and 05. No hands-on agent log. |
+| AI/LLM security (prompt injection, agentic threats) | CY | ✅ | Hands-on: AI agent activity console, `agent_basics_practice`, `agent_tool_calls_injection` (find the calls a hidden instruction caused, then limit what the agent can reach without stopping its work). Tabletop: two scenarios + KB 03 and 05. The agent is simulated, so no prompt is written or tested. |
 | SIEM use (Splunk, Elastic, Sentinel) | CY | ✅ | Hands-on: SIEM console with `search`, `where`, `stats`, `table`, `sort`, `head`. A simulated query language, not a vendor's. |
+| Alert triage (queues, severity, false positives) | CY | ✅ | Hands-on: alert queue, `alerts_basics_practice`, `alert_queue_morning` (decide 18 alerts, settle two look-alikes in the SIEM, link the intrusion into one case). Severity is the rule's opinion, not a verdict. No tuning of detection rules. |
 | Packet analysis (Wireshark, tcpdump) | CY | ✅ | Hands-on: packet viewer with Wireshark-style display filters, `pcap_basics_practice`, `insider_exfil_packets`. |
 | Network scanning (nmap) | CY | ✅ | Hands-on: nmap-style scanner, `network_basics_practice`, `ot_exposure_scan_firewall`. TCP only. |
 | Vulnerability management (Nessus/OpenVAS, CVSS) | CY | ✅ | Hands-on: vulnerability report with CVSS vectors, known exploitation and triage, `vuln_basics_practice`, `supply_chain_vuln_triage`. Students read a scan; they do not run one. |
@@ -73,16 +74,17 @@ students by default. A topic covered by tabletop only is marked as such in the n
 ## 3. What has been built, and what is left
 
 **Built since the first version of this checklist:** the IT and Cyber track selector; the ATT&CK mapping,
-vulnerability triage, SIEM query and packet capture exercises; and the IT exercises for a failed patch
-rollout, a DHCP and DNS outage, account lockouts and a restore from backup.
+vulnerability triage, SIEM query and packet capture exercises; the IT exercises for a failed patch
+rollout, a DHCP and DNS outage, account lockouts and a restore from backup; and, for the companion textbook's
+Chapters 16 and 23, the AI agent activity console and the alert queue, each with a practice and a graded lab.
 
 **Still open, cheapest first:**
 
 1. Text additions to existing exercises: RTO/RPO in the backup lab, chain of custody in the timeline lab,
    CSF and SP 800-53 references beside the ATT&CK board.
-2. New scenarios on existing consoles. `TEXTBOOK_ALIGNMENT.md` lists seven that the companion textbook
-   already promises: a web-log alert, a vendor app sign-in, a machine-paced attack, an AI agent's tool-call
-   log, multi-account payout fraud, a hunt with no alert, and an alert queue.
+2. New scenarios on existing consoles. `TEXTBOOK_ALIGNMENT.md` lists five that the companion textbook
+   still promises: a web-log alert, a vendor app sign-in, a machine-paced attack, multi-account payout
+   fraud, and a hunt with no alert. (The AI agent's tool-call log and the alert queue are built.)
 3. New topics with no console yet: a compliance or breach-notification scenario, a risk register, hash and
    signature verification, web application attacks.
 4. Needs real infrastructure (out of scope): pen testing, malware analysis, live forensics, scripting at
