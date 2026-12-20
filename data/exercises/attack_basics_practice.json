@@ -165,6 +165,7 @@
       "phase": "verify",
       "response_type": "explain",
       "objective": "Explain what a map is for.",
+      "teach": "ATT&CK describes what attackers do. It does not say what a defender should do about it. Two documents from NIST, the standards agency of the United States, cover that side. The Cybersecurity Framework (CSF 2.0) sorts a defender's work into six functions: Govern, Identify, Protect, Detect, Respond and Recover. Special Publication 800-53 is a long catalogue of controls, the safeguards themselves, grouped in families such as Access Control (AC) and Audit and Accountability (AU). A team uses the three together. The map shows which techniques were used. For each one the team asks which control would have stopped it (Protect) or shown it sooner (Detect). Removing the scheduled task was part of Respond.",
       "prompt": "In two or three sentences: what is the difference between a tactic and a technique, and why did it matter that the scheduled task was on the map?",
       "criterion_id": null
     }

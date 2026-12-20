@@ -214,6 +214,7 @@
    "phase": "document",
    "response_type": "explain",
    "objective": "Record cause, restore point, result and what was lost.",
+   "teach": "Two numbers describe what a backup plan promises. The recovery point objective (RPO) is the most work a place agrees it can lose, measured in time. Office-Nightly runs once a day at 19:00, so up to a day of work can be lost, as the bursar found. The recovery time objective (RTO) is how long a place agrees it can wait to get its files back. Neither number is a setting in this console. People choose them first, and then set the schedule to meet them. If a day's loss is too much, the job must run more often.",
    "prompt": "Write the note you would leave for the head. For each of the three things say what had happened, which restore point you used and why that one, and how you checked the result. Say what could not be recovered, and what you would tell the head about the staff folder.",
    "criterion_id": null
   }

@@ -7,7 +7,8 @@ develop the lab toward it.
 **Assessed:** 16 December 2026, against the textbook's "Beta for review, December 2026" draft and this
 repository at commit `74c1cd5`.
 
-**Updated 16 December 2026 after the alert queue and AI agent console were built.**
+**Updated 16 December 2026 after the alert queue and AI agent console were built, and 19 December 2026 after
+three explanations were added to the practice walk-throughs (RPO and RTO, chain of custody, CSF and SP 800-53).**
 
 **Summary:** the lab aligns strongly with 9 chapters, partially with 13 and weakly with 6.
 
@@ -34,7 +35,7 @@ or tabletop only · Weak = little or nothing.
 | 3 | Packets, DNS, ports, firewall rules, Wi-Fi, OSI, zero trust | Network configuration console, port scanner, firewall console, packet viewer | Strong | OSI model, Wi-Fi safety, zero trust |
 | 4 | Authentication and authorization, second proofs, tokens, least privilege | Directory console exercises; credential theft lab | Partial | Token theft, passkeys, phishing that defeats second proofs |
 | 5 | Encryption, hashes, signatures, certificates, post-quantum | Only incidental: mail checks, signer field in EDR, TLS in packets | Weak | No hash or signature verification task; no quantum content |
-| 6 | Reading logs, baselines, timelines, stating confidence | SIEM console, timeline builder with clock correction | Strong | Chain of custody is never mentioned |
+| 6 | Reading logs, baselines, timelines, stating confidence | SIEM console, timeline builder with clock correction | Strong | Chain of custody is explained in the timeline practice; no custody record is kept |
 | 7 | Language models, agents, safe sharing, checking AI claims | Four-agent crew to critique; guided walkthrough; KB 01 and 03 | Partial | No "safe to share" sorting; no MITRE ATLAS |
 | 8 | Attack map: way in, shared path, outcome | ATT&CK mapping board; 12 scenarios to place | Partial | The book's ten-category map is not in the lab |
 | 9 | Reconnaissance, initial access, persistence | Scanner, credential theft lab, ATT&CK mapping | Partial | No lab starting from an alert on an internet-facing system with ways back in to find |
@@ -46,7 +47,7 @@ or tabletop only · Weak = little or nothing.
 | 15 | Agentic attack frameworks, machine speed, what to automate | KB 05 and tabletop only | Weak | No machine-paced incident; no automation decisions |
 | 16 | Prompt injection, agent permissions, agent tool-call logs | AI agent activity console: `agent_basics_practice`, `agent_tool_calls_injection` (read the tool-call log, find the calls a hidden instruction caused, limit the agent's tools, account and keys); prompt injection tabletop; KB 03 | Strong | The agent is simulated, so no prompt or guard rail is written or tested |
 | 17 | Data theft, staging, extortion, keeping less data, notification | Exfiltration packets lab; cloud bucket tabletop | Partial | No counting of records taken; no data minimization or notification duty |
-| 18 | Ransomware steps, 3-2-1 backups, restore tests, RTO/RPO | Ransomware EDR lab, backup console with restore verification, sabotage timeline | Strong | RTO/RPO not taught explicitly; no recovery plan or pay decision |
+| 18 | Ransomware steps, 3-2-1 backups, restore tests, RTO/RPO | Ransomware EDR lab, backup console with restore verification, sabotage timeline | Strong | RPO and RTO are explained in the backup practice, not set or measured; no recovery plan or pay decision |
 | 19 | Payment fraud, change-then-pay, link analysis, payment controls | Invoice fraud lab only | Partial | No multi-account payout fraud; no control design |
 | 20 | Espionage, hunting without an alert, dwell time, attribution | SIEM could support it; no such exercise | Weak | No hunt scenario; no multi-week logs; no attribution task |
 | 21 | Denial of service, insiders, physical access, limits of taxonomies | Two insider labs that forbid assuming intent; DDoS tabletop | Partial | DDoS is tabletop only; nothing on physical access |
@@ -54,7 +55,7 @@ or tabletop only · Weak = little or nothing.
 | 23 | Alert overload, thresholds, triage, precision and recall | Alert queue: `alerts_basics_practice`, `alert_queue_morning` (18 alerts, severity that is the rule's opinion, look-alikes settled in the SIEM, one case); EDR alerts with false alarms; a false positive in vulnerability triage | Partial | Thresholds can be read but not set; precision and recall are not taught or counted |
 | 24 | Detect, investigate, defend, verify; containment; evidence; who to tell | Same four phases; checks reward the smallest containment that works | Strong | Notification and chain of custody |
 | 25 | AI for defenders, automation guard rails, reviewing an AI crew | The same four agent roles, built to be critiqued | Strong | Designing an automated response |
-| 26 | Framework map: ATT&CK, CSF 2.0, SP 800-53, NIST guides | ATT&CK mapping board (15 tactics, 68 techniques) | Partial | No CSF or SP 800-53 anywhere in the lab |
+| 26 | Framework map: ATT&CK, CSF 2.0, SP 800-53, NIST guides | ATT&CK mapping board (15 tactics, 68 techniques) | Partial | CSF 2.0 and SP 800-53 are named and explained in the ATT&CK practice; nothing is mapped to them |
 | 27 | Reading an advisory, checking it applies, writing a briefing | Advisory files appear as evidence; incident report export | Weak | No advisory-reading or briefing exercise |
 | 28 | Work roles, NICE Framework, pathways, authorized testing | IT and Cyber tracks; tutor, crew and judge as the chapter describes | Partial | No NICE mapping or careers content |
 
