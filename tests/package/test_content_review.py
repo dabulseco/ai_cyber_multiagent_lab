@@ -272,7 +272,8 @@ def test_a_fingerprint_of_files_that_are_missing_or_damaged_does_not_raise(tmp_p
     assert len(_print(root)) == 64
 
 
-@pytest.mark.parametrize("text", ["A" * 200000, "ab12" * 50000, ("x" * 70 + "@") * 2500, "a.b-c_d%e+f" * 18000])
+@pytest.mark.parametrize("text", ["A" * 200000, "ab12" * 50000, ("x" * 70 + "@") * 2500, "a.b-c_d%e+f" * 18000],
+                         ids=["one_letter", "letters_and_digits", "near_addresses", "address_characters"])
 def test_a_long_unbroken_run_of_characters_is_scanned_quickly(text):
     import time
 
