@@ -16,6 +16,7 @@ MAX_ANSWER_CHARS = 2000
 MAX_OUTPUT_CHARS = 2000
 MAX_RULES_SHOWN = 60
 MAX_STATE_ROWS = 100
+MAX_TRIAL_ROWS = 200  # the alert queue keeps this many settings tried, and the marker sees every one
 # Parts of the logged world snapshot that Instructor Review shows as a table: the tool they belong to and the heading.
 STATE_TABLES = {"edr_hosts": ("edr", "Machines"), "mail_state": ("mail", "Mail"), "vuln_triage": ("vuln", "Triage"),
                 "attack_map": ("attack", "ATT&CK map"), "timeline_entries": ("timeline", "Timeline"),
@@ -23,6 +24,7 @@ STATE_TABLES = {"edr_hosts": ("edr", "Machines"), "mail_state": ("mail", "Mail")
                 "ticket_state": ("tickets", "Tickets"), "network_changes": ("netconfig", "Network changes"),
                 "backup_changes": ("backup", "Backup changes"), "patch_changes": ("patch", "Patch changes"),
                 "device_changes": ("mdm", "Device changes"), "alert_decisions": ("alerts", "Alert decisions"),
+                "rule_settings": ("alerts", "Rule settings"), "rule_trials": ("alerts", "Settings tried"),
                 "agent_marks": ("agent", "Marked calls"), "agent_settings": ("agent", "Agent settings"),
                 "agent_keys": ("agent", "Keys"), "agent_preserved": ("agent", "Preserved runs")}
 
@@ -114,7 +116,7 @@ def step_evidence(events: List[dict], exercise: Exercise) -> Dict[str, StepEvide
             snapshot = event.get("world_snapshot")
             snapshot = snapshot if isinstance(snapshot, dict) else {}
             item.firewall_rules = _rows(snapshot.get("firewall_rules"), MAX_RULES_SHOWN, 120)
-            tables = {title: _rows(snapshot.get(key), MAX_STATE_ROWS, 1000)
+            tables = {title: _rows(snapshot.get(key), MAX_TRIAL_ROWS if key == "rule_trials" else MAX_STATE_ROWS, 1000)
                       for key, (tool, title) in STATE_TABLES.items() if tool in exercise.tools}
             # A machine table with nothing isolated and nothing killed tells the marker nothing, so it is left out.
             item.state_tables = {
