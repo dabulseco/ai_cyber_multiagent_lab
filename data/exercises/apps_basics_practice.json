@@ -72,7 +72,7 @@
       "phase": "detect",
       "response_type": "run",
       "objective": "Read the sign-ins.",
-      "teach": "Now we do one together. This list is every sign-in the console still holds. It keeps 30 days. Hold each row against the baseline. Check the day and the hour, the ADDRESS, and the KEY. A sign-in that matches the earlier weeks is in character for the app. One that does not match is out of character.",
+      "teach": "Now we do one together. This list is every sign-in the console still holds. It keeps 30 days. Hold each row against the baseline. Check three things: the hour in the TIME column, the ADDRESS, and the KEY. A sign-in that matches the earlier weeks is in character for the app. One that does not match is out of character.",
       "example_command": "show signins ListenerPoll",
       "prompt": "List the survey app's sign-ins with the command below.",
       "criterion_id": null
@@ -126,7 +126,7 @@
       "phase": "defend",
       "response_type": "action",
       "objective": "Keep the records before they are lost.",
-      "teach": "Watch first. From now on you can change the station's settings. Before you change anything, keep the evidence. The service keeps sign-ins and activity for 30 days and then drops them. A copy you preserve is kept:\n\n`preserve records ListenerPoll`",
+      "teach": "Watch first. From now on you can change the station's settings. Before you change anything, keep the evidence. The service keeps sign-ins and activity for 30 days and then drops them. So the record of 15 December will be gone by the middle of January. A copy you preserve is kept:\n\n`preserve records ListenerPoll`",
       "prompt": "Preserve the survey app's records. Then press the button.",
       "criterion_id": null
     },
@@ -135,7 +135,7 @@
       "phase": "defend",
       "response_type": "action",
       "objective": "Remove a key that nothing needs.",
-      "teach": "Both keys were on a public page, so treat both as known to strangers. Take spare-key first. Look at the sign-ins again: the weekly survey never used it. Nothing will miss it, so remove it. A removed key stops working for everyone:\n\n`remove key ListenerPoll spare-key`",
+      "teach": "Both keys were on a public page, so treat both as known to strangers. Take spare-key first. `search spare-key` lists every record that names it. The weekly survey never used it. Nothing will miss it, so remove it. A removed key stops working for everyone:\n\n`remove key ListenerPoll spare-key`\n\nA slip here can be put right. If you remove a key the job needs, `replace key <app> <key>` on the removed key gets the publisher a new one.",
       "prompt": "Remove spare-key. Then press the button.",
       "criterion_id": null
     },
@@ -153,7 +153,7 @@
       "phase": "defend",
       "response_type": "action",
       "objective": "Remove a permission the job never used.",
-      "teach": "Your turn. Keys can leak again. What a leaked key can reach depends on the app's permissions. Read the baseline once more with `show baseline ListenerPoll`. It lists every kind of work the weekly job does. One of the app's permissions is for something the job has never done. Remove it with `remove permission <app> <permission>`. Keep the ones the job uses. If you take one of those away, the survey fails.",
+      "teach": "Your turn. Keys can leak again. What a leaked key can reach depends on the app's permissions. Read the baseline once more with `show baseline ListenerPoll`. It lists every kind of work the weekly job does. One of the app's permissions is for something the job has never done. Remove it with `remove permission <app> <permission>`. Keep the ones the job uses. If you take one of those away, the survey fails. To give back a permission you removed by mistake, use `grant permission <app> <permission>`.",
       "prompt": "Remove the one permission the survey job never used. Keep the other two. Then press the button.",
       "criterion_id": null
     },
@@ -162,7 +162,7 @@
       "phase": "defend",
       "response_type": "action",
       "objective": "Tie the app to its publisher's addresses.",
-      "teach": "Your turn again. The app's page says where the publisher signs in from. It also says the app's keys work from any address. That is why a key copied from a web page worked from a stranger's computer. Tie the app to the publisher's range with `restrict app <app> to <address range>`. After that, a key works only from that range, even if someone copies it.",
+      "teach": "Your turn again. The app's page says where the publisher signs in from. It also says the app's keys work from any address. That is why a key copied from a web page worked from a stranger's computer. Tie the app to the publisher's range with `restrict app <app> to <address range>`. After that, a key works only from that range, even if someone copies it. If you type the wrong range, run the command again with the right one.",
       "prompt": "Restrict the survey app to the range its publisher signs in from. The range is on the app's page. Then press the button.",
       "criterion_id": null
     },
@@ -171,7 +171,7 @@
       "phase": "defend",
       "response_type": "action",
       "objective": "Turn off an app nobody uses, and keep the ones that work.",
-      "teach": "One more choice. Turning an app off stops everything it does: a stranger's tries, and its real job too. That is the cost. If you turned ListenerPoll off, no survey would go out on Thursday. So an app that does real work is narrowed, not turned off. An app that nobody uses is different. It costs nothing to turn off. While it is on, its key is a way in that nobody watches. Run `show apps` and look for an app with no sign-in on record. The command is `turn off app <app>`.",
+      "teach": "One more choice. Turning an app off stops everything it does: a stranger's tries, and its real job too. That is the cost. If you turned ListenerPoll off, no survey would go out on Thursday. So an app that does real work is narrowed, not turned off. An app that nobody uses is different. It costs nothing to turn off. While it is on, its key is a way in that nobody watches. Run `show apps` and look for an app with no sign-in on record. The command is `turn off app <app>`. If you turn off the wrong app, `turn on app <app>` undoes it.",
       "prompt": "Turn off the app that has no sign-in on record. Leave the other two on. Then press the button.",
       "criterion_id": null
     },
@@ -180,17 +180,17 @@
       "phase": "verify",
       "response_type": "run",
       "objective": "See what followed.",
-      "teach": "Time has passed. It is now 20 January. show events lists what followed from your changes, in time order. Lines with an id that starts with T are later tries to use the survey app's keys. Lines with an id that starts with W are the apps' real work. Each of those lines ends with a result. The service's log has rolled over too: records older than 30 days are gone unless a copy was kept.",
+      "teach": "Time has passed. It is now 20 January. `show events` lists what followed from your changes, in time order. Lines with an id that starts with T are later tries to use the survey app's keys. Lines with an id that starts with W are the apps' real work. Each of those lines ends with a result. The last line is about the service's log. It has rolled over: records older than 30 days are gone unless a copy was kept. To see what your copy saved, run `show signins ListenerPoll` next, and then `show signins AirLog`.",
       "example_command": "show events",
-      "prompt": "Run the command below and read every line.",
+      "prompt": "Run the command below and read every line. Then run the two sign-in lists.",
       "criterion_id": null
     },
     {
       "id": "p20_held",
       "phase": "verify",
       "response_type": "fact",
-      "objective": "Say whether your changes held.",
-      "prompt": "What did the tries with the old keys come to? What stopped T-4, which had a copy of the new key? What became of Thursday's survey?",
+      "objective": "Read the result of one later try.",
+      "prompt": "Find the line for T-4, the try that had a copy of the new key. What result does that line end with? Type the result as the line shows it, with the word in brackets.",
       "criterion_id": null
     }
   ],
@@ -216,10 +216,10 @@
     },
     "p03_let_in": {
       "expected_answer": "t.kerslake approved it on 2025-09-08. It holds 3 permissions now: read the listener list, send mail as the station, and read the donor list.",
-      "accept_terms": [["t.kerslake", "kerslake"], ["2025-09-08", "8 september", "september 8", "8 sept", "sept 8", "8th of september", "8th september", "september 8th"], ["3", "three"]],
+      "accept_terms": [["t.kerslake", "kerslake"], ["2025-09-08", "2025/09/08", "08/09/2025", "8/9/2025", "08/09/25", "8/9/25", "08-09-2025", "8-9-2025", "08.09.2025", "8.9.2025", "09/08/2025", "9/8/2025", "8 sep", "08 sep", "8th sep", "8th of sep", "8 of sep", "eighth of sep", "sep 8", "sep 08", "sep. 8", "sept 8", "sept 08", "sept. 8", "september 8", "september 08", "september the 8", "september eighth"], ["3", "three"]],
       "leak_terms": [],
       "state_check": null,
-      "feedback": "Read the 'Approved by' line on the app's page. Then count the lines under 'Permissions it holds now'."
+      "feedback": "Read the 'Approved by' line on the app's page for the name and the date. Then count the lines under 'Permissions it holds now'."
     },
     "p04_keys": {
       "expected_answer": "The command is on screen.",
@@ -230,8 +230,8 @@
       "feedback": "Type show keys ListenerPoll into the connected apps console as shown and run it."
     },
     "p05_made": {
-      "expected_answer": "g.pellow made spare-key on 2026-03-12. It was last used on 2026-12-15 at 03:20, from 203.0.113.41.",
-      "accept_terms": [["g.pellow", "pellow"], ["203.0.113.41"]],
+      "expected_answer": "g.tregenza made spare-key on 2026-03-12. It was last used on 2026-12-15 at 03:20, from 203.0.113.41.",
+      "accept_terms": [["g.tregenza", "tregenza"], ["203.0.113.41"]],
       "leak_terms": [],
       "state_check": null,
       "feedback": "Read the spare-key row: the CREATED BY column and the FROM column."
@@ -253,11 +253,11 @@
       "feedback": "Type show signins ListenerPoll into the connected apps console as shown and run it."
     },
     "p08_odd": {
-      "expected_answer": "R-105 and R-106. Both came at about 03:00 on a Tuesday from 203.0.113.41. Every earlier sign-in was on a Thursday at 09:00 from 198.51.100.37. R-106 also used spare-key, which the weekly job never uses.",
-      "accept_terms": [["R-105"], ["R-106"]],
+      "expected_answer": "R-105 and R-106. R-105 came at 03:12 and R-106 at 03:20, both from 203.0.113.41. Every other sign-in was at 09:00 from 198.51.100.37, as in each week of the baseline. R-106 also used spare-key. Every other sign-in used survey-key.",
+      "accept_terms": [["r-105", "r105", "r 105", "105"], ["r-106", "r106", "r 106", "106"]],
       "leak_terms": [],
       "state_check": null,
-      "feedback": "Look for the rows whose hour and ADDRESS are not in any row of the baseline."
+      "feedback": "Look for the two rows whose hour and ADDRESS are not in any row of the baseline. Give both ids, such as R-101."
     },
     "p09_mark": {
       "expected_answer": "mark R-105 outside 03:12 from 203.0.113.41, an address and an hour no earlier week has. mark R-106 outside it used spare-key, which the job never uses, from the same new address. Leave R-101 to R-104 and every AirLog sign-in unmarked.",
@@ -279,7 +279,7 @@
     },
     "p11_reached": {
       "expected_answer": "R-106 read the donor list: 412 rows, with names, home towns and the size of each gift. The permission 'read the donor list' let it. R-105 read 1838 rows of the listener list.",
-      "accept_terms": [["donor"], ["412"]],
+      "accept_terms": [["donor"], ["412", "four hundred and twelve", "four hundred twelve"]],
       "leak_terms": [],
       "state_check": null,
       "feedback": "Read the R-106 row: the COUNT, WHAT and PERMISSION USED columns."
@@ -351,11 +351,11 @@
       "feedback": "Type show events into the connected apps console as shown and run it."
     },
     "p20_held": {
-      "expected_answer": "T-1, T-2 and T-3 were denied (key): the old copies no longer work. T-4 was denied (address): the new key had leaked too, but it was tried from outside the publisher's range. W-1 and W-2 were done, so Thursday's survey went out. AirLog's old records are gone because no copy was kept. ListenerPoll's were preserved.",
-      "accept_terms": [["denied"], ["address"], ["done"]],
+      "expected_answer": "denied (address). T-4 had a copy of the new key, but it came from outside the publisher's range, so the restriction stopped it. T-1, T-2 and T-3 were denied (key): the old copies no longer work. W-1 and W-2 were done, so Thursday's survey went out. The copy you kept means ListenerPoll's sign-ins can still be read. With no copy kept, AirLog's are gone.",
+      "accept_terms": [["denied (address)", "denied(address)", "(address)", "denied address", "denied: address", "denied, address", "denied - address", "denied by address", "denied by the address", "denied by its address", "denied for address", "denied for the address", "denied because of the address", "denied because of its address", "denied on address", "denied on the address", "address denied"]],
       "leak_terms": [],
       "state_check": null,
-      "feedback": "Read the end of each line in show events. The words in brackets say which rule stopped a try."
+      "feedback": "Find the line that starts with T-4 in show events. Copy the words after 'Result:'. The word in brackets says which rule stopped the try."
     }
   }
 }

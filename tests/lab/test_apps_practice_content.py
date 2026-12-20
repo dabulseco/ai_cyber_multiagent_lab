@@ -46,7 +46,7 @@ VERDICT_WORDS = ("attack", "malicious", "intrusion", "intruder", "compromis", "s
                  "false positive", "true positive", "spray", "phish", "stolen", "real alert")
 ADDRESS = r"(?<![\d.])\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}(?![\d.])"
 # Every name this world invents. None may turn up in another world or another exercise.
-OWN_NAMES = ("gorsebank", "quillmark", "cuesheet", "luckpenny", "listenerpoll", "airlog", "raffledraw", "kerslake", "pellow", "muldoon")
+OWN_NAMES = ("gorsebank", "quillmark", "cuesheet", "luckpenny", "listenerpoll", "airlog", "raffledraw", "kerslake", "tregenza", "muldoon")
 
 
 def spec():
@@ -262,6 +262,7 @@ def test_what_follows_at_verify_is_what_the_last_step_asks_about():
     for words in ("denied (key)", "denied (address)", "done"):
         assert words in held.expected_answer, words
     assert not answer_matches("they all went through", held)
+    assert "T-4" in steps()["p20_held"].prompt and held.accept_terms and len(held.accept_terms) == 1  # one thing is asked
     assert run_apps(REMOVE_KEY, con).text == ACTED_ON and run_apps("mark R-101 inside", con).text == ACTED_ON
 
 
@@ -403,7 +404,7 @@ def test_nothing_is_shared_with_any_other_world_or_exercise():
     my_domains = set(re.findall(r"[a-z0-9-]+\.example\b", all_text().lower()))
     my_apps = {a["name"].lower() for a in mine["apps"]["apps"]}
     my_publishers = {a["publisher"].lower() for a in mine["apps"]["apps"]}
-    assert my_accounts == {"t.kerslake", "g.pellow", "r.muldoon"} and my_domains == {"gorsebank-radio.example"}
+    assert my_accounts == {"t.kerslake", "g.tregenza", "r.muldoon"} and my_domains == {"gorsebank-radio.example"}
     assert my_apps == {POLL.lower(), LOG.lower(), RAFFLE.lower()}
     assert all(any(name in publisher for name in OWN_NAMES) for publisher in my_publishers)
     others, last_numbers, second_octets = [], set(), set()
@@ -460,3 +461,251 @@ def test_the_generator_writes_the_same_bytes_as_the_files_that_ship():
 def test_a_mistyped_command_is_an_error_line_on_this_world(command):
     result = run_apps(command, console())
     assert not result.ok and result.text.startswith("Error:")
+
+
+# ---- answers a student would type -----------------------------------------------------------------
+
+GOOD = {
+    "p03_let_in": ["t.kerslake on 2025-09-08, 3 permissions", "Kerslake approved it on 8 Sep 2025. It has three permissions.",
+                   "T.Kerslake, 08/09/2025, 3", "kerslake on 8 September, three", "t.kerslake approved it September 8th 2025 and it holds 3",
+                   "It was t.kerslake on the 8th of Sept. 3 permissions now."],
+    "p05_made": ["g.tregenza, from 203.0.113.41", "G.Tregenza made it. Last used from 203.0.113.41", "tregenza and 203.0.113.41",
+                 "It was made by g.tregenza on 2026-03-12 and last used at 03:20 from address 203.0.113.41."],
+    "p08_odd": ["R-105 and R-106", "R105 and R106", "r105, r106", "r-106 and r-105", "R106, R105", "105 and 106",
+                "The two are R-105 and R-106 because the address is new."],
+    "p11_reached": ["the donor list, 412 rows, read the donor list", "Donor list. 412. The permission was read the donor list",
+                    "412 rows of donors, with the read the donor list permission", "it read the donor list: four hundred and twelve rows",
+                    "DONOR LIST 412"],
+    "p20_held": ["denied (address)", "Denied (Address)", "T-4 was denied (address). W-1 and W-2 went out fine.", "denied address",
+                 "it was denied by the address", "Result: denied (address)."],
+}
+WRONG = {
+    "p03_let_in": ["r.muldoon on 2025-09-08, 3 permissions", "t.kerslake on 2025-02-03, 3 permissions", "t.kerslake on 8 Sep 2025, 2 permissions",
+                   "t.kerslake on 18 Sep 2025, three"],
+    "p05_made": ["t.kerslake, from 203.0.113.41", "g.tregenza, from 198.51.100.37", "r.muldoon from any address", "g.tregenza from 203.0.113.4"],
+    "p08_odd": ["R-101 and R-102", "R-104 and R-105", "R-106", "R-201 and R-204", "R-1050 and R-1060"],
+    "p11_reached": ["the listener list, 1838 rows", "the donor list, 1838 rows", "the listener list, 412 rows", "donor list, 4120 rows"],
+    "p20_held": ["nothing was denied; no address; not done", "denied (key)", "done", "denied (permission)", "not run (app is off)",
+                 "they all went through"],
+}
+
+
+def test_every_fact_step_has_good_and_wrong_answers_to_try():
+    facts = {s.id for s in exercise(PRACTICE).steps if s.response_type == "fact"}
+    assert facts == set(GOOD) == set(WRONG)
+    assert all(len(GOOD[step_id]) >= 4 and len(WRONG[step_id]) >= 3 for step_id in facts)
+
+
+@pytest.mark.parametrize("step_id, typed", [(step_id, typed) for step_id, answers in GOOD.items() for typed in answers])
+def test_a_right_answer_is_accepted_however_it_is_typed(step_id, typed):
+    assert answer_matches(typed, key(step_id)), (step_id, typed)
+
+
+@pytest.mark.parametrize("step_id, typed", [(step_id, typed) for step_id, answers in WRONG.items() for typed in answers])
+def test_a_wrong_answer_is_refused(step_id, typed):
+    assert not answer_matches(typed, key(step_id)), (step_id, typed)
+
+
+def advance(session, until=None, slips=None):
+    """Play the taught commands up to the step named, or to the end. `slips` are typed first at the step they are keyed by."""
+    while not session.finished and session.step.id != until:
+        step = session.step
+        if step.response_type == "run":
+            assert session.run_tool("apps", step.example_command).ok, step.id
+            assert session.submit("").accepted, step.id
+        elif step.response_type == "action":
+            for command in (slips or {}).get(step.id, []) + ACTIONS[step.id]:
+                result = session.run_tool("apps", command)
+                assert result.ok or "already" in result.text, (step.id, command, result.text)  # a slip may have done it early
+            assert session.submit("done").accepted, step.id
+        else:
+            answer(session)
+    return session
+
+
+def test_the_answers_are_judged_the_same_way_in_a_session(tmp_path):
+    session = advance(start(PRACTICE, tmp_path), "p03_let_in")
+    assert not session.submit(WRONG["p03_let_in"][0]).accepted and session.step.id == "p03_let_in"
+    assert session.submit("Kerslake on 08/09/2025, three").accepted
+    advance(session, "p08_odd")
+    assert not session.submit("R-101 and R-102").accepted and session.submit("r106 and r105").accepted
+    advance(session, "p20_held")
+    assert not session.submit("nothing was denied; no address; not done").accepted
+    assert session.submit("T-4 was denied (address). W-1 and W-2 went out fine.").accepted and session.finished
+
+
+# ---- only what the console has printed ------------------------------------------------------------
+
+DAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+MONTHS = ("january", "february", "march", "april", "june", "july", "august", "september", "october", "november", "december")
+EVIDENCE = (r"\b\d{1,3}(?:\.\d{1,3}){3}(?:/\d{1,2})?", r"\b\d{4}-\d{2}-\d{2}\b", r"\b\d{2}:\d{2}\b", r"\b[RTW]-\d+\b", r"\b[a-z]\.[a-z]{3,}\b",
+            r"\b[a-z]+-key\b", r"\b(?:ListenerPoll|AirLog|RaffleDraw)\b", r"\b\d+\b", r"denied \(\w+\)")
+
+
+def evidence_in(text):
+    """Each thing in an answer that a student can only have read off the console: ids, times, addresses, names and numbers."""
+    found = {m.group(0).lower() for pattern in EVIDENCE for m in re.finditer(pattern, text)}
+    found |= {word for word in DAYS + MONTHS if re.search(rf"\b{word}\b", text.lower())}
+    return {f for f in found if not any(f != other and f in other and not f.isalpha() for other in found)}  # 12 is part of 2026-12-15
+
+
+def was_shown(item, shown):
+    if item[:1].isdigit() or item[-1:].isdigit():
+        return re.search(r"(?<![\d.])" + re.escape(item) + r"(?!\d)", shown) is not None
+    return item in shown
+
+
+def test_every_answer_relies_only_on_what_the_console_has_printed_by_then():
+    ex, con = exercise(PRACTICE), console()
+    shown = ex.briefing.lower()  # grows as the walk-through goes
+    for step in ex.steps:
+        k = ex.answer_key[step.id]
+        on_screen = f"{getattr(step, 'teach', '') or ''} {step.prompt}".lower()
+        for word in DAYS:  # a step may lean on a weekday only once the console or the briefing has named it
+            assert word not in on_screen or word in shown, (step.id, word)
+        if step.phase == "verify" and not con.followups_revealed:
+            con.reveal_followups()
+        if step.response_type == "run":
+            shown += " " + run_apps(step.example_command, con).text.lower()
+            continue
+        if step.response_type == "action":
+            shown += " " + on_screen  # the commands the step itself teaches
+        missing = sorted(item for item in evidence_in(k.expected_answer) if not was_shown(item, shown))
+        assert not missing, (step.id, missing)
+        for command in ACTIONS.get(step.id, []):
+            assert run_apps(command, con).ok, command
+    for step_id in ("p07_signins", "p08_odd"):
+        text = f"{steps()[step_id].teach or ''} {steps()[step_id].prompt} {key(step_id).expected_answer} {key(step_id).feedback}".lower()
+        assert not re.search(r"\b(the day|weekday)\b", text) and not any(word in text for word in DAYS), step_id
+    printed = " ".join(run_apps(c, console()).text for c in (f"show baseline {POLL}", f"show signins {POLL}")).lower()
+    assert not any(word in printed for word in DAYS)  # so the two lists cannot be held against each other by weekday
+    for column in ("ADDRESS", "KEY"):
+        assert column in steps()["p07_signins"].teach and column in run_apps(f"show signins {POLL}", console()).text
+
+
+# ---- taking a change back -------------------------------------------------------------------------
+
+def test_the_defend_steps_teach_how_to_take_a_change_back():
+    by = steps()
+    defend = " ".join(s.teach for s in exercise(PRACTICE).steps if s.phase == "defend")
+    for words in ("grant permission <app> <permission>", "turn on app <app>", "replace key"):
+        assert words in defend, words
+    assert "grant permission" in by["p16_permission"].teach and "turn on app" in by["p18_off"].teach
+    assert "replace key" in by["p14_remove_key"].teach and "removed" in by["p14_remove_key"].teach
+    everything = " ".join(f"{s.teach or ''} {s.prompt}" for s in exercise(PRACTICE).steps)
+    assert everything.count("`search ") == 1 and "`search spare-key`" in by["p14_remove_key"].teach
+    found = run_apps("search spare-key", console())
+    assert found.ok and found.count == 2 and "R-106" in found.text and "R-101" not in found.text  # the job never used the key
+    assert len(exercise(PRACTICE).steps) <= 20
+
+
+def test_each_undo_command_works_on_this_world():
+    con = after(f"remove key {POLL} survey-key")
+    assert con.check("app_work_done", [POLL]) is False
+    assert run_apps(f"replace key {POLL} survey-key", con).ok
+    assert con.check("app_work_done", [POLL]) is True and con.check("app_keys_replaced", [[POLL, ["survey-key"]]]) is True
+    assert con.outcome_of("T-1") == "denied (key)"  # the copy from the help page is still dead
+    con = after(f"remove permission {POLL} {MAIL}")
+    assert con.check("app_work_done", [POLL]) is False
+    assert run_apps(f"grant permission {POLL} {MAIL}", con).ok and con.check("app_work_done", [POLL]) is True
+    con = after(f"turn off app {LOG}")
+    assert con.check("app_work_done", [LOG]) is False
+    assert run_apps(f"turn on app {LOG}", con).ok and con.check("app_work_done", [LOG]) is True
+
+
+# One wrong word in a Defend command: (the step, what was typed, what puts it right).
+SLIPS = [
+    ("p13_preserve", [f"preserve records {LOG}"], []),
+    ("p14_remove_key", [f"remove key {POLL} survey-key"], [f"replace key {POLL} survey-key"]),
+    ("p14_remove_key", [f"remove key {LOG} log-key"], [f"replace key {LOG} log-key"]),
+    ("p14_remove_key", [f"replace key {POLL} spare-key"], []),
+    ("p15_replace_key", [f"remove key {POLL} survey-key"], []),
+    ("p15_replace_key", [f"replace key {POLL} spare-key"], [f"remove key {POLL} spare-key"]),
+    ("p15_replace_key", [f"replace key {LOG} log-key"], []),
+    ("p16_permission", [f"remove permission {POLL} {MAIL}"], [f"grant permission {POLL} {MAIL}"]),
+    ("p16_permission", [f"remove permission {POLL} {LISTENERS}"], [f"grant permission {POLL} {LISTENERS}"]),
+    ("p16_permission", [f"remove permission {LOG} post to the website"], [f"grant permission {LOG} post to the website"]),
+    ("p17_restrict", [f"restrict app {POLL} to 203.0.113.41"], []),
+    ("p17_restrict", [f"restrict app {POLL} to 198.51.100.37"], []),
+    ("p17_restrict", [f"restrict app {LOG} to {PUBLISHER_RANGE}"], [f"unrestrict app {LOG}"]),
+    ("p18_off", [f"turn off app {POLL}"], [f"turn on app {POLL}"]),
+    ("p18_off", [f"turn off app {LOG}"], [f"turn on app {LOG}"]),
+]
+
+
+def finished_well(session, every_check=True):
+    assert session.finished
+    con, ex = session.world.apps, exercise(PRACTICE)
+    for step in ex.steps:
+        for name, value in (ex.answer_key[step.id].state_check or {}).items():
+            assert con.check(name, value) is True or not every_check, (step.id, name)
+    assert [con.outcome_of(i) for i in ATTEMPTS] == ["denied (key)"] * 3 + ["denied (address)"]
+    assert [con.outcome_of(i) for i in ("W-1", "W-2", "W-3")] == ["done"] * 3
+    assert "Nothing more was read" in run_apps("show events", con).text
+
+
+@pytest.mark.parametrize("step_id, slip, repair", SLIPS, ids=[f"{s}:{c[0]}" for s, c, _ in SLIPS])
+def test_a_slip_in_a_defend_step_can_be_put_right_at_once(tmp_path, step_id, slip, repair):
+    session = advance(start(PRACTICE, tmp_path), step_id)
+    for command in slip + repair:
+        assert session.run_tool("apps", command).ok, command
+    for command in ACTIONS[step_id]:
+        result = session.run_tool("apps", command)
+        assert result.ok or "already" in result.text, (command, result.text)  # the slip itself may have been the right verb
+    assert session.submit("done").accepted, step_id
+    finished_well(advance(session))
+
+
+@pytest.mark.parametrize("step_id, slip, repair", [s for s in SLIPS if s[2]], ids=[f"{s}:{c[0]}" for s, c, r in SLIPS if r])
+def test_a_slip_nobody_noticed_is_named_at_the_last_change_and_can_still_be_put_right(tmp_path, step_id, slip, repair):
+    session = advance(start(PRACTICE, tmp_path), step_id)
+    for command in slip:
+        assert session.run_tool("apps", command).ok, command
+    for command in ACTIONS[step_id]:
+        session.run_tool("apps", command)
+    while session.step.id != "p18_off":
+        if not session.submit("done").accepted:  # the step's own check caught the slip: put it right here
+            for command in repair + ACTIONS[session.step.id]:
+                session.run_tool("apps", command)
+            assert session.submit("done").accepted, session.step.id
+            repair = []
+            continue
+        if session.step.id != "p18_off":
+            for command in ACTIONS[session.step.id]:
+                session.run_tool("apps", command)
+    for command in ACTIONS["p18_off"]:
+        session.run_tool("apps", command)
+    last = session.submit("done")
+    if not last.accepted:  # the slip stopped real work or left a try open, and the last check says so
+        assert repair and last.message.startswith("Not finished:"), (step_id, last.message)
+        for command in repair + ACTIONS[step_id]:
+            session.run_tool("apps", command)
+        assert session.submit("done").accepted, step_id
+    # Accepted at once means a later taught command had already put the slip right, or it cost nothing the checks watch.
+    finished_well(advance(session), every_check=False)
+
+
+# ---- the records at Verify ------------------------------------------------------------------------
+
+def test_at_verify_a_kept_copy_is_the_visible_difference_between_two_apps():
+    data = apps()
+    con = after(*CHANGES)
+    oldest = con.kept_from()
+    assert data["keeps_days"] == 30 and oldest == "2026-12-21T09:00:00Z"
+    assert all(s["time"] < oldest for s in data["signins"]) and all(a["time"] < oldest for a in data["activity"])  # all of it is older
+    con.reveal_followups()
+    events = run_apps("show events", con).text
+    assert f"keeps sign-ins and activity for 30 days. Those from before {oldest} are gone for: {LOG}. No copy" in events
+    kept, gone = run_apps(f"show signins {POLL}", con), run_apps(f"show signins {LOG}", con)
+    assert kept.count == 6 and "R-106" in kept.text and gone.count == 0 and "are gone" in gone.text and "no copy had been kept" in gone.text
+    assert run_apps(f"show activity {POLL} 2026-12-15", con).count == 2 and run_apps(f"show activity {LOG}", con).count == 0
+    by = steps()
+    assert "30 days" in by["p13_preserve"].teach and "15 December" in by["p13_preserve"].teach
+    for command in (f"`show signins {LOG}`", f"`show signins {POLL}`"):  # the step that shows what the copy saved
+        assert command in by["p19_events"].teach, command
+    told = key("p20_held").expected_answer
+    assert LOG in told and POLL in told and "copy" in told
+    # A student who kept no copy sees both apps named, and the night of 15 December is gone.
+    bare = after(*[c for c in CHANGES if c != PRESERVE])
+    bare.reveal_followups()
+    assert f"are gone for: {POLL}, {LOG}." in run_apps("show events", bare).text and run_apps(f"show signins {POLL}", bare).count == 0
