@@ -9,7 +9,9 @@ this world. Three sources hold the story, each for a different length of time:
                                 (host is the destination, uri is how long the connection lasted, in minutes)
                 index=changes   the IT administrator's change tickets
   the apps      sign-ins and activity for 30 days; a key's record (made when, by whom) for good; activity says
-  console       that mail was read and how much, never whose
+  console       that mail was read and how much, never whose; a permission the app did not ask for when it was
+                approved is listed apart, as given after approval; each earlier week is the sum of what show
+                activity would count for it
   the firewall  the rules, and which inside machine last used each
 
 What happened: late on 6 November someone signed in once as the operations manager, made a second key for the
@@ -42,7 +44,8 @@ KEEPS_DAYS = 30  # the identity log and the apps console
 IDENTITY_FROM = NOW - timedelta(days=KEEPS_DAYS)
 LOGS_FROM = datetime(2026, 11, 5)  # the mail-access log and the firewall log: six weeks
 BASELINE_FROM = datetime(2026, 10, 5)  # Monday of week 41: ten earlier weeks, 41 to 50
-VERIFY = datetime(2026, 12, 17, 18, 0, 0)
+VERIFY = datetime(2026, 12, 20, 10, 0, 0)  # Sunday morning, three nights on: after everything Verify shows
+REFUSED_TRIES = 31  # how often the file server had tried the outside address by midnight, once the firewall refused it
 
 ID_HOST, MAIL_HOST = "id.meresidetrust.example", "mail.meresidetrust.example"
 
@@ -235,25 +238,30 @@ def app_records(plan: dict) -> tuple:
 
 
 def baseline(plan: dict) -> list:
-    """Each earlier week, as counts: weeks 41 to 50. The week in progress is not one of them."""
+    """Each earlier week, weeks 41 to 50, as the sum of the counts show activity gives. The week in progress is not one of them."""
     weeks = sorted({week(datetime.strptime(name, "%Y-%m-%d")) for name in plan} - {week(NOW)})
+    by_week = {name: [(datetime.strptime(day, "%Y-%m-%d"), entry) for day, entry in plan.items()
+                      if week(datetime.strptime(day, "%Y-%m-%d")) == name] for name in weeks}
     rows = []
     for name in weeks:
-        mine = [entry for day, entry in plan.items() if week(datetime.strptime(day, "%Y-%m-%d")) == name]
-        booked = sum(1 for e in mine if e["booked"])
-        reads = sum(1 for e in mine if e["night_read"])
-        did = {"read the calendar": len(mine), "wrote bookings": booked, "sent mail": booked}
-        if reads:
-            did["read mail"] = reads
-        rows.append({"app": BOOKING, "week": name, "addresses": [BOOKING_FROM] + ([FAR] if reads else []),
-                     "hours": "02:00-02:10 and 06:30-06:40" if reads else "06:30-06:40", "activity": did})
+        mine = [entry for _, entry in by_week[name]]
+        booked = sum(e["booked"] for e in mine)
+        nights = [e for e in mine if e["night_read"]]
+        did = {"read the calendar": sum(e["entries"] for e in mine), "wrote bookings": booked, "sent mail": booked}
+        if nights:
+            did["read mail"] = sum(e["messages"] for e in nights)
+        rows.append({"app": BOOKING, "week": name, "addresses": [BOOKING_FROM] + ([FAR] if nights else []),
+                     "hours": "02:00-02:10 and 06:30-06:40" if nights else "06:30-06:40", "activity": did})
     for name in weeks:
+        receipts = sum(entry["receipts"] for _, entry in by_week[name])
         rows.append({"app": GIFTS, "week": name, "addresses": [GIFTS_FROM], "hours": "03:00-03:10",
-                     "activity": {"read mail": 7, "wrote gifts to the ledger": 7}})
+                     "activity": {"read mail": receipts, "wrote gifts to the ledger": receipts}})
     for name in weeks:
-        rows.append({"app": ARCHIVE, "week": name, "addresses": [ARCHIVE_FROM], "hours": "Sunday 01:00-02:30", "activity": {"read mail": 1}})
+        archived = sum(sum(entry["archive_sizes"]) // 61000 for day, entry in by_week[name] if day.weekday() == 6)
+        rows.append({"app": ARCHIVE, "week": name, "addresses": [ARCHIVE_FROM], "hours": "Sunday 01:00-02:30", "activity": {"read mail": archived}})
     for name in weeks:
-        rows.append({"app": ROTA, "week": name, "addresses": [ROTA_FROM], "hours": "07:00-07:05", "activity": {"read the staff calendar": 5}})
+        sessions = sum(entry["sessions"] for day, entry in by_week[name] if day.weekday() < 5)
+        rows.append({"app": ROTA, "week": name, "addresses": [ROTA_FROM], "hours": "07:00-07:05", "activity": {"read the staff calendar": sessions}})
     return rows
 
 
@@ -275,9 +283,12 @@ def verify() -> dict:
     return {"time": stamp(VERIFY), "attempts": attempts, "work": work}
 
 
-def followups() -> list:
+def followups(rows: list) -> list:
     """What Verify shows besides each attempt and each piece of work. Each is decided by the state the student left."""
     held = ["tcp", FILES, FAR, 443]
+    open_since = datetime.strptime(max(r[0] for r in rows if r[1] == "firewall" and r[4] == FAR), STAMP)
+    weeks_old = (datetime(2026, 12, 18) - ADMIN_KEY_MADE).days // 7
+    in_words = {3: "three"}[weeks_old]
     stopped = {"app_attempts_stopped": ["T-1", "T-2", "T-3"]}
 
     def lost(flow, moment, text):
@@ -286,22 +297,32 @@ def followups() -> list:
     def idle(app, moment, text):
         return {"when": {"not_met": {"app_work_done": [app]}}, "event": {"time": moment, "text": text}}
 
+    def changed(app, key, moment, text):
+        """A key that was to be left alone has been replaced, and the app still does its work with the new one."""
+        return {"when": [{"not_met": {"app_keys_kept": [[app, [key]]]}}, {"met": {"app_work_done": [app]}}],
+                "event": {"time": moment, "text": text}}
+
     return [
         {"when": {"not_met": {"exposure_closed": [held]}}, "event": {"time": "2026-12-20T08:00:00Z", "text": (
-            f"The connection from hq-files01 ({FILES}) to {FAR} on port 443 was still open on 20 December, as it had been since "
-            "15 December. Whoever is at the far end could still reach the head-office file server.")}},
+            f"The connection from hq-files01 ({FILES}) to {FAR} on port 443 was still open on {VERIFY.day} December, as it had been "
+            f"since {open_since.day} December. Whoever is at the far end could still reach the head-office file server.")}},
         {"when": {"met": {"exposure_closed": [held]}}, "event": {"time": "2026-12-18T00:05:00Z", "text": (
-            f"Between 18:00 and midnight hq-files01 ({FILES}) tried 31 times to reach {FAR} on port 443. The firewall refused every try. "
-            "Something on that server is still trying, and nobody has yet looked at the server itself.")}},
+            f"By midnight on {NOW.day} December hq-files01 ({FILES}) had tried {REFUSED_TRIES} times to reach {FAR} on port 443. The "
+            "firewall refused every try. Something on that server is still trying, and nobody has yet looked at the server itself.")}},
         lost(["tcp", FILES, SUPPLIER, 22], "2026-12-19T10:40:00Z", (
-            "The month's payroll file did not reach Tallyford Payroll: at 10:05 the firewall refused the upload from hq-files01 on port 22. "
+            f"The month's payroll file did not reach Tallyford Payroll: at {UPLOAD:%H:%M} the firewall refused the upload from hq-files01 on port 22. "
             "December's pay cannot be run until the finance officer gets the file there by hand.")),
-        {"when": [{"not_met": {"app_keys_kept": [[GIFTS, ["gl-2026"]]]}}, {"met": {"app_work_done": [GIFTS]}}],
-         "event": {"time": "2026-12-18T11:30:00Z", "text": (
-             f"Brassfern Giving wrote to ask why key gl-2026 of {GIFTS} was changed three weeks after it was made. Its staff spent Friday "
-             "morning loading the new one, and the IT administrator had to answer for a change to his ticketed key that had no ticket.")}},
+        changed(GIFTS, "gl-2026", "2026-12-18T11:30:00Z", (
+            f"Brassfern Giving wrote to ask why key gl-2026 of {GIFTS} was changed {in_words} weeks after it was made. Its staff spent Friday "
+            "morning loading the new one, and the IT administrator had to answer for a change to his ticketed key that had no ticket.")),
+        changed(ARCHIVE, "mv-main", "2026-12-18T10:15:00Z", (
+            f"Stonecellar Archive wrote to ask why key mv-main of {ARCHIVE} was changed. Its staff had to load the new one before "
+            "Sunday's archive. Nothing in your report was about that app, and no ticket asked for the change.")),
+        changed(ROTA, "rb-main", "2026-12-18T10:20:00Z", (
+            f"Ferrywise wrote to ask why key rb-main of {ROTA} was changed. Its staff spent Friday morning loading the new one. "
+            "Nothing in your report was about that app, and no ticket asked for the change.")),
         lost(["tcp", FILES, BACKUP_STORE, 443], "2026-12-18T00:40:00Z", (
-            f"The nightly backup of hq-files01 failed on 17 December and on the two nights after it: the server could not reach the "
+            f"The nightly backup of hq-files01 failed on {NOW.day} December and on the two nights after it: the server could not reach the "
             f"off-site store at {BACKUP_STORE}.")),
         lost(["tcp", FILES, UPDATES, 443], "2026-12-18T03:20:00Z", f"hq-files01 could not fetch its updates from {UPDATES}: the firewall refused it."),
         lost(["tcp", PHONES, UPDATES, 443], "2026-12-18T03:45:00Z", f"hq-phones01 could not fetch its updates from {UPDATES}: the firewall refused it."),
@@ -314,7 +335,7 @@ def followups() -> list:
             "Staff at head office could not open the shared files on hq-files01 on Friday morning.")),
         idle(BOOKING, "2026-12-18T09:15:00Z", (
             f"{BOOKING} added nothing to the bookings calendar and sent no confirmations on 18, 19 or 20 December. The centre managers took "
-            "the weekend's bookings by phone, and two families turned up for sessions that were full.")),
+            "the weekend's bookings by phone, and some families turned up for sessions that were full.")),
         idle(GIFTS, "2026-12-18T10:00:00Z", (
             f"The finance officer found no new gifts in the ledger on Friday: {GIFTS} had not done its night's work. The gift receipts "
             "sat unread in the donations mailbox.")),
@@ -336,7 +357,7 @@ def followups() -> list:
     ]
 
 
-def apps_section(plan: dict) -> dict:
+def apps_section(plan: dict, rows: list) -> dict:
     signins, activity = app_records(plan)
     return {
         "now": stamp(NOW), "keeps_days": KEEPS_DAYS, "records_roll_over": False,
@@ -352,7 +373,8 @@ def apps_section(plan: dict) -> dict:
             {"name": BOOKING, "publisher": "Jettyline Software",
              "purpose": "shows free places on the website; each morning it adds the new bookings to the calendar and sends each family a confirmation",
              "approved_by": ADMIN_NAME, "approved_on": "2024-04-09", "state": "on",
-             "asked_for": [CALENDAR, SEND_AS, READ_ONE], "permissions": [CALENDAR, SEND_AS, READ_ONE],
+             # It asked for two permissions when it was approved. The third was given to it later, and the console lists it apart.
+             "asked_for": [CALENDAR, SEND_AS], "permissions": [CALENDAR, SEND_AS, READ_ONE],
              "restricted_to": None, "publisher_range": f"{BOOKING_FROM}/31",
              "keys": [{"name": "pb-main", "created": "2024-04-09T10:30:00Z", "created_by": ADMIN_NAME},
                       {"name": "pb-2", "created": stamp(KEY_MADE), "created_by": OPERATIONS_NAME}]},
@@ -374,7 +396,7 @@ def apps_section(plan: dict) -> dict:
              "asked_for": [STAFF_CALENDAR], "permissions": [STAFF_CALENDAR], "restricted_to": None, "publisher_range": f"{ROTA_FROM}/31",
              "keys": [{"name": "rb-main", "created": "2025-03-03T09:45:00Z", "created_by": ADMIN_NAME}]},
         ],
-        "signins": signins, "activity": activity, "baseline": baseline(plan), "verify": verify(), "followups": followups(),
+        "signins": signins, "activity": activity, "baseline": baseline(plan), "verify": verify(), "followups": followups(rows),
     }
 
 
@@ -470,7 +492,7 @@ def build() -> tuple:
     rng = random.Random(20261217)
     plan = app_days(rng)
     rows = events(rng, plan)
-    world = {"id": "quiet_hunt_watersports", "events_file": "events.csv", "network": network(rows), "apps": apps_section(plan)}
+    world = {"id": "quiet_hunt_watersports", "events_file": "events.csv", "network": network(rows), "apps": apps_section(plan, rows)}
     out = io.StringIO()
     writer = csv.writer(out, lineterminator="\n")
     writer.writerow(COLUMNS)

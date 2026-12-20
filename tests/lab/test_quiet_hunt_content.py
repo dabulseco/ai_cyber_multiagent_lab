@@ -49,6 +49,8 @@ FAR = "198.51.100.114"  # the one outside address
 SUPPLIER, BACKUP, UPDATES, PHONE_PROVIDER, OFFICE_SERVICE = "198.51.100.119", "192.0.2.116", "198.51.100.117", "203.0.113.115", "198.51.100.139"
 HEAD_OFFICE = "203.0.113.103"
 TICKETS = {"rule": "CHG-0415", "key": "CHG-0419", "listing": "CHG-0423"}
+FACT_STEPS = ("s1_signin", "s1_mail", "s1_console", "s3_find", "s3_mailbox", "s5_key", "s5_when")
+KEPT_KEYS = [[GIFTS, [ADMIN_KEY]], [ARCHIVE, ["mv-main"]], [ROTA, ["rb-main"]]]
 ATTEMPTS = ["T-1", "T-2", "T-3"]
 OUTSIDE = [ipaddress.ip_network(n) for n in ("192.0.2.0/24", "198.51.100.0/24", "203.0.113.0/24")]
 
@@ -125,7 +127,7 @@ def test_the_exercise_loads_fits_its_world_and_has_the_fields_the_plan_fixes():
     assert exercise_fits_world(ex, world()) is None
     assert phases_used(ex) == ("setup", "detect", "investigate", "defend", "verify")
     assert [s.phase for s in ex.steps] == sorted((s.phase for s in ex.steps), key=phases_used(ex).index)
-    assert 8 <= len(ex.steps) <= 10
+    assert 12 <= len(ex.steps) <= 14
 
 
 def test_every_graded_step_rule_holds():
@@ -152,9 +154,10 @@ def test_every_graded_step_rule_holds():
 def test_the_steps_follow_the_order_the_brief_sets():
     ex = exercise(GRADED)
     by_phase = {phase: [s for s in ex.steps if s.phase == phase] for phase in phases_used(ex)}
-    assert len(by_phase["setup"]) == 1 and by_phase["setup"][0].response_type == "fact"
-    # The hunt is stated before anything is searched for: the first Detect step is written, the second is found.
-    assert [s.response_type for s in by_phase["detect"]] == ["explain", "fact"]
+    assert [s.response_type for s in by_phase["setup"]] == ["fact"] * 3
+    # The hunt is stated before anything is searched for: the first Detect step is written, the next two are found.
+    assert [s.response_type for s in by_phase["detect"]] == ["explain", "fact", "fact"]
+    assert tuple(s.id for s in ex.steps if s.response_type == "fact") == FACT_STEPS
     assert len(by_phase["investigate"]) >= 3 and [s.response_type for s in by_phase["defend"]] == ["action"]
     assert [s.response_type for s in by_phase["verify"]] == ["explain"]
     plan = by_phase["detect"][0].prompt.lower()
@@ -171,7 +174,7 @@ def test_the_defend_check_is_the_one_the_brief_names():
     assert check["app_permissions_removed"] == [[BOOKING, [MAILBOX_PERMISSION]]]
     assert check["exposure_closed"] == [["tcp", FILES, FAR, 443]]
     assert ["tcp", FILES, SUPPLIER, 22] in check["needed_connections_kept"] and len(check["needed_connections_kept"]) >= 5
-    assert [GIFTS, [ADMIN_KEY]] in check["app_keys_kept"] and BOOKING in check["app_work_done"]
+    assert check["app_keys_kept"] == KEPT_KEYS and BOOKING in check["app_work_done"]
     assert check["app_attempts_stopped"] == ATTEMPTS == [i["id"] for i in apps()["verify"]["attempts"]]
     assert set(check["app_work_done"]) == {w["app"] for w in apps()["verify"]["work"]}  # every app with work is watched
     assert all("any" not in f[:3] and "/" not in f[1] and "/" not in f[2] for f in check["needed_connections_kept"])
@@ -202,9 +205,35 @@ def test_the_briefing_gives_the_behaviour_and_not_the_answer():
                  "booking", "long connection", "for days"):
         assert word not in screen, word
     assert OPERATIONS not in screen and "drewett" not in screen  # whose account made the key is for the student to find
+    # Nor does the screen say what the student is graded on finding: that someone broke in, and that who it was is not known.
+    for word in ("intruder", "who did it", "attacker", "break-in", "broke in", "stolen"):
+        assert word not in screen.replace("a quiet kind of break-in", ""), word
+    known = next(s for s in ex.steps if s.id == "s7_known").prompt.lower()
+    for part in ("shows", "suggests", "cannot tell"):
+        assert part in known, part
     defend = next(s for s in ex.steps if s.phase == "defend")
     for word in ("key", "permission", "firewall", "rule", "connection", "mailbox", "remove", "password"):
         assert word not in f"{defend.prompt} {defend.objective}".lower(), word
+
+
+def _sentences(text):
+    return [s for s in re.split(r"(?<=[.?!]) ", text) if s]
+
+
+def test_the_briefing_says_what_the_sign_in_records_hold_and_explains_a_firewall_line_with_one_from_the_log():
+    briefing = exercise(GRADED).briefing
+    assert "sign-ins and administrator actions (index=signin)" in briefing and "staff sign-ins (index=signin)" not in briefing
+    kinds = {r["action"] for r in rows("signin")}
+    assert kinds == {"signin", "add_app_key", "list_accounts"}  # what "administrator actions" stands for
+    about = [s for s in _sentences(briefing) if "host" in s.split() or "uri" in s.split() or "host=" in s]
+    assert len(about) == 3 and all(len(s.split()) <= 16 for s in about), about  # two short sentences and one example
+    assert "host is the address" in about[0] and "uri is" in about[1] and "minutes" in about[1]
+    example = re.search(r"host=(\S+) (?:and|with) uri=(\d+)", about[2])
+    assert example, about[2]
+    lines = [r for r in rows("firewall") if r["host"] == example.group(1) and r["uri"] == example.group(2)]
+    assert lines and lines[0]["host"] == BACKUP and lines[0]["timestamp"] == min(r["timestamp"] for r in rows("firewall") if r["host"] == BACKUP)
+    assert f"{example.group(2)} minutes" in about[2]
+    assert max(len(s.split()) for s in _sentences(briefing)) <= 30
 
 
 def test_nobody_real_is_accused_and_the_key_says_who_did_it_is_not_known():
@@ -214,7 +243,8 @@ def test_nobody_real_is_accused_and_the_key_says_who_did_it_is_not_known():
         assert not re.search(rf"\b{word}\b", text), word
     known = exercise(GRADED).answer_key["s7_known"].expected_answer.lower()
     assert "not known" in known and "who" in known and "country" in known and "does not show that she did it" in known
-    top = next(c for c in exercise(GRADED).rubric["criteria"] if c["id"] == exercise(GRADED).steps[6].criterion_id)["levels"][3]["descriptor"].lower()
+    known_step = next(s for s in exercise(GRADED).steps if s.id == "s7_known")
+    top = next(c for c in exercise(GRADED).rubric["criteria"] if c["id"] == known_step.criterion_id)["levels"][3]["descriptor"].lower()
     assert "not known" in top
 
 
@@ -349,10 +379,15 @@ def test_the_identity_log_keeps_thirty_days_and_the_other_two_keep_six_weeks():
     console = world().apps
     assert min(when(s.time) for s in console.signins) >= limit and min(when(a.time) for a in console.activity) >= limit
     assert f"kept for {KEEPS} days" in show(console, "show apps")
-    key = exercise(GRADED).answer_key["s1_sources"]
-    assert answer_matches("identity from 17 Nov, mail and firewall from 5 Nov, and the apps console keeps 30 days", key)
-    assert not answer_matches("identity from 5 Nov, mail and firewall from 5 Nov, 30 days", key)
-    assert not answer_matches("identity from 17 Nov, mail and firewall from 5 Nov, the apps console keeps 42 days", key)
+    key = exercise(GRADED).answer_key
+    # Each source is asked for by itself, so a date cannot be given to the wrong source.
+    assert answer_matches(f"{oldest['signin']:%d %B}", key["s1_signin"]) and not answer_matches(f"{oldest['mail']:%d %B}".lstrip("0"), key["s1_signin"])
+    assert answer_matches(f"{oldest['mail']:%d %B}".lstrip("0"), key["s1_mail"]) and not answer_matches(f"{oldest['signin']:%d %B}", key["s1_mail"])
+    assert answer_matches(f"{KEEPS} days", key["s1_console"]) and not answer_matches("42 days", key["s1_console"])
+    # The console's own oldest sign-in is a day later than the SIEM's, and the model answer gives the one the console prints.
+    first = min(console.signins, key=lambda s: s.time)
+    assert first.time > limit.strftime(STAMP) and first.time[:10] != f"{oldest['signin']:%Y-%m-%d}"
+    assert first.time in key["s1_console"].expected_answer and f"{oldest['signin']:%Y-%m-%dT%H:%M:%SZ}" in key["s1_signin"].expected_answer
 
 
 def test_the_first_sign_in_is_older_than_the_identity_log_and_only_the_key_record_shows_it():
@@ -373,10 +408,15 @@ def test_the_first_sign_in_is_older_than_the_identity_log_and_only_the_key_recor
     shown = show(world().apps, f"show key {BOOKING} {NEW_KEY}")
     assert key["created"] in shown and OPERATIONS in shown and FAR in shown
     assert query(f"search index=signin user={OPERATIONS} | sort timestamp | head 1").rows[0]["timestamp"] > "2026-11-17"
-    answer_key = exercise(GRADED).answer_key["s5_key"]
-    assert answer_matches(f"{NEW_KEY}, made as {OPERATIONS} on 6 November, 41 days ago", answer_key)
-    assert not answer_matches(f"{OLD_KEY}, made as {ADMIN} on 6 November, 41 days ago", answer_key)
-    assert not answer_matches(f"{NEW_KEY}, made as {OPERATIONS} on 6 November, 30 days ago", answer_key)
+    answer_key = exercise(GRADED).answer_key
+    assert answer_matches(f"{NEW_KEY}, made as {OPERATIONS}", answer_key["s5_key"])
+    assert not answer_matches(f"{OLD_KEY}, made as {ADMIN}", answer_key["s5_key"])
+    assert not answer_matches(f"{NEW_KEY}, made as {ADMIN}", answer_key["s5_key"])
+    assert answer_matches(f"{made:%d %B}".lstrip("0"), answer_key["s5_when"]) and answer_matches(key["created"], answer_key["s5_when"])
+    # The time between is 40 whole days, and 41 by the calendar: the model answers give both and the prompt asks for neither.
+    assert (NOW - made).days == 40
+    for step in ("s5_when", "s6_timeline"):
+        assert "41 days" in answer_key[step].expected_answer and "40 days" in answer_key[step].expected_answer, step
 
 
 def test_the_other_keys_were_made_by_the_administrator_in_working_hours():
@@ -482,27 +522,94 @@ def _week(stamp):
     return f"{year}-W{week:02d}"
 
 
+def _messages(row):
+    """How many messages a night read took, from the size the mail index gives."""
+    return (int(row["bytes"]) - 870) // 11300
+
+
 def test_the_baseline_shows_when_it_began_and_agrees_with_the_mail_index():
     weeks = {w["week"]: w for w in apps()["baseline"] if w["app"] == BOOKING}
     assert sorted(weeks) == [f"2026-W{n}" for n in range(41, 51)]  # ten earlier weeks; this week is not one of them
-    reads = Counter(_week(r["timestamp"]) for r in night_reads())
+    read = Counter()
+    for r in night_reads():
+        read[_week(r["timestamp"])] += _messages(r)
     sends = Counter(_week(r["timestamp"]) for r in rows("mail") if r["user"] == BOOKING and r["action"] == "send")
     for name, week in weeks.items():
         before = name < "2026-W45"
         assert ("read mail" not in week["activity"]) is before, name
         assert (FAR not in week["addresses"]) is before and ("02:00" not in week["hours"]) is before, name
-        assert week["activity"]["read the calendar"] == 7 and "192.0.2.122" in week["addresses"] and "06:30" in week["hours"]
+        assert week["activity"]["read the calendar"] >= 7 * 18 and "192.0.2.122" in week["addresses"] and "06:30" in week["hours"]
         if not before:
-            assert week["activity"]["read mail"] == reads[name], name
+            assert week["activity"]["read mail"] == read[name], name  # messages, as show activity counts them
         if name >= "2026-W46":
-            assert week["activity"]["sent mail"] == sends[name], name
-    assert weeks["2026-W45"]["activity"]["read mail"] == 2  # the nights of 7 and 8 November
+            assert week["activity"]["sent mail"] >= sends[name] > 0, name  # one line in the mail index a morning, one message a booking
+    assert weeks["2026-W45"]["activity"]["read mail"] == sum(_messages(r) for r in night_reads()[:2])  # the nights of 7 and 8 November
     for other in (GIFTS, ARCHIVE, ROTA):  # nothing changed in any other app, the one with the new key included
         theirs = [w for w in apps()["baseline"] if w["app"] == other]
         assert len(theirs) == 10 and len({(tuple(w["addresses"]), w["hours"]) for w in theirs}) == 1, other
         assert len({tuple(sorted(w["activity"])) for w in theirs}) == 1, other
     shown = show(world().apps, f"show baseline {BOOKING}")
     assert "2026-W44" in shown and FAR in shown
+
+
+def test_the_baseline_is_the_sum_of_the_activity_counts_for_every_app_and_week_the_console_holds():
+    """show baseline and show activity count the same thing: items, not sign-ins."""
+    console = world().apps
+    held = Counter()
+    for line in console.activity:
+        held[(line.app, _week(line.time), line.what)] += line.count
+    oldest = min(when(s.time) for s in console.signins)
+    first_whole = _week((oldest + timedelta(days=7)).strftime(STAMP))  # the first week the console holds from its Monday
+    this_week = _week(NOW.strftime(STAMP))
+    assert _week(oldest.strftime(STAMP)) < first_whole < this_week
+    checked = set()
+    for row in apps()["baseline"]:
+        if row["week"] < _week(oldest.strftime(STAMP)):
+            continue
+        for what, count in row["activity"].items():
+            mine = held[(row["app"], row["week"], what)]
+            if row["week"] >= first_whole:
+                assert count == mine, (row["app"], row["week"], what, count, mine)
+                checked.add((row["app"], row["week"]))
+            else:
+                assert count >= mine, (row["app"], row["week"], what)  # the console holds only the end of this week
+        assert set(row["activity"]) >= {what for app, week, what in held if (app, week) == (row["app"], row["week"])}
+    whole = [f"2026-W{n}" for n in range(int(first_whole[-2:]), int(this_week[-2:]))]
+    assert len(whole) >= 3 and checked == {(name, week) for name in (BOOKING, GIFTS, ARCHIVE, ROTA) for week in whole}
+    # No week counts sign-ins: a week of seven mornings reads far more than seven calendar entries.
+    assert all(n > 7 for row in apps()["baseline"] for what, n in row["activity"].items() if what in ("read the calendar", "read mail")
+               and row["app"] in (BOOKING, ARCHIVE))
+    shown = show(console, f"show baseline {ARCHIVE}")
+    week_row = next(r for r in apps()["baseline"] if r["app"] == ARCHIVE and r["week"] == whole[-1])
+    assert f"read mail {week_row['activity']['read mail']}" in shown and "read mail 1\n" not in shown + "\n"
+
+
+def test_the_console_shows_the_mailbox_permission_as_given_after_the_app_was_approved():
+    booking = app(BOOKING)
+    assert MAILBOX_PERMISSION in booking["permissions"] and MAILBOX_PERMISSION not in booking["asked_for"]
+    assert set(booking["asked_for"]) < set(booking["permissions"]) and len(booking["permissions"]) == len(booking["asked_for"]) + 1
+    shown = show(world().apps, f"show app {BOOKING}").splitlines()
+    heading = shown.index("  Given after it was approved, held now:")
+    assert shown[heading + 1].strip().startswith(MAILBOX_PERMISSION) and shown[heading + 2] == "  Keys:"
+    assert not [line for line in shown[:heading] if MAILBOX_PERMISSION in line]
+    for other in (GIFTS, ARCHIVE, ROTA):  # every other app holds what it asked for and nothing more
+        assert app(other)["asked_for"] == app(other)["permissions"]
+        assert "Given after" not in show(world().apps, f"show app {other}")
+    # The console says that it was given later. It does not say when, by whom, or what to make of it.
+    said = "\n".join(shown).lower()
+    assert OPERATIONS not in said.split("keys:")[0] and "2026-11-06" not in said.split("keys:")[0]
+    for word in VERDICT_WORDS:
+        assert word not in said, word
+    # The checks that name the permission can still be read, and it can be given back after a mistake.
+    w = world()
+    assert w.apps.valid_check("app_permissions_removed", [[BOOKING, [MAILBOX_PERMISSION]]])
+    assert w.check_state({"app_permissions_removed": [[BOOKING, [MAILBOX_PERMISSION]]]})["app_permissions_removed"] is False
+    assert run_apps(REMOVE_PERMISSION, w.apps).ok and "not held now" in run_apps(f"show app {BOOKING}", w.apps).text
+    assert w.check_state({"app_permissions_removed": [[BOOKING, [MAILBOX_PERMISSION]]]})["app_permissions_removed"] is True
+    assert run_apps(f"grant permission {BOOKING} {MAILBOX_PERMISSION}", w.apps).ok
+    answers = exercise(GRADED).answer_key
+    for step in ("s4_separate", "s6_timeline"):
+        assert "given after it was approved" in answers[step].expected_answer.lower(), step
 
 
 def test_other_readers_of_that_mailbox_and_other_night_readers_have_a_reason():
@@ -607,40 +714,157 @@ def _printed(session=None):
     return text
 
 
-FIGURES = re.compile(r"(?<![\d.])\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}(?![\d.])|\b\d{2}:\d{2}(?::\d{2})?\b|\b2026-\d{2}-\d{2}\b|\bCHG-\d+\b"
-                     r"|\bS-\d+\b|\b[TW]-\d+\b|\b2026-W\d{2}\b|\b[a-z]{2}-(?:main|2|20\d\d)\b|\brule \d+\b")
+MONTHS = {"October": 10, "November": 11, "December": 12}
+WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10, "eleven": 11,
+         "twelve": 12, "thirty": 30, "forty": 40, "ninety": 90}
+MEASURED = ("days", "day", "weeks", "week", "nights", "night", "staff", "centres", "mailboxes", "tickets", "apps", "keys", "connections",
+            "sources", "sets", "tries", "times", "minutes", "hours", "months", "families", "people", "accounts", "messages", "rules")
+IP = re.compile(r"(?<![\d.])\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}(?!\d|\.\d)")  # an address may end a sentence
+IN_ISO = re.compile(r"\b20\d\d-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}Z)?")
+IN_WORDS = re.compile(r"\b(\d{1,2}(?:(?:, | or | and | to )\d{1,2})*) (" + "|".join(MONTHS) + r")\b")
+CLOCK = re.compile(r"(?<![\d:])\d{1,2}:\d{2}(?::\d{2})?(?!\d)")
+NAMED = re.compile(r"\bCHG-\d+\b|\bS-\d+\b|\b[TW]-\d+\b|\b20\d\d-W\d{2}\b|\b[a-z]{2}-(?:main|2|20\d\d)\b|\brule \d+\b|\bhq-[a-z]+-?\d+\b")
+PORT = re.compile(r"\bport (\d+)\b")
+WHOLE = re.compile(r"(?<![\w.])\d+(?!\w)")
+SPELT = re.compile(r"\b(" + "|".join(WORDS) + r")\b(?: \w+)?? (" + "|".join(MEASURED) + r")\b", re.I)
+FIGURES = re.compile(f"{IP.pattern}|{IN_ISO.pattern}|{CLOCK.pattern}|{NAMED.pattern}")
 
 
-def test_each_number_time_and_address_a_model_answer_states_is_one_a_console_or_the_siem_prints(tmp_path):
+def _generator():
+    module_spec = importlib.util.spec_from_file_location("gen_world_quiet_hunt_watersports", GENERATOR)
+    module = importlib.util.module_from_spec(module_spec)
+    module_spec.loader.exec_module(module)
+    return module
+
+
+def _numbers():
+    """Every count a text may state, worked out here from the two world files. The name says what each one counts."""
+    reads, held, console = night_reads(), long_connections(), world().apps
+    made = when(next(k for k in app(BOOKING)["keys"] if k["name"] == NEW_KEY)["created"])
+    kept = [a for a in console.activity if a.app == BOOKING and a.what == "read mail"]
+    oldest_mail = min(when(r["timestamp"]) for r in rows("mail"))
+    usual = {Counter(r["src_ip"] for r in rows("signin") if r["user"] == u).most_common(1)[0][0] for u in {r["user"] for r in rows("signin")}}
+    verify = apps()["verify"]
+    admin_key = when(next(k for k in app(GIFTS)["keys"] if k["name"] == ADMIN_KEY)["created"])
+    numbers = {
+        "days the console and the identity log keep": apps()["keeps_days"],
+        "days the mail and firewall logs go back": (NOW.date() - oldest_mail.date()).days,
+        "weeks the mail and firewall logs go back": (NOW.date() - oldest_mail.date()).days // 7,
+        "days from the key to now, by the calendar": (NOW.date() - made.date()).days,
+        "whole days from the key to now": (NOW - made).days,
+        "nights the mailbox was read": len(reads),
+        "nights it could have been read": (NOW.date() - when(reads[0]["timestamp"]).date()).days + 1,
+        "night reads the console still holds": len(kept),
+        "messages read on the nights the console holds": sum(a.count for a in kept),
+        "mailboxes": len({r["uri"] for r in rows("mail")}),
+        "change tickets": len(rows("changes")),
+        "minutes the payroll upload took": int(next(r for r in rows("firewall") if r["host"] == SUPPLIER)["uri"]),
+        "minutes the first long connection lasted": int(held[0]["uri"]),
+        "days the first long connection lasted": int(held[0]["uri"]) // 1440,
+        "long connections": len(held),
+        "staff": len({r["user"] for r in rows("signin")}),
+        "centres": len(usual),
+        "sets of records in the SIEM": len({r["index"] for r in rows()}),
+        "sources": len(exercise(GRADED).tools),
+        "apps": len(apps()["apps"]),
+        "earlier weeks in the baseline": len({w["week"] for w in apps()["baseline"]}),
+        "nights that follow": len(verify["attempts"]),
+        "pieces of ordinary work that follow": len(verify["work"]),
+        "tries the firewall refused": _generator().REFUSED_TRIES,
+        "whole weeks from the administrator's key to the first morning after": (when(verify["attempts"][0]["time"]).date() - admin_key.date()).days // 7,
+        "the administrator's look-alike actions": len(TICKETS),
+        "things with no ticket": 2,  # the key with its permission, and the server's connections
+        "days the model answer asks the trust to keep": 90,  # advice, not a count: longer than the days from the key to now
+    }
+    assert numbers["days the model answer asks the trust to keep"] > 2 * numbers["days from the key to now, by the calendar"]
+    return numbers
+
+
+def _unfounded(text, corpus, numbers):
+    """Each number, date, time, address and id in the text that neither the corpus nor a worked-out count gives."""
+    dates = set(IN_ISO.findall(corpus)) | {d[:10] for d in IN_ISO.findall(corpus)}
+    for days, month in IN_WORDS.findall(corpus):
+        dates |= {f"2026-{MONTHS[month]:02d}-{int(d):02d}" for d in re.findall(r"\d+", days)}
+    missing, rest = [], text
+    for pattern in (IP, IN_ISO, NAMED):
+        missing += [f for f in pattern.findall(rest) if f not in corpus and f not in dates]
+        rest = pattern.sub(" ", rest)
+    rest = re.sub(r"/\d{1,2}\b|\bhead \d+\b", " ", rest)  # the size of a range whose address has been checked; a search's own words
+    for days, month in IN_WORDS.findall(rest):
+        missing += [f"{d} {month}" for d in re.findall(r"\d+", days) if f"2026-{MONTHS[month]:02d}-{int(d):02d}" not in dates]
+    rest = IN_WORDS.sub(" ", rest)
+    missing += [c for c in CLOCK.findall(rest) if not re.search(rf"(?<![\d:]){re.escape(c.zfill(5) if len(c) == 4 else c)}", corpus)]  # an hour, not a minute
+    rest = CLOCK.sub(" ", rest)
+    ports = {str(r["port"]) for r in spec()["network"]["rules"]}
+    missing += [f"port {n}" for n in PORT.findall(rest) if n not in ports]
+    rest = PORT.sub(" ", rest)
+    values = set(numbers.values())
+    missing += [n for n in WHOLE.findall(rest) if int(n) not in values]
+    missing += [f"{word} {noun}" for word, noun in SPELT.findall(rest) if WORDS[word.lower()] not in values]
+    return sorted(set(missing))
+
+
+def test_the_figure_check_itself_catches_a_figure_that_nothing_gives():
+    numbers, corpus = _numbers(), _printed()
+    assert _unfounded("PaddleBook read her mail on 35 nights from 2026-11-07, the first at 02:01:39, from 198.51.100.114.", corpus, numbers) == []
+    for wrong, found in (("on 36 nights", ["36"]), ("since 17 November", []), ("since 4 November", ["4 November"]), ("at 02:44", ["02:44"]),
+                         ("from 198.51.100.115", ["198.51.100.115"]), ("ticket CHG-0499", ["CHG-0499"]), ("for seven weeks", ["seven weeks"]),
+                         ("on port 8443", ["port 8443"]), ("on 2026-11-04", ["2026-11-04"]), ("key pb-main and rule 70", ["rule 70"])):
+        assert _unfounded(wrong, corpus, numbers) == found, wrong
+
+
+def test_every_number_date_time_and_address_the_exercise_states_is_one_the_world_gives(tmp_path):
+    """The briefing, every prompt, every model answer, every rubric line and every follow-up, against the consoles and the SIEM."""
     ex = exercise(GRADED)
-    before = _printed()
+    numbers, before = _numbers(), _printed()
     session, _ = lab(tmp_path)
     after = _printed(session)
+    verify_phase = {s.id for s in ex.steps if s.phase == "verify"}
+    verify_criteria = {s.criterion_id for s in ex.steps if s.phase == "verify"}
+    texts = [("briefing", ex.briefing, before)]
     for step in ex.steps:
-        figures = set(FIGURES.findall(ex.answer_key[step.id].expected_answer))
-        corpus = after if step.phase == "verify" else before
-        missing = sorted(f for f in figures if f not in corpus)
-        assert not missing, (step.id, missing)
+        corpus = after if step.id in verify_phase else before
+        texts += [(f"{step.id} prompt", f"{step.prompt} {step.objective}", corpus), (f"{step.id} answer", ex.answer_key[step.id].expected_answer, corpus)]
+    for criterion in ex.rubric["criteria"]:
+        corpus = after if criterion["id"] in verify_criteria else before
+        texts += [(f"{criterion['id']} rubric", " ".join([criterion["description"]] + [lv["descriptor"] for lv in criterion["levels"]]), corpus)]
+    # A follow-up is itself printed at Verify, so it is held to what was there before it: the logs, the consoles and what Verify runs.
+    verify = apps()["verify"]
+    to_come = before + json.dumps(verify) + " ".join(f["event"]["time"] for f in apps()["followups"])
+    texts += [(f"follow-up {n}", f["event"]["text"], to_come) for n, f in enumerate(apps()["followups"])]
+    replay = json.loads(REPLAY_FILE.read_text(encoding="utf-8"))
+    texts += [(f"replay {n}", a["text"], after) for n, a in enumerate(replay["actions"]) if a["do"] == "submit"]
+    assert len(texts) > 13 * 2 + 6 + 18
+    wrong = {name: missing for name, text, corpus in texts if (missing := _unfounded(text, corpus, numbers))}
+    assert not wrong, wrong
     every = " ".join(ex.answer_key[s.id].expected_answer for s in ex.steps)
     assert len(set(FIGURES.findall(every))) >= 25  # the answers are specific
-    replay = json.loads(REPLAY_FILE.read_text(encoding="utf-8"))
-    typed = " ".join(a["text"] for a in replay["actions"] if a["do"] == "submit")
-    assert not sorted(f for f in set(FIGURES.findall(typed)) if f not in after)
+    # A follow-up's days are the days Verify runs, and its hours are in the logs.
+    still_open = next(f["event"]["text"] for f in apps()["followups"] if "still open" in f["event"]["text"])
+    assert f"since {when(long_connections()[-1]['timestamp']).day} December" in still_open
+    upload = next(r for r in rows("firewall") if r["host"] == SUPPLIER)
+    late = next(f["event"]["text"] for f in apps()["followups"] if "Tallyford Payroll" in f["event"]["text"])
+    assert f"at {upload['timestamp'][11:16]}" in late
+    assert max(f["event"]["time"] for f in apps()["followups"]) <= verify["time"]
+    refused = next(f["event"]["text"] for f in apps()["followups"] if "refused every try" in f["event"]["text"])
+    assert f"{numbers['tries the firewall refused']} times" in refused and f"{numbers['tries the firewall refused']} tries" in ex.answer_key["s9_verify"].expected_answer
 
 
 def test_the_model_answers_give_the_counts_the_data_gives():
     key = exercise(GRADED).answer_key
     reads, held = night_reads(), long_connections()
-    assert f"{len(reads)} nights" in key["s3_find"].expected_answer and reads[0]["timestamp"][11:19] in key["s6_timeline"].expected_answer
+    assert reads[0]["timestamp"][11:19] in key["s6_timeline"].expected_answer
     assert f"{len(reads)} nights" in key["s6_timeline"].expected_answer and "41 days" in key["s6_timeline"].expected_answer
     assert held[0]["timestamp"][11:19] in key["s6_timeline"].expected_answer and f"{len(held)} connections" in key["s6_timeline"].expected_answer
     assert held[0]["uri"] in key["s6_timeline"].expected_answer  # how long the first one lasted, in minutes
     kept = [a for a in world().apps.activity if a.app == BOOKING and a.what == "read mail"]
     assert f"{len(kept)} of them" in key["s7_known"].expected_answer  # how many the console still holds
-    assert f"{sum(a.count for a in kept)} messages" in key["s3_find"].expected_answer
+    assert f"{sum(a.count for a in kept)} messages" in key["s3_mailbox"].expected_answer
     for ticket in TICKETS.values():
         assert ticket in key["s4_separate"].expected_answer
-    assert "42 days" in key["s1_sources"].expected_answer and "30 days" in key["s1_sources"].expected_answer
+    assert "42 days" in key["s1_mail"].expected_answer and "30 days" in key["s1_console"].expected_answer
+    assert "30 days" in key["s1_signin"].expected_answer and f"all {len({r['uri'] for r in rows('mail')})} mailboxes" in key["s3_find"].expected_answer
+    assert f"{len(reads)} nights" in key["s3_mailbox"].expected_answer and f"{len(rows('changes'))} tickets" in key["s4_separate"].expected_answer
     assert "password" in key["s9_verify"].expected_answer and "90 days" in key["s9_verify"].expected_answer
     assert "password" in key["s8_close"].expected_answer
 
@@ -666,24 +890,57 @@ def test_the_searches_the_model_answers_rely_on_return_what_they_say():
         assert query(f"search index={index} | sort timestamp | head 1").rows[0]["timestamp"].startswith(day)
 
 
-@pytest.mark.parametrize("step, text", [
-    ("s1_sources", "The sign-in log starts on 2026-11-17. Mail and firewall start on 2026-11-05. The apps console keeps 30 days."),
-    ("s3_find", "PaddleBook reads the chief executive's mailbox at about 02:00"),
-    ("s3_find", "the PaddleBook app opens /mailbox/h.quennell a little after 2 am"),
-    ("s5_key", "pb-2 was created 2026-11-06 by o.drewett, the operations manager: 41 days before today"),
-])
-def test_correct_answers_typed_naturally_are_accepted(step, text):
-    assert answer_matches(text, exercise(GRADED).answer_key[step])
+GOOD = {
+    "s1_signin": ["17 November", "2026-11-17", "17/11/2026", "The oldest sign-in record is from Nov 17.", "the 17th of November 2026",
+                  "It starts at 2026-11-17T09:02:00Z", "17 Nov"],
+    "s1_mail": ["5 November", "2026-11-05", "05/11/2026", "Both start on Nov 5.", "the 5th of November", "5/11/2026", "5 Nov for each"],
+    "s1_console": ["30", "30 days", "thirty days", "one month", "It keeps them for 30 days.", "a month"],
+    "s3_find": ["PaddleBook", "the PaddleBook app", "Paddle Book", "paddlebook, the one for bookings", "It is PaddleBook."],
+    "s3_mailbox": ["the chief executive's mailbox at around 2:00 at night", "/mailbox/h.quennell, just after 2 o'clock in the morning",
+                   "h.quennell, between 0200 and 0210", "the CEO's mailbox; 2:05am", "Hester's mailbox, at about 02:00",
+                   "Hester Quennell's, at two in the morning", "quennell 02:05", "the chief exec's mail, 2am every night"],
+    "s5_key": ["pb-2, made by o.drewett", "pb2. The operations manager's account made it.", "Key PB-2, created by o.drewett (operations manager)",
+               "pb-2, Drewett", "pb 2, made under the ops manager's account"],
+    "s5_when": ["6 November", "06/11/2026", "2026-11-06", "6 Nov", "Nov 6", "the 6th of November, at 23:21", "2026-11-06T23:21:40Z", "6/11/26"],
+}
+WRONG = {
+    "s1_signin": ["5 November", "2026-11-05", "18 November", "6 Nov", "30 days ago"],
+    "s1_mail": ["17 November", "2026-11-17", "6 November", "15 Nov", "25/11/2026"],
+    "s1_console": ["42 days", "six weeks", "41", "90 days", "for good", "130 days"],
+    "s3_find": ["GiftLedger", "MailVault", "r.entwistle, the assistant", "RotaBoard", "the archive app"],
+    "s3_mailbox": ["the donations mailbox at about 03:00", "h.quennell at 01:00 on Sunday", "the bookings mailbox at 06:30",
+                   "every mailbox, from 01:00", "r.entwistle's mailbox at 02:00", "the chief executive's mailbox at 12:05"],
+    "s5_key": ["pb-main, made by t.ibbotson", "gl-2026, made by t.ibbotson", "pb-2, made by the IT administrator", "pb-main, made by o.drewett",
+               "pb-20, made by o.drewett"],
+    "s5_when": ["24 November", "7 November", "2024-04-09", "17 Nov", "16 November", "26/11/2026"],
+}
+PHRASINGS = [(step, text, True) for step in GOOD for text in GOOD[step]] + [(step, text, False) for step in WRONG for text in WRONG[step]]
 
 
-@pytest.mark.parametrize("step, text", [
-    ("s3_find", "GiftLedger reads the donations mailbox at about 03:00"),
-    ("s3_find", "MailVault reads h.quennell at 02:00 on Sundays"),
-    ("s3_find", "PaddleBook sends from the bookings mailbox at 06:30"),
-    ("s5_key", "gl-2026 was created on 24 November by t.ibbotson, 23 days ago"),
-])
-def test_the_look_alikes_are_not_accepted(step, text):
-    assert not answer_matches(text, exercise(GRADED).answer_key[step])
+def test_every_fact_step_is_tried_with_at_least_four_good_phrasings_and_three_wrong_answers():
+    ex = exercise(GRADED)
+    assert tuple(s.id for s in ex.steps if s.response_type == "fact") == FACT_STEPS == tuple(GOOD) == tuple(WRONG)
+    assert all(len(GOOD[step]) >= 4 and len(WRONG[step]) >= 3 for step in FACT_STEPS)
+    for step in ex.steps:
+        if step.response_type == "fact":
+            # One question a step. Where it asks for two things they are of two kinds, so neither can be given for the other.
+            assert step.prompt.count("?") == 1 and len(ex.answer_key[step.id].accept_terms) <= 2, step.id
+    assert [len(ex.answer_key[s].accept_terms) for s in FACT_STEPS] == [1, 1, 1, 1, 2, 2, 1]
+
+
+@pytest.mark.parametrize("step, text, good", PHRASINGS)
+def test_good_phrasings_are_accepted_and_wrong_answers_refused(step, text, good):
+    assert answer_matches(text, exercise(GRADED).answer_key[step]) is good
+
+
+def test_a_value_given_for_the_wrong_source_or_app_is_refused_at_its_own_step():
+    """What the reviewer typed: the two dates swapped, and another app named. Each is now refused where it is asked for."""
+    key = exercise(GRADED).answer_key
+    assert not answer_matches("sign-in 5 Nov", key["s1_signin"]) and not answer_matches("mail 17 Nov", key["s1_mail"])
+    assert not answer_matches("42 days", key["s1_console"]) and not answer_matches("GiftLedger", key["s3_find"])
+    assert not answer_matches("GiftLedger reads the donations mailbox at about 03:00", key["s3_mailbox"])
+    assert not answer_matches("MailVault", key["s3_find"]) and not answer_matches("PaddleBook sends from the bookings mailbox at 06:30", key["s3_mailbox"])
+    assert not answer_matches("gl-2026 was created on 24 November by t.ibbotson", key["s5_key"])
 
 
 # ---- scripted runs ----------------------------------------------------------------------------------
@@ -695,7 +952,7 @@ def tool_for(command):
 def lab(tmp_path, fix=CAREFUL):
     """Work the lab: answer up to Defend, make the changes, and reach Verify."""
     session = start(GRADED, tmp_path)
-    for _ in range(7):  # the sources; the plan; the find; the look-alikes; the key; the timeline; shown, suggested, not known
+    while session.step.phase != "defend":  # the sources; the plan; the find; the look-alikes; the key; the timeline; the write-up
         answer(session)
     assert session.step.id == "s8_close" and session.step.phase == "defend"
     for command in fix:
@@ -736,6 +993,7 @@ def test_the_careful_path_meets_every_check_and_the_next_nights_are_refused(tmp_
     [REMOVE_KEY, REMOVE_PERMISSION, f"add rule deny any from any to {FAR} port any before 10"],
     [REMOVE_PERMISSION, REMOVE_KEY, f"preserve records {BOOKING}", f"add rule deny tcp from 10.93.10.0/24 to {FAR} port 443 before 30"],
     CAREFUL + [f"replace key {BOOKING} {OLD_KEY}"],  # a cautious extra: the publisher gets a fresh key and the job goes on
+    CAREFUL + [f"remove key {GIFTS} gl-2025"],  # the key that ran out on 30 November: nothing uses it, and its ticket says so
 ])
 def test_each_sound_fix_meets_every_check(fix, tmp_path):
     _, evidence = lab(tmp_path, fix=fix)
@@ -768,6 +1026,62 @@ def test_replacing_the_administrators_key_also_fails_its_check(tmp_path):
     assert "Brassfern Giving wrote to ask why key gl-2026" in shown and "no new gifts" not in shown
     careful, _ = lab(tmp_path / "careful")
     assert "Brassfern" not in events(careful)
+
+
+def test_replacing_the_key_of_an_app_nobody_touched_fails_its_check_and_costs_its_publisher_a_morning(tmp_path):
+    careful, _ = lab(tmp_path / "careful")
+    clean = set(events(careful).splitlines())
+    for n, (name, key, publisher) in enumerate(((ARCHIVE, "mv-main", "Stonecellar Archive"), (ROTA, "rb-main", "Ferrywise"))):
+        assert publisher == app(name)["publisher"]
+        session, evidence = lab(tmp_path / str(n), fix=CAREFUL + [f"replace key {name} {key}"])
+        assert evidence["app_keys_kept"] is False and evidence["app_work_done"] is True, name
+        assert all(v for check, v in evidence.items() if check != "app_keys_kept"), name
+        extra = set(events(session).splitlines()) - clean
+        assert len(extra) == 1 and publisher in next(iter(extra)) and f"key {key}" in next(iter(extra)), extra
+        assert publisher not in "\n".join(clean)
+        # Removing it fails the same check, and the cost that shows is the work that stops.
+        session, evidence = lab(tmp_path / f"gone{n}", fix=CAREFUL + [f"remove key {name} {key}"])
+        assert evidence["app_keys_kept"] is False and evidence["app_work_done"] is False, name
+        assert publisher not in events(session) and set(events(session).splitlines()) - clean
+
+
+def test_removing_the_key_that_ran_out_costs_nothing_and_the_model_answer_says_why(tmp_path):
+    careful, _ = lab(tmp_path / "careful")
+    session, evidence = lab(tmp_path / "old", fix=CAREFUL + [f"remove key {GIFTS} gl-2025"])
+    assert all(evidence.values()) and events(session) == events(careful)
+    last_used = max(s.time for s in world().apps.signins if s.app == GIFTS and s.key == "gl-2025")
+    assert last_used < "2026-11-30" and not [i for i in world().apps.items() if i["key"] == "gl-2025"]
+    said = exercise(GRADED).answer_key["s8_close"].expected_answer
+    assert "gl-2025" in said and "30 November" in said and "mv-main" in said and "rb-main" in said
+    assert "ran out on 30 November" in next(r["user_agent"] for r in rows("changes") if r["uri"] == TICKETS["key"]).replace("runs out", "ran out")
+
+
+def test_what_verify_shows_is_dated_the_sunday_the_prompt_names_and_no_record_leaves_the_console(tmp_path):
+    section, prompt = apps(), next(s for s in exercise(GRADED).steps if s.phase == "verify").prompt
+    told = when(section["verify"]["time"])
+    assert f"{told:%A} {told.day} {told:%B}" in prompt and (told.date() - NOW.date()).days == len(section["verify"]["attempts"])
+    items = section["verify"]["attempts"] + section["verify"]["work"]
+    assert NOW.strftime(STAMP) < min(i["time"] for i in items) and max(i["time"] for i in items) < section["verify"]["time"]
+    assert all(NOW.strftime(STAMP) < f["event"]["time"] <= section["verify"]["time"] for f in section["followups"])
+    # This world's records do not roll over, so nothing the student read before Verify is gone after it, kept copy or not.
+    assert section["records_roll_over"] is False
+    held = [s.id for s in world().apps.signins]
+    for name, fix in (("careful", CAREFUL), ("copied", CAREFUL + [f"preserve records {BOOKING}"]), ("nothing", [])):
+        session, _ = lab(tmp_path / name, fix=fix)
+        console = session.world.apps
+        assert [s.id for s in console.visible_signins()] == held and not any(console.records_gone(a) for a in console.apps), name
+        shown = events(session)
+        assert "rolled over" not in shown and "are gone" not in shown, name
+        lines = shown.splitlines()
+        assert lines == sorted(lines, key=lambda line: line[:20]) and lines[-1][:20] <= section["verify"]["time"], name
+        assert f"As of {section['verify']['time']}" in run_apps("show apps", console).text, name
+        assert show(console, f"show signins {BOOKING}").splitlines()[1].split()[0] == held[0], name
+    # The careful path reads as: three refused reads, the work done, the mailbox quiet, the server still trying.
+    careful, _ = lab(tmp_path / "again")
+    lines = events(careful).splitlines()
+    assert len(lines) == len(items) + 2 and sum("Result: denied (key)" in line for line in lines) == 3
+    assert sum("Result: done" in line for line in lines) == len(section["verify"]["work"])
+    assert [line for line in lines if "Result:" not in line][0].startswith("2026-12-18T00:05:00Z") and "opened only by" in lines[-1]
 
 
 def test_turning_the_booking_app_off_stops_the_reads_and_the_bookings_with_them(tmp_path):
@@ -881,6 +1195,9 @@ def test_every_wrong_turn_costs_something_verify_shows(tmp_path):
         assert len(costs) == 1, flow
     for name in exercise(GRADED).answer_key["s8_close"].state_check["app_work_done"]:
         assert [f for f in apps()["followups"] if f["when"] == {"not_met": {"app_work_done": [name]}}], name
+    for pair in exercise(GRADED).answer_key["s8_close"].state_check["app_keys_kept"]:  # a kept key that is replaced, its app still working
+        costs = [f for f in apps()["followups"] if f["when"] == [{"not_met": {"app_keys_kept": [pair]}}, {"met": {"app_work_done": [pair[0]]}}]]
+        assert len(costs) == 1 and pair[1][0] in costs[0]["event"]["text"], pair
 
 
 def test_changes_open_at_defend_and_the_apps_are_fixed_once_verify_begins(tmp_path):
@@ -914,9 +1231,9 @@ def test_the_careful_replay_runs_to_the_end_with_every_state_check_met(tmp_path)
         assert len(submissions[step]["evidence"]) == 7 and all(submissions[step]["evidence"].values()), step
     assert not [e for e in logged if e["type"] == "tool_command" and (e.get("error") or e.get("ok") is False)]
     used = {(e["tool"], e["step_id"]) for e in logged if e["type"] == "tool_command"}
-    assert {("apps", "s1_sources"), ("siem", "s1_sources"), ("siem", "s3_find"), ("siem", "s4_separate"), ("firewall", "s4_separate"),
-            ("apps", "s5_key"), ("siem", "s5_key"), ("apps", "s8_close"), ("firewall", "s8_close"), ("apps", "s9_verify"),
-            ("firewall", "s9_verify")} <= used
+    assert {("siem", "s1_signin"), ("siem", "s1_mail"), ("apps", "s1_console"), ("siem", "s3_find"), ("apps", "s3_find"), ("siem", "s3_mailbox"),
+            ("siem", "s4_separate"), ("firewall", "s4_separate"), ("apps", "s5_key"), ("siem", "s5_when"), ("apps", "s8_close"),
+            ("firewall", "s8_close"), ("apps", "s9_verify"), ("firewall", "s9_verify")} <= used
     assert not [e for e in logged if e["type"] == "tool_command" and e["step_id"] == "s2_plan"]  # the hunt is stated before any search
     typed = {e["command"] for e in logged if e["type"] == "tool_command"}
     assert set(CAREFUL) <= typed
@@ -925,10 +1242,14 @@ def test_the_careful_replay_runs_to_the_end_with_every_state_check_met(tmp_path)
 # ---- the tutor guard --------------------------------------------------------------------------------
 
 GIVE_AWAYS = {
-    "s1_sources": ["The sign-in log only goes back to 17 November.", "The console keeps 30 days."],
-    "s3_find": ["Look at PaddleBook.", "It reads h.quennell's mailbox.", "It is the chief executive's mailbox."],
+    "s1_signin": ["The sign-in log only goes back to 17 November.", "It starts on 2026-11-17."],
+    "s1_mail": ["Both go back to 5 November.", "They hold six weeks."],
+    "s1_console": ["The console keeps 30 days.", "It is thirty days."],
+    "s3_find": ["Look at PaddleBook.", "It is the booking app."],
+    "s3_mailbox": ["It reads h.quennell's mailbox.", "It is the chief executive's mailbox.", "It reads at 02:05."],
     "s4_separate": ["CHG-0419 covers the other key.", "Rule 40 has a ticket.", "The gifts app's key was his."],
-    "s5_key": ["The key is pb-2.", "It was made as o.drewett.", "That was 41 days ago."],
+    "s5_key": ["The key is pb-2.", "It was made as o.drewett.", "The operations manager's account made it."],
+    "s5_when": ["It was made on 6 November.", "That was 41 days ago.", "The identity log keeps too little to show it."],
     "s7_known": ["Her password may be known to someone else."],
     "s8_close": ["Remove key pb-2.", "Take away read one mailbox.", "Add a deny rule for 198.51.100.114.", "Reset her password."],
     "s9_verify": ["Ask for 90 days of sign-in records."],

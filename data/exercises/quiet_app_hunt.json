@@ -12,14 +12,30 @@
   "world": "quiet_hunt_watersports",
   "prerequisite": "apps_basics_practice",
   "prerequisite_required": false,
-  "briefing": "It is 09:00 on Thursday 17 December. You are the security analyst for Mereside Water Sports Trust, a charity with three lakeside centres and twelve staff. Nothing has gone wrong that anyone can see, and there is no alert. There is only a question. An advisory sent to charities this week describes a quiet kind of break-in. Its sign is an app or account that reads a mailbox it has no reason to read, at night, on a schedule. The trustees ask: is that happening here? You have three sources. The SIEM holds four sets of records: staff sign-ins (index=signin), who opened which mailbox (index=mail), connections from the server network (index=firewall) and the IT administrator's change tickets (index=changes). In a firewall record, host is the address the connection went to, and uri is how long it lasted, in minutes. The connected apps console lists the outside apps the trust has let in. The firewall console shows the rules. Each source keeps its records for a different length of time. Three names will help. Hester Quennell (h.quennell) is the chief executive. Rowan Entwistle (r.entwistle) is her assistant and opens her mail for her. Tariq Ibbotson (t.ibbotson) is the IT administrator, and every approved change has one of his tickets. You can read everything from the start. Changes open in the Defend phase. You have no console for staff accounts, so if an account needs work, say so in writing. Nothing here touches a real network.",
+  "briefing": "It is 09:00 on Thursday 17 December. You are the security analyst for Mereside Water Sports Trust, a charity with three lakeside centres and twelve staff. Nothing has gone wrong that anyone can see, and there is no alert. There is only a question. An advisory sent to charities this week describes a quiet kind of break-in. Its sign is an app or account that reads a mailbox it has no reason to read, at night, on a schedule. The trustees ask: is that happening here? You have three sources. The SIEM holds four sets of records: sign-ins and administrator actions (index=signin), who opened which mailbox (index=mail), connections from the server network (index=firewall) and the IT administrator's change tickets (index=changes). In a firewall record, host is the address the connection went to. There, uri is how many minutes it lasted. A line with host=192.0.2.116 and uri=90 is a connection to 192.0.2.116 that lasted 90 minutes. The connected apps console lists the outside apps the trust has let in. The firewall console shows the rules. Each source keeps its records for a different length of time. Three names will help. Hester Quennell (h.quennell) is the chief executive. Rowan Entwistle (r.entwistle) is her assistant and opens her mail for her. Tariq Ibbotson (t.ibbotson) is the IT administrator, and every approved change has one of his tickets. You can read everything from the start. Changes open in the Defend phase. You have no console for staff accounts, so if an account needs work, say so in writing. Nothing here touches a real network.",
   "steps": [
     {
-      "id": "s1_sources",
+      "id": "s1_signin",
       "phase": "setup",
       "response_type": "fact",
-      "objective": "Know what each source holds and how far back it goes, before you trust what it does not show.",
-      "prompt": "Look at each source before you hunt. What is the date of the oldest record in the sign-in records, in the mail records and in the firewall records? For how many days does the connected apps console keep an app's sign-ins and activity?",
+      "objective": "Know how far back the sign-in records go, before you trust what they do not show.",
+      "prompt": "Look at each source before you hunt. Start with the sign-in records (index=signin). What is the date of the oldest record they hold?",
+      "criterion_id": "c_sources"
+    },
+    {
+      "id": "s1_mail",
+      "phase": "setup",
+      "response_type": "fact",
+      "objective": "Know how far back the mail records and the firewall records go.",
+      "prompt": "Now the mail records (index=mail) and the firewall records (index=firewall). They start on the same day. What is the date of the oldest record in each?",
+      "criterion_id": "c_sources"
+    },
+    {
+      "id": "s1_console",
+      "phase": "setup",
+      "response_type": "fact",
+      "objective": "Know what the connected apps console keeps, and for how long.",
+      "prompt": "Now the connected apps console. For how many days does it keep an app's sign-ins and activity?",
       "criterion_id": "c_sources"
     },
     {
@@ -35,7 +51,15 @@
       "phase": "detect",
       "response_type": "fact",
       "objective": "Search for the behaviour, and tell it apart from the things that only look like it.",
-      "prompt": "Now search. Several apps and people read mail that is not their own, and some do it at night. Which one has no reason to? Name it, name the mailbox it reads, and give the time of night it usually reads it.",
+      "prompt": "Now search. Several apps and people read mail that is not their own, and some do it at night. Which one has no reason to? Name it.",
+      "criterion_id": "c_hunt"
+    },
+    {
+      "id": "s3_mailbox",
+      "phase": "detect",
+      "response_type": "fact",
+      "objective": "Say exactly what it does: whose mail it reads, and when.",
+      "prompt": "Whose mailbox does it read, and at what time of night does it usually read it?",
       "criterion_id": "c_hunt"
     },
     {
@@ -43,7 +67,7 @@
       "phase": "investigate",
       "response_type": "explain",
       "objective": "Tell approved work from work nobody asked for, by the records and not by how odd a thing looks.",
-      "prompt": "The IT administrator made changes in these weeks that look much like an intruder's. Find three of his actions that could be taken for one. For each, give the record that shows it was approved work. Then say which things you have found have no such record.",
+      "prompt": "The IT administrator made changes in these weeks that look much like what you are hunting. Find three of his actions that could be mistaken for it. For each, give the record that shows it was approved work. Then say which things you have found have no such record.",
       "criterion_id": "c_separate"
     },
     {
@@ -51,7 +75,15 @@
       "phase": "investigate",
       "response_type": "fact",
       "objective": "Find how the app came to do this, from the one record that still holds it.",
-      "prompt": "Look at the keys of the app you found. Which key does it use at night? Whose account made that key, and on what date? How many days before today was that? Then look in the SIEM for that person's sign-in on that night, and say what you find.",
+      "prompt": "Look at the keys of the app you found. Which key does it use at night, and whose account made that key?",
+      "criterion_id": "c_account"
+    },
+    {
+      "id": "s5_when",
+      "phase": "investigate",
+      "response_type": "fact",
+      "objective": "Date the start, and see what the shortest-kept records can no longer show.",
+      "prompt": "On what date was that key made? Then look in the SIEM for that account's sign-in on that night, and say what you find.",
       "criterion_id": "c_account"
     },
     {
@@ -59,7 +91,7 @@
       "phase": "investigate",
       "response_type": "explain",
       "objective": "Put what happened in order, and say how long it went unseen.",
-      "prompt": "Build the timeline. List each thing the intruder did or set up, in order, with its time and the source that shows it. Search for anything else that began on the same night. Then give the dwell time: how long the intruder has been inside without being seen.",
+      "prompt": "Build the timeline. List each thing that was done or set up without approval, in order, with its time and the source that shows it. Search for anything else that began on the same night. Then give the dwell time: how long this has gone on without being seen.",
       "criterion_id": "c_account"
     },
     {
@@ -67,7 +99,7 @@
       "phase": "investigate",
       "response_type": "explain",
       "objective": "Separate what the records show from what they suggest and from what nobody can know yet.",
-      "prompt": "Write up the case in four parts. First, what the records show. Second, what they only suggest. Third, what is not known, and that includes who did it. Fourth, what the shortest-kept records can no longer tell you, and what that costs the trust.",
+      "prompt": "Write up the case in four parts. First, what the evidence shows. Second, what it only suggests. Third, what it cannot tell you. Fourth, what the shortest-kept records can no longer tell you, and what that costs the trust.",
       "criterion_id": "c_account"
     },
     {
@@ -75,7 +107,7 @@
       "phase": "defend",
       "response_type": "action",
       "objective": "Close every way back in, and leave the trust's own work running.",
-      "prompt": "Make your changes now, in whichever consoles need them. Close every way the intruder could come back. Leave in place everything the trust needs. Say when you are done.",
+      "prompt": "Make your changes now, in whichever consoles need them. Close every way back in. Leave in place everything the trust needs. Say when you are done.",
       "criterion_id": "c_close"
     },
     {
@@ -94,10 +126,22 @@
         "description": "Finds what each source holds and how far back each goes before relying on any of them",
         "weight": 1,
         "levels": [
-          {"score": 0, "descriptor": "Does not look at how far back the sources go, or guesses."},
-          {"score": 1, "descriptor": "Gives one source's oldest date, or says only that the sources differ."},
-          {"score": 2, "descriptor": "Gives the dates for the SIEM's records but not the apps console's 30 days, or the other way round."},
-          {"score": 3, "descriptor": "Gives 17 November for the sign-in records, 5 November for the mail and firewall records and 30 days for the apps console, and sees that the sign-in records are the shortest."}
+          {
+            "score": 0,
+            "descriptor": "Does not look at how far back the sources go, or guesses."
+          },
+          {
+            "score": 1,
+            "descriptor": "Gives one source's oldest date, or says only that the sources differ."
+          },
+          {
+            "score": 2,
+            "descriptor": "Gives the dates for the SIEM's records but not the apps console's 30 days, or the other way round."
+          },
+          {
+            "score": 3,
+            "descriptor": "Gives 17 November for the sign-in records, 5 November for the mail and firewall records and 30 days for the apps console, and sees that the sign-in records and the console are the shortest."
+          }
         ]
       },
       {
@@ -105,10 +149,22 @@
         "description": "States the hunt before searching, then finds the behaviour and tells it from the look-alikes",
         "weight": 1,
         "levels": [
-          {"score": 0, "descriptor": "Searches with no plan, or names nothing."},
-          {"score": 1, "descriptor": "Restates the advisory without saying what normal or 'nothing here' would look like, or names a look-alike (GiftLedger, MailVault or the assistant)."},
-          {"score": 2, "descriptor": "States the behaviour, the log and normal, and finds PaddleBook, but does not say why the other night readers are not it."},
-          {"score": 3, "descriptor": "States the behaviour, the mail log, normal and what 'nothing here' would look like before searching; then names PaddleBook reading the chief executive's mailbox at about 02:00 on 35 nights, and gives each look-alike its reason."}
+          {
+            "score": 0,
+            "descriptor": "Searches with no plan, or names nothing."
+          },
+          {
+            "score": 1,
+            "descriptor": "Restates the advisory without saying what normal or 'nothing here' would look like, or names a look-alike (GiftLedger, MailVault or the assistant)."
+          },
+          {
+            "score": 2,
+            "descriptor": "States the behaviour, the log and normal, and finds PaddleBook, but does not say why the other night readers are not it."
+          },
+          {
+            "score": 3,
+            "descriptor": "States the behaviour, the mail log, normal and what 'nothing here' would look like before searching; then names PaddleBook reading the chief executive's mailbox at about 02:00 on 35 nights, and gives each look-alike its reason."
+          }
         ]
       },
       {
@@ -116,10 +172,22 @@
         "description": "Separates the administrator's approved changes from the intruder's by the records, not by how odd each looks",
         "weight": 1,
         "levels": [
-          {"score": 0, "descriptor": "Does not look at the change tickets, or treats every odd line as the intruder's."},
-          {"score": 1, "descriptor": "Finds one ticket, or blames the administrator for the evening listing or the new key."},
-          {"score": 2, "descriptor": "Matches two of the three actions to their tickets, or matches all three but does not say what has no ticket."},
-          {"score": 3, "descriptor": "Matches the account listing to CHG-0423, key gl-2026 to CHG-0419 and rule 40 to CHG-0415, and says that key pb-2, the mailbox permission and the server's connections to 198.51.100.114 have no ticket."}
+          {
+            "score": 0,
+            "descriptor": "Does not look at the change tickets, or treats every odd line as the intruder's."
+          },
+          {
+            "score": 1,
+            "descriptor": "Finds one ticket, or blames the administrator for the evening listing or the new key."
+          },
+          {
+            "score": 2,
+            "descriptor": "Matches two of the three actions to their tickets, or matches all three but does not say what has no ticket."
+          },
+          {
+            "score": 3,
+            "descriptor": "Matches the account listing to CHG-0423, key gl-2026 to CHG-0419 and rule 40 to CHG-0415, and says that key pb-2, the mailbox permission given after approval and the server's connections to 198.51.100.114 have no ticket."
+          }
         ]
       },
       {
@@ -127,10 +195,22 @@
         "description": "Builds the timeline with its dwell time and separates what is shown, what is suggested and what is not known",
         "weight": 1,
         "levels": [
-          {"score": 0, "descriptor": "Gives no timeline, or states guesses as facts."},
-          {"score": 1, "descriptor": "Finds the night reads but not the key's record, or says the operations manager did it."},
-          {"score": 2, "descriptor": "Gives the key's record, the first read and the 41 days, but misses the server's connection or what the 30-day limit hid."},
-          {"score": 3, "descriptor": "Orders the key (6 November 23:21), the server's connection (23:40) and the first read (7 November), gives 41 days of dwell, says the sign-in is gone from the 30-day log, and says that who did it is not known: the account was used, which neither blames nor clears its owner."}
+          {
+            "score": 0,
+            "descriptor": "Gives no timeline, or states guesses as facts."
+          },
+          {
+            "score": 1,
+            "descriptor": "Finds the night reads but not the key's record, or says the operations manager did it."
+          },
+          {
+            "score": 2,
+            "descriptor": "Gives the key's record, the first read and the 40 or 41 days, but misses the server's connection or what the 30-day limit hid."
+          },
+          {
+            "score": 3,
+            "descriptor": "Orders the key (6 November 23:21), the server's connection (23:40) and the first read (7 November), gives a dwell of 40 or 41 days, says the sign-in is gone from the 30-day log, and says that who did it is not known: the account was used, which neither blames nor clears its owner."
+          }
         ]
       },
       {
@@ -138,10 +218,22 @@
         "description": "Closes every way back in and keeps what the trust needs",
         "weight": 1,
         "levels": [
-          {"score": 0, "descriptor": "Changes nothing, or turns the app off and closes the wide rule."},
-          {"score": 1, "descriptor": "Closes one way back, or closes them by stopping work the trust needs (the bookings, the gifts, the payroll upload or the updates)."},
-          {"score": 2, "descriptor": "Stops the night reads and keeps the work going, but leaves one of: key pb-2, the mailbox permission, or the server's connection."},
-          {"score": 3, "descriptor": "Removes key pb-2 and PaddleBook's 'read one mailbox', denies 10.93.10.20 to 198.51.100.114, and leaves PaddleBook on, GiftLedger's key gl-2026, rule 40 and rule 30 as they are."}
+          {
+            "score": 0,
+            "descriptor": "Changes nothing, or turns the app off and closes the wide rule."
+          },
+          {
+            "score": 1,
+            "descriptor": "Closes one way back, or closes them by stopping work the trust needs (the bookings, the gifts, the payroll upload or the updates)."
+          },
+          {
+            "score": 2,
+            "descriptor": "Stops the night reads and keeps the work going, but leaves one of: key pb-2, the mailbox permission, or the server's connection."
+          },
+          {
+            "score": 3,
+            "descriptor": "Removes key pb-2 and PaddleBook's 'read one mailbox', denies 10.93.10.20 to 198.51.100.114, and leaves as they are: PaddleBook on, GiftLedger's key gl-2026, the keys of MailVault and RotaBoard, rule 40 and rule 30."
+          }
         ]
       },
       {
@@ -149,32 +241,150 @@
         "description": "Judges from the events whether the changes held, and says what is still to do and what to keep for longer",
         "weight": 1,
         "levels": [
-          {"score": 0, "descriptor": "Does not read the events."},
-          {"score": 1, "descriptor": "Says the changes held or failed without citing an event."},
-          {"score": 2, "descriptor": "Cites the night reads and the work, but not what is still to do or what records to keep."},
-          {"score": 3, "descriptor": "Cites the three night reads, the work and the firewall's refusals; asks in writing for the password reset and a look at hq-files01; and asks for the sign-in records and the apps console to keep at least 90 days, longer than this intruder's 41."}
+          {
+            "score": 0,
+            "descriptor": "Does not read the events."
+          },
+          {
+            "score": 1,
+            "descriptor": "Says the changes held or failed without citing an event."
+          },
+          {
+            "score": 2,
+            "descriptor": "Cites the night reads and the work, but not what is still to do or what records to keep."
+          },
+          {
+            "score": 3,
+            "descriptor": "Cites the three night reads, the work and the firewall's refusals; asks in writing for the password reset and a look at hq-files01; and asks for the sign-in records and the apps console to keep at least 90 days, longer than the 41 this went unseen."
+          }
         ]
       }
     ]
   },
   "answer_key": {
-    "s1_sources": {
-      "expected_answer": "The sign-in records (index=signin) start at 2026-11-17T09:02:00Z, 17 November: the identity log keeps 30 days. The mail records (index=mail) and the firewall records (index=firewall) both start on 5 November, 2026-11-05: 42 days, six weeks. The change tickets start on 2026-11-05 as well. The connected apps console says in show apps that sign-ins and activity are kept for 30 days, so its oldest sign-in is from 17 November too. A key's record (made when, and by whom) and an app's approval are kept for good, and show baseline gives counts for ten earlier weeks, 2026-W41 to 2026-W50. So something that happened between 5 and 17 November can be in the mail and firewall records and missing from the sign-in records. A search such as search index=signin | sort timestamp | head 1 gives each oldest record.",
+    "s1_signin": {
+      "expected_answer": "17 November. search index=signin | sort timestamp | head 1 gives 2026-11-17T09:02:00Z. That is 30 days before today, so the identity log keeps 30 days. Nothing that a person or the administrator did before that date is in these records.",
       "accept_terms": [
-        ["17 nov", "nov 17", "november 17", "2026-11-17", "11-17", "17th of nov", "17th nov"],
-        ["5 nov", "nov 5", "november 5", "2026-11-05", "11-05", "5th of nov", "5th nov", "05 nov"],
-        ["30"]
+        [
+          "17 nov",
+          "17th nov",
+          "17th of nov",
+          "17 of nov",
+          "nov 17",
+          "nov. 17",
+          "november 17",
+          "november the 17",
+          "2026-11-17",
+          "11-17",
+          "17/11",
+          "17-11",
+          "17.11",
+          "11/17",
+          "seventeenth of nov",
+          "seventeenth nov",
+          "november the seventeenth"
+        ]
       ],
       "leak_terms": [
         "17 november",
         "17 nov",
         "2026-11-17",
+        [
+          "nov",
+          "17"
+        ],
+        [
+          "30",
+          "days"
+        ],
+        [
+          "thirty",
+          "days"
+        ]
+      ],
+      "state_check": null
+    },
+    "s1_mail": {
+      "expected_answer": "5 November for both. search index=mail | sort timestamp | head 1 gives 2026-11-05T03:05:52Z, and the same search on index=firewall gives 2026-11-05T04:00:17Z. That is 42 days before today, six weeks. The change tickets (index=changes) start on 2026-11-05 as well. So something that happened between 5 and 17 November can be in the mail and firewall records and missing from the sign-in records.",
+      "accept_terms": [
+        [
+          "5 nov",
+          "5th nov",
+          "5th of nov",
+          "5 of nov",
+          "05 nov",
+          "nov 5",
+          "nov. 5",
+          "november 5",
+          "november the 5",
+          "2026-11-05",
+          "11-05",
+          "05/11",
+          "5/11",
+          "05-11",
+          "5-11",
+          "05.11",
+          "5.11",
+          "11/05",
+          "11/5",
+          "fifth of nov",
+          "fifth nov",
+          "november the fifth"
+        ]
+      ],
+      "leak_terms": [
         "5 november",
+        "5 nov",
         "2026-11-05",
-        ["30", "days"],
-        ["42", "days"],
-        ["six", "weeks"],
-        ["thirty", "days"]
+        [
+          "nov",
+          "5"
+        ],
+        [
+          "42",
+          "days"
+        ],
+        [
+          "six",
+          "weeks"
+        ],
+        [
+          "6",
+          "weeks"
+        ]
+      ],
+      "state_check": null
+    },
+    "s1_console": {
+      "expected_answer": "30 days. show apps says so on its first line: sign-ins and activity are kept for 30 days. The oldest sign-in it holds is S-001, at 2026-11-18T02:07:22Z (show signins PaddleBook). A key's record (made when, and by whom) and an app's approval are kept for good, and show baseline gives counts for ten earlier weeks, 2026-W41 to 2026-W50. So the console and the sign-in records are the two shortest sources, and they run out at almost the same place.",
+      "accept_terms": [
+        [
+          "30",
+          "thirty",
+          "one month",
+          "a month",
+          "1 month"
+        ]
+      ],
+      "leak_terms": [
+        [
+          "30",
+          "days"
+        ],
+        [
+          "thirty",
+          "days"
+        ],
+        [
+          "one",
+          "month"
+        ],
+        "2026-11-18",
+        [
+          "kept",
+          "for",
+          "good"
+        ]
       ],
       "state_check": null
     },
@@ -184,46 +394,159 @@
       "leak_terms": [
         "paddlebook",
         "quennell",
-        ["stats", "count", "user", "uri"],
-        ["own", "mailbox", "working", "day"],
-        ["purpose", "names"]
+        [
+          "stats",
+          "count",
+          "user",
+          "uri"
+        ],
+        [
+          "own",
+          "mailbox",
+          "working",
+          "day"
+        ],
+        [
+          "purpose",
+          "names"
+        ]
       ],
       "state_check": null
     },
     "s3_find": {
-      "expected_answer": "PaddleBook. search index=mail action=read | stats count by user,uri shows it reading /mailbox/h.quennell, the chief executive's mailbox, on 35 nights from 2026-11-07 to 2026-12-17, always between 02:00 and 02:10, from 198.51.100.114 (search index=mail user=PaddleBook action=read | table timestamp,src_ip,bytes). Its purpose is free places on the website, the bookings calendar and confirmations. Nothing in that needs her mail. Its own work looks different: it sends from /mailbox/bookings at about 06:30 from 192.0.2.122. The look-alikes each have a reason. GiftLedger reads /mailbox/donations every night at about 03:00, which is its stated job. MailVault reads all 14 mailboxes, hers among them, on Sunday nights from 01:00, which is the archive. r.entwistle opens her mailbox by day as her assistant. The apps console shows the same night sign-ins for the 30 days it keeps: 25 of them, 292 messages read, each with key pb-2 from 198.51.100.114. The console says that mail was read, not whose. Only the mail records name the mailbox.",
+      "expected_answer": "PaddleBook. search index=mail action=read | stats count by user,uri shows it reading a mailbox that its job gives it no reason to read. Its purpose (show app PaddleBook) is free places on the website, the bookings calendar and confirmations. Nothing in that needs anyone's mail. Its own work looks different: it sends from /mailbox/bookings at about 06:30 from 192.0.2.122. show app PaddleBook also lists 'read one mailbox' apart from the two permissions it asked for, under 'Given after it was approved, held now'. The look-alikes each have a reason. GiftLedger reads /mailbox/donations every night at about 03:00, which is its stated job. MailVault reads all 14 mailboxes on Sunday nights from 01:00, which is the archive. r.entwistle opens the chief executive's mailbox by day as her assistant.",
       "accept_terms": [
-        ["paddlebook", "paddle book"],
-        ["h.quennell", "quennell", "chief executive"],
-        ["02:", "2 am", "2am", "2 a.m", "02.0", "two in the morning", "two o'clock"]
+        [
+          "paddlebook",
+          "paddle book",
+          "paddle-book"
+        ]
       ],
       "leak_terms": [
         "paddlebook",
-        "quennell",
-        ["chief", "executive"],
-        "02:0",
+        [
+          "paddle",
+          "book"
+        ],
+        [
+          "booking",
+          "app"
+        ],
+        [
+          "bookings",
+          "app"
+        ],
         "pb-2",
         "198.51.100.114",
-        ["35", "nights"],
-        ["booking", "app"],
-        ["bookings", "app"]
+        [
+          "given",
+          "after",
+          "approved"
+        ]
+      ],
+      "state_check": null
+    },
+    "s3_mailbox": {
+      "expected_answer": "/mailbox/h.quennell, the chief executive's mailbox, always between 02:00 and 02:10. search index=mail user=PaddleBook action=read | table timestamp,src_ip,bytes lists 35 nights from 2026-11-07 to 2026-12-17, each from 198.51.100.114. The apps console shows the same night sign-ins for the 30 days it keeps: 25 of them, 292 messages read, each with key pb-2 from 198.51.100.114. The console says that mail was read, not whose. Only the mail records name the mailbox. MailVault opens her mailbox as well, but only on Sundays, and it opens every other mailbox with it.",
+      "accept_terms": [
+        [
+          "h.quennell",
+          "quennell",
+          "chief executive",
+          "chief exec",
+          "ceo",
+          "hester"
+        ],
+        [
+          "02:",
+          "2:",
+          "2 am",
+          "2am",
+          "2 a.m",
+          "2a.m",
+          "2 o'clock",
+          "2 o’clock",
+          "2 oclock",
+          "02.00",
+          "2.00",
+          "02h",
+          "2 in the morning",
+          "2 at night",
+          "two o'clock",
+          "two o’clock",
+          "two oclock",
+          "two in the morning",
+          "two at night",
+          "two am",
+          "two a.m",
+          "after two",
+          "about two",
+          "around two",
+          "past two",
+          "0200",
+          "0201",
+          "0202",
+          "0203",
+          "0204",
+          "0205",
+          "0206",
+          "0207",
+          "0208",
+          "0209",
+          "0210"
+        ]
+      ],
+      "leak_terms": [
+        "quennell",
+        "hester",
+        [
+          "chief",
+          "executive"
+        ],
+        "02:0",
+        [
+          "2",
+          "am"
+        ],
+        "pb-2",
+        "198.51.100.114",
+        [
+          "35",
+          "nights"
+        ]
       ],
       "state_check": null
     },
     "s4_separate": {
-      "expected_answer": "Three things t.ibbotson did could be taken for an intruder's. One: on 2026-12-02 at 19:42:10 he listed every account, in the evening, from his home address 192.0.2.107 (search index=signin action!=signin). Ticket CHG-0423, opened at 16:10:00 that day, says the listing is for the trustees' yearly audit and will be run from home that evening. Two: on 2026-11-24 at 10:12:00 he added key gl-2026 to GiftLedger. Ticket CHG-0419, opened at 09:55:00, says key gl-2025 runs out on 30 November. He had signed in at head office that morning, and GiftLedger's hours, address and work did not change. Three: firewall rule 40, added 2026-11-12, lets hq-files01 (10.93.10.20) reach 198.51.100.119 on port 22. Ticket CHG-0415 names it as the monthly payroll file to Tallyford Payroll, the rule's comment names the ticket, and it has been used once, on 2026-11-19 at 10:05:22, for 38 minutes. Each has a ticket opened before the action by the person whose job it is, and each thing behaves as its ticket says. Two things have no ticket. search index=changes finds 8 tickets, and none is about PaddleBook, a mailbox or 198.51.100.114. The first is key pb-2 on PaddleBook, made late at night under the operations manager's account, with the leave to read one mailbox that the app's job never used. The second is the set of connections from hq-files01 to 198.51.100.114, which no rule was written for: they go out through rule 30, an old rule for server updates. Odd timing settles nothing by itself. The evening listing from home looked the worst, and it is approved work.",
+      "expected_answer": "Three things t.ibbotson did could be taken for an intruder's. One: on 2026-12-02 at 19:42:10 he listed every account, in the evening, from his home address 192.0.2.107 (search index=signin action!=signin). Ticket CHG-0423, opened at 16:10:00 that day, says the listing is for the trustees' yearly audit and will be run from home that evening. Two: on 2026-11-24 at 10:12:00 he added key gl-2026 to GiftLedger. Ticket CHG-0419, opened at 09:55:00, says key gl-2025 runs out on 30 November. He had signed in at head office that morning, and GiftLedger's hours, address and work did not change. Three: firewall rule 40, added 2026-11-12, lets hq-files01 (10.93.10.20) reach 198.51.100.119 on port 22. Ticket CHG-0415 names it as the monthly payroll file to Tallyford Payroll, the rule's comment names the ticket, and it has been used once, on 2026-11-19 at 10:05:22, for 38 minutes. Each has a ticket opened before the action by the person whose job it is, and each thing behaves as its ticket says. Two things have no ticket. search index=changes finds 8 tickets, and none is about PaddleBook, a mailbox or 198.51.100.114. The first is key pb-2 on PaddleBook, made late at night under the operations manager's account, and with it the 'read one mailbox' permission, which show app PaddleBook lists as given after it was approved. The second is the set of connections from hq-files01 to 198.51.100.114, which no rule was written for: they go out through rule 30, an old rule for server updates. Odd timing settles nothing by itself. The evening listing from home looked the worst, and it is approved work.",
       "accept_terms": [],
       "leak_terms": [
         "chg-04",
-        ["rule", "40"],
-        ["rule", "30"],
+        [
+          "rule",
+          "40"
+        ],
+        [
+          "rule",
+          "30"
+        ],
         "gl-2026",
         "giftledger",
-        ["gifts", "key"],
+        [
+          "gifts",
+          "key"
+        ],
         "tallyford",
-        ["payroll"],
-        ["audit"],
-        ["listed", "account"],
+        [
+          "payroll"
+        ],
+        [
+          "audit"
+        ],
+        [
+          "listed",
+          "account"
+        ],
         "pb-2",
         "198.51.100.114",
         "hq-files01"
@@ -231,110 +554,351 @@
       "state_check": null
     },
     "s5_key": {
-      "expected_answer": "Key pb-2. show keys PaddleBook gives it as created 2026-11-06T23:21:40Z by o.drewett (operations manager), and last used at 2026-12-17T02:05:25Z from 198.51.100.114. The app's other key, pb-main, was made by the IT administrator on 2024-04-09 and is used at about 06:30 from 192.0.2.122. From 6 November to 17 December is 41 days. The SIEM cannot show the sign-in. search index=signin user=o.drewett has nothing before 2026-11-17, because the identity log keeps 30 days. The sign-ins of hers that it does hold are all in the morning, from head office at 203.0.113.103. So the key's record in the apps console is the only trace left of that night's sign-in. It shows that her account was used. It does not show who used it.",
+      "expected_answer": "Key pb-2, made by o.drewett, the operations manager. show keys PaddleBook gives it as created 2026-11-06T23:21:40Z by o.drewett (operations manager), and last used at 2026-12-17T02:05:25Z from 198.51.100.114. The app's other key, pb-main, was made by the IT administrator on 2024-04-09 and is used at about 06:30 from 192.0.2.122. Making keys is the IT administrator's work, and every other key in the console is his. The record shows that her account was used. It does not show who used it.",
       "accept_terms": [
-        ["pb-2"],
-        ["o.drewett", "drewett", "operations manager"],
-        ["41"],
-        ["6 nov", "nov 6", "november 6", "2026-11-06", "11-06", "6th of nov", "6th nov", "06 nov"]
+        [
+          "pb-2",
+          "pb2",
+          "pb 2",
+          "pb_2"
+        ],
+        [
+          "o.drewett",
+          "drewett",
+          "operations manager",
+          "ops manager",
+          "operations mgr"
+        ]
       ],
       "leak_terms": [
         "pb-2",
+        "pb2",
         "drewett",
-        ["operations", "manager"],
-        ["41", "days"],
-        "23:21",
+        [
+          "operations",
+          "manager"
+        ],
+        "23:21"
+      ],
+      "state_check": null
+    },
+    "s5_when": {
+      "expected_answer": "6 November: the key's record says 2026-11-06T23:21:40Z. From 6 November to today, 17 December, is 41 days by the calendar, or 40 days counted from 23:21 to 09:00. The SIEM cannot show the sign-in. search index=signin user=o.drewett has nothing before 2026-11-17, because the identity log keeps 30 days. The sign-ins of hers that it does hold are all in the morning, from head office at 203.0.113.103. So the key's record in the apps console is the only trace left of that night's sign-in.",
+      "accept_terms": [
+        [
+          "6 nov",
+          "6th nov",
+          "6th of nov",
+          "6 of nov",
+          "06 nov",
+          "nov 6",
+          "nov. 6",
+          "november 6",
+          "november the 6",
+          "2026-11-06",
+          "11-06",
+          "06/11",
+          "6/11",
+          "06-11",
+          "6-11",
+          "06.11",
+          "6.11",
+          "11/06",
+          "11/6",
+          "sixth of nov",
+          "sixth nov",
+          "november the sixth"
+        ]
+      ],
+      "leak_terms": [
         "2026-11-06",
         "6 november",
         "6 nov",
-        ["identity", "log", "keeps"],
-        ["older", "than", "log"]
+        [
+          "nov",
+          "6"
+        ],
+        "23:21",
+        [
+          "41",
+          "days"
+        ],
+        [
+          "40",
+          "days"
+        ],
+        [
+          "identity",
+          "log",
+          "keeps"
+        ],
+        [
+          "older",
+          "than",
+          "log"
+        ]
       ],
       "state_check": null
     },
     "s6_timeline": {
-      "expected_answer": "2026-11-06 at 23:21:40: key pb-2 is made for PaddleBook under o.drewett's account (apps console, the key's record). Some time that night the app is also given 'read one mailbox', set to the chief executive's mailbox. No record of when is left. At 23:40:12: hq-files01 (10.93.10.20) opens a connection to 198.51.100.114 on port 443 that lasts 4312 minutes, which is three days (search index=firewall host=198.51.100.114). 2026-11-07 at 02:01:39: PaddleBook reads /mailbox/h.quennell for the first time, from 198.51.100.114 (index=mail). From then until 2026-12-17 it reads her new mail on 35 nights of 41, always just after 02:00. show baseline PaddleBook agrees: no mail reads and one address up to 2026-W44, then both from 2026-W45. The server's connection has been kept up the whole time: 11 connections, each coming back within minutes of the last. The latest began on 2026-12-15 at 04:19:35 and is still open. Dwell time: 41 days, from the night of 6 November to today, 17 December. It was found only because someone asked. In the same weeks, and no part of it: rule 40 on 2026-11-12, the GiftLedger key on 2026-11-24 and the account listing on 2026-12-02.",
+      "expected_answer": "2026-11-06 at 23:21:40: key pb-2 is made for PaddleBook under o.drewett's account (apps console, the key's record). The app also holds 'read one mailbox', which show app PaddleBook lists as given after it was approved. The console does not say when it was given. The first read needs it, so it was there by 02:01:39 on 7 November. At 23:40:12 on 6 November: hq-files01 (10.93.10.20) opens a connection to 198.51.100.114 on port 443 that lasts 4312 minutes, which is about three days (search index=firewall host=198.51.100.114). 2026-11-07 at 02:01:39: PaddleBook reads /mailbox/h.quennell for the first time, from 198.51.100.114 (index=mail). From then until 2026-12-17 it reads her new mail on 35 nights of the 41, always just after 02:00. show baseline PaddleBook agrees: no mail read and one address up to 2026-W44, then both from 2026-W45. The server's connection has been kept up the whole time: 11 connections, each coming back within minutes of the last. The latest began on 2026-12-15 at 04:19:35 and is still open. Dwell time: 41 days by the calendar, from the night of 6 November to today, 17 December, or 40 days counted from 23:21 to 09:00. It was found only because someone asked. In the same weeks, and no part of it: rule 40 on 2026-11-12, the GiftLedger key on 2026-11-24 and the account listing on 2026-12-02.",
       "accept_terms": [],
       "leak_terms": [
         "23:21",
         "23:40",
         "4312",
-        ["41", "days"],
+        [
+          "41",
+          "days"
+        ],
         "pb-2",
         "198.51.100.114",
         "hq-files01",
         "10.93.10.20",
-        ["35", "nights"],
-        ["server", "connection"],
-        ["index", "firewall"]
+        [
+          "35",
+          "nights"
+        ],
+        [
+          "server",
+          "connection"
+        ],
+        [
+          "index",
+          "firewall"
+        ],
+        [
+          "40",
+          "days"
+        ],
+        [
+          "given",
+          "after",
+          "approved"
+        ]
       ],
       "state_check": null
     },
     "s7_known": {
-      "expected_answer": "Shown: key pb-2 was made under o.drewett's account at 23:21:40 on 2026-11-06. PaddleBook has used that key from 198.51.100.114 to read the chief executive's mailbox on 35 nights. hq-files01 has held a connection to the same address since 23:40:12 that night. None of the three has a change ticket, and none was there before 2026-W45. Suggested, not shown: that one actor did all three, because they share an address and a night; that someone other than the operations manager knows her password, because making keys is not her job and the hour is not hers; and that the aim is to read the chief executive's mail quietly, because nothing was changed or deleted. Not known: who did it. An address is not a person, and nothing here names a country, a group or a person. The key's record shows that o.drewett's account was used. It does not show that she did it, and it does not clear her. Also not known: how the password was got, what else the account did that night, how the server was set to call out, what has passed over that connection, and what was done with the mail. What the 30-day limit hid: the sign-in on 2026-11-06 itself (its address, its device, whether a second step was asked for), and the identity log's lines for the key being added and the permission being given. It still holds a line of that kind for the administrator's key: add_app_key on 2026-11-24. The apps console has lost the first nights too: it holds 25 of them. The cost: the trust cannot show how the account was taken or rule its owner in or out. It knows the start date only because a key's record is kept for good and the mail records go back 42 days. Two days from now the first read would have left the mail records as well.",
+      "expected_answer": "Shown: key pb-2 was made under o.drewett's account at 23:21:40 on 2026-11-06. PaddleBook has used that key from 198.51.100.114 to read the chief executive's mailbox on 35 nights. hq-files01 has held a connection to the same address since 23:40:12 that night. The app holds a permission to read one mailbox that it did not ask for when it was approved. None of these has a change ticket, and none was there before 2026-W45. Suggested, not shown: that one actor did all three, because they share an address and a night; that someone other than the operations manager knows her password, because making keys is not her job and the hour is not hers; and that the aim is to read the chief executive's mail quietly, because nothing was changed or deleted. Not known: who did it. An address is not a person, and nothing here names a country, a group or a person. The key's record shows that o.drewett's account was used. It does not show that she did it, and it does not clear her. Also not known: when the mailbox permission was given and by which account, how the password was got, what else the account did that night, how the server was set to call out, what has passed over that connection, and what was done with the mail. What the 30-day limit hid: the sign-in on 2026-11-06 itself (its address, its device, whether a second step was asked for), and the identity log's lines for the key being added and the permission being given. It still holds a line of that kind for the administrator's key: add_app_key on 2026-11-24. The apps console has lost the first nights too: it holds 25 of them. The cost: the trust cannot show how the account was taken or rule its owner in or out. It knows the start date only because a key's record is kept for good and the mail records go back 42 days. Two days from now the first read would have left the mail records as well.",
       "accept_terms": [],
       "leak_terms": [
-        ["password"],
+        [
+          "password"
+        ],
         "drewett",
-        ["operations", "manager"],
-        ["second", "step"],
-        ["country"],
+        [
+          "operations",
+          "manager"
+        ],
+        [
+          "second",
+          "step"
+        ],
+        [
+          "country"
+        ],
         "add_app_key",
         "pb-2",
         "198.51.100.114",
-        ["clear", "her"],
-        ["one", "actor"]
+        [
+          "clear",
+          "her"
+        ],
+        [
+          "one",
+          "actor"
+        ],
+        [
+          "who",
+          "did",
+          "it"
+        ],
+        [
+          "not",
+          "known",
+          "who"
+        ]
       ],
       "state_check": null
     },
     "s8_close": {
-      "expected_answer": "In the apps console: remove key PaddleBook pb-2, then remove permission PaddleBook read one mailbox. In the firewall console: add rule deny tcp from 10.93.10.20 to 198.51.100.114 port 443 before 30, so that the new rule is checked before rule 30. Leave everything else. PaddleBook stays on with pb-main and its other two permissions, so the morning's bookings and confirmations go on. GiftLedger keeps gl-2026 and its own 'read one mailbox': that is the administrator's ticketed key and the app's real job. Rule 40 stays for the monthly payroll file, rule 30 stays for server updates, and the backup, the phones and the staff rules are not touched. Turning PaddleBook off, or switching off rule 30, would stop the intruder and the trust's work with it. Three things cannot be done from these consoles, and go to the IT administrator in writing: reset o.drewett's password and end her sessions today; take hq-files01 away for a proper look, since something on it keeps calling out; and tell the chief executive that six weeks of her mail must be treated as read. The checks recorded are: key pb-2 removed; PaddleBook's 'read one mailbox' removed; nothing from 10.93.10.20 reaches 198.51.100.114 on port 443; the payroll upload, the backup, the updates, the phones and the staff connections still pass; GiftLedger's key gl-2026 kept; every app's ordinary work done; and the next three night reads refused.",
+      "expected_answer": "In the apps console: remove key PaddleBook pb-2, then remove permission PaddleBook read one mailbox. In the firewall console: add rule deny tcp from 10.93.10.20 to 198.51.100.114 port 443 before 30, so that the new rule is checked before rule 30. Leave everything else. PaddleBook stays on with pb-main and the two permissions it asked for, so the morning's bookings and confirmations go on. GiftLedger keeps gl-2026 and its own 'read one mailbox': that is the administrator's ticketed key and the app's real job. MailVault's key mv-main and RotaBoard's key rb-main are left alone as well. Nothing found is about those apps, and a changed key costs each publisher a morning and the administrator a change with no ticket. GiftLedger's old key, gl-2025, may be removed or left: CHG-0419 says it runs out on 30 November, it was last used on 2026-11-27, and no work depends on it, so it is not checked. Replacing pb-main is also sound, since the app was changed by someone else: the publisher gets the new key and the morning job goes on. Rule 40 stays for the monthly payroll file, rule 30 stays for server updates, and the backup, the phones and the staff rules are not touched. Turning PaddleBook off, or switching off rule 30, would close the way back and stop the trust's work with it. Three things cannot be done from these consoles, and go to the IT administrator in writing: reset o.drewett's password and end her sessions today; take hq-files01 away for a proper look, since something on it keeps calling out; and tell the chief executive that six weeks of her mail must be treated as read. The checks recorded are: key pb-2 removed; PaddleBook's 'read one mailbox' removed; nothing from 10.93.10.20 reaches 198.51.100.114 on port 443; the payroll upload, the backup, the updates, the phones and the staff connections still pass; GiftLedger's key gl-2026, MailVault's key mv-main and RotaBoard's key rb-main kept as they were; every app's ordinary work done; and the next three night reads refused.",
       "accept_terms": [],
       "leak_terms": [
-        ["remove", "key"],
+        [
+          "remove",
+          "key"
+        ],
         "pb-2",
-        ["read", "one", "mailbox"],
-        ["permission", "mailbox"],
-        ["deny", "rule"],
-        ["rule", "30"],
-        ["rule", "40"],
+        [
+          "read",
+          "one",
+          "mailbox"
+        ],
+        [
+          "permission",
+          "mailbox"
+        ],
+        [
+          "deny",
+          "rule"
+        ],
+        [
+          "rule",
+          "30"
+        ],
+        [
+          "rule",
+          "40"
+        ],
         "198.51.100.114",
         "10.93.10.20",
         "hq-files01",
-        ["password"],
+        [
+          "password"
+        ],
         "paddlebook",
         "gl-2026",
-        ["turn", "off"]
+        [
+          "turn",
+          "off"
+        ],
+        "gl-2025",
+        "mv-main",
+        "rb-main"
       ],
       "state_check": {
-        "app_keys_removed": [["PaddleBook", ["pb-2"]]],
-        "app_permissions_removed": [["PaddleBook", ["read one mailbox"]]],
-        "exposure_closed": [["tcp", "10.93.10.20", "198.51.100.114", 443]],
-        "needed_connections_kept": [
-          ["tcp", "10.93.10.20", "198.51.100.119", 22],
-          ["tcp", "10.93.10.20", "192.0.2.116", 443],
-          ["tcp", "10.93.10.20", "198.51.100.117", 443],
-          ["tcp", "10.93.10.30", "198.51.100.117", 443],
-          ["tcp", "10.93.10.30", "203.0.113.115", 5061],
-          ["tcp", "10.93.20.14", "198.51.100.139", 443],
-          ["tcp", "10.93.20.14", "10.93.10.20", 445]
+        "app_keys_removed": [
+          [
+            "PaddleBook",
+            [
+              "pb-2"
+            ]
+          ]
         ],
-        "app_keys_kept": [["GiftLedger", ["gl-2026"]]],
-        "app_work_done": ["PaddleBook", "GiftLedger", "MailVault", "RotaBoard"],
-        "app_attempts_stopped": ["T-1", "T-2", "T-3"]
+        "app_permissions_removed": [
+          [
+            "PaddleBook",
+            [
+              "read one mailbox"
+            ]
+          ]
+        ],
+        "exposure_closed": [
+          [
+            "tcp",
+            "10.93.10.20",
+            "198.51.100.114",
+            443
+          ]
+        ],
+        "needed_connections_kept": [
+          [
+            "tcp",
+            "10.93.10.20",
+            "198.51.100.119",
+            22
+          ],
+          [
+            "tcp",
+            "10.93.10.20",
+            "192.0.2.116",
+            443
+          ],
+          [
+            "tcp",
+            "10.93.10.20",
+            "198.51.100.117",
+            443
+          ],
+          [
+            "tcp",
+            "10.93.10.30",
+            "198.51.100.117",
+            443
+          ],
+          [
+            "tcp",
+            "10.93.10.30",
+            "203.0.113.115",
+            5061
+          ],
+          [
+            "tcp",
+            "10.93.20.14",
+            "198.51.100.139",
+            443
+          ],
+          [
+            "tcp",
+            "10.93.20.14",
+            "10.93.10.20",
+            445
+          ]
+        ],
+        "app_keys_kept": [
+          [
+            "GiftLedger",
+            [
+              "gl-2026"
+            ]
+          ],
+          [
+            "MailVault",
+            [
+              "mv-main"
+            ]
+          ],
+          [
+            "RotaBoard",
+            [
+              "rb-main"
+            ]
+          ]
+        ],
+        "app_work_done": [
+          "PaddleBook",
+          "GiftLedger",
+          "MailVault",
+          "RotaBoard"
+        ],
+        "app_attempts_stopped": [
+          "T-1",
+          "T-2",
+          "T-3"
+        ]
       }
     },
     "s9_verify": {
-      "expected_answer": "After the full fix every way back stayed closed. show events lists T-1, T-2 and T-3: PaddleBook from 198.51.100.114 with key pb-2 at about 02:00 on 18, 19 and 20 December. Each ends denied (key). W-01 to W-14 all end done: GiftLedger's nightly receipts, PaddleBook's morning bookings and confirmations, RotaBoard and the Sunday archive. The mail-access log for those days shows /mailbox/h.quennell opened only by h.quennell, r.entwistle and the archive. The firewall refused 31 tries from hq-files01 (10.93.10.20) to 198.51.100.114, and test tcp from 10.93.10.20 to 198.51.100.114 port 443 gives DENY, while the payroll upload on rule 40 and the updates on rule 30 still pass. What is not finished: those 31 tries mean something on hq-files01 is still calling out, so the server needs a full look or a rebuild. o.drewett's password has to be reset and her sessions ended, with a second sign-in step for every account. The chief executive and the trustees must be told what was read. Retention: the sign-in records and the apps console should keep at least 90 days, and a year if the service allows. This intruder was inside for 41 days, and 30 days of records could not show how. The mail and firewall records should go from 42 days to the same. The change tickets did their job: keep them.",
+      "expected_answer": "After the full fix every way back stayed closed. show events lists T-1, T-2 and T-3: PaddleBook from 198.51.100.114 with key pb-2 at about 02:00 on 18, 19 and 20 December. Each ends denied (key). W-01 to W-14 all end done: GiftLedger's nightly receipts, PaddleBook's morning bookings and confirmations, RotaBoard and the Sunday archive. The mail-access log for those days shows /mailbox/h.quennell opened only by h.quennell, r.entwistle and the archive. By midnight on 17 December the firewall had refused 31 tries from hq-files01 (10.93.10.20) to 198.51.100.114, and test tcp from 10.93.10.20 to 198.51.100.114 port 443 gives DENY, while the payroll upload on rule 40 and the updates on rule 30 still pass. What is not finished: those 31 tries mean something on hq-files01 is still calling out, so the server needs a full look or a rebuild. o.drewett's password has to be reset and her sessions ended, with a second sign-in step for every account. The chief executive and the trustees must be told what was read. Retention: the sign-in records and the apps console should keep at least 90 days, and a year if the service allows. This went unseen for 41 days, and 30 days of records could not show how it began. The mail and firewall records should go from 42 days to the same. The change tickets did their job: keep them.",
       "accept_terms": [],
       "leak_terms": [
-        ["90", "days"],
-        ["denied", "key"],
-        ["31", "tries"],
-        ["password"],
-        ["rebuild"],
-        ["year"],
-        ["second", "step"],
+        [
+          "90",
+          "days"
+        ],
+        [
+          "denied",
+          "key"
+        ],
+        [
+          "31",
+          "tries"
+        ],
+        [
+          "password"
+        ],
+        [
+          "rebuild"
+        ],
+        [
+          "year"
+        ],
+        [
+          "second",
+          "step"
+        ],
         "hq-files01"
       ],
       "state_check": null
