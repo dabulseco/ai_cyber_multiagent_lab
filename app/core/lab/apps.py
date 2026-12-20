@@ -8,7 +8,12 @@ Nothing here models an attacker: what happens at Verify is a fixed rule (see App
 in time order, to the attempts and the ordinary work the world lists, over the state the student left.
 The console never says which sign-in is out of character, the baseline is counts only, and nothing from
 `verify` or `followups` is shown before Verify. Sign-ins and activity older than `keeps_days` are not in
-the console at all. Everything is deterministic, and student input never raises.
+the console at all, and where `records_roll_over` is true the same number of days is counted back from
+`verify.time` at Verify, for each app whose records were not preserved. Everything is deterministic, and
+student input never raises.
+
+An app's `permissions` are what it holds at the start. Any of them that is not in `asked_for` was given to
+the app after it was approved, and the console says so without saying by whom.
 
 A key in an attempt or a work item is written `stolen:<key>` (a copy taken before the student acted: it
 stops working once the key is removed or replaced) or `current:<key>` (whoever holds the key the
@@ -123,6 +128,11 @@ class App:
     publisher_range: str
     keys: List[Key] = field(default_factory=list)
     preserved: bool = False
+    held_at_start: Tuple[str, ...] = ()
+
+    def may_hold(self, permission: str) -> bool:
+        """Whether the app asked for the permission when it was approved, or held it at the start."""
+        return permission in self.asked_for or permission in self.held_at_start
 
     def key(self, name, added: bool = True) -> Optional[Key]:
         if not isinstance(name, str):
@@ -151,6 +161,7 @@ class Activity:
     permission: str
     count: int
     detail: str
+    gone: bool = False  # rolled over at Verify without a copy
 
 
 def _squeezed(text: str) -> str:
@@ -347,9 +358,7 @@ class AppsConsole:
         if raw.get("state") not in STATES:
             raise ValueError(f"apps: {label} needs a state of {' or '.join(STATES)}")
         asked = self._permission_list(raw, "asked_for", label)
-        held = self._permission_list(raw, "permissions", label)
-        if not set(held) <= set(asked):
-            raise ValueError(f"apps: {label} holds a permission it did not ask for")
+        held = self._permission_list(raw, "permissions", label)  # what is not in asked_for was given after approval
         ranges = {}
         for part in ("restricted_to", "publisher_range"):
             value = raw.get(part)
@@ -358,7 +367,7 @@ class AppsConsole:
                 raise ValueError(f"apps: {label} needs {part} as an IPv4 range such as 198.51.100.0/28, or as nothing")
         app = App(name, _need(raw, "publisher", label, 80), _need(raw, "purpose", label), _need(raw, "approved_by", label, 80), approved_on,
                   raw["state"] == "on", asked, held, ranges["restricted_to"],
-                  str(ranges["publisher_range"]) if ranges["publisher_range"] is not None else "")
+                  str(ranges["publisher_range"]) if ranges["publisher_range"] is not None else "", held_at_start=tuple(held))
         raw_keys = raw.get("keys", [])
         if not isinstance(raw_keys, list) or len(raw_keys) > MAX_KEYS or not all(isinstance(k, dict) for k in raw_keys):
             raise ValueError(f"apps: {label} needs keys as a list of at most {MAX_KEYS}")
@@ -468,10 +477,25 @@ class AppsConsole:
 
     def visible_activity(self, app: Optional[App] = None) -> List[Activity]:
         shown = {s.id for s in self.visible_signins(app)}
-        return [a for a in self.activity if a.signin in shown]
+        return [a for a in self.activity if a.signin in shown and not a.gone]
 
     def records_gone(self, app: App) -> bool:
-        return any(s.gone for s in self.signins if s.app == app.name)
+        return any(r.gone for r in self.signins + self.activity if r.app == app.name)
+
+    def kept_from(self) -> str:
+        """The oldest time the service still keeps at Verify: `keeps_days` before `verify.time`."""
+        return (datetime.strptime(self.verify_time, TIME_FORMAT) - timedelta(days=self.keeps_days)).strftime(TIME_FORMAT)
+
+    def as_of(self) -> str:
+        """The time the console reads at: `now`, and `verify.time` once Verify has begun."""
+        return self.verify_time if self.followups_revealed else self.now
+
+    def last_signin(self, app: App) -> str:
+        """When the app last signed in: the latest record still kept and, once Verify has begun, the latest item that ran."""
+        times = [s.time for s in self.visible_signins(app)]
+        if self.followups_revealed:
+            times += [i["time"] for i in self._items if i["app"] == app.name and self._outcomes.get(i["id"]) == DONE]
+        return max(times, default="")
 
     # ---- the rule ---------------------------------------------------------------------
 
@@ -536,8 +560,9 @@ class AppsConsole:
         return pairs
 
     def _asked(self, app: App, name) -> Optional[str]:
+        """A permission a check may name: one the app asked for when it was approved, or held at the start."""
         found = self.permission(name)
-        return found.name if found is not None and found.name in app.asked_for else None
+        return found.name if found is not None and app.may_hold(found.name) else None
 
     def _restrictions(self, value) -> Optional[List[Tuple[App, ipaddress.IPv4Network]]]:
         pairs = []
@@ -609,13 +634,22 @@ class AppsConsole:
         self.followups_revealed = True
         before = len(self.events)
         if self.rolls:
-            lost = [a.name for a in self.apps if not a.preserved and any(s.app == a.name and s.time < self.verify_time for s in self.signins)]
-            for signin in self.signins:
-                signin.gone = signin.app in lost and signin.time < self.verify_time
+            # The service keeps the same number of days at Verify as at the start. A copy the student kept loses nothing.
+            oldest, lost = self.kept_from(), []
+            for app in self.apps:
+                if app.preserved:
+                    continue
+                old = {s.id for s in self.signins if s.app == app.name and s.time < oldest}
+                for signin in self.signins:
+                    signin.gone = signin.gone or signin.id in old
+                for line in self.activity:
+                    line.gone = line.gone or (line.app == app.name and (line.signin in old or line.time < oldest))
+                if self.records_gone(app):
+                    lost.append(app.name)
             if lost:
                 self.events.append({"time": self.verify_time, "text": (
-                    f"The service's log rolled over. Sign-ins and activity from before {self.verify_time} are gone for: "
-                    f"{', '.join(lost)}. No copy of them had been kept.")})
+                    f"The service's log rolled over: it keeps sign-ins and activity for {self.keeps_days} days. Those from before "
+                    f"{oldest} are gone for: {', '.join(lost)}. No copy of them had been kept.")})
         for item, result in results:
             text = f"{item['id']}  {item['app']} from {item['address']} with key {item['key']}: {item['what']}. Result: {result}."
             if result == DONE and item["adds_key"]:
@@ -671,29 +705,33 @@ def _last_use(con: AppsConsole, app: App, key: Optional[Key] = None) -> Optional
 
 
 def _gone_text(con: AppsConsole, app: App) -> str:
-    return (f"The records of {app.name} from before {con.verify_time} are gone: the service's log rolled over and no copy "
-            "had been kept.")
+    return (f"The records of {app.name} from before {con.kept_from()} are gone: the service keeps {con.keeps_days} days, its log "
+            "rolled over and no copy had been kept.")
 
 
 def _apps_table(con: AppsConsole) -> ToolResult:
     rows = []
     for a in con.apps:
-        last = _last_use(con, a)
-        rows.append((a.name, "on" if a.on else "off", a.approved_by, a.approved_on, last.time if last else "-",
+        rows.append((a.name, "on" if a.on else "off", a.approved_by, a.approved_on, con.last_signin(a) or "-",
                      str(len(a.permissions)), str(sum(1 for k in a.keys if not k.removed)), a.publisher))
     header = ("APP", "STATE", "APPROVED BY", "APPROVED ON", "LAST SIGN-IN", "PERMISSIONS", "KEYS", "PUBLISHER")
-    return ToolResult(True, clip(f"As of {con.now}. Sign-ins and activity are kept for {con.keeps_days} days.\n" + _table(header, rows)),
+    return ToolResult(True, clip(f"As of {con.as_of()}. Sign-ins and activity are kept for {con.keeps_days} days.\n" + _table(header, rows)),
                       count=len(rows))
 
 
 def _app_detail(con: AppsConsole, a: App) -> ToolResult:
     lines = [f"App {a.name}   {'on' if a.on else 'off'}", f"  Purpose:     {a.purpose}", f"  Publisher:   {a.publisher}",
              f"  Approved by: {a.approved_by} on {a.approved_on}", "  Permissions it holds now:"]
-    lines += [f"    {p}   ({con.permission(p).about})" for p in a.permissions] or ["    (none)"]
-    dropped = [p for p in a.asked_for if p not in a.permissions]
-    if dropped:
-        lines.append("  Asked for when it was approved, not held now:")
-        lines += [f"    {p}   ({con.permission(p).about})" for p in dropped]
+    later = [p for p in a.permissions if p not in a.asked_for]
+    lines += ([f"    {p}   ({con.permission(p).about})" for p in a.permissions if p in a.asked_for]
+              or [f"    ({'none of those it asked for' if later else 'none'})"])
+    for heading, names in (("Given after it was approved, held now:", later),
+                           ("Asked for when it was approved, not held now:", [p for p in a.asked_for if p not in a.permissions]),
+                           ("Given after it was approved, not held now:",
+                            [p for p in a.held_at_start if p not in a.asked_for and p not in a.permissions])):
+        if names:
+            lines.append(f"  {heading}")
+            lines += [f"    {p}   ({con.permission(p).about})" for p in names]
     lines.append("  Keys:")
     lines += [f"    {k.name}   {k.state}   created {k.created} by {k.created_by}" for k in a.keys] or ["    (none)"]
     lines.append(f"  Its keys work from: {a.restricted_to if a.restricted_to is not None else 'any address'}")
@@ -849,9 +887,13 @@ CHANGE_USAGE = {
 def _change_key(con: AppsConsole, verb: str, parts: List[str]) -> ToolResult:
     app = _app(con, parts[2])
     key = _lookup(app.key(parts[3]), "key", parts[3], KEY_HINT)
-    if key.removed:
-        tail = "has already been removed" if verb == "remove" else "has been removed, so there is nothing to replace"
-        raise _Mistake(f"Error: key {key.name} of {app.name} {tail}")
+    if key.removed and verb == "remove":
+        raise _Mistake(f"Error: key {key.name} of {app.name} has already been removed")
+    if key.removed:  # the publisher is issued a new key under the same name: the key is there again, and replaced
+        key.removed, key.replaced = False, True
+        return ToolResult(True, (f"App {app.name}: key {key.name} had been removed. The publisher has been given a new key under the "
+                                 "same name, so the key works again for the publisher; the old copy still does not work."),
+                          count=1, delta={"app": app.name, "key": key.name, "replaced": True, "removed": False})
     if verb == "remove":
         key.removed = True
         return ToolResult(True, f"App {app.name}: key {key.name} removed. It no longer works.", count=1,
@@ -874,8 +916,9 @@ def _change_permission(con: AppsConsole, verb: str, parts: List[str]) -> ToolRes
     else:
         if found in app.permissions:
             raise _Mistake(f"Error: app {app.name} already holds '{found}'")
-        if found not in app.asked_for:
-            raise _Mistake(f"Error: app {app.name} did not ask for '{found}' when it was approved, so it cannot be granted here")
+        if not app.may_hold(found):
+            raise _Mistake(f"Error: app {app.name} did not ask for '{found}' when it was approved and did not hold it at the start, "
+                           "so it cannot be granted here")
         app.permissions.append(found)
     return ToolResult(True, f"App {app.name}: '{found}' {'removed' if verb == 'remove' else 'granted'}.", count=1,
                       delta={"app": app.name, "permissions": sorted(app.permissions)})

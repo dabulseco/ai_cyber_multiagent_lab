@@ -100,6 +100,8 @@ READS = ("help", "show apps", "show app LoadPlan", "show app FormFiller", "show 
          "show signins FormFiller", "show signins OldPoll", "show activity LoadPlan", "show activity LoadPlan 2026-12-08",
          "show activity FormFiller", "show baseline LoadPlan", "show baseline OldPoll", "search loadplan", "search mail",
          "search k1", "search 2026", "search t-1", "search w-1", "show marks", "show events")
+REPLACED_AFTER_REMOVAL = ("App {app}: key {key} had been removed. The publisher has been given a new key under the same name, so the "
+                          "key works again for the publisher; the old copy still does not work.")
 VERDICT_WORDS = ("attack", "malicious", "intrusion", "intruder", "compromis", "suspicious", "innocent", "harmless", "benign",
                  "false positive", "true positive", "spray", "phish", "stolen", "real alert")
 
@@ -310,17 +312,115 @@ def test_remove_and_replace_a_key(con):
     console, run = con
     assert run("remove key LoadPlan k2").text == "App LoadPlan: key k2 removed. It no longer works."
     assert run("remove key LoadPlan k2").text == "Error: key k2 of LoadPlan has already been removed"
-    assert run("replace key LoadPlan k2").text == "Error: key k2 of LoadPlan has been removed, so there is nothing to replace"
     done = run("replace key loadplan K1")
     assert done.ok and "the old copy no longer works" in done.text and done.delta == {"app": "LoadPlan", "key": "k1", "replaced": True}
     assert run("replace key LoadPlan k1").text == "Error: key k1 of LoadPlan has already been replaced"
     assert "replaced" in run("show key LoadPlan k1").text and "removed" in run("show keys LoadPlan").text
     assert run("remove key LoadPlan k1").ok  # a replaced key can still be removed
     assert [(k.name, k.removed, k.replaced) for k in console.app("LoadPlan").keys] == [("k1", True, True), ("k2", True, False)]
+    assert run("remove key LoadPlan k1").text == "Error: key k1 of LoadPlan has already been removed"
     assert run("remove key LoadPlan nope").text.startswith("Error: no key named nope")
     assert run("remove key nobody k1").text.startswith("Error: no app named nobody")
     assert run("remove key LoadPlan").text == "Error: Usage: remove key <app> <key>   or   remove permission <app> <permission>"
     assert run("replace LoadPlan k1").text == "Error: Usage: replace key <app> <key>"
+
+
+def test_replacing_a_removed_key_brings_it_back_as_a_new_key_under_the_same_name(con):
+    console, run = con
+    run("remove key LoadPlan k1")  # a slip: the night's work needs this key
+    assert console.check("app_keys_removed", [["LoadPlan", ["k1"]]]) is True and outcomes(console)["W-1"] == "denied (key)"
+    done = run("replace key LoadPlan k1")
+    assert done.ok and done.text == REPLACED_AFTER_REMOVAL.format(app="LoadPlan", key="k1")
+    assert done.delta == {"app": "LoadPlan", "key": "k1", "replaced": True, "removed": False}
+    assert not any(word in done.text.lower() for word in VERDICT_WORDS)
+    assert console.check("app_keys_removed", [["LoadPlan", ["k1"]]]) is False
+    assert console.check("app_keys_replaced", [["LoadPlan", ["k1"]]]) is True
+    assert console.check("app_keys_kept", [["LoadPlan", ["k1"]]]) is False
+    result = outcomes(console)
+    assert result["T-1"] == "denied (key)" and result["T-3"] == "done" and result["W-1"] == "done"  # the copy taken earlier stays dead
+    assert "Key k1 of LoadPlan   replaced" in run("show key LoadPlan k1").text
+    assert console.snapshot()["settings"][0]["keys"] == ["k1 (replaced)", "k2"]
+    assert run("show apps").text.splitlines()[2].split()[5:7] == ["4", "2"]  # both keys count as present again
+    assert run("replace key LoadPlan k1").text == "Error: key k1 of LoadPlan has already been replaced"
+    assert run("remove key LoadPlan k1").ok and console.check("app_keys_removed", [["LoadPlan", ["k1"]]]) is True
+
+
+def test_a_key_replaced_and_then_removed_can_be_replaced_again(con):
+    console, run = con
+    for command in ("replace key LoadPlan k1", "remove key LoadPlan k1"):
+        assert run(command).ok
+    assert run("replace key LoadPlan k1").text == REPLACED_AFTER_REMOVAL.format(app="LoadPlan", key="k1")
+    assert console.app("LoadPlan").key("k1").state == "replaced" and outcomes(console)["T-1"] == "denied (key)"
+
+
+# ---- a permission given after the app was approved -----------------------------------------------------
+
+def _given_later(raw):
+    raw["apps"][1].update(permissions=[SEND, CALENDAR])  # FormFiller asked for sending mail and the drive only
+
+
+def test_a_world_may_give_an_app_a_permission_it_did_not_ask_for():
+    console, run = make(edit=_given_later)
+    app = console.app("FormFiller")
+    assert app.permissions == [SEND, CALENDAR] and app.asked_for == [SEND, DRIVE]
+    shown = run("show app FormFiller").text
+    lines = shown.splitlines()
+    held, later, dropped = (lines.index(h) for h in ("  Permissions it holds now:", "  Given after it was approved, held now:",
+                                                     "  Asked for when it was approved, not held now:"))
+    assert held < later < dropped
+    assert lines[held + 1].startswith(f"    {SEND}   (") and lines[later + 1].startswith(f"    {CALENDAR}   (see the jobs")
+    assert lines[dropped + 1].startswith(f"    {DRIVE}   (") and shown.count(CALENDAR) == 1
+    assert "not held now" not in run("show app LoadPlan").text and "Given after" not in run("show app LoadPlan").text
+    assert run("show apps").text.splitlines()[3].split()[5:7] == ["2", "1"]  # it holds two permissions and has one key
+    assert not any(word in shown.lower() for word in VERDICT_WORDS)
+
+
+def test_a_permission_given_later_can_be_removed_and_is_never_said_to_have_been_asked_for():
+    console, run = make(edit=_given_later)
+    assert console.valid_check("app_permissions_removed", [["FormFiller", [CALENDAR]]])
+    assert console.check("app_permissions_removed", [["FormFiller", [CALENDAR]]]) is False
+    assert console.check("app_permissions_kept", [["FormFiller", [SEND, CALENDAR]]]) is True
+    assert run(f"remove permission FormFiller {CALENDAR}").text == f"App FormFiller: '{CALENDAR}' removed."
+    assert console.check("app_permissions_removed", [["FormFiller", [CALENDAR]]]) is True
+    assert console.check("app_permissions_kept", [["FormFiller", [SEND, CALENDAR]]]) is False
+    lines = run("show app FormFiller").text.splitlines()
+    asked, later = lines.index("  Asked for when it was approved, not held now:"), lines.index("  Given after it was approved, not held now:")
+    assert lines[asked + 1].startswith(f"    {DRIVE}   (") and lines[asked + 2] == "  Given after it was approved, not held now:"
+    assert lines[later + 1].startswith(f"    {CALENDAR}   (") and "  Given after it was approved, held now:" not in lines
+    # A mistaken removal can be undone; what the app neither asked for nor held at the start is still refused.
+    assert run(f"grant permission FormFiller {CALENDAR}").text == f"App FormFiller: '{CALENDAR}' granted."
+    assert CALENDAR in console.app("FormFiller").permissions and "held now:" in run("show app FormFiller").text
+    assert run(f"grant permission FormFiller {DRIVE}").ok
+    refused = run(f"grant permission FormFiller {MAILBOXES}")
+    assert refused.text == (f"Error: app FormFiller did not ask for '{MAILBOXES}' when it was approved and did not hold it at the start, "
+                            "so it cannot be granted here")
+    assert not console.valid_check("app_permissions_removed", [["FormFiller", [MAILBOXES]]])
+    assert console.check("app_permissions_kept", [["FormFiller", [MAILBOXES]]]) is None
+
+
+def test_an_app_that_holds_only_what_it_was_given_later_says_so():
+    def only_later(raw):
+        raw["apps"][2].update(permissions=[DRIVE])  # OldPoll asked to send mail
+
+    _, run = make(edit=only_later)
+    lines = run("show app OldPoll").text.splitlines()
+    held = lines.index("  Permissions it holds now:")
+    assert lines[held + 1] == "    (none of those it asked for)" and lines[held + 2] == "  Given after it was approved, held now:"
+    _, run = make()
+    run(f"remove permission OldPoll {SEND}")
+    assert "    (none)" in run("show app OldPoll").text.splitlines()
+
+
+def test_an_attempt_may_use_a_permission_given_later_and_removing_it_stops_the_attempt():
+    def edit(raw):
+        _given_later(raw)
+        raw["verify"]["attempts"].append({"id": "T-6", "time": "2026-12-10T15:00:00Z", "app": "FormFiller", "address": "192.0.2.10",
+                                          "key": "current:main", "permission": CALENDAR, "what": "read the rota", "adds_key": None})
+
+    console, run = make(edit=edit)
+    assert outcomes(console)["T-6"] == "done"
+    run(f"remove permission FormFiller {CALENDAR}")
+    assert outcomes(console)["T-6"] == "denied (permission)" and outcomes(console)["W-3"] == "done"
 
 
 def test_remove_and_grant_a_permission(con):
@@ -332,7 +432,8 @@ def test_remove_and_grant_a_permission(con):
     assert run(f"grant permission LoadPlan {MAILBOXES}").text == f"App LoadPlan: '{MAILBOXES}' granted."
     assert run(f"grant permission LoadPlan {MAILBOXES}").text == f"Error: app LoadPlan already holds '{MAILBOXES}'"
     refused = run(f"grant permission LoadPlan {SEND}")
-    assert refused.text == f"Error: app LoadPlan did not ask for '{SEND}' when it was approved, so it cannot be granted here"
+    assert refused.text == (f"Error: app LoadPlan did not ask for '{SEND}' when it was approved and did not hold it at the start, "
+                            "so it cannot be granted here")
     assert SEND not in app.permissions and app.permissions == [CALENDAR, DRIVE, ADD_KEYS, MAILBOXES]
     assert run("grant permission LoadPlan fly to the moon").text.startswith("Error: no permission named fly to the moon")
     assert run("grant permission LoadPlan").text == "Error: Usage: grant permission <app> <permission>"
@@ -472,13 +573,11 @@ def test_reading_the_outcomes_changes_nothing(con):
 
 def test_verify_shows_every_attempt_and_every_piece_of_work_in_time_order():
     console, run = make()
-    # Eight outcomes, the roll-over, and the one follow-up that is due.
-    assert console.reveal_followups(lambda name, value: console.check(name, value) is True) == 10
+    # Eight outcomes and the one follow-up that is due. Nothing is older than the thirty days kept, so nothing rolls over.
+    assert console.reveal_followups(lambda name, value: console.check(name, value) is True) == 9
     events = run("show events")
-    assert events.ok and events.count == 10
+    assert events.ok and events.count == 9 and "rolled over" not in events.text
     lines = events.text.splitlines()
-    assert lines[0].startswith("2026-12-10T12:00:00Z  The service's log rolled over.")
-    lines = lines[1:]
     assert [line.split()[1] for line in lines[:8]] == ["T-1", "T-2", "T-3", "T-4", "T-5", "W-3", "W-1", "W-2"]
     assert lines[0] == ("2026-12-10T13:00:00Z  T-1  LoadPlan from 203.0.113.77 with key k1: search the mail again. "
                         "Result: done.")
@@ -486,7 +585,7 @@ def test_verify_shows_every_attempt_and_every_piece_of_work_in_time_order():
     assert "stolen" not in events.text and "current:" not in events.text
     assert [(k.name, k.created_by) for k in console.app("LoadPlan").keys][2] == ("k3", "the app")
     assert "k3" in run("show keys LoadPlan").text
-    assert console.reveal_followups(lambda name, value: True) == 0 and run("show events").count == 10
+    assert console.reveal_followups(lambda name, value: True) == 0 and run("show events").count == 9
 
 
 def test_after_verify_nothing_can_be_changed_and_everything_can_be_read(con):
@@ -510,20 +609,104 @@ def test_after_verify_nothing_can_be_changed_and_everything_can_be_read(con):
     assert "S-103" in run("show signins LoadPlan").text  # preserved, so still there
 
 
+def _two_days(raw):
+    # Two days are kept. At the start that is from 12-08T09:00, and at Verify from 12-09T00:00.
+    raw.update(keeps_days=2)
+    raw["verify"].update(time="2026-12-11T00:00:00Z")
+
+
 def test_records_that_were_not_preserved_roll_over_at_verify():
-    console, run = make()
+    console, run = make(edit=_two_days)
+    assert run("show signins LoadPlan").count == 2 and run("show signins FormFiller").count == 1  # S-103 and S-104; S-201
     run("preserve records FormFiller")
     run("mark S-103 outside new address")
     console.reveal_followups(lambda name, value: False)
-    gone = run("show signins LoadPlan")
-    assert gone.ok and gone.count == 0 and "S-103" not in gone.text and "rolled over" in gone.text
+    left = run("show signins LoadPlan")
+    assert left.ok and left.count == 1 and "S-104" in left.text and "S-103" not in left.text  # only what is older than two days went
+    gone = run("show signins LoadPlan 2026-12-08")
+    assert gone.ok and gone.count == 0 and gone.text == (
+        "The records of LoadPlan from before 2026-12-09T00:00:00Z are gone: the service keeps 2 days, its log rolled over "
+        "and no copy had been kept.")
     assert run("show activity LoadPlan").count == 0 and "Payroll" not in run("show activity LoadPlan").text
-    assert run("search payroll").count == 0 and "no sign-in on record" in run("show key LoadPlan k1").text
-    assert run("show signins FormFiller").count == 1
-    events = run("show events").text
-    assert events.count("rolled over") == 1
-    assert "Sign-ins and activity from before 2026-12-10T12:00:00Z are gone for: LoadPlan." in events
+    assert "rolled over" in run("show activity LoadPlan").text
+    assert run("search payroll").count == 0 and "sign-in S-104" in run("show key LoadPlan k1").text
+    assert run("show signins FormFiller").count == 1 and run("show activity FormFiller").count == 1  # a copy was kept
+    events = run("show events")
+    assert events.text.count("rolled over") == 1
+    assert events.text.splitlines()[6] == (  # in time order: this world's five attempts and one piece of work come before Verify
+        "2026-12-11T00:00:00Z  The service's log rolled over: it keeps sign-ins and activity for 2 days. Those from before "
+        "2026-12-09T00:00:00Z are gone for: LoadPlan. No copy of them had been kept.")
     assert "S-103" in run("show marks").text  # the analyst's own record stays
+    assert console.check("signins_marked_outside", ["S-103"]) is True
+
+
+def test_the_roll_over_names_only_the_apps_that_lost_records():
+    console, run = make(edit=_two_days)
+    run("preserve records LoadPlan")
+    console.reveal_followups(lambda name, value: False)
+    assert run("show signins LoadPlan").count == 2 and run("show activity LoadPlan").count == 3
+    assert "are gone for: FormFiller. No copy" in run("show events").text  # not OldPoll, which had no records to lose
+    assert run("show signins FormFiller").count == 0 and "rolled over" in run("show signins FormFiller").text
+    console, run = make(edit=_two_days)
+    for app in ("LoadPlan", "FormFiller"):
+        run(f"preserve records {app}")
+    console.reveal_followups(lambda name, value: False)
+    assert "rolled over" not in run("show events").text and run("show signins FormFiller").count == 1
+
+
+def test_an_app_with_nothing_older_than_the_days_kept_loses_nothing():
+    def edit(raw):
+        _two_days(raw)
+        raw["verify"].update(time="2026-12-10T12:00:00Z")  # kept from 12-08T12:00: S-201 at 10:00 goes, S-103 at 13:50 stays
+
+    console, run = make(edit=edit)
+    console.reveal_followups(lambda name, value: False)
+    assert run("show signins LoadPlan").count == 2 and run("show activity LoadPlan").count == 3
+    assert "No sign-ins are recorded for LoadPlan on 2026-12-07." == run("show signins LoadPlan 2026-12-07").text
+    assert "Those from before 2026-12-08T12:00:00Z are gone for: FormFiller." in run("show events").text
+
+
+def test_an_activity_line_older_than_the_days_kept_goes_even_when_nothing_else_does():
+    def edit(raw):
+        _two_days(raw)
+        raw["verify"].update(time="2026-12-10T13:51:00Z")  # kept from 12-08T13:51: S-103 at 13:50 goes, with all it did
+
+    console, run = make(edit=edit)
+    run("preserve records FormFiller")
+    console.reveal_followups(lambda name, value: False)
+    assert run("show signins LoadPlan").count == 1 and run("show activity LoadPlan").count == 0
+    assert "are gone for: LoadPlan." in run("show events").text
+
+
+def test_show_apps_reads_as_of_verify_once_verify_has_begun():
+    console, run = make(edit=_two_days)
+    before = run("show apps").text
+    assert before.startswith("As of 2026-12-10T09:00:00Z. Sign-ins and activity are kept for 2 days.\n")
+    assert "2026-12-11" not in before and "2026-12-10T16:00:00Z" not in before
+    console.reveal_followups(lambda name, value: False)
+    assert run("show apps").text.startswith("As of 2026-12-11T00:00:00Z. Sign-ins and activity are kept for 2 days.\n")
+
+
+def _last_signins(run):
+    return {line.split()[0]: line.split()[4] for line in run("show apps").text.splitlines()[2:]}
+
+
+def test_the_last_sign_in_after_verify_is_the_latest_of_the_kept_records_and_the_work_that_ran():
+    console, run = make(edit=_two_days)
+    assert _last_signins(run) == {"LoadPlan": "2026-12-09T01:00:00Z", "FormFiller": "2026-12-08T10:00:00Z", "OldPoll": "-"}
+    console.reveal_followups(lambda name, value: False)
+    assert run("show signins FormFiller").count == 0  # its one record rolled over, but it signed in for the afternoon's forms
+    assert _last_signins(run) == {"LoadPlan": "2026-12-11T01:01:00Z", "FormFiller": "2026-12-10T16:00:00Z", "OldPoll": "-"}
+
+
+def test_the_last_sign_in_after_verify_does_not_count_what_did_not_run():
+    console, run = make(edit=_two_days)
+    run("turn off app FormFiller")
+    run("remove key LoadPlan k1")
+    run("remove key LoadPlan k2")
+    console.reveal_followups(lambda name, value: False)
+    assert set(outcomes(console).values()) == {"denied (key)", "not run (app is off)"}
+    assert _last_signins(run) == {"LoadPlan": "2026-12-09T01:00:00Z", "FormFiller": "-", "OldPoll": "-"}
 
 
 def test_records_stay_when_the_world_does_not_roll_over():
@@ -549,7 +732,7 @@ def test_a_follow_up_may_read_a_check_that_belongs_to_another_console():
 
 def test_reveal_without_a_holds_reads_this_console_only():
     console, run = make(edit=lambda raw: raw["followups"].pop())
-    assert console.reveal_followups() == 9  # eight outcomes and the roll-over; neither follow-up is due
+    assert console.reveal_followups() == 8  # eight outcomes; neither follow-up is due, and nothing is old enough to roll over
     console, run = make(edit=lambda raw: raw["followups"].pop())
     run("turn off app LoadPlan")
     console.reveal_followups()
@@ -730,7 +913,8 @@ BAD_WORLDS = {
     "an app text that cannot be shown": lambda raw: raw["apps"][0].update(publisher="Crate\x07wise"),
     "an app approved on a time": lambda raw: raw["apps"][0].update(approved_on="2025-03-04T10:00:00Z"),
     "an app state of paused": lambda raw: raw["apps"][0].update(state="paused"),
-    "an app holding what it never asked for": lambda raw: raw["apps"][1].update(permissions=[SEND, CALENDAR]),
+    "an app holding a permission not listed": lambda raw: raw["apps"][1].update(permissions=[SEND, "fly"]),
+    "an app holding a permission twice": lambda raw: raw["apps"][1].update(permissions=[SEND, SEND.upper()]),
     "an app asking for a permission not listed": lambda raw: raw["apps"][0]["asked_for"].append("fly"),
     "an app asking twice": lambda raw: raw["apps"][0]["asked_for"].append(CALENDAR.title()),
     "an app with permissions as text": lambda raw: raw["apps"][0].update(permissions=CALENDAR),
