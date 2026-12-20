@@ -5,11 +5,11 @@ Gap analysis of the lab against typical IT and Cybersecurity course expectations
 Built from the exercise files, their simulated worlds, the tabletop scenarios, evidence artifacts, and KB documents.
 It is not an official accreditation audit.
 
-**Last refreshed:** 19 December 2026, against the 37 exercises in `data/exercises/` and the 12 tabletop
+**Last refreshed:** 20 December 2026, against the 42 exercises in `data/exercises/` and the 12 tabletop
 scenarios in `data/incidents/`. For the chapter-by-chapter comparison with the companion textbook, see
 `TEXTBOOK_ALIGNMENT.md`.
 
-**Summary:** Students now *operate* simulated tools on both tracks: sixteen consoles, each with a practice
+**Summary:** Students now *operate* simulated tools on both tracks: eighteen consoles, each with a practice
 walk-through and at least one graded exercise (the alert queue has two of each). The lab is strong on incident analysis, response and everyday
 IT administration. What remains missing is mostly conceptual or needs real infrastructure: cryptography, web
 application security, governance and compliance, scripting, and offensive work.
@@ -44,11 +44,11 @@ students by default. A topic covered by tabletop only is marked as such in the n
 |---|---|---|---|
 | CIA triad, risk, threat modeling | CY | 🟡 | Implied in tabletop goals only. No STRIDE or risk-register exercise. |
 | Incident response lifecycle (NIST 800-61) | CY | ✅ | Every Cyber exercise runs Detect, Investigate, Defend, Verify. `kb/04_incident_response_basics.md` + all scenarios. NIST 800-61 is not cited. |
-| Phishing, smishing, BEC, social engineering | Both | ✅ | Hands-on: mail console, `mail_basics_practice`, `invoice_fraud_mail_headers`. Tabletop: three scenarios + email artifacts. No deepfake voice or video. |
+| Phishing, smishing, BEC, social engineering | Both | ✅ | Hands-on: mail console, `mail_basics_practice`, `invoice_fraud_mail_headers`; payments console, `payments_basics_practice`, `payout_changes_linked` (payout fraud across several accounts, with one emailed request). Tabletop: three scenarios + email artifacts. No deepfake voice or video. |
 | Log analysis (auth, web, cloud audit, egress) | CY | ✅ | Hands-on: SIEM console, `siem_basics_practice`, `credential_theft_vpn_siem`, `web_alert_exposed_admin` (a web log: scanner or visitor), `machine_speed_intrusion` (a week of history against one fast night). Strongest area. |
 | Insider threat | CY | ✅ | Hands-on: `insider_exfil_packets`, `insider_sabotage_timeline`. Both forbid assuming intent. |
 | Ransomware and extortion | CY | ✅ | Hands-on: `ransomware_edr_contain`. No pay-or-not decision or recovery plan. |
-| Supply chain / SBOM / dependency risk | CY | ✅ | Hands-on: `supply_chain_vuln_triage`. Tabletop: scenario + dependency diff. No SBOM. |
+| Supply chain / SBOM / dependency risk | CY | ✅ | Hands-on: `supply_chain_vuln_triage`; connected apps console, `apps_basics_practice`, `vendor_app_signin` (a supplier's app signs in from a new network: keys, permissions, address limits). Tabletop: scenario + dependency diff. No SBOM. |
 | Secrets management | Both | ✅ | Hands-on: `leaked_key_attack_mapping`. |
 | DDoS and availability | Both | ✅ | Tabletop only: traffic-spike scenario. |
 | OT/ICS security | CY | ✅ | Hands-on: `ot_exposure_scan_firewall`. Beyond typical course coverage. |
@@ -61,7 +61,7 @@ students by default. A topic covered by tabletop only is marked as such in the n
 | Malware analysis (static/dynamic, sandboxing) | CY | ❌ | The EDR console shows process details only. Out of scope per README. |
 | Digital forensics (disk/memory, chain of custody) | CY | 🟡 | Hands-on: timeline builder with clock correction, `timeline_basics_practice`, `insider_sabotage_timeline`. The practice explains chain of custody in words; no custody record is kept. No Autopsy/FTK/Volatility. |
 | Threat intel: MITRE ATT&CK, IOCs, STIX/TAXII | CY | 🟡 | Hands-on: ATT&CK mapping board (15 tactics, 68 techniques), `attack_basics_practice`, `leaked_key_attack_mapping`. No IOC handling or STIX/TAXII. |
-| Threat hunting methodology | CY | 🟡 | SIEM searching and a Threat Hunter agent exist. No hunt that starts without an alert, and hunting isn't taught as a method. |
+| Threat hunting methodology | CY | ✅ | Hands-on: `quiet_app_hunt` starts with no alert and a behaviour to look for; the student states the hunt before searching, works across six weeks of sign-in, mail and firewall records, and writes what is shown, suggested and not known. One exercise only. A Threat Hunter agent exists on the tabletop side. |
 | EDR/XDR, IDS/IPS (Snort, Suricata) | CY | 🟡 | Hands-on: EDR console, `edr_basics_practice`, `ransomware_edr_contain`, `machine_speed_intrusion`. No IDS/IPS rule work. |
 | Cryptography, PKI, TLS | Both | ❌ | SPF, DKIM and DMARC results and TLS server names are read as evidence. Nothing is taught about how they work. |
 | Web app security (OWASP Top 10, SQLi, XSS) | CY | ❌ | `web_alert_exposed_admin` covers scanning and an exposed management page from the web log. No injection or cross-site scripting. |
@@ -76,16 +76,18 @@ students by default. A topic covered by tabletop only is marked as such in the n
 **Built since the first version of this checklist:** the IT and Cyber track selector; the ATT&CK mapping,
 vulnerability triage, SIEM query and packet capture exercises; the IT exercises for a failed patch
 rollout, a DHCP and DNS outage, account lockouts and a restore from backup; and, for the companion textbook's
-Chapters 16 and 23, the AI agent activity console and the alert queue, each with a practice and a graded lab.
+Chapters 16 and 23, the AI agent activity console and the alert queue, each with a practice and a graded lab;
+and, for Chapters 14, 19 and 20, the connected apps console and the payments console, each with a practice,
+and three graded labs between them.
 
 **Still open, cheapest first:**
 
 1. ~~Text additions to existing exercises~~ Done on 19 December 2026, in the three practice walk-throughs:
    RPO and RTO (backup), chain of custody (timeline), CSF 2.0 and SP 800-53 (ATT&CK board). The graded
    exercises were left as they were, so none of these is yet something a student is graded on.
-2. New scenarios on existing consoles. `TEXTBOOK_ALIGNMENT.md` lists three that the companion textbook
-   still promises: a vendor app sign-in, multi-account payout fraud, and a hunt with no alert. (The AI
-   agent's tool-call log, the alert queue, the web-log alert and the machine-paced intrusion are built.)
+2. ~~New scenarios the companion textbook promises~~ Done on 20 December 2026. The last three (a vendor app
+   sign-in, multi-account payout fraud, and a hunt with no alert) are built, so every scenario a "Take it to
+   the lab" box points to now exists. `TEXTBOOK_ALIGNMENT.md` has the list.
 3. New topics with no console yet: a compliance or breach-notification scenario, a risk register, hash and
    signature verification, web application attacks.
 4. Needs real infrastructure (out of scope): pen testing, malware analysis, live forensics, scripting at

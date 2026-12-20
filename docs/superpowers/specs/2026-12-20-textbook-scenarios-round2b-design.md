@@ -342,6 +342,21 @@ this section and an earlier one differ, this section holds.
    event columns are fixed. The content review's 200,000-character limit is per file, and going over is reported,
    not refused; the builder still keeps each file under it.
 
+## 9b. Changed during the build, after two independent reviews (all **[my call]**)
+
+- **Apps console.** `replace key` also works on a key the student removed. An app may hold a permission it did
+  not ask for at approval; the console lists it as given after approval. At Verify, records older than the days
+  the service keeps are no longer listed unless a copy was preserved; the event says so without blame.
+- **Payments console.** `undo restore payee` takes back the student's own restore. Two checks were added:
+  `payees_not_locked` (ids) and `payees_reached` (contacted at least once by a listed channel, for practices,
+  where a right call mends a wrong one). The graded exercise requires restoring and locking the seven, leaves
+  the other riders unlocked, and accepts only the phone on file for riders whose portal accounts were entered.
+- **Answer keys.** A step may carry `reject_terms`: an answer that matches the accepted terms is refused if it
+  contains one of them. Existing exercises are unchanged. How accepted terms match was left alone.
+- **Known limits.** An answer giving two bare numbers in the wrong order can still pass where a correct
+  phrasing has the same shape. A payee can be contacted at most ten times. Contact answers are stamped at the
+  time of the payment run.
+
 ## 10. Left to the builder
 
 Command error wording, table layouts, field names and size limits, the exact apps, permissions, keys, payees,
