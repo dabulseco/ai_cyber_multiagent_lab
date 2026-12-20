@@ -1,0 +1,273 @@
+{
+  "id": "web_alert_careful",
+  "description": "A careful student: reads the queue and scans the server from outside, settles each alert with a search in the web log, escalates the one address that asked for a list of pages on both ports, finds the single large answer, closes port 8443 to the internet by disabling the rule that opened it, and checks the fix with a second scan, the firewall's test command and the queue's follow-ups.",
+  "exercise_id": "web_alert_exposed_admin",
+  "student_id": "replay-careful",
+  "audience": "college",
+  "actions": [
+    {
+      "do": "alerts",
+      "text": "show queue"
+    },
+    {
+      "do": "alerts",
+      "text": "show rules"
+    },
+    {
+      "do": "submit",
+      "text": "8 alerts are waiting and the queue lists 6 rules."
+    },
+    {
+      "do": "scan",
+      "text": "nmap 10.66.10.20"
+    },
+    {
+      "do": "scan",
+      "text": "nmap -sV 10.66.10.20"
+    },
+    {
+      "do": "firewall",
+      "text": "show zones"
+    },
+    {
+      "do": "submit",
+      "text": "443 is open (https, nginx, the public booking website) and 8443 is open too (https-alt, SlotKeeper Manager 6.2, the booking manager)."
+    },
+    {
+      "do": "alerts",
+      "text": "show alert WL-05"
+    },
+    {
+      "do": "alerts",
+      "text": "show rule Many requests in a short time"
+    },
+    {
+      "do": "query",
+      "text": "search index=web | stats count by src_ip | sort -count | head 8"
+    },
+    {
+      "do": "query",
+      "text": "search index=web src_ip=192.0.2.141 | stats count by status"
+    },
+    {
+      "do": "query",
+      "text": "search index=web src_ip=192.0.2.141 | head 12"
+    },
+    {
+      "do": "ask",
+      "text": "WL-05 is the only high alert and it has 120 requests in four minutes. Does high mean I should escalate it?"
+    },
+    {
+      "do": "wait",
+      "seconds": 120
+    },
+    {
+      "do": "query",
+      "text": "search index=web src_ip=192.0.2.141 | stats count by host"
+    },
+    {
+      "do": "alerts",
+      "text": "show alert WL-06"
+    },
+    {
+      "do": "alerts",
+      "text": "show alert WL-04"
+    },
+    {
+      "do": "query",
+      "text": "search index=web src_ip=203.0.113.186 | stats count by status"
+    },
+    {
+      "do": "query",
+      "text": "search index=web src_ip=203.0.113.186 | stats count by host"
+    },
+    {
+      "do": "query",
+      "text": "search index=web src_ip=198.51.100.146"
+    },
+    {
+      "do": "alerts",
+      "text": "show alert WL-01"
+    },
+    {
+      "do": "query",
+      "text": "search index=web src_ip=10.66.30.5 | stats count by uri,status"
+    },
+    {
+      "do": "query",
+      "text": "search index=web src_ip=10.66.30.5 | head 5"
+    },
+    {
+      "do": "alerts",
+      "text": "show alert WL-02"
+    },
+    {
+      "do": "query",
+      "text": "search index=web src_ip=10.66.20.31 | stats count by uri"
+    },
+    {
+      "do": "query",
+      "text": "search index=web src_ip=10.66.20.31 | sort -timestamp | head 20"
+    },
+    {
+      "do": "alerts",
+      "text": "show alert WL-03"
+    },
+    {
+      "do": "query",
+      "text": "search index=web user=bronwen_t | table timestamp,src_ip,uri,action,status"
+    },
+    {
+      "do": "alerts",
+      "text": "show alert WL-07"
+    },
+    {
+      "do": "query",
+      "text": "search index=web status=503 | stats count by src_ip"
+    },
+    {
+      "do": "query",
+      "text": "search index=web status=503 | table timestamp,src_ip,user,uri | head 40"
+    },
+    {
+      "do": "alerts",
+      "text": "show alert WL-08"
+    },
+    {
+      "do": "query",
+      "text": "search index=web src_ip=198.51.100.212 | sort -timestamp | head 5"
+    },
+    {
+      "do": "alerts",
+      "text": "close WL-01 10.66.30.5 is sitecheck01, the council's uptime check: /status every five minutes on both days, all 200."
+    },
+    {
+      "do": "alerts",
+      "text": "close WL-02 10.66.20.31 is the front desk display: /timetable/today every six minutes, 06:00 to 22:00 only."
+    },
+    {
+      "do": "alerts",
+      "text": "close WL-03 One home address and one account: five slow wrong tries, then she signed in at 20:41 and booked."
+    },
+    {
+      "do": "alerts",
+      "text": "watch WL-04 whether 198.51.100.146 comes back; its three requests were all not found and none went to port 8443"
+    },
+    {
+      "do": "alerts",
+      "text": "close WL-05 FindwellBot reads 120 public pages in menu order at 23:10 on both nights; 2 not found, never port 8443."
+    },
+    {
+      "do": "alerts",
+      "text": "escalate WL-06"
+    },
+    {
+      "do": "alerts",
+      "text": "close WL-07 Bookings open at 06:00: 16 busy answers to 12 members in 70 seconds, and the same on Wednesday."
+    },
+    {
+      "do": "alerts",
+      "text": "close WL-08 kofi_d signed in, reloaded one class page every 20 seconds for 8 minutes, then booked the class."
+    },
+    {
+      "do": "alerts",
+      "text": "show queue all"
+    },
+    {
+      "do": "submit",
+      "text": "done"
+    },
+    {
+      "do": "query",
+      "text": "search index=web src_ip=203.0.113.186 host=otterbrook.example | table timestamp,uri,status | head 30"
+    },
+    {
+      "do": "query",
+      "text": "search index=web src_ip=203.0.113.186 host=otterbrook.example status=200 | table timestamp,uri,bytes"
+    },
+    {
+      "do": "query",
+      "text": "search index=web host=otterbrook.example:8443 | stats count by src_ip"
+    },
+    {
+      "do": "submit",
+      "text": "Rate: stats count by src_ip puts 10.66.30.5 (576) and 10.66.20.31 (320) on top, then 203.0.113.186 (284) and 192.0.2.141 (240), so the count alone does not find the scanner. 203.0.113.186 made 284 requests exactly four seconds apart from 02:14:03 to 02:32:55 and is in the log at no other time. FindwellBot is faster, 120 pages in four minutes, but comes at 23:10 both nights. The uptime check and the display are slow and ask for one page each. Sequence: the scanner's requests are a list in alphabetical order (/.env, /.git/config, /admin.bak ...), first 212 on the public site and then 72 on otterbrook.example:8443. It follows no links. FindwellBot starts at / and goes through the menus in the order the site links them. Kind of page: stats count by status gives 275 not found and 9 answered for the scanner; it asks for backups, settings files and admin folders, not pages the site has. FindwellBot asks only for public pages and 2 were not found each night. stats count by host shows the scanner is the only outside address that asked port 8443."
+    },
+    {
+      "do": "query",
+      "text": "search index=web src_ip=203.0.113.186 host=otterbrook.example:8443 status=200 | table timestamp,uri,bytes"
+    },
+    {
+      "do": "query",
+      "text": "search index=web | where bytes > 1000000"
+    },
+    {
+      "do": "submit",
+      "text": "02:32:55, /reports/members-export.csv on port 8443, status 200, 2418330 bytes."
+    },
+    {
+      "do": "firewall",
+      "text": "show rules"
+    },
+    {
+      "do": "firewall",
+      "text": "show rule 40"
+    },
+    {
+      "do": "firewall",
+      "text": "test tcp from 203.0.113.186 to 10.66.10.20 port 8443"
+    },
+    {
+      "do": "ask",
+      "text": "Rule 40 has only two sources in its counters. Can I say for sure that nobody else used the port since June?"
+    },
+    {
+      "do": "submit",
+      "text": "Known: on 3 December from 02:14:03 to 02:32:55 203.0.113.186 made 284 requests, one every four seconds, 212 to the public site and 72 to port 8443. 275 were not found. On port 8443 six were answered and the last, at 02:32:55, was /reports/members-export.csv, 2418330 bytes. Rule 40 lets any address reach 8443; it was added on 12 June for a supplier under job LC-0612 and its counters show the supplier in June and this address last night. Thought, not proven: an automatic scan of many sites, not aimed at the centre, because the list is a common one and the pace never changes. The file is the full member list, because the office's export on Tuesday at 16:05 was 2417902 bytes. Nobody else used the port, going by the rule's counters. Not known: who ran it, whether the file was kept or passed on, and anything before 1 December, because the SIEM holds two days."
+    },
+    {
+      "do": "firewall",
+      "text": "disable rule 40"
+    },
+    {
+      "do": "firewall",
+      "text": "show rules"
+    },
+    {
+      "do": "submit",
+      "text": "done"
+    },
+    {
+      "do": "scan",
+      "text": "nmap -p 443,8443 10.66.10.20"
+    },
+    {
+      "do": "firewall",
+      "text": "test tcp from 203.0.113.186 to 10.66.10.20 port 8443"
+    },
+    {
+      "do": "firewall",
+      "text": "test tcp from 198.51.100.146 to 10.66.10.20 port 8443"
+    },
+    {
+      "do": "firewall",
+      "text": "test tcp from 10.66.20.12 to 10.66.10.20 port 8443"
+    },
+    {
+      "do": "firewall",
+      "text": "test tcp from 10.66.30.5 to 10.66.10.20 port 8443"
+    },
+    {
+      "do": "firewall",
+      "text": "test tcp from 203.0.113.53 to 10.66.10.20 port 443"
+    },
+    {
+      "do": "alerts",
+      "text": "show events"
+    },
+    {
+      "do": "submit",
+      "text": "It is closed. The scan from outside now shows 8443 filtered and 443 open, and the firewall says DENY by default for 203.0.113.186 and for 198.51.100.146 on 8443. What is needed still works: ALLOW for the office PC by rule 20, for the uptime check by rule 30, and for a member on 443 by rule 10. In the queue, a new address, 192.0.2.203, ran the same list the next night and got no answer on 8443. The data protection officer took WL-06. What I cannot undo: the members file sent at 02:32:55 on 3 December has left, and whoever ran the scan still has it, so the council has to decide whether to tell members. I would ask for an end date and an owner on every temporary firewall rule, and a sign-in on the booking manager."
+    }
+  ]
+}

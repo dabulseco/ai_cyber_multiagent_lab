@@ -92,3 +92,71 @@ def test_the_agent_lab_shows_both_consoles_and_marks_calls_before_defend(tmp_pat
     assert _printed(at, "c13") and _printed(at, "read_ledger")
     _run(at, "agent", "Run agent command", "revoke tool tenant-assist read_ledger")
     assert _printed(at, CHANGES_CLOSED)
+
+
+# ---- rule tuning: the hint, and the phase rule for 'set rule', on a small made-up world ----------------
+
+TUNING_HINT_WORDS = ("`show history <rule>`", "`try rule`")
+
+
+def _captions(at):
+    return " ".join(c.value for c in at.caption)
+
+
+def _tuning_project(tmp_path, tuned):
+    import copy
+    import json
+    import sys
+    sys.path.insert(0, str(ROOT / "tests" / "lab"))
+    from test_alerts import SPEC as plain_alerts
+    from test_alerts_tuning import SPEC as tuned_alerts
+    root = tmp_path / "project"
+    (root / "data" / "exercises").mkdir(parents=True)
+    (root / "data" / "worlds" / "w").mkdir(parents=True)
+    (root / "data" / "worlds" / "w" / "events.csv").write_text(
+        "timestamp,index,src_ip,user,host,uri,action,status,bytes,user_agent\n", encoding="utf-8")
+    alerts = copy.deepcopy(tuned_alerts if tuned else plain_alerts)
+    alerts["followups"] = []
+    (root / "data" / "worlds" / "w" / "world.json").write_text(
+        json.dumps({"id": "w", "events_file": "events.csv", "alerts": alerts}), encoding="utf-8")
+    key = {"expected_answer": "yes", "accept_terms": [["yes"]], "leak_terms": []}
+    steps = [("s1", "detect", "fact"), ("s2", "defend", "action"), ("s3", "verify", "fact")]
+    exercise = {
+        "id": "ex", "title": "Tuning On A Small World", "track": "cyber", "tool": "alerts", "scenario_id": "x", "world": "w",
+        "mode": "graded", "tools": ["alerts"],
+        "steps": [{"id": sid, "phase": phase, "prompt": "What?", "response_type": kind, "criterion_id": None} for sid, phase, kind in steps],
+        "rubric": {"criteria": []}, "answer_key": {sid: dict(key) for sid, _, _ in steps},
+    }
+    (root / "data" / "exercises" / "ex.json").write_text(json.dumps(exercise), encoding="utf-8")
+    return root
+
+
+def _start_in(tmp_path, root):
+    src = _src(tmp_path).replace(f"ROOT = Path(r'{ROOT}')", f"ROOT = Path(r'{ROOT}')\nDATA = Path(r'{root}')").replace(
+        "hands_on_lab_page(ROOT,", "hands_on_lab_page(DATA,")
+    at = AppTest.from_string(src).run(timeout=30)
+    at.text_input(key="lab_student_id").set_value("tool-7b")
+    at.selectbox(key="lab_exercise_title").set_value("Tuning On A Small World")
+    next(b for b in at.button if b.label == "Start session").click().run(timeout=30)
+    assert not at.exception and "lab_session" in at.session_state
+    return at
+
+
+def test_the_alert_queue_hint_names_the_tuning_commands_only_on_a_world_that_can_be_tuned(tmp_path):
+    for title in (ALERTS_PRACTICE, ALERTS_LAB):
+        at = _start(tmp_path / title[:8].strip(), title)
+        assert "Start with `show queue` and `show rules`." in _captions(at)
+        assert not [word for word in TUNING_HINT_WORDS if word in _captions(at)]
+    plain = _start_in(tmp_path / "plain", _tuning_project(tmp_path / "plain", tuned=False))
+    assert not [word for word in TUNING_HINT_WORDS if word in _captions(plain)]
+    tuned = _start_in(tmp_path / "tuned", _tuning_project(tmp_path / "tuned", tuned=True))
+    assert all(word in _captions(tuned) for word in TUNING_HINT_WORDS) and "Start with `show queue`" in _captions(tuned)
+
+
+def test_on_the_page_a_setting_can_be_tried_at_once_and_set_only_in_defend(tmp_path):
+    at = _start_in(tmp_path, _tuning_project(tmp_path, tuned=True))
+    _run(at, "alerts", "Run alert command", "try rule Many failed sign-ins counting different accounts tried at 5")
+    assert _printed(at, "Alerts it would have raised: 3") and _printed(at, "Incidents it would not have alerted on: 0")
+    _run(at, "alerts", "Run alert command", "set rule Many failed sign-ins counting different accounts tried at 5")
+    assert _printed(at, "rule settings are read-only until the Defend phase")
+    assert not at.exception and at.session_state["lab_session"].step.phase == "detect"

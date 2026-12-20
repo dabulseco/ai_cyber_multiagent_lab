@@ -1,0 +1,420 @@
+{
+  "id": "alert_rule_tuning",
+  "title": "Alert Rules: Choose a Threshold You Can Defend",
+  "track": "cyber",
+  "tool": "alerts",
+  "tools": [
+    "alerts",
+    "siem"
+  ],
+  "scenario_id": "credential_theft_vpn",
+  "world": "alert_tuning_buses",
+  "prerequisite": "alert_tuning_practice",
+  "prerequisite_required": false,
+  "briefing": "It is 09:00 on Tuesday 1 December. You are a security analyst at Fellgate Buses, a regional bus operator with three depots. The security lead says the alert queue raises too many alerts, and nobody can read them all. She has asked you to review three detection rules: Portal failed sign-ins, Timetable large downloads and Out-of-hours sign-ins. For each rule, the queue keeps last month's history. It shows what the rule looked at, what it alerted on and how each alert was closed. You can try a setting against that history as often as you like. Trying changes nothing. You can change a setting once you reach the Defend phase. The SIEM holds the logs for November. Your settings will run for the next four weeks, and in the Verify phase you will see what they led to. Nothing here touches a real network.",
+  "steps": [
+    {
+      "id": "s1_rules",
+      "phase": "setup",
+      "response_type": "fact",
+      "objective": "Know how much each rule adds to the queue before you change it.",
+      "prompt": "Read the history of each of the three rules. How many alerts did each rule raise last month?",
+      "criterion_id": "c_count"
+    },
+    {
+      "id": "s2_precision",
+      "phase": "detect",
+      "response_type": "fact",
+      "objective": "Measure how often a rule is right, with numbers you counted yourself.",
+      "prompt": "Take the rule Portal failed sign-ins as it stands. Count by hand from its history. What was its precision last month? Give it as a fraction or as a percentage.",
+      "criterion_id": "c_count"
+    },
+    {
+      "id": "s2_recall",
+      "phase": "detect",
+      "response_type": "fact",
+      "objective": "Measure what a rule misses, with numbers you counted yourself.",
+      "prompt": "Stay with the same rule as it stands, and count by hand again. What was its recall last month? Give it as a fraction or as a percentage.",
+      "criterion_id": "c_count"
+    },
+    {
+      "id": "s3_trade",
+      "phase": "detect",
+      "response_type": "explain",
+      "objective": "See what moving a number gains and what it loses.",
+      "prompt": "Stay with the same rule, and keep what it counts now. Try one higher number and one lower number against the history. Write down the four counts for each. What do you gain each way, and what do you lose?",
+      "criterion_id": "c_trade"
+    },
+    {
+      "id": "s4_groups",
+      "phase": "investigate",
+      "response_type": "explain",
+      "objective": "Find what tells the two groups of alerts apart.",
+      "prompt": "Some alerts of Portal failed sign-ins led to an incident and some did not. Who is behind each group? Use the SIEM to check. Then say what tells the two groups apart. Back it with numbers from the history.",
+      "criterion_id": "c_measure"
+    },
+    {
+      "id": "s5_downloads",
+      "phase": "investigate",
+      "response_type": "explain",
+      "objective": "Weigh the two kinds of mistake for a rule.",
+      "prompt": "Now read the setting and the history of Timetable large downloads. What does a false alarm cost here? What does a missed incident cost? Which account is behind the most alerts with no incident, and what is it doing? Use the SIEM to check. Then try some numbers. Is there one that catches every incident and raises no false alarm? Show the counts.",
+      "criterion_id": "c_costs"
+    },
+    {
+      "id": "s6_night",
+      "phase": "investigate",
+      "response_type": "explain",
+      "objective": "Judge a rule by what it catches as well as by how much it raises.",
+      "prompt": "Out-of-hours sign-ins raised more alerts last month than either of the other two rules. Who is behind most of them? Use the SIEM to check who they are. Then look at the incidents in its history. What did the rule do with each one? What would a higher number have done?",
+      "criterion_id": "c_leave"
+    },
+    {
+      "id": "s7_set",
+      "phase": "defend",
+      "response_type": "action",
+      "objective": "Set each rule the way your evidence supports.",
+      "prompt": "Set the rules now. For each of the three, decide what it should count and at what number. A rule can also stay as it is. You can change a setting until the Verify phase begins. Say when you are done.",
+      "criterion_id": "c_measure"
+    },
+    {
+      "id": "s8_reasons",
+      "phase": "defend",
+      "response_type": "explain",
+      "objective": "Defend each setting from its counts and its costs.",
+      "prompt": "Give your reason for each of the three rules. Name the setting you chose or kept. Give the four counts it has against last month's history. Then say why those counts are worth it. Use what each kind of mistake costs for that rule.",
+      "criterion_id": "c_costs"
+    },
+    {
+      "id": "s9_result",
+      "phase": "verify",
+      "response_type": "explain",
+      "objective": "Check your choices against what happened next.",
+      "prompt": "Four weeks have passed. The queue shows what each rule did in that time (show events). For each rule, say how many alerts it raised, how many led to an incident and what it missed. Was that what the history led you to expect? What would you change now?",
+      "criterion_id": "c_trade"
+    },
+    {
+      "id": "s10_blind",
+      "phase": "verify",
+      "response_type": "explain",
+      "objective": "Say what a rule cannot see, however it is set.",
+      "prompt": "Every rule has something it cannot see. Name one incident, from last month or from these four weeks, that one of the three rules could not have alerted on at any number. Say why no number works. Then say what did catch it, or what would.",
+      "criterion_id": "c_blind"
+    }
+  ],
+  "rubric": {
+    "criteria": [
+      {
+        "id": "c_count",
+        "description": "Counts precision and recall correctly from the history",
+        "weight": 1,
+        "levels": [
+          {"score": 0, "descriptor": "Gives no counts, or guesses."},
+          {"score": 1, "descriptor": "Counts the alerts of each rule, but mixes up precision and recall or divides by the wrong total."},
+          {"score": 2, "descriptor": "Gets one of precision and recall right, or both right only after several tries."},
+          {"score": 3, "descriptor": "Gives 16, 26 and 30 alerts, and for the first rule a precision of 4 in 16 and a recall of 4 in 6, counted from the history before the console is asked."}
+        ]
+      },
+      {
+        "id": "c_trade",
+        "description": "Explains the trade between false alarms and missed incidents with this rule's numbers",
+        "weight": 1,
+        "levels": [
+          {"score": 0, "descriptor": "Tries no other number, or says only that fewer alerts is better."},
+          {"score": 1, "descriptor": "Tries other numbers but reports only the number of alerts."},
+          {"score": 2, "descriptor": "Gives the four counts for a higher and a lower number, but does not say what is gained and lost, or does not compare Verify with the history."},
+          {"score": 3, "descriptor": "Gives the four counts each way, says that fewer false alarms cost more missed incidents on this count, and at Verify compares what each rule did with what the history led them to expect."}
+        ]
+      },
+      {
+        "id": "c_measure",
+        "description": "Chooses what to count, not only how many",
+        "weight": 1,
+        "levels": [
+          {"score": 0, "descriptor": "Leaves the first rule as it is, or only moves its number."},
+          {"score": 1, "descriptor": "Sees that the two groups differ but still only moves the number of failed sign-ins."},
+          {"score": 2, "descriptor": "Changes the first rule to count different accounts tried, but without evidence from the SIEM or at a number outside 5 to 8."},
+          {"score": 3, "descriptor": "Shows with the SIEM that the alerts with no incident are a few drivers at shared depot terminals and the incidents are outside addresses trying many accounts, shows that no number of failed sign-ins parts them, and sets the rule to count different accounts tried at 5 to 8."}
+        ]
+      },
+      {
+        "id": "c_costs",
+        "description": "Chooses a setting from the stated costs of each mistake",
+        "weight": 1,
+        "levels": [
+          {"score": 0, "descriptor": "Gives no reason, or picks the number with the fewest alerts."},
+          {"score": 1, "descriptor": "Names a number for the download rule without counts, or leaves it at 100, or sets it above 180."},
+          {"score": 2, "descriptor": "Chooses a number from 137 to 180 and gives its counts, but uses only one of the two costs."},
+          {"score": 3, "descriptor": "States both costs of the download rule, shows that no number is clean, chooses a number from 137 to 180 that clears the print job and keeps every incident a number can catch, and defends it by weighing daytime checks for the on-call planner against duty rosters leaving unseen."}
+        ]
+      },
+      {
+        "id": "c_leave",
+        "description": "Leaves a working rule alone",
+        "weight": 1,
+        "levels": [
+          {"score": 0, "descriptor": "Raises the number of the out-of-hours rule to cut its alerts."},
+          {"score": 1, "descriptor": "Leaves the rule as it is without saying why, or changes it and puts it back only after trying."},
+          {"score": 2, "descriptor": "Leaves the rule as it is because it caught every incident, but does not account for its noise."},
+          {"score": 3, "descriptor": "Shows with the SIEM that most alerts are the night-bus control team on the rota, shows that all four incidents alerted here and that any higher number loses at least three, weighs the two-minute cost of a false alarm, and leaves the rule as it started."}
+        ]
+      },
+      {
+        "id": "c_blind",
+        "description": "Says what the rule still cannot see",
+        "weight": 1,
+        "levels": [
+          {"score": 0, "descriptor": "Says the new settings catch everything."},
+          {"score": 1, "descriptor": "Says some incidents are missed without naming one."},
+          {"score": 2, "descriptor": "Names an incident a rule missed, but one that another number would have caught."},
+          {"score": 3, "descriptor": "Names the roster pages read slowly at night, under 1 MB an hour, as something no number on the download rule can alert on, says why, and says that the out-of-hours sign-in alert caught it or what else would, such as counting roster pages over a whole night."}
+        ]
+      }
+    ]
+  },
+  "answer_key": {
+    "s1_rules": {
+      "expected_answer": "Portal failed sign-ins raised 16 alerts, Timetable large downloads raised 26 and Out-of-hours sign-ins raised 30. Count the rows that say yes under ALERTED in show history for each rule. The histories hold 34, 32 and 30 events, but an event below the rule's number raised no alert.",
+      "accept_terms": [
+        ["16"],
+        ["26"],
+        ["30"]
+      ],
+      "leak_terms": [
+        "sixteen",
+        "twenty-six",
+        "thirty",
+        ["16", "alerts"],
+        ["26", "alerts"],
+        ["30", "alerts"],
+        ["16", "26"],
+        ["26", "30"]
+      ],
+      "state_check": null
+    },
+    "s2_precision": {
+      "expected_answer": "Precision is 4/16, which is 25%: the rule raised 16 alerts and 4 of them had an incident opened. The other 12 alerts were false alarms.",
+      "accept_terms": [
+        ["4/16", "4 / 16", "1/4", "2/8", ".25", "0.25", "25%", "25 %", "25 percent", "25 per cent", "4 of 16", "4 of the 16", "4 out of 16", "4 out of the 16", "4 in 16", "four of 16", "four of the 16", "four out of 16", "1 in 4", "one in four", "a quarter", "one quarter", "one fourth", "a fourth"]
+      ],
+      "leak_terms": [
+        "4/16",
+        "1/4",
+        "25%",
+        "0.25",
+        "25 percent",
+        "quarter",
+        ["16", "alerts"],
+        ["4", "16"],
+        ["12", "false"]
+      ],
+      "state_check": null
+    },
+    "s2_recall": {
+      "expected_answer": "Recall is 4/6, which is 67%: the history holds 6 incidents and the rule alerted on 4 of them. PF-09 and PF-22 are incidents with 9 and 8 failed sign-ins, under the number, so they raised no alert.",
+      "accept_terms": [
+        ["4/6", "4 / 6", "2/3", ".67", "0.67", ".667", ".66", ".666", "67%", "66%", "67 %", "66 %", "66.7", "66.6", "67 percent", "66 percent", "67 per cent", "66 per cent", "4 of 6", "4 of the 6", "4 out of 6", "4 out of the 6", "4 in 6", "four of 6", "four of the 6", "four out of 6", "2 in 3", "two in three", "two thirds", "two-thirds"]
+      ],
+      "leak_terms": [
+        "4/6",
+        "2/3",
+        "67%",
+        "66%",
+        "0.67",
+        "67 percent",
+        "two thirds",
+        "two-thirds",
+        "pf-09",
+        "pf-22",
+        ["6", "incidents"],
+        ["4", "incident"],
+        ["4", "6"]
+      ],
+      "state_check": null
+    },
+    "s3_trade": {
+      "expected_answer": "As it stands, at 10: 16 alerts, 4 with an incident, 12 without, 2 missed. Higher, at 20: 7 alerts, 3 with an incident, 4 without, 3 missed. Lower, at 8: 22 alerts, 6 with an incident, 16 without, 0 missed. A higher number cuts the false alarms from 12 to 4, but one more incident raises no alert. A lower number catches all 6 incidents, but the false alarms go from 12 to 16. While the rule counts failed sign-ins, fewer false alarms always cost more missed incidents: precision goes up as recall goes down.",
+      "accept_terms": [],
+      "leak_terms": [
+        "different accounts",
+        "accounts tried",
+        "depot",
+        ["7", "alerts"],
+        ["22", "alerts"],
+        ["3", "missed"],
+        ["16", "without"]
+      ],
+      "state_check": null
+    },
+    "s4_groups": {
+      "expected_answer": "The alerts with no incident all come from three inside addresses: 10.61.10.5, 10.61.11.5 and 10.61.12.5. search index=auth status=failure | stats dc(user) by src_ip shows that each of them had only 4 different accounts fail in the whole month, and search index=auth src_ip=10.61.11.5 | stats count by user_agent shows that it is the Quarry Lane sign-on terminal. These are shared depot terminals, where a few drivers mistype many times at shift change and then get in. The incidents all come from outside addresses, a new one each time, and each tried 8 to 24 different accounts, a few passwords each. Failed sign-ins cannot tell the groups apart: the depot bursts run from 3 to 38 failures and the incidents from 8 to 45, so they overlap at every number. Different accounts tried can: no depot burst had more than 4 accounts and no incident had fewer than 8. try rule Portal failed sign-ins counting different accounts tried at 6: 6 alerts, 6 with an incident, 0 without, 0 missed.",
+      "accept_terms": [],
+      "leak_terms": [
+        "different accounts",
+        "accounts tried",
+        "depot",
+        "terminal",
+        "shift change",
+        "dc(user)",
+        "10.61.1",
+        "outside address",
+        "many accounts",
+        ["change", "counts"],
+        ["count", "accounts"],
+        ["number", "accounts"],
+        ["shared"],
+        ["drivers"]
+      ],
+      "state_check": null
+    },
+    "s5_downloads": {
+      "expected_answer": "A false alarm pages the on-call planner, at night if need be, for about 30 minutes. A missed incident means the duty rosters leave the company with no warning from this rule, and they hold every driver's name, phone number and home address. The account behind the most alerts with no incident is svc_dutysheets, with 8 of the 23. search index=timetable user=svc_dutysheets | table timestamp,src_ip,uri,bytes shows the duty sheet print job: it runs from the print server 10.61.30.20 at 04:30 every Tuesday and Friday and moves 104 to 136 MB. No number is clean. Against the history, at 100: 26 alerts, 3 with an incident, 23 without, 1 missed; at 180: 16 alerts, 3 with an incident, 13 without, 1 missed; at 400: 6 alerts, 2 with an incident, 4 without, 2 missed. Ordinary planning downloads run from 38 to 940 MB and the incidents from 180 to 760 MB, so the two groups overlap. One more incident, TD-18, shows 0 megabytes and is missed at every number.",
+      "accept_terms": [],
+      "leak_terms": [
+        "svc_dutysheets",
+        "dutysheets",
+        "duty sheet",
+        "duty-sheet",
+        "print job",
+        "print server",
+        "tuesday",
+        "friday",
+        "04:30",
+        "td-18",
+        "under 1 mb",
+        "no number is clean",
+        "overlap",
+        ["0", "megabytes"],
+        ["zero", "megabytes"],
+        ["16", "alerts"],
+        ["6", "alerts"]
+      ],
+      "state_check": null
+    },
+    "s6_night": {
+      "expected_answer": "Four accounts are behind 24 of the 30 alerts: d.whitlock, f.ogunleye, s.marchetti and y.tanaka. search index=rota | stats count by user lists the same four: they are the night-bus control team, on the rota for Friday and Saturday nights. search index=auth user=d.whitlock status=success | stats count by src_ip,user_agent shows that every one of that account's sign-ins comes from 10.61.40.11, a desk in the night-bus control room. Only 4 of 30 alerts had an incident, so the rule looks noisy. But it alerted on all 4 incidents in its history, and each one was a staff account used from an outside address. For all four it was the first alert, and for two it was the only one: rule 1 raised nothing on the guessing behind OH-04, and the roster pages behind OH-16 were read too slowly for the download rule. At 2 the rule would have raised 12 alerts and missed 3 of the 4 incidents. At 3 it misses all 4. A false alarm here costs the morning analyst about two minutes. The rule is doing its job.",
+      "accept_terms": [],
+      "leak_terms": [
+        "leave",
+        "alone",
+        "unchanged",
+        "untouched",
+        "night-bus",
+        "night bus",
+        "rota",
+        "controller",
+        "control room",
+        "control team",
+        "whitlock",
+        "ogunleye",
+        "marchetti",
+        "tanaka",
+        "10.61.40",
+        "oh-04",
+        "oh-16",
+        "doing its job",
+        ["not", "change"],
+        ["all", "incidents"],
+        ["every", "incident"],
+        ["missed", "3"]
+      ],
+      "state_check": null
+    },
+    "s7_set": {
+      "expected_answer": "set rule Portal failed sign-ins counting different accounts tried at 6. Any number from 5 to 8 is accepted there, but the rule must count different accounts tried. set rule Timetable large downloads at 180. Any number of megabytes from 137 to 180 is accepted: at 136 or below the rule still pages for the print job, whose largest run was 136 MB, and above 180 it gives up TD-31, the 180 MB roster copy, an incident it caught. Out-of-hours sign-ins stays as it started, counting sign-ins in one night at 1. The checks recorded are rules_set for the first two rules and rules_unchanged for the third.",
+      "accept_terms": [],
+      "leak_terms": [
+        "different accounts",
+        "accounts tried",
+        "leave",
+        "alone",
+        "unchanged",
+        "untouched",
+        "as it started",
+        "137",
+        "180",
+        "at 6",
+        "5 to 8",
+        ["not", "change"],
+        ["third", "rule"],
+        ["stay", "out-of-hours"],
+        ["keep", "out-of-hours"],
+        ["between", "5", "8"],
+        ["between", "137"]
+      ],
+      "state_check": {
+        "rules_set": [
+          ["Portal failed sign-ins", "different accounts tried", 5, 8],
+          ["Timetable large downloads", "megabytes downloaded", 137, 180]
+        ],
+        "rules_unchanged": ["Out-of-hours sign-ins"]
+      }
+    },
+    "s8_reasons": {
+      "expected_answer": "Portal failed sign-ins now counts different accounts tried at 6: 6 alerts, 6 with an incident, 0 without, 0 missed, against 16 alerts and 2 missed before. It ends the 15-minute calls to the depots and also catches the two slow guessers. Timetable large downloads is at 180: 16 alerts, 3 with an incident, 13 without, 1 missed. That is 10 fewer pages for the on-call planner than at 100, 8 of them the print job, and it still catches every incident a number can catch. At 137, just above the print job, it is 18 alerts, 3 with an incident, 15 without, 1 missed. Every alert left from 137 up is a planner's download in working hours, checked by day, so each step from 137 to 180 saves a few daytime checks and loses nothing. Above 180 the rule gives up TD-31, the 180 MB roster copy, an incident it caught. A missed incident there means the duty rosters leave unseen, which is far worse than a 30-minute daytime check, so the number goes no higher than the smallest incident it caught. Out-of-hours sign-ins is kept, counting sign-ins in one night at 1: 30 alerts, 4 with an incident, 26 without, 0 missed. Each false alarm costs about two minutes and wakes nobody, and any higher number loses at least 3 of the 4 incidents.",
+      "accept_terms": [],
+      "leak_terms": [
+        "different accounts",
+        "accounts tried",
+        "leave",
+        "alone",
+        "unchanged",
+        "untouched",
+        "137",
+        "180",
+        "td-31",
+        "svc_dutysheets",
+        "print job",
+        "night-bus",
+        "night bus",
+        "rota",
+        ["not", "change"],
+        ["third", "rule"],
+        ["16", "alerts"],
+        ["30", "alerts"]
+      ],
+      "state_check": null
+    },
+    "s9_result": {
+      "expected_answer": "With the settings above, show events says this. Portal failed sign-ins, counting different accounts tried at 6, raised 3 alerts: 2 had an incident opened and 1 did not. Nothing was missed, as the history said. The false alarm was eight new drivers trying their new PINs at the Ashby Road depot terminal on their first day: 8 accounts at one terminal, more than any depot burst in the history, so the history could not show that cost. Any number from 5 to 8 raises it. At 9 it would not have, but 9 missed PF-22 in the history, and from 10 up the rule misses the address that tried 9 driver accounts. Timetable large downloads at 180 raised 10 alerts: 2 had an incident opened, 8 paged the on-call planner for nothing, and 1 incident raised no alert. That one was roster pages read a few at a time at night, under 1 MB an hour. Out-of-hours sign-ins, as it started, raised 25 alerts: 2 had an incident opened and 23 cost the morning analyst about two minutes each. It was the first alert on both night incidents. Other choices cost more. On failed sign-ins, every number above 9 misses the address that tried 9 driver accounts once each, and 9 or lower raises 8 or more false alarms. The download rule at 400 raises only 4 alerts but misses the 205 MB copied by a planner in working hours, and above 470 it catches nothing. The out-of-hours rule at 2 misses both night sign-ins, and the roster pages are found three weeks later.",
+      "accept_terms": [],
+      "leak_terms": [
+        "9 driver accounts",
+        "new drivers",
+        "under 1 mb",
+        "205",
+        "470",
+        "01:26",
+        "23:52",
+        "pw-04",
+        "tw-09",
+        ["three", "weeks", "later"],
+        ["first", "alert", "night"],
+        ["roster", "pages"]
+      ],
+      "state_check": null
+    },
+    "s10_blind": {
+      "expected_answer": "TD-18 last month, and TW-09 in these four weeks. Someone used a planner's account from an outside address at night and read roster pages one at a time for hours. That never came to 1 MB in any hour, so the history shows 0 megabytes, and try rule Timetable large downloads at 1 still misses it. The rule counts megabytes in one hour, and this was slow and small, so no number works. Out-of-hours sign-ins caught it both times, because the sign-in itself was at night and it alerts on one sign-in. That is one more reason to leave that rule alone. A rule that counts roster pages read by one account over a whole night, or a rule for a staff sign-in from an outside address, would also see it. The night rule has its own blind spot: the 180 MB and 205 MB copies were made at a desk in working hours, and only the download rule can see those.",
+      "accept_terms": [],
+      "leak_terms": [
+        "under 1 mb",
+        "td-18",
+        "tw-09",
+        "slow",
+        "one at a time",
+        "roster page",
+        "out-of-hours",
+        "out of hours",
+        "fenwick",
+        "lindqvist",
+        "whole night",
+        ["megabytes", "zero"],
+        ["0", "megabytes"],
+        ["sign-in", "night"],
+        ["working", "hours"]
+      ],
+      "state_check": null
+    }
+  }
+}

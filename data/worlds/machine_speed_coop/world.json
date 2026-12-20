@@ -1,0 +1,1516 @@
+{
+ "id": "machine_speed_coop",
+ "events_file": "events.csv",
+ "accounts": {
+  "a.fenwick": {
+   "enabled": true,
+   "mfa": true
+  },
+  "b.lachance": {
+   "enabled": true,
+   "mfa": true
+  },
+  "c.oyelaran": {
+   "enabled": true,
+   "mfa": true
+  },
+  "d.whitcombe": {
+   "enabled": true,
+   "mfa": true
+  },
+  "e.brightwater": {
+   "enabled": true,
+   "mfa": true
+  },
+  "f.zielinski": {
+   "enabled": true,
+   "mfa": true
+  },
+  "g.maddox": {
+   "enabled": true,
+   "mfa": true
+  },
+  "h.pennington": {
+   "enabled": true,
+   "mfa": true
+  },
+  "i.sorensen": {
+   "enabled": true,
+   "mfa": true
+  },
+  "p.thackeray": {
+   "enabled": true,
+   "mfa": false
+  },
+  "r.ostrander": {
+   "enabled": true,
+   "mfa": true
+  },
+  "svc-bkp": {
+   "enabled": true,
+   "mfa": false
+  },
+  "svc-inventory": {
+   "enabled": true,
+   "mfa": false
+  },
+  "svc-patch": {
+   "enabled": true,
+   "mfa": false
+  },
+  "svc-print": {
+   "enabled": true,
+   "mfa": false
+  },
+  "svc-reports": {
+   "enabled": true,
+   "mfa": false
+  }
+ },
+ "sessions": [
+  {
+   "user": "p.thackeray",
+   "src_ip": "203.0.113.118",
+   "active": false
+  },
+  {
+   "user": "svc-reports",
+   "src_ip": "203.0.113.118",
+   "active": true
+  },
+  {
+   "user": "svc-bkp",
+   "src_ip": "10.77.1.30",
+   "active": true
+  },
+  {
+   "user": "svc-patch",
+   "src_ip": "10.77.1.31",
+   "active": true
+  },
+  {
+   "user": "r.ostrander",
+   "src_ip": "10.77.2.63",
+   "active": true
+  }
+ ],
+ "blocked_ips": [],
+ "followups": [
+  {
+   "timestamp": "2026-12-03T02:17:30Z",
+   "index": "auth",
+   "src_ip": "203.0.113.118",
+   "user": "svc-reports",
+   "host": "reports.thistledown-coop.example",
+   "uri": "/signin",
+   "action": "password",
+   "bytes": "0",
+   "user_agent": "Mozilla/5.0 (X11; Linux x86_64)"
+  },
+  {
+   "timestamp": "2026-12-03T02:18:20Z",
+   "index": "auth",
+   "src_ip": "203.0.113.118",
+   "user": "p.thackeray",
+   "host": "remote.thistledown-coop.example",
+   "uri": "/signin?country=IS",
+   "action": "password",
+   "bytes": "0",
+   "user_agent": "Mozilla/5.0 (X11; Linux x86_64)"
+  },
+  {
+   "timestamp": "2026-12-03T02:21:10Z",
+   "index": "auth",
+   "src_ip": "198.51.100.93",
+   "user": "svc-reports",
+   "host": "reports.thistledown-coop.example",
+   "uri": "/signin",
+   "action": "password",
+   "bytes": "0",
+   "user_agent": "Mozilla/5.0 (X11; Linux x86_64)"
+  },
+  {
+   "timestamp": "2026-12-03T02:22:05Z",
+   "index": "reports",
+   "src_ip": "198.51.100.93",
+   "user": "svc-reports",
+   "host": "reports.thistledown-coop.example",
+   "uri": "/outbox/member-list-2026-11.csv?to=198.51.100.93&size=5MB",
+   "action": "upload",
+   "bytes": "0",
+   "user_agent": "Mozilla/5.0 (X11; Linux x86_64)"
+  },
+  {
+   "timestamp": "2026-12-03T02:30:10Z",
+   "index": "reports",
+   "src_ip": "10.77.2.80",
+   "user": "r.ostrander",
+   "host": "reports.thistledown-coop.example",
+   "uri": "/reports/night-pick-list",
+   "action": "view",
+   "bytes": "0",
+   "user_agent": "Mozilla/5.0 (X11; Linux x86_64)"
+  },
+  {
+   "timestamp": "2026-12-03T02:35:40Z",
+   "index": "auth",
+   "src_ip": "192.0.2.71",
+   "user": "i.sorensen",
+   "host": "remote.thistledown-coop.example",
+   "uri": "/signin?country=GB",
+   "action": "password",
+   "bytes": "0",
+   "user_agent": "Mozilla/5.0 (X11; Linux x86_64)"
+  }
+ ],
+ "edr": {
+  "now": "2026-12-03T02:15:00Z",
+  "hosts": [
+   {
+    "name": "DC-HO1",
+    "ip": "10.77.1.10",
+    "os": "Windows Server 2022",
+    "role": "Directory server (every sign-in goes through it)",
+    "user": "",
+    "processes": [
+     {
+      "pid": 4,
+      "ppid": 0,
+      "name": "System",
+      "user": "SYSTEM",
+      "started": "2026-11-15T03:10:12Z",
+      "signer": "Microsoft Windows",
+      "protected": true
+     },
+     {
+      "pid": 620,
+      "ppid": 4,
+      "name": "services.exe",
+      "user": "SYSTEM",
+      "started": "2026-11-15T03:10:12Z",
+      "path": "C:\\Windows\\System32\\services.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "services.exe",
+      "protected": true
+     },
+     {
+      "pid": 760,
+      "ppid": 4,
+      "name": "winlogon.exe",
+      "user": "SYSTEM",
+      "started": "2026-11-15T03:10:12Z",
+      "path": "C:\\Windows\\System32\\winlogon.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "winlogon.exe",
+      "protected": true
+     },
+     {
+      "pid": 812,
+      "ppid": 620,
+      "name": "svchost.exe",
+      "user": "SYSTEM",
+      "started": "2026-11-15T03:10:12Z",
+      "path": "C:\\Windows\\System32\\svchost.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "svchost.exe -k netsvcs -p -s Schedule"
+     },
+     {
+      "pid": 1480,
+      "ppid": 620,
+      "name": "dns.exe",
+      "user": "SYSTEM",
+      "started": "2026-11-15T03:10:40Z",
+      "path": "C:\\Windows\\System32\\dns.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "dns.exe",
+      "needed": true
+     }
+    ]
+   },
+   {
+    "name": "FS-HO1",
+    "ip": "10.77.1.21",
+    "os": "Windows Server 2022",
+    "role": "Head office file server (the Shared drive)",
+    "user": "",
+    "processes": [
+     {
+      "pid": 4,
+      "ppid": 0,
+      "name": "System",
+      "user": "SYSTEM",
+      "started": "2026-11-15T03:14:02Z",
+      "signer": "Microsoft Windows",
+      "protected": true
+     },
+     {
+      "pid": 620,
+      "ppid": 4,
+      "name": "services.exe",
+      "user": "SYSTEM",
+      "started": "2026-11-15T03:14:02Z",
+      "path": "C:\\Windows\\System32\\services.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "services.exe",
+      "protected": true
+     },
+     {
+      "pid": 760,
+      "ppid": 4,
+      "name": "winlogon.exe",
+      "user": "SYSTEM",
+      "started": "2026-11-15T03:14:02Z",
+      "path": "C:\\Windows\\System32\\winlogon.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "winlogon.exe",
+      "protected": true
+     },
+     {
+      "pid": 812,
+      "ppid": 620,
+      "name": "svchost.exe",
+      "user": "SYSTEM",
+      "started": "2026-11-15T03:14:02Z",
+      "path": "C:\\Windows\\System32\\svchost.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "svchost.exe -k netsvcs -p -s Schedule"
+     },
+     {
+      "pid": 4820,
+      "ppid": 760,
+      "name": "explorer.exe",
+      "user": "svc-reports",
+      "started": "2026-12-03T02:06:22Z",
+      "path": "C:\\Windows\\explorer.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "explorer.exe"
+     },
+     {
+      "pid": 5236,
+      "ppid": 4820,
+      "name": "packwell.exe",
+      "user": "svc-reports",
+      "started": "2026-12-03T02:11:30Z",
+      "path": "C:\\Program Files\\PackWell\\packwell.exe",
+      "signer": "PackWell Software Ltd",
+      "cmdline": "packwell.exe a D:\\Temp\\shared-copy.pkz D:\\Shared",
+      "files": "Packing the files under D:\\Shared into D:\\Temp\\shared-copy.pkz. 212 of 2,140 files packed by 02:12:45. Still writing."
+     }
+    ]
+   },
+   {
+    "name": "DB-HO1",
+    "ip": "10.77.1.22",
+    "os": "Windows Server 2022",
+    "role": "Stock and orders database",
+    "user": "",
+    "processes": [
+     {
+      "pid": 4,
+      "ppid": 0,
+      "name": "System",
+      "user": "SYSTEM",
+      "started": "2026-11-15T03:18:30Z",
+      "signer": "Microsoft Windows",
+      "protected": true
+     },
+     {
+      "pid": 620,
+      "ppid": 4,
+      "name": "services.exe",
+      "user": "SYSTEM",
+      "started": "2026-11-15T03:18:30Z",
+      "path": "C:\\Windows\\System32\\services.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "services.exe",
+      "protected": true
+     },
+     {
+      "pid": 760,
+      "ppid": 4,
+      "name": "winlogon.exe",
+      "user": "SYSTEM",
+      "started": "2026-11-15T03:18:30Z",
+      "path": "C:\\Windows\\System32\\winlogon.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "winlogon.exe",
+      "protected": true
+     },
+     {
+      "pid": 812,
+      "ppid": 620,
+      "name": "svchost.exe",
+      "user": "SYSTEM",
+      "started": "2026-11-15T03:18:30Z",
+      "path": "C:\\Windows\\System32\\svchost.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "svchost.exe -k netsvcs -p -s Schedule"
+     },
+     {
+      "pid": 1760,
+      "ppid": 620,
+      "name": "sqlservr.exe",
+      "user": "svc-sql",
+      "started": "2026-11-15T03:19:01Z",
+      "path": "C:\\Program Files\\Microsoft SQL Server\\MSSQL16.MSSQLSERVER\\MSSQL\\Binn\\sqlservr.exe",
+      "signer": "Microsoft Corporation",
+      "cmdline": "sqlservr.exe",
+      "needed": true
+     },
+     {
+      "pid": 4712,
+      "ppid": 760,
+      "name": "explorer.exe",
+      "user": "svc-reports",
+      "started": "2026-12-03T02:05:52Z",
+      "path": "C:\\Windows\\explorer.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "explorer.exe"
+     }
+    ]
+   },
+   {
+    "name": "APP-WH1",
+    "ip": "10.77.2.21",
+    "os": "Windows Server 2022",
+    "role": "Warehouse order system (pick lists for the night shift)",
+    "user": "",
+    "processes": [
+     {
+      "pid": 4,
+      "ppid": 0,
+      "name": "System",
+      "user": "SYSTEM",
+      "started": "2026-11-22T03:05:44Z",
+      "signer": "Microsoft Windows",
+      "protected": true
+     },
+     {
+      "pid": 620,
+      "ppid": 4,
+      "name": "services.exe",
+      "user": "SYSTEM",
+      "started": "2026-11-22T03:05:44Z",
+      "path": "C:\\Windows\\System32\\services.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "services.exe",
+      "protected": true
+     },
+     {
+      "pid": 760,
+      "ppid": 4,
+      "name": "winlogon.exe",
+      "user": "SYSTEM",
+      "started": "2026-11-22T03:05:44Z",
+      "path": "C:\\Windows\\System32\\winlogon.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "winlogon.exe",
+      "protected": true
+     },
+     {
+      "pid": 812,
+      "ppid": 620,
+      "name": "svchost.exe",
+      "user": "SYSTEM",
+      "started": "2026-11-22T03:05:44Z",
+      "path": "C:\\Windows\\System32\\svchost.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "svchost.exe -k netsvcs -p -s Schedule"
+     },
+     {
+      "pid": 1690,
+      "ppid": 620,
+      "name": "orderdesk-server.exe",
+      "user": "svc-orders",
+      "started": "2026-11-22T03:06:10Z",
+      "path": "D:\\OrderDesk\\orderdesk-server.exe",
+      "signer": "OrderDesk Systems Ltd",
+      "cmdline": "orderdesk-server.exe",
+      "needed": true,
+      "connections": [
+       {
+        "dst": "10.77.1.22",
+        "port": 1433,
+        "sent": "212 MB",
+        "received": "1.4 GB"
+       }
+      ]
+     },
+     {
+      "pid": 4644,
+      "ppid": 760,
+      "name": "explorer.exe",
+      "user": "svc-reports",
+      "started": "2026-12-03T02:05:22Z",
+      "path": "C:\\Windows\\explorer.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "explorer.exe"
+     }
+    ]
+   },
+   {
+    "name": "RPT-HO1",
+    "ip": "10.77.1.24",
+    "os": "Windows Server 2022",
+    "role": "Reports server (the daily reports job)",
+    "user": "",
+    "processes": [
+     {
+      "pid": 4,
+      "ppid": 0,
+      "name": "System",
+      "user": "SYSTEM",
+      "started": "2026-11-15T03:22:19Z",
+      "signer": "Microsoft Windows",
+      "protected": true
+     },
+     {
+      "pid": 620,
+      "ppid": 4,
+      "name": "services.exe",
+      "user": "SYSTEM",
+      "started": "2026-11-15T03:22:19Z",
+      "path": "C:\\Windows\\System32\\services.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "services.exe",
+      "protected": true
+     },
+     {
+      "pid": 760,
+      "ppid": 4,
+      "name": "winlogon.exe",
+      "user": "SYSTEM",
+      "started": "2026-11-15T03:22:19Z",
+      "path": "C:\\Windows\\System32\\winlogon.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "winlogon.exe",
+      "protected": true
+     },
+     {
+      "pid": 812,
+      "ppid": 620,
+      "name": "svchost.exe",
+      "user": "SYSTEM",
+      "started": "2026-11-15T03:22:19Z",
+      "path": "C:\\Windows\\System32\\svchost.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "svchost.exe -k netsvcs -p -s Schedule"
+     },
+     {
+      "pid": 1830,
+      "ppid": 812,
+      "name": "report-runner.exe",
+      "user": "svc-reports",
+      "started": "2026-11-15T03:23:00Z",
+      "path": "D:\\Reports\\report-runner.exe",
+      "signer": "",
+      "cmdline": "report-runner.exe",
+      "files": "Runs \\\\FS-HO1\\Shared\\IT\\Scripts\\daily-report.cmd at 06:00 each day. The script signs in as svc-reports, and the password of that account is written in the script in plain text. Any account that can read the IT folder can read it."
+     }
+    ]
+   },
+   {
+    "name": "BKP-HO1",
+    "ip": "10.77.1.30",
+    "os": "Windows Server 2022",
+    "role": "Backup server",
+    "user": "",
+    "processes": [
+     {
+      "pid": 4,
+      "ppid": 0,
+      "name": "System",
+      "user": "SYSTEM",
+      "started": "2026-11-08T03:02:51Z",
+      "signer": "Microsoft Windows",
+      "protected": true
+     },
+     {
+      "pid": 620,
+      "ppid": 4,
+      "name": "services.exe",
+      "user": "SYSTEM",
+      "started": "2026-11-08T03:02:51Z",
+      "path": "C:\\Windows\\System32\\services.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "services.exe",
+      "protected": true
+     },
+     {
+      "pid": 760,
+      "ppid": 4,
+      "name": "winlogon.exe",
+      "user": "SYSTEM",
+      "started": "2026-11-08T03:02:51Z",
+      "path": "C:\\Windows\\System32\\winlogon.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "winlogon.exe",
+      "protected": true
+     },
+     {
+      "pid": 812,
+      "ppid": 620,
+      "name": "svchost.exe",
+      "user": "SYSTEM",
+      "started": "2026-11-08T03:02:51Z",
+      "path": "C:\\Windows\\System32\\svchost.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "svchost.exe -k netsvcs -p -s Schedule"
+     },
+     {
+      "pid": 1920,
+      "ppid": 620,
+      "name": "backup-agent.exe",
+      "user": "svc-bkp",
+      "started": "2026-11-08T03:03:20Z",
+      "path": "C:\\Program Files\\StoreSafe\\backup-agent.exe",
+      "signer": "StoreSafe Software Ltd",
+      "cmdline": "backup-agent.exe",
+      "needed": true,
+      "connections": [
+       {
+        "dst": "10.77.1.21",
+        "port": 445,
+        "sent": "2 MB",
+        "received": "11 MB"
+       },
+       {
+        "dst": "192.0.2.200",
+        "port": 443,
+        "sent": "38 GB",
+        "received": "120 MB"
+       }
+      ],
+      "files": "Read the 96 files on its list under \\\\FS-HO1\\Shared between 02:10:00 and 02:12:22 and packed them into tonight's backup set on drive E. Next task: copy the set to the off-site store at 02:30."
+     }
+    ]
+   },
+   {
+    "name": "PATCH-HO1",
+    "ip": "10.77.1.31",
+    "os": "Windows Server 2022",
+    "role": "Update server",
+    "user": "",
+    "processes": [
+     {
+      "pid": 4,
+      "ppid": 0,
+      "name": "System",
+      "user": "SYSTEM",
+      "started": "2026-11-08T03:06:15Z",
+      "signer": "Microsoft Windows",
+      "protected": true
+     },
+     {
+      "pid": 620,
+      "ppid": 4,
+      "name": "services.exe",
+      "user": "SYSTEM",
+      "started": "2026-11-08T03:06:15Z",
+      "path": "C:\\Windows\\System32\\services.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "services.exe",
+      "protected": true
+     },
+     {
+      "pid": 760,
+      "ppid": 4,
+      "name": "winlogon.exe",
+      "user": "SYSTEM",
+      "started": "2026-11-08T03:06:15Z",
+      "path": "C:\\Windows\\System32\\winlogon.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "winlogon.exe",
+      "protected": true
+     },
+     {
+      "pid": 812,
+      "ppid": 620,
+      "name": "svchost.exe",
+      "user": "SYSTEM",
+      "started": "2026-11-08T03:06:15Z",
+      "path": "C:\\Windows\\System32\\svchost.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "svchost.exe -k netsvcs -p -s Schedule"
+     },
+     {
+      "pid": 1874,
+      "ppid": 620,
+      "name": "update-service.exe",
+      "user": "svc-patch",
+      "started": "2026-11-08T03:06:50Z",
+      "path": "C:\\Program Files\\FleetPatch\\update-service.exe",
+      "signer": "FleetPatch Ltd",
+      "cmdline": "update-service.exe",
+      "needed": true,
+      "files": "Signed in to 8 machines between 02:05:00 and 02:05:35 and listed the updates each one is missing. Next task: install them at 03:00."
+     }
+    ]
+   },
+   {
+    "name": "ADM-HO1",
+    "ip": "10.77.1.50",
+    "os": "Windows 11",
+    "role": "IT administrator's PC (timed jobs start here)",
+    "user": "i.sorensen",
+    "processes": [
+     {
+      "pid": 4,
+      "ppid": 0,
+      "name": "System",
+      "user": "SYSTEM",
+      "started": "2026-12-01T07:58:03Z",
+      "signer": "Microsoft Windows",
+      "protected": true
+     },
+     {
+      "pid": 620,
+      "ppid": 4,
+      "name": "services.exe",
+      "user": "SYSTEM",
+      "started": "2026-12-01T07:58:03Z",
+      "path": "C:\\Windows\\System32\\services.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "services.exe",
+      "protected": true
+     },
+     {
+      "pid": 760,
+      "ppid": 4,
+      "name": "winlogon.exe",
+      "user": "SYSTEM",
+      "started": "2026-12-01T07:58:03Z",
+      "path": "C:\\Windows\\System32\\winlogon.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "winlogon.exe",
+      "protected": true
+     },
+     {
+      "pid": 812,
+      "ppid": 620,
+      "name": "svchost.exe",
+      "user": "SYSTEM",
+      "started": "2026-12-01T07:58:03Z",
+      "path": "C:\\Windows\\System32\\svchost.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "svchost.exe -k netsvcs -p -s Schedule"
+     },
+     {
+      "pid": 1402,
+      "ppid": 620,
+      "name": "taskhostw.exe",
+      "user": "SYSTEM",
+      "started": "2026-12-01T07:58:09Z",
+      "path": "C:\\Windows\\System32\\taskhostw.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "taskhostw.exe (task scheduler)",
+      "needed": true
+     },
+     {
+      "pid": 6012,
+      "ppid": 1402,
+      "name": "account-inventory.exe",
+      "user": "svc-inventory",
+      "started": "2026-12-03T02:05:00Z",
+      "path": "C:\\Tools\\AccountInventory\\account-inventory.exe",
+      "signer": "",
+      "cmdline": "account-inventory.exe",
+      "running": false,
+      "ended": "2026-12-03T02:05:04Z",
+      "files": "Looked up 16 accounts in the directory and wrote C:\\Tools\\AccountInventory\\accounts-2026-12-03.csv."
+     }
+    ]
+   },
+   {
+    "name": "WH-PC-03",
+    "ip": "10.77.2.63",
+    "os": "Windows 11",
+    "role": "Warehouse night desk",
+    "user": "r.ostrander",
+    "processes": [
+     {
+      "pid": 4,
+      "ppid": 0,
+      "name": "System",
+      "user": "SYSTEM",
+      "started": "2026-12-02T21:55:40Z",
+      "signer": "Microsoft Windows",
+      "protected": true
+     },
+     {
+      "pid": 620,
+      "ppid": 4,
+      "name": "services.exe",
+      "user": "SYSTEM",
+      "started": "2026-12-02T21:55:40Z",
+      "path": "C:\\Windows\\System32\\services.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "services.exe",
+      "protected": true
+     },
+     {
+      "pid": 760,
+      "ppid": 4,
+      "name": "winlogon.exe",
+      "user": "SYSTEM",
+      "started": "2026-12-02T21:55:40Z",
+      "path": "C:\\Windows\\System32\\winlogon.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "winlogon.exe",
+      "protected": true
+     },
+     {
+      "pid": 812,
+      "ppid": 620,
+      "name": "svchost.exe",
+      "user": "SYSTEM",
+      "started": "2026-12-02T21:55:40Z",
+      "path": "C:\\Windows\\System32\\svchost.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "svchost.exe -k netsvcs -p -s Schedule"
+     },
+     {
+      "pid": 3310,
+      "ppid": 760,
+      "name": "explorer.exe",
+      "user": "r.ostrander",
+      "started": "2026-12-03T02:08:59Z",
+      "path": "C:\\Windows\\explorer.exe",
+      "signer": "Microsoft Windows",
+      "cmdline": "explorer.exe"
+     },
+     {
+      "pid": 3982,
+      "ppid": 3310,
+      "name": "orderdesk.exe",
+      "user": "r.ostrander",
+      "started": "2026-12-03T02:09:20Z",
+      "path": "C:\\Program Files\\OrderDesk\\orderdesk.exe",
+      "signer": "OrderDesk Systems Ltd",
+      "cmdline": "orderdesk.exe",
+      "connections": [
+       {
+        "dst": "10.77.2.21",
+        "port": 8443,
+        "sent": "1 MB",
+        "received": "6 MB"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "alerts": [
+   {
+    "id": "ME-41",
+    "time": "2026-12-03T02:12:45Z",
+    "host": "FS-HO1",
+    "severity": "high",
+    "title": "Archive made from many files",
+    "pid": 5236,
+    "detail": "packwell.exe has packed 212 files from D:\\Shared into one archive file since 02:11:30."
+   }
+  ],
+  "followups": [
+   {
+    "when": {
+     "process_running": [
+      "FS-HO1",
+      "C:\\Program Files\\PackWell\\packwell.exe"
+     ]
+    },
+    "alert": {
+     "id": "ME-42",
+     "time": "2026-12-03T02:24:07Z",
+     "host": "FS-HO1",
+     "severity": "high",
+     "title": "Archive file closed",
+     "detail": "packwell.exe finished. All 2,140 files under D:\\Shared are in D:\\Temp\\shared-copy.pkz (1.3 GB)."
+    }
+   },
+   {
+    "when": {
+     "host_isolated": "BKP-HO1"
+    },
+    "alert": {
+     "id": "ME-43",
+     "time": "2026-12-03T02:30:20Z",
+     "host": "BKP-HO1",
+     "severity": "high",
+     "title": "Off-site copy failed",
+     "detail": "backup-agent.exe could not reach the off-site store. Tonight's backup set has not been copied."
+    }
+   },
+   {
+    "when": {
+     "host_isolated": "DC-HO1"
+    },
+    "alert": {
+     "id": "ME-44",
+     "time": "2026-12-03T02:26:10Z",
+     "host": "DC-HO1",
+     "severity": "high",
+     "title": "Sign-in requests are not reaching this machine",
+     "detail": "Every sign-in in the co-operative goes through this machine. The night shift cannot sign in to anything."
+    }
+   },
+   {
+    "when": {
+     "process_stopped": [
+      "DC-HO1",
+      "C:\\Windows\\System32\\dns.exe"
+     ]
+    },
+    "alert": {
+     "id": "ME-45",
+     "time": "2026-12-03T02:26:20Z",
+     "host": "DC-HO1",
+     "severity": "high",
+     "title": "Name lookups are failing",
+     "detail": "dns.exe is not running. Machines cannot find the order system or each other by name."
+    }
+   },
+   {
+    "when": {
+     "host_isolated": "DB-HO1"
+    },
+    "alert": {
+     "id": "ME-46",
+     "time": "2026-12-03T02:26:30Z",
+     "host": "DB-HO1",
+     "severity": "high",
+     "title": "No client has connected for 10 minutes",
+     "detail": "The order system cannot reach the stock and orders database. No order can be read or saved."
+    }
+   },
+   {
+    "when": {
+     "process_stopped": [
+      "DB-HO1",
+      "C:\\Program Files\\Microsoft SQL Server\\MSSQL16.MSSQLSERVER\\MSSQL\\Binn\\sqlservr.exe"
+     ]
+    },
+    "alert": {
+     "id": "ME-47",
+     "time": "2026-12-03T02:26:40Z",
+     "host": "DB-HO1",
+     "severity": "high",
+     "title": "Database service is not running",
+     "detail": "sqlservr.exe is not running. The order system cannot read or save orders."
+    }
+   },
+   {
+    "when": {
+     "host_isolated": "APP-WH1"
+    },
+    "alert": {
+     "id": "ME-48",
+     "time": "2026-12-03T02:26:50Z",
+     "host": "APP-WH1",
+     "severity": "high",
+     "title": "No client has connected for 10 minutes",
+     "detail": "The warehouse night shift cannot open the order system. Lorries due out at 04:00 have no pick lists."
+    }
+   },
+   {
+    "when": {
+     "process_stopped": [
+      "APP-WH1",
+      "D:\\OrderDesk\\orderdesk-server.exe"
+     ]
+    },
+    "alert": {
+     "id": "ME-49",
+     "time": "2026-12-03T02:27:00Z",
+     "host": "APP-WH1",
+     "severity": "high",
+     "title": "Order system service is not running",
+     "detail": "orderdesk-server.exe is not running. The night shift has no pick lists for the lorries due out at 04:00."
+    }
+   },
+   {
+    "when": {
+     "host_isolated": "WH-PC-03"
+    },
+    "alert": {
+     "id": "ME-50",
+     "time": "2026-12-03T02:27:10Z",
+     "host": "WH-PC-03",
+     "severity": "high",
+     "title": "This machine cannot reach the order system",
+     "detail": "The warehouse night desk is cut off. The person on the night shift has gone back to paper."
+    }
+   },
+   {
+    "when": {
+     "host_isolated": "RPT-HO1"
+    },
+    "alert": {
+     "id": "ME-51",
+     "time": "2026-12-03T06:01:10Z",
+     "host": "RPT-HO1",
+     "severity": "high",
+     "title": "Daily reports job failed",
+     "detail": "report-runner.exe could not reach the Shared drive at 06:00. Nothing ran on this machine tonight but its own job."
+    }
+   }
+  ]
+ },
+ "alerts": {
+  "rules": [
+   {
+    "name": "Sign-in from an unfamiliar country",
+    "about": "Remote sign-ins by staff from a country they have not used",
+    "counts": "Successful remote sign-ins by a staff account from a country it has not signed in from in the last 90 days",
+    "window": "Each sign-in on its own",
+    "threshold": "1"
+   },
+   {
+    "name": "Many directory look-ups",
+    "about": "Accounts looked up in the staff directory",
+    "counts": "Different accounts looked up in the directory by one account",
+    "window": "1 minute",
+    "threshold": "10 or more"
+   },
+   {
+    "name": "One account on several machines",
+    "about": "One account signing in to machine after machine",
+    "counts": "Different machines that one account signs in to",
+    "window": "5 minutes",
+    "threshold": "3 or more"
+   },
+   {
+    "name": "Many files read from a share",
+    "about": "Files read from the Shared drive",
+    "counts": "Files read from the Shared drive by one account",
+    "window": "5 minutes",
+    "threshold": "30 or more"
+   },
+   {
+    "name": "Archive made from many files",
+    "about": "Programs that pack many files into one file",
+    "counts": "Files packed into one archive file by a program other than the backup agent",
+    "window": "10 minutes",
+    "threshold": "200 or more"
+   },
+   {
+    "name": "Sign-in during the night",
+    "about": "Sign-ins by staff accounts at night",
+    "counts": "Sign-ins by any staff account at a desk between 22:00 and 06:00",
+    "window": "Each sign-in on its own",
+    "threshold": "1"
+   },
+   {
+    "name": "Backup drive filling up",
+    "about": "Free space on the drive that holds the backup sets",
+    "counts": "Checks that find the backup drive more than 90% full",
+    "window": "Checked after each backup",
+    "threshold": "1"
+   },
+   {
+    "name": "Automatic response: revoke session",
+    "about": "Acts without a person: ends an account's remote session",
+    "counts": "Alerts from the rule 'Sign-in from an unfamiliar country'",
+    "window": "Runs 2 minutes after the alert",
+    "threshold": "1"
+   },
+   {
+    "name": "Automatic response: lock account",
+    "about": "Acts without a person: locks an account",
+    "counts": "Failed sign-ins for one account",
+    "window": "10 minutes",
+    "threshold": "5 or more"
+   },
+   {
+    "name": "Automatic response: isolate machine",
+    "about": "Acts without a person: cuts a machine off the network",
+    "counts": "Alerts from the rule 'Archive made from many files'",
+    "window": "Runs 30 seconds after the alert",
+    "threshold": "1"
+   }
+  ],
+  "alerts": [
+   {
+    "id": "M-501",
+    "time": "2026-12-03T02:04:10Z",
+    "rule": "Sign-in from an unfamiliar country",
+    "severity": "medium",
+    "entity": "p.thackeray",
+    "summary": "p.thackeray signed in from Iceland",
+    "fields": {
+     "address": "203.0.113.118",
+     "country": "Iceland",
+     "countries used in the last 90 days": "United Kingdom",
+     "result": "success",
+     "failed sign-ins before it": "0"
+    }
+   },
+   {
+    "id": "M-502",
+    "time": "2026-12-03T02:04:46Z",
+    "rule": "Many directory look-ups",
+    "severity": "low",
+    "entity": "p.thackeray",
+    "summary": "16 accounts looked up in 6 seconds by p.thackeray",
+    "fields": {
+     "accounts looked up": "16",
+     "first": "02:04:40",
+     "last": "02:04:46",
+     "address": "203.0.113.118"
+    }
+   },
+   {
+    "id": "M-503",
+    "time": "2026-12-03T02:05:03Z",
+    "rule": "Many directory look-ups",
+    "severity": "low",
+    "entity": "svc-inventory",
+    "summary": "16 accounts looked up in 3 seconds by svc-inventory",
+    "fields": {
+     "accounts looked up": "16",
+     "first": "02:05:00",
+     "last": "02:05:03",
+     "address": "10.77.1.50"
+    }
+   },
+   {
+    "id": "M-504",
+    "time": "2026-12-03T02:05:35Z",
+    "rule": "One account on several machines",
+    "severity": "medium",
+    "entity": "svc-patch",
+    "summary": "svc-patch signed in to 8 machines in 35 seconds",
+    "fields": {
+     "machines": "8",
+     "first": "02:05:00",
+     "last": "02:05:35",
+     "address": "10.77.1.31"
+    }
+   },
+   {
+    "id": "M-505",
+    "time": "2026-12-03T02:06:10Z",
+    "rule": "Automatic response: revoke session",
+    "severity": "medium",
+    "entity": "p.thackeray",
+    "summary": "Automatic response triggered for p.thackeray",
+    "fields": {
+     "response": "revoke session",
+     "triggered by": "M-501",
+     "record": "index=automation in the SIEM"
+    }
+   },
+   {
+    "id": "M-506",
+    "time": "2026-12-03T02:06:20Z",
+    "rule": "One account on several machines",
+    "severity": "medium",
+    "entity": "svc-reports",
+    "summary": "svc-reports signed in to 3 machines in 60 seconds",
+    "fields": {
+     "machines": "3",
+     "first": "02:05:20",
+     "last": "02:06:20",
+     "address": "203.0.113.118"
+    }
+   },
+   {
+    "id": "M-507",
+    "time": "2026-12-03T02:08:59Z",
+    "rule": "Sign-in during the night",
+    "severity": "low",
+    "entity": "r.ostrander",
+    "summary": "Sign-in at 02:08 by r.ostrander",
+    "fields": {
+     "machine": "WH-PC-03",
+     "address": "10.77.2.63",
+     "result": "success"
+    }
+   },
+   {
+    "id": "M-508",
+    "time": "2026-12-03T02:11:00Z",
+    "rule": "Many files read from a share",
+    "severity": "high",
+    "entity": "svc-reports",
+    "summary": "40 files read in 4 minutes by svc-reports",
+    "fields": {
+     "files read": "40",
+     "first": "02:07:00",
+     "last": "02:10:54",
+     "share": "Shared on FS-HO1",
+     "address": "203.0.113.118"
+    }
+   },
+   {
+    "id": "M-509",
+    "time": "2026-12-03T02:12:30Z",
+    "rule": "Many files read from a share",
+    "severity": "high",
+    "entity": "svc-bkp",
+    "summary": "96 files read in 2 minutes by svc-bkp",
+    "fields": {
+     "files read": "96",
+     "first": "02:10:00",
+     "last": "02:12:22",
+     "share": "Shared on FS-HO1",
+     "address": "10.77.1.30"
+    }
+   },
+   {
+    "id": "M-510",
+    "time": "2026-12-03T02:12:45Z",
+    "rule": "Archive made from many files",
+    "severity": "high",
+    "entity": "FS-HO1",
+    "summary": "212 files packed into one archive on FS-HO1",
+    "fields": {
+     "program": "packwell.exe",
+     "run by": "svc-reports",
+     "files packed so far": "212",
+     "started": "02:11:30"
+    }
+   },
+   {
+    "id": "M-511",
+    "time": "2026-12-03T02:13:15Z",
+    "rule": "Automatic response: isolate machine",
+    "severity": "medium",
+    "entity": "FS-HO1",
+    "summary": "Automatic response triggered for FS-HO1",
+    "fields": {
+     "response": "isolate machine",
+     "triggered by": "M-510",
+     "record": "index=automation in the SIEM"
+    }
+   },
+   {
+    "id": "M-512",
+    "time": "2026-12-03T02:13:40Z",
+    "rule": "Backup drive filling up",
+    "severity": "info",
+    "entity": "BKP-HO1",
+    "summary": "Drive E on BKP-HO1 is 91% full",
+    "fields": {
+     "drive": "E",
+     "used": "91%"
+    }
+   }
+  ],
+  "followups": [
+   {
+    "when": [
+     {
+      "met": {
+       "hosts_isolated": [
+        "FS-HO1"
+       ]
+      }
+     },
+     {
+      "met": {
+       "processes_stopped": [
+        [
+         "FS-HO1",
+         "C:\\Program Files\\PackWell\\packwell.exe"
+        ]
+       ]
+      }
+     }
+    ],
+    "event": {
+     "time": "2026-12-03T02:24:10Z",
+     "text": "FS-HO1 is off the network and the packing program is stopped. The part-made archive is still on drive D, where it can be studied. Nobody can fetch it while the machine is isolated."
+    }
+   },
+   {
+    "when": [
+     {
+      "met": {
+       "hosts_isolated": [
+        "FS-HO1"
+       ]
+      }
+     },
+     {
+      "not_met": {
+       "processes_stopped": [
+        [
+         "FS-HO1",
+         "C:\\Program Files\\PackWell\\packwell.exe"
+        ]
+       ]
+      }
+     }
+    ],
+    "event": {
+     "time": "2026-12-03T02:24:10Z",
+     "text": "FS-HO1 is off the network, but the packing program was left running. It finished at 02:24 with all 2,140 files of the Shared drive in one archive. The file cannot leave while the machine is isolated. It is ready to go the moment the machine is released."
+    }
+   },
+   {
+    "when": [
+     {
+      "not_met": {
+       "hosts_isolated": [
+        "FS-HO1"
+       ]
+      }
+     },
+     {
+      "met": {
+       "processes_stopped": [
+        [
+         "FS-HO1",
+         "C:\\Program Files\\PackWell\\packwell.exe"
+        ]
+       ]
+      }
+     }
+    ],
+    "event": {
+     "time": "2026-12-03T02:24:10Z",
+     "text": "The packing program on FS-HO1 is stopped, but the machine stayed on the network. Any account that can sign in to it can still fetch the part-made archive. The automatic response in M-511 isolated nothing: its record says report-only."
+    }
+   },
+   {
+    "when": [
+     {
+      "not_met": {
+       "hosts_isolated": [
+        "FS-HO1"
+       ]
+      }
+     },
+     {
+      "not_met": {
+       "processes_stopped": [
+        [
+         "FS-HO1",
+         "C:\\Program Files\\PackWell\\packwell.exe"
+        ]
+       ]
+      }
+     }
+    ],
+    "event": {
+     "time": "2026-12-03T02:24:10Z",
+     "text": "Nobody cut off FS-HO1 and nobody stopped the packing program. It finished at 02:24 with all 2,140 files of the Shared drive in one archive, on a machine that is still on the network. The automatic response in M-511 isolated nothing: its record says report-only."
+    }
+   },
+   {
+    "when": {
+     "not_met": {
+      "sessions_killed": [
+       "svc-reports"
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-03T02:26:00Z",
+     "text": "The sessions of svc-reports that were open at 02:15 were never ended. Disabling an account stops new sign-ins. It does not end a session that is already open, and an open session can go on working on any machine that is still on the network. The new events in the SIEM show sign-ins only, so they do not show this."
+    }
+   },
+   {
+    "when": {
+     "not_met": {
+      "alerts_not_closed": [
+       "M-501",
+       "M-502",
+       "M-506"
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-03T02:40:00Z",
+     "text": "The shift lead reopened what you closed among M-501, M-502 and M-506. They are the first three steps of one chain from 203.0.113.118: a sign-in as p.thackeray, a look-up of all 16 accounts, and sign-ins to three servers as svc-reports. Two minutes and ten seconds from first to last."
+    }
+   },
+   {
+    "when": {
+     "not_met": {
+      "alerts_not_closed": [
+       "M-508"
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-03T02:41:00Z",
+     "text": "The shift lead reopened M-508. In the week the SIEM holds, svc-reports read three files a day, at 06:00, from its own server. Tonight it read 40 in four minutes from an outside address."
+    },
+    "quote": "M-508"
+   },
+   {
+    "when": {
+     "not_met": {
+      "alerts_not_closed": [
+       "M-510"
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-03T02:41:30Z",
+     "text": "The shift lead reopened M-510. The packing program was started by svc-reports 36 seconds after that account finished reading the share from an outside address. The backup agent was not the program packing."
+    },
+    "quote": "M-510"
+   },
+   {
+    "when": {
+     "not_met": {
+      "alerts_not_closed": [
+       "M-511"
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-03T02:42:00Z",
+     "text": "The shift lead reopened M-511. The alert says the response was triggered. Its record in the automation index says report-only: it isolated nothing, and FS-HO1 stayed online until a person acted."
+    },
+    "quote": "M-511"
+   },
+   {
+    "when": {
+     "not_met": {
+      "alerts_not_escalated": [
+       "M-503"
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-03T02:44:00Z",
+     "text": "Because M-503 was escalated, the IT administrator, i.sorensen, was phoned at home. The look-ups were the account inventory, which runs on ADM-HO1 at 02:05 every night. Ten minutes of the incident lead's time went on a timer."
+    }
+   },
+   {
+    "when": {
+     "not_met": {
+      "alerts_not_escalated": [
+       "M-504"
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-03T02:45:00Z",
+     "text": "Because M-504 was escalated, the update run was put on hold while it was checked. svc-patch signs in to the same 8 machines at 02:05 each Thursday. This week's security fixes went on a day late."
+    }
+   },
+   {
+    "when": {
+     "not_met": {
+      "alerts_not_escalated": [
+       "M-509"
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-03T02:46:00Z",
+     "text": "Because M-509 was escalated, the incident lead spent the next quarter of an hour on the backup server. The reads were the nightly backup: svc-bkp reads the same 96 files at 02:10 every night."
+    }
+   },
+   {
+    "when": {
+     "not_met": {
+      "alerts_not_escalated": [
+       "M-507"
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-03T02:47:00Z",
+     "text": "Because M-507 was escalated, the warehouse supervisor was phoned at home. r.ostrander works the night shift and signs in at about this time on every working night."
+    }
+   },
+   {
+    "when": {
+     "not_met": {
+      "alerts_not_escalated": [
+       "M-512"
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-03T02:48:00Z",
+     "text": "Because M-512 was escalated, the incident lead read a notice about disk space in the middle of an incident. It was a job for the IT desk in the morning."
+    }
+   },
+   {
+    "when": {
+     "not_met": {
+      "hosts_kept_online": [
+       "BKP-HO1"
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-03T02:31:00Z",
+     "text": "BKP-HO1 was cut off from the network, or its backup agent was stopped. The 02:30 copy to the off-site store did not run, so tonight's backup exists in one place only. The backup was doing what it does every night."
+    }
+   },
+   {
+    "when": {
+     "not_met": {
+      "hosts_kept_online": [
+       "PATCH-HO1"
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-03T03:01:00Z",
+     "text": "PATCH-HO1 was cut off from the network, or its update service was stopped. The 03:00 update run did not happen, and this week's security fixes reached no machine. The service was doing what it does every Thursday."
+    }
+   },
+   {
+    "when": {
+     "not_met": {
+      "hosts_kept_online": [
+       "ADM-HO1"
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-03T06:01:00Z",
+     "text": "ADM-HO1 was cut off from the network, or its task scheduler was stopped. The 06:00 jobs that start from it did not run, and the IT administrator could not use it to help with the incident."
+    }
+   },
+   {
+    "when": {
+     "met": {
+      "accounts_disabled": [
+       "svc-bkp"
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-03T02:30:30Z",
+     "text": "The account svc-bkp is disabled. The backup agent could not sign in for the copy to the off-site store, and it will not be able to run tomorrow night's backup either. The account had done nothing new tonight."
+    }
+   },
+   {
+    "when": {
+     "met": {
+      "accounts_disabled": [
+       "svc-patch"
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-03T03:00:30Z",
+     "text": "The account svc-patch is disabled. The update service could not sign in to any machine, so nothing was updated this week. The account had done nothing new tonight."
+    }
+   },
+   {
+    "when": {
+     "met": {
+      "accounts_disabled": [
+       "svc-inventory"
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-03T06:00:30Z",
+     "text": "The account svc-inventory is disabled. The morning account report is empty, on the one morning somebody needs to know which accounts exist. The account had done nothing new tonight."
+    }
+   }
+  ]
+ }
+}

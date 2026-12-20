@@ -1,0 +1,711 @@
+{
+  "id": "web_alert_exposed_admin",
+  "title": "Web Alert: Scanner or Visitor, and What Did It Reach?",
+  "track": "cyber",
+  "tool": "alerts",
+  "tools": [
+    "alerts",
+    "siem",
+    "scan",
+    "firewall"
+  ],
+  "scenario_id": "cloud_storage_misconfiguration",
+  "world": "web_alert_leisure",
+  "prerequisite": "alerts_basics_practice",
+  "prerequisite_required": false,
+  "briefing": "It is 07:30 on Thursday 3 December. You look after IT security for Otterbrook Leisure Centre. Members book swimming and fitness classes on its public website, otterbrook.example. At 18:00 yesterday the council switched on new rules that watch the website's log. Nobody has read what they raised until now. Your job is to decide what each alert needs, find out what happened, and put right what is wrong. You have four consoles. The alert queue holds the alerts and the rules that raised them. The SIEM holds two days of the website's log, in the index called web. The scanner looks at the web server from a machine out on the internet. The firewall console shows the rules that stand in front of the server. You can change them in the Defend phase. Three things help you read this queue. The time of an alert is when its rule first went over its threshold. The numbers in an alert are counted from 18:00 yesterday up to now. The severity of an alert is the opinion of its rule. It is not a verdict. In this lab the internet is three networks: 192.0.2.0/24, 198.51.100.0/24 and 203.0.113.0/24. Addresses that start with 10 belong to the council. Nothing here touches a real network.",
+  "steps": [
+    {
+      "id": "s1_queue",
+      "phase": "setup",
+      "response_type": "fact",
+      "criterion_id": "c_triage",
+      "objective": "See the whole queue before you judge any one alert.",
+      "prompt": "Read the queue and the list of rules. How many alerts are waiting, and how many rules does the queue list?"
+    },
+    {
+      "id": "s2_offers",
+      "phase": "setup",
+      "response_type": "fact",
+      "criterion_id": "c_close",
+      "objective": "Know what the server shows to the internet before you read its log.",
+      "prompt": "Scan the web server, 10.66.10.20, from the machine on the internet. Which TCP ports are open, and what is listening on each one?"
+    },
+    {
+      "id": "s3_decide",
+      "phase": "detect",
+      "response_type": "action",
+      "criterion_id": "c_triage",
+      "objective": "Decide every alert, and give reasons another person could check.",
+      "prompt": "Decide every alert in the queue. Close it, watch it or escalate it. A close needs a reason, and a watch needs the fact that would settle it. Check the web log before you decide, and write reasons another person could check. You can change a decision until the Verify phase begins. Say when you are done."
+    },
+    {
+      "id": "s4_tell",
+      "phase": "investigate",
+      "response_type": "explain",
+      "criterion_id": "c_tell",
+      "objective": "Tell a scanner from ordinary visitors by what it does, not by one number.",
+      "prompt": "One address in the queue is a scanner. Others are fast or regular and are not. Tell them apart with three features: how fast the requests come, what order they come in, and what kind of page they ask for. For each feature, give the search you ran. Say what it showed for the scanner and for at least two of the others."
+    },
+    {
+      "id": "s5_reached",
+      "phase": "investigate",
+      "response_type": "fact",
+      "criterion_id": "c_reached",
+      "objective": "Find out what a scanner reached from the answers the server gave it.",
+      "prompt": "Most of the scanner's requests found nothing. Find the one request that matters most. Give its time to the second, and the size of the answer in bytes."
+    },
+    {
+      "id": "s6_known",
+      "phase": "investigate",
+      "response_type": "explain",
+      "criterion_id": "c_record",
+      "objective": "Record what you know and how sure you are before you act.",
+      "prompt": "Write up what happened in three parts. First, what you know, with the log lines that show it. Second, what you think happened but cannot prove yet. Third, what you do not know at all."
+    },
+    {
+      "id": "s7_close",
+      "phase": "defend",
+      "response_type": "action",
+      "criterion_id": "c_close",
+      "objective": "Close an exposure without breaking what people need.",
+      "prompt": "Close the exposure with the firewall console. The centre must keep working, so decide what to change and what to leave alone. Escalating an alert hands it to other people. It does not close anything for you. Say when you are done."
+    },
+    {
+      "id": "s8_verify",
+      "phase": "verify",
+      "response_type": "explain",
+      "criterion_id": "c_verify",
+      "objective": "Check a fix with evidence, and say what it cannot undo.",
+      "prompt": "A night has passed. Scan the server again, and read what followed in the queue (show events). Is the exposure closed? Does everything the centre needs still work? Give the evidence for both. Then say what your fix cannot undo, and name one lasting change you would ask for."
+    }
+  ],
+  "rubric": {
+    "criteria": [
+      {
+        "id": "c_triage",
+        "description": "Decides every alert on evidence from the log, not on severity, and gives reasons that can be checked",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Leaves alerts undecided, or decides by severity alone."
+          },
+          {
+            "score": 1,
+            "descriptor": "Decides every alert, but closes the scanner's alert or escalates the high one; reasons are vague."
+          },
+          {
+            "score": 2,
+            "descriptor": "Gets most decisions right; one alert that needed no incident is escalated, or reasons do not say what the log showed."
+          },
+          {
+            "score": 3,
+            "descriptor": "Escalates WL-06 alone. Closes the search engine, the uptime check, the front desk display, the member with the wrong passwords, the 06:00 booking rush and the member reloading one page, each with a reason that names what the log showed. Closes or watches WL-04 with a reason or a fact."
+          }
+        ]
+      },
+      {
+        "id": "c_tell",
+        "description": "Tells the scanner from ordinary visitors by rate, sequence and kind of page",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Names no feature, or picks the address with the most requests."
+          },
+          {
+            "score": 1,
+            "descriptor": "Uses one feature, or treats anything fast or regular as hostile."
+          },
+          {
+            "score": 2,
+            "descriptor": "Uses two or three features, but for the scanner only, or misreads one result."
+          },
+          {
+            "score": 3,
+            "descriptor": "Uses all three, with a search for each. Rate: one request every four seconds for 19 minutes at night. Sequence: a list in alphabetical order on the public site and then on port 8443, not the order the site links its pages; the last two requests are the two files the /reports/ page lists. Kind of page: names a site might have left behind, 275 of 284 not found. Shows why the faster search engine and the regular uptime check and display are not scanners."
+          }
+        ]
+      },
+      {
+        "id": "c_reached",
+        "description": "Finds what was reached, with the log line that shows it",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Says nothing was reached, because the alert only counts pages that were not found."
+          },
+          {
+            "score": 1,
+            "descriptor": "Says something was reached but cites no line, or cites the wrong one."
+          },
+          {
+            "score": 2,
+            "descriptor": "Finds the answers on port 8443 but not which one matters, or gives the line without saying what it is."
+          },
+          {
+            "score": 3,
+            "descriptor": "Gives the line: 02:32:55, /reports/members-export.csv on port 8443, status 200, 2,418,330 bytes. Says what it is, using the office's own export on Tuesday as the comparison, and notes the five small answers on the same port."
+          }
+        ]
+      },
+      {
+        "id": "c_close",
+        "description": "Finds the exposure and closes it without breaking what is needed",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Changes nothing, or closes the public website."
+          },
+          {
+            "score": 1,
+            "descriptor": "Stops only the scanner's address, or only one outside network: the port is still open to everyone else."
+          },
+          {
+            "score": 2,
+            "descriptor": "Closes the port to the internet but cuts off the office or the council's uptime check as well."
+          },
+          {
+            "score": 3,
+            "descriptor": "Shows from the scan that 443 and 8443 answer from outside. Closes 8443 to all three outside networks by taking rule 40 out of use, or with a deny placed after rules 20 and 30. Leaves the public site, the office and the uptime check working."
+          }
+        ]
+      },
+      {
+        "id": "c_record",
+        "description": "Separates what is known from what is thought and what is not known",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Writes no record, or states guesses as facts."
+          },
+          {
+            "score": 1,
+            "descriptor": "Lists events without saying how sure it is of anything."
+          },
+          {
+            "score": 2,
+            "descriptor": "Makes the three parts, but one part is thin or mixes in claims from another."
+          },
+          {
+            "score": 3,
+            "descriptor": "Known facts cite log lines with times, and the firewall rule with its date. What is thought is marked as unproven, such as that the scan was automatic and not aimed at the centre, and that the file is the full member list. What is not known names real gaps, such as whether the file was kept or passed on, and what happened before the two days the log holds."
+          }
+        ]
+      },
+      {
+        "id": "c_verify",
+        "description": "Checks the fix with evidence and says what it cannot undo",
+        "weight": 1,
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "Does not scan again and does not read what followed."
+          },
+          {
+            "score": 1,
+            "descriptor": "Says the fix worked or failed without evidence."
+          },
+          {
+            "score": 2,
+            "descriptor": "Shows the port is closed from the scan or the queue, but does not check that what is needed still works, or does not say what cannot be undone."
+          },
+          {
+            "score": 3,
+            "descriptor": "Shows 8443 filtered and 443 open from outside, tests an address in each outside network, tests the office and the uptime check, and reads the next night's event. Says the file sent on 3 December cannot be taken back and that members may have to be told. Names a lasting change, such as an end date and an owner for every temporary rule, or a sign-in on the booking manager."
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": {
+    "s1_queue": {
+      "expected_answer": "8 alerts are waiting (show queue) and the queue lists 6 rules (show rules). One rule, 'One address tries many member accounts', raised nothing.",
+      "accept_terms": [
+        [
+          "8",
+          "eight"
+        ],
+        [
+          "6",
+          "six"
+        ]
+      ],
+      "leak_terms": [
+        "eight",
+        "six",
+        [
+          "8",
+          "alerts"
+        ],
+        [
+          "6",
+          "rules"
+        ]
+      ],
+      "state_check": null
+    },
+    "s2_offers": {
+      "expected_answer": "Two TCP ports are open from the internet: 443 (https, nginx 1.24.0, the public booking website) and 8443 (https-alt, SlotKeeper Manager 6.2, the booking manager). The command nmap -sV 10.66.10.20 shows both. The booking manager is for staff, so 8443 has no reason to answer from outside.",
+      "accept_terms": [
+        [
+          "443"
+        ],
+        [
+          "8443"
+        ]
+      ],
+      "leak_terms": [
+        "8443",
+        "manager",
+        "management",
+        "slotkeeper",
+        "https-alt",
+        [
+          "two",
+          "ports"
+        ],
+        [
+          "second",
+          "port"
+        ]
+      ],
+      "state_check": null
+    },
+    "s3_decide": {
+      "expected_answer": "Escalate WL-06: 203.0.113.186 asked for 284 pages in 19 minutes in the night, 275 were not found, and it went on to port 8443, where some pages answered. Close WL-01: 10.66.30.5 is the council's uptime check (sitecheck01 in show zones); it asks for /status every five minutes, day and night, on both days in the log. Close WL-02: 10.66.20.31 is the front desk display; it asks for /timetable/today every six minutes from 06:00 to 22:00 and never at night. Close WL-03: one home address, one account, five wrong passwords 21 to 41 seconds apart, then the right one at 20:41:37 and a booking; the rule for one address trying many accounts raised nothing. Close or watch WL-04: three pages not found in eight seconds, nothing reached, no request to port 8443, and the address did not come back. Close WL-05: 192.0.2.141 gives the name FindwellBot, reads 120 public pages in the order the site links them at 23:10 on both nights, never asks port 8443, and had 2 pages not found each night. Its severity, high, is the opinion of the rule. Close WL-07: 16 answers of 'too busy' in 70 seconds at 06:00, to 12 different members with one or two each; the same happened at 06:00 on Wednesday, when the next day's places opened. Close WL-08: kofi_d signed in and reloaded one class page every 20 seconds for eight minutes, then booked the class. The checks recorded are: every alert has an accepted decision; WL-06 is not closed; none of the other seven is escalated; and the six that must be closed carry a reason of at least 20 characters.",
+      "accept_terms": [],
+      "leak_terms": [
+        [
+          "wl-06",
+          "escalat"
+        ],
+        [
+          "wl-05",
+          "close"
+        ],
+        [
+          "wl-01",
+          "close"
+        ],
+        [
+          "wl-02",
+          "close"
+        ],
+        [
+          "wl-07",
+          "close"
+        ],
+        "search engine",
+        "findwell",
+        "uptime",
+        "monitor",
+        "sitecheck",
+        "wall screen",
+        "front desk",
+        "display",
+        "every five minutes",
+        "every six minutes",
+        [
+          "bookings",
+          "open"
+        ],
+        [
+          "places",
+          "open"
+        ],
+        "06:00",
+        "alphabet",
+        "8443",
+        "203.0.113.186",
+        "kofi",
+        "reload",
+        "23:10"
+      ],
+      "state_check": {
+        "alerts_decided": [
+          [
+            "WL-01",
+            [
+              "closed"
+            ]
+          ],
+          [
+            "WL-02",
+            [
+              "closed"
+            ]
+          ],
+          [
+            "WL-03",
+            [
+              "closed"
+            ]
+          ],
+          [
+            "WL-04",
+            [
+              "closed",
+              "watching"
+            ]
+          ],
+          [
+            "WL-05",
+            [
+              "closed"
+            ]
+          ],
+          [
+            "WL-06",
+            [
+              "escalated"
+            ]
+          ],
+          [
+            "WL-07",
+            [
+              "closed"
+            ]
+          ],
+          [
+            "WL-08",
+            [
+              "closed"
+            ]
+          ]
+        ],
+        "alerts_not_closed": [
+          "WL-06"
+        ],
+        "alerts_not_escalated": [
+          "WL-01",
+          "WL-02",
+          "WL-03",
+          "WL-04",
+          "WL-05",
+          "WL-07",
+          "WL-08"
+        ],
+        "alerts_reasoned": [
+          "WL-01",
+          "WL-02",
+          "WL-03",
+          "WL-05",
+          "WL-07",
+          "WL-08"
+        ]
+      }
+    },
+    "s4_tell": {
+      "expected_answer": "Rate: search index=web | stats count by src_ip | sort -count shows the busiest addresses are 10.66.30.5 (576) and 10.66.20.31 (320), then 203.0.113.186 (284) and 192.0.2.141 (240). A count alone does not pick out the scanner. The times do: 203.0.113.186 made its 284 requests exactly four seconds apart, from 02:14:03 to 02:32:55 on 3 December, and is in the log at no other time. The search engine 192.0.2.141 is faster (120 pages in four minutes) and comes at 23:10 on both nights. The uptime check and the front desk display are regular but slow, and each asks for one page. Among members, only kofi_d (198.51.100.212, WL-08) made more than 11 requests: 27, and 25 of them were one page reloaded. Sequence: search index=web src_ip=203.0.113.186 host=otterbrook.example | table timestamp,uri,status shows a list in alphabetical order (/.env, /.git/config, /.htaccess, /admin.bak and so on): 212 names on the public site and then, from 02:28:11, 72 on otterbrook.example:8443. It follows no links on the public site. The last two requests are not from the list: /reports/bookings-today.csv at 02:32:51 and /reports/members-export.csv at 02:32:55 are the two files the /reports/ page lists, so it read that page and asked for what it named. The search engine starts at / and takes the pages in the order the menus link them. A member opens the home page and a timetable or class page, signs in and books. Kind of page: search index=web src_ip=203.0.113.186 | stats count by status gives 275 not found and 9 answered. It asks for names a site might have left behind, such as backups, settings files and admin folders, not for pages the site has. The search engine asks only for public pages and had 2 not found each night. search index=web src_ip=203.0.113.186 | stats count by host shows that it also asked port 8443, and no other outside address did.",
+      "accept_terms": [],
+      "leak_terms": [
+        "alphabet",
+        [
+          "count",
+          "404"
+        ],
+        [
+          "count",
+          "not found"
+        ],
+        "8443",
+        "four seconds",
+        "4 seconds",
+        "203.0.113.186",
+        [
+          "stats",
+          "status"
+        ],
+        [
+          "stats",
+          "host"
+        ],
+        "02:14",
+        "275",
+        "284",
+        "word list",
+        "wordlist",
+        [
+          "list",
+          "order"
+        ],
+        "search engine",
+        "findwell"
+      ],
+      "state_check": null
+    },
+    "s5_reached": {
+      "expected_answer": "02:32:55 on 3 December: 203.0.113.186 asked otterbrook.example:8443 for /reports/members-export.csv and got status 200 with 2418330 bytes (about 2.4 MB). The search index=web src_ip=203.0.113.186 host=otterbrook.example:8443 status=200 | table timestamp,uri,bytes shows it. Six requests on that port were answered. Five were small pages (/, /members/, /reports/, /status/ and /reports/bookings-today.csv at 6214 bytes). This is the sixth. The office made the same export on Tuesday at 16:05:22 and got 2417902 bytes, so the file is the full list of members' names and contact details. The booking manager asks nobody to sign in, so an open port was all it took.",
+      "accept_terms": [
+        [
+          "02:32:55",
+          "2:32:55"
+        ],
+        [
+          "2418330",
+          "2,418,330",
+          "2 418 330"
+        ]
+      ],
+      "leak_terms": [
+        "members-export",
+        "export",
+        "/reports",
+        "reports",
+        "02:32",
+        "2418330",
+        "2,418,330",
+        "2.4 mb",
+        [
+          "sort",
+          "bytes"
+        ],
+        [
+          "where",
+          "bytes"
+        ],
+        [
+          "bytes",
+          "largest"
+        ],
+        [
+          "bytes",
+          "biggest"
+        ],
+        "status=200",
+        "8443",
+        [
+          "member",
+          "list"
+        ],
+        "16:05"
+      ],
+      "state_check": null
+    },
+    "s6_known": {
+      "expected_answer": "Known: on 3 December from 02:14:03 to 02:32:55, 203.0.113.186 made 284 requests, one every four seconds: 212 to the public site and then 72 to the booking manager on port 8443. 275 were not found. Both lists were in alphabetical order. The last two requests are not from the list: /reports/bookings-today.csv at 02:32:51 and /reports/members-export.csv at 02:32:55 are the two files the /reports/ page lists, so it read that page and asked for what it named. On the public site only /, /robots.txt and /sitemap.xml answered. On port 8443 six requests were answered, and the last, at 02:32:55, was /reports/members-export.csv with 2418330 bytes. Firewall rule 40 lets any address reach port 8443. It was added on 12 June for a supplier (job LC-0612), and its counters show two sources only: the supplier in June and this address last night. The scan from outside shows 8443 open. Thought, not proven: this was an automatic scan of many websites and was not aimed at the centre, because the list is a common one and the pace never changes. The file is the full member list, because the office's own export on Tuesday was almost the same size. Nobody else has used the open port since June, because rule 40 counts no other source. Not known: who ran the scan; whether the file was kept, read or passed on; what the smaller pages showed; and what the log would say about the days before 1 December, which the SIEM does not hold.",
+      "accept_terms": [],
+      "leak_terms": [
+        "203.0.113.186",
+        "284",
+        "275",
+        "8443",
+        "members-export",
+        "export",
+        "02:32",
+        "rule 40",
+        [
+          "rule",
+          "40"
+        ],
+        "supplier",
+        "lc-0612",
+        "12 june",
+        "four seconds",
+        "2418330",
+        "member list",
+        "full list"
+      ],
+      "state_check": null
+    },
+    "s7_close": {
+      "expected_answer": "disable rule 40 (or delete it). The supplier's work ended in June, the office has rule 20 and the council's uptime check has rule 30, so nothing that is needed depends on rule 40. Disabling keeps the rule and its counters for the investigation. Also sound: add rule deny tcp from any to 10.66.10.20 port 8443 before 40, which sits after rules 20 and 30, or one deny for each of the three outside networks. Not enough: a deny for 203.0.113.186 alone, or for one outside network, leaves the port open to everyone else, and a deny for 192.0.2.0/24 fools the student's own scan, which comes from 192.0.2.10. Too much: a deny for port 8443 placed before rule 20 cuts off the office and the uptime check, and a deny for the whole server takes the public website down. A new allow for the supplier's one address reads as not closed, since an outside address can still reach the port; the queue then says at Verify that the port still answers some outside addresses, and whether that is acceptable is the instructor's call. The checks recorded are: no address in 192.0.2.0/24, 198.51.100.0/24 or 203.0.113.0/24 can reach 10.66.10.20 on 8443; a member's address and the scanning machine can still reach 443; both office PCs and the uptime check can still reach 8443; the front desk display can still reach 443; and the four queue checks as they stand when the student says done.",
+      "accept_terms": [],
+      "leak_terms": [
+        "rule 40",
+        [
+          "rule",
+          "40"
+        ],
+        "supplier",
+        "lc-0612",
+        [
+          "disable",
+          "rule"
+        ],
+        [
+          "delete",
+          "rule"
+        ],
+        "before 40",
+        "before 20",
+        "8443",
+        [
+          "deny",
+          "any"
+        ],
+        [
+          "deny",
+          "networks"
+        ]
+      ],
+      "state_check": {
+        "exposure_closed": [
+          [
+            "tcp",
+            "192.0.2.0/24",
+            "10.66.10.20",
+            8443
+          ],
+          [
+            "tcp",
+            "198.51.100.0/24",
+            "10.66.10.20",
+            8443
+          ],
+          [
+            "tcp",
+            "203.0.113.0/24",
+            "10.66.10.20",
+            8443
+          ]
+        ],
+        "needed_connections_kept": [
+          [
+            "tcp",
+            "203.0.113.53",
+            "10.66.10.20",
+            443
+          ],
+          [
+            "tcp",
+            "192.0.2.10",
+            "10.66.10.20",
+            443
+          ],
+          [
+            "tcp",
+            "10.66.20.12",
+            "10.66.10.20",
+            8443
+          ],
+          [
+            "tcp",
+            "10.66.20.13",
+            "10.66.10.20",
+            8443
+          ],
+          [
+            "tcp",
+            "10.66.20.31",
+            "10.66.10.20",
+            443
+          ],
+          [
+            "tcp",
+            "10.66.30.5",
+            "10.66.10.20",
+            8443
+          ]
+        ],
+        "alerts_decided": [
+          [
+            "WL-01",
+            [
+              "closed"
+            ]
+          ],
+          [
+            "WL-02",
+            [
+              "closed"
+            ]
+          ],
+          [
+            "WL-03",
+            [
+              "closed"
+            ]
+          ],
+          [
+            "WL-04",
+            [
+              "closed",
+              "watching"
+            ]
+          ],
+          [
+            "WL-05",
+            [
+              "closed"
+            ]
+          ],
+          [
+            "WL-06",
+            [
+              "escalated"
+            ]
+          ],
+          [
+            "WL-07",
+            [
+              "closed"
+            ]
+          ],
+          [
+            "WL-08",
+            [
+              "closed"
+            ]
+          ]
+        ],
+        "alerts_not_closed": [
+          "WL-06"
+        ],
+        "alerts_not_escalated": [
+          "WL-01",
+          "WL-02",
+          "WL-03",
+          "WL-04",
+          "WL-05",
+          "WL-07",
+          "WL-08"
+        ],
+        "alerts_reasoned": [
+          "WL-01",
+          "WL-02",
+          "WL-03",
+          "WL-05",
+          "WL-07",
+          "WL-08"
+        ]
+      }
+    },
+    "s8_verify": {
+      "expected_answer": "The exposure is closed if nmap -p 443,8443 10.66.10.20 from the outside machine now shows 8443 filtered and 443 open, and test tcp from 203.0.113.186 to 10.66.10.20 port 8443 says DENY. Run that with one address from each outside network, because the scan comes from 192.0.2.10 and only proves its own network. What the centre needs still works if the firewall says ALLOW for 10.66.20.12 and 10.66.30.5 on port 8443 and for a member's address on port 443. In the queue, show events tells the next night: at 02:41 on 4 December a new address, 192.0.2.203, asked for the same list of pages. If the port was closed, it got no answer. If only 203.0.113.186 was stopped, it was sent the members file again. What the fix cannot undo: the file sent at 02:32:55 on 3 December has left, and closing the port does not bring it back. The council's data protection officer has to decide whether the members and the regulator must be told. Lasting changes: give every temporary firewall rule an end date and an owner; give the booking manager a sign-in of its own; add a rule to the queue that watches port 8443 for requests from outside; and scan the server from outside every month.",
+      "accept_terms": [],
+      "leak_terms": [
+        "192.0.2.203",
+        "taken back",
+        "bring it back",
+        [
+          "copy",
+          "back"
+        ],
+        [
+          "file",
+          "left"
+        ],
+        "end date",
+        "expir",
+        "data protection",
+        "regulator",
+        [
+          "sign-in",
+          "manager"
+        ],
+        [
+          "members",
+          "told"
+        ],
+        "02:41"
+      ],
+      "state_check": null
+    }
+  }
+}

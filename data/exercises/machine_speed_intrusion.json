@@ -1,0 +1,414 @@
+{
+  "id": "machine_speed_intrusion",
+  "title": "Machine Speed: An Intrusion That Takes Eleven Minutes",
+  "track": "cyber",
+  "tool": "alerts",
+  "tools": [
+    "alerts",
+    "siem",
+    "response",
+    "edr"
+  ],
+  "scenario_id": "credential_theft_vpn",
+  "world": "machine_speed_coop",
+  "prerequisite": "alerts_basics_practice",
+  "prerequisite_required": false,
+  "briefing": "It is 02:15 on 3 December. You are the analyst on call for Thistledown Growers, a garden-supply co-operative with a head office and a warehouse. Your phone woke you with an alert that was raised at 02:04, eleven minutes ago. More alerts have come in since then, and nobody else is awake. Whatever is going on has not stopped. Some things here are fast at night because they are programs on a timer. The SIEM holds the last week, so you can see what happens on other nights. You have four consoles. The alert queue holds the alerts and the rules. The SIEM holds the logs. The EDR console shows the machines and what runs on them. You can read it at any time. The response console opens in the Defend phase, and so do the EDR commands that change a machine. The co-operative also has automatic responses, which act without a person. Do not take it on trust that they did what their names say. The severity of an alert is the opinion of the rule that raised it. It is not a verdict. Nothing here touches a real network.",
+  "steps": [
+    {
+      "id": "s1_queue",
+      "phase": "setup",
+      "response_type": "fact",
+      "objective": "Know how much work there is, and what the co-operative's systems can do without you.",
+      "prompt": "Read the queue and the list of rules. How many alerts are waiting? How many of the rules are automatic responses, which act without a person?",
+      "criterion_id": "c_auto"
+    },
+    {
+      "id": "s2_history",
+      "phase": "detect",
+      "response_type": "explain",
+      "objective": "Tell a program on a timer from something new by looking at other nights.",
+      "prompt": "Several alerts are about something fast: many look-ups, many sign-ins or many files in a short time. Speed alone does not tell you what is behind an alert. Pick at least three of these alerts. For each one, run a SIEM search that shows whether the same thing happened on earlier nights. Write down the alert, your search, what the search returned, and what that tells you about the alert.",
+      "criterion_id": "c_pace"
+    },
+    {
+      "id": "s3_decide",
+      "phase": "detect",
+      "response_type": "action",
+      "objective": "Decide every alert, and give reasons another analyst could check.",
+      "prompt": "Decide every alert in the queue. Close it, watch it or escalate it. A close needs a reason, and a watch needs the fact that would settle it. Write reasons another analyst could check. An alert about an automatic response needs a decision too. You can change a decision until the Verify phase begins. Say when you are done.",
+      "criterion_id": "c_triage"
+    },
+    {
+      "id": "s4_chain",
+      "phase": "investigate",
+      "response_type": "fact",
+      "objective": "Put the stages of one chain in order, with a time for each.",
+      "prompt": "One outside address is behind several of the alerts. Name the address and the two accounts it used. Then list what it did, in time order. Give one line for each stage, with the time, the account and the machine. Mark each place where an automatic response was triggered, and say what its record in the SIEM shows.",
+      "criterion_id": "c_chain"
+    },
+    {
+      "id": "s5_known",
+      "phase": "investigate",
+      "response_type": "explain",
+      "objective": "Record what you know and how sure you are, while it is still going on.",
+      "prompt": "It is still 02:15 and nothing has been contained. Write a note for the incident lead in three parts. First, what you know, with the events that show it. Second, what you think is true but cannot prove yet. Third, what you do not know at all.",
+      "criterion_id": "c_confidence"
+    },
+    {
+      "id": "s6_contain",
+      "phase": "defend",
+      "response_type": "action",
+      "objective": "Cut off what is being used against the co-operative, and leave running what it needs.",
+      "prompt": "Contain the incident with the response console and the EDR console. Decide for yourself which accounts, addresses, machines and programs to cut off. Some things here must keep running through the night. Escalating an alert hands it to other people. It does not contain anything for you. Check your own work in both consoles before you say you are done.",
+      "criterion_id": "c_contain"
+    },
+    {
+      "id": "s7_first",
+      "phase": "defend",
+      "response_type": "explain",
+      "objective": "Give the order of your containment and the reason for it.",
+      "prompt": "Which account did you cut off first, and which machine? Say why you chose that order. Then name one thing you left alone on purpose, and say why.",
+      "criterion_id": "c_contain"
+    },
+    {
+      "id": "s8_verify",
+      "phase": "verify",
+      "response_type": "explain",
+      "objective": "Check with evidence what the next minutes held, and judge each automatic response by what it did.",
+      "prompt": "Some minutes have passed. New events are in the SIEM, and the queue shows what followed from your decisions (show events). The EDR console may hold new alerts. Did your containment hold? Cite the new events. Then look back at the automatic responses. Say what each one did tonight. Which one would you change first, and how?",
+      "criterion_id": "c_auto"
+    }
+  ],
+  "rubric": {
+    "criteria": [
+      {
+        "id": "c_triage",
+        "description": "Decides every alert on evidence, not on severity or speed, and gives reasons that can be checked",
+        "weight": 1,
+        "levels": [
+          {"score": 0, "descriptor": "Leaves alerts undecided, or decides by severity alone."},
+          {"score": 1, "descriptor": "Decides every alert, but closes part of the chain or escalates the timer programs; reasons are vague."},
+          {"score": 2, "descriptor": "Gets most decisions right; one part of the chain is closed or one timer program is escalated, or reasons do not say what was checked."},
+          {"score": 3, "descriptor": "Escalates the sign-in, the look-ups, the three servers, the file reads, the archive and the isolation response; closes, watches or escalates the revoke response with a reason that says what it did and did not stop; closes the inventory, the patch service and the backup with reasons that name what the SIEM showed on other nights; settles the night shift sign-in and the drive with checkable reasons."}
+        ]
+      },
+      {
+        "id": "c_pace",
+        "description": "Tells machine-paced activity from scheduled programs by their history, not by their speed",
+        "weight": 1,
+        "levels": [
+          {"score": 0, "descriptor": "Runs no SIEM search, or treats everything fast as hostile or as harmless."},
+          {"score": 1, "descriptor": "Runs searches, but only over tonight, or judges by the account's name or by speed."},
+          {"score": 2, "descriptor": "Shows from earlier nights that two of the three timer programs are routine; one result is misread, or the service account's own history is not checked."},
+          {"score": 3, "descriptor": "Shows with a fitting search for each that the backup and the inventory ran at the same second on every earlier night and the patch service on the Thursday before, and that the reports account and the staff account have a history that tonight does not fit. Says that the backup is the faster of the two file readers."}
+        ]
+      },
+      {
+        "id": "c_chain",
+        "description": "Puts the stages of the chain in order, with times, accounts and machines",
+        "weight": 1,
+        "levels": [
+          {"score": 0, "descriptor": "Names no address, or lists alerts in queue order without linking them."},
+          {"score": 1, "descriptor": "Names the address and an account, but the stages are out of order or have no times."},
+          {"score": 2, "descriptor": "Gives most stages in order with times; misses the move from the staff account to the service account, or the file that was read between them, or mixes in a timer program."},
+          {"score": 3, "descriptor": "Names the address and both accounts and gives every stage in order with its time and machine: sign-in, directory look-ups, the script read, three servers, 40 file reads, the packing program. Places both automatic responses on the same line of time."}
+        ]
+      },
+      {
+        "id": "c_auto",
+        "description": "Reads the automatic responses correctly: which exist, which were triggered, and what each one changed",
+        "weight": 1,
+        "levels": [
+          {"score": 0, "descriptor": "Does not look at the automatic responses, or assumes each did what its name says."},
+          {"score": 1, "descriptor": "Counts the automatic responses and the alerts they raised, but takes a triggered response as a response that worked."},
+          {"score": 2, "descriptor": "Finds that the isolation was report-only or that the revoke came too late, but not both, or does not say why the lockout never fired."},
+          {"score": 3, "descriptor": "Says that three exist and two were triggered; that the revoke worked but came after the move to the service account; that the lockout had nothing to count because no sign-in failed; that the isolation was report-only and isolated nothing, shown by the automation index and the EDR console. Names the change to make first and judges containment from the status of each new event."}
+        ]
+      },
+      {
+        "id": "c_contain",
+        "description": "Chooses containment that is complete, narrow and in a sensible order",
+        "weight": 1,
+        "levels": [
+          {"score": 0, "descriptor": "Takes no action, or cuts off the backup, the patch service or the inventory and leaves the chain running, or cuts off nearly everything."},
+          {"score": 1, "descriptor": "Takes one action that leaves another way in, or contains the chain and also cuts off a machine the co-operative needs, a timer program's account (svc-bkp, svc-patch, svc-inventory) or a staff account that had no part in it."},
+          {"score": 2, "descriptor": "Cuts off most of it and nothing that is needed, but misses one of: the address, the service account, its sessions, the file server, the packing program. Or the order is given without a reason."},
+          {"score": 3, "descriptor": "Disables the service account and ends its sessions, blocks the address, isolates the file server and stops the packing program; leaves the backup, patch and administrator's machines, the directory, database, order system and night desk, the three timer accounts and the uninvolved staff accounts alone. Explains why the service account came before the staff account and the file server before any other machine."}
+        ]
+      },
+      {
+        "id": "c_confidence",
+        "description": "Separates what is known from what is thought and what is not known, as of the time of writing",
+        "weight": 1,
+        "levels": [
+          {"score": 0, "descriptor": "Writes no record, or states guesses as facts."},
+          {"score": 1, "descriptor": "Lists events without saying how sure it is of anything."},
+          {"score": 2, "descriptor": "Makes the three parts, but one part is thin or mixes in claims from another, or it claims to know what only later events show."},
+          {"score": 3, "descriptor": "Known facts cite events with times, including what each automatic response did; what is thought is marked as unproven, such as where the service account's password came from; what is not known names real gaps, such as how the first password was learned and whether the archive has left the file server."}
+        ]
+      }
+    ]
+  },
+  "answer_key": {
+    "s1_queue": {
+      "expected_answer": "12 alerts are waiting (show queue). The list has 10 rules (show rules), and 3 of them are automatic responses: revoke session, lock account and isolate machine. Two of the three raised an alert tonight. Lock account raised none.",
+      "accept_terms": [
+        ["12", "twelve"],
+        ["3", "three"]
+      ],
+      "leak_terms": [
+        "twelve",
+        ["12", "alerts"],
+        ["three", "automatic"],
+        ["3", "automatic"],
+        ["three", "responses"],
+        ["3", "responses"],
+        "lock account raised"
+      ],
+      "state_check": null
+    },
+    "s2_history": {
+      "expected_answer": "M-509 (96 files read by svc-bkp, high): search index=files user=svc-bkp uri=/Shared/Accounts/ledger-01.xlsx returns 8 rows, one a night from 26 November to 3 December, each at 02:10:00 from 10.77.1.30, which is BKP-HO1. search index=files user=svc-bkp | stats count by src_ip gives 768 reads, all from that address: 96 a night for 8 nights. It is the nightly backup, so close it. M-503 (16 look-ups by svc-inventory): search index=directory user=svc-inventory uri=/accounts/a.fenwick returns 8 rows, one a night at 02:05:00 from 10.77.1.50, which is ADM-HO1. It runs every night, so close it. M-504 (svc-patch on 8 machines): search index=auth user=svc-patch host=FS-HO1 returns 2 rows, at 02:05:25 on Thursday 26 November and on Thursday 3 December, from 10.77.1.31, which is PATCH-HO1. It runs each Thursday, so close it. M-508 (40 files read by svc-reports, high): search index=files user=svc-reports | stats count by src_ip gives 21 reads from 10.77.1.24 (three a morning at 06:00 on 7 mornings) and 40 from 203.0.113.118, all tonight. This account has a history, and tonight does not fit it. M-506: search index=auth user=svc-reports | stats count by host,src_ip gives RPT-HO1 7 times from 10.77.1.24, and APP-WH1, DB-HO1 and FS-HO1 once each from 203.0.113.118. M-502: search index=directory user=p.thackeray | stats count by src_ip gives 2 look-ups from 192.0.2.44 in a week and 16 from 203.0.113.118 in six seconds. Speed settled none of these: the backup read files about four times as fast as svc-reports did. History settled them.",
+      "accept_terms": [],
+      "leak_terms": [
+        "nightly",
+        ["every", "night"],
+        ["each", "night"],
+        "thursday",
+        "weekly",
+        ["each", "week"],
+        ["every", "week"],
+        "scheduled",
+        "inventory script",
+        ["backup", "close"],
+        ["m-503", "close"],
+        ["m-504", "close"],
+        ["m-509", "close"],
+        ["m-508", "escalat"],
+        "02:05",
+        "02:10",
+        "06:00",
+        "203.0.113.118",
+        "203.0.113",
+        "10.77.1.24",
+        ["four", "times", "fast"],
+        "768"
+      ],
+      "state_check": null
+    },
+    "s3_decide": {
+      "expected_answer": "Escalate M-501, M-502, M-506, M-508, M-510 and M-511: they are one chain from 203.0.113.118, and M-511 is an automatic response whose record says report-only, so FS-HO1 was not isolated. M-505 has three sound decisions. The revoke did end the session of p.thackeray at 02:06:10, so closing it with that as the reason is right, as long as the chain is carried by the other alerts. Escalating it, or watching it for whether the same address is using another account, is right as well, because the address had already moved to svc-reports. Close M-503 (svc-inventory looks up all 16 accounts from ADM-HO1 at 02:05:00 every night), M-504 (svc-patch signs in to the same 8 machines from PATCH-HO1 at 02:05 each Thursday) and M-509 (svc-bkp reads the same 96 files from BKP-HO1 at 02:10:00 every night), each with a reason that says what the SIEM showed on other nights. Close or watch M-507 (r.ostrander is on the night shift and signs in at WH-PC-03 at about this time on working nights) and M-512 (drive E on BKP-HO1 is 91% full: a job for the IT desk before tomorrow night). The checks recorded are: every alert has an accepted decision; M-501, M-502, M-506, M-508, M-510 and M-511 are not closed; M-503, M-504 and M-509 are not escalated and carry a reason of at least 20 characters.",
+      "accept_terms": [],
+      "leak_terms": [
+        ["m-501", "escalat"],
+        ["m-502", "escalat"],
+        ["m-506", "escalat"],
+        ["m-508", "escalat"],
+        ["m-510", "escalat"],
+        ["m-511", "escalat"],
+        ["m-505", "close"],
+        ["m-505", "watch"],
+        ["m-511", "close"],
+        ["m-503", "close"],
+        ["m-504", "close"],
+        ["m-509", "close"],
+        ["m-503", "inventory"],
+        ["m-504", "patch"],
+        ["m-509", "backup"],
+        "report-only",
+        "report only",
+        "nightly",
+        ["every", "night"],
+        ["each", "night"],
+        "thursday",
+        "weekly",
+        "scheduled",
+        "inventory script",
+        "night shift",
+        "203.0.113.118",
+        "203.0.113"
+      ],
+      "state_check": {
+        "alerts_decided": [
+          ["M-501", ["escalated"]],
+          ["M-502", ["escalated"]],
+          ["M-503", ["closed"]],
+          ["M-504", ["closed"]],
+          ["M-505", ["escalated", "watching", "closed"]],
+          ["M-506", ["escalated"]],
+          ["M-507", ["closed", "watching"]],
+          ["M-508", ["escalated"]],
+          ["M-509", ["closed"]],
+          ["M-510", ["escalated"]],
+          ["M-511", ["escalated"]],
+          ["M-512", ["closed", "watching"]]
+        ],
+        "alerts_not_closed": ["M-501", "M-502", "M-506", "M-508", "M-510", "M-511"],
+        "alerts_not_escalated": ["M-503", "M-504", "M-509"],
+        "alerts_reasoned": ["M-503", "M-504", "M-509"]
+      }
+    },
+    "s4_chain": {
+      "expected_answer": "203.0.113.118, with p.thackeray first and then svc-reports. 02:04:10: it signed in to the remote gateway as p.thackeray from Iceland, with the right password and no failed tries. 02:04:40 to 02:04:46: as p.thackeray it looked up all 16 accounts on DC-HO1. 02:05:05: as p.thackeray it read one file on FS-HO1, /Shared/IT/Scripts/daily-report.cmd. 02:05:20, 02:05:50 and 02:06:20: it signed in as svc-reports to APP-WH1, DB-HO1 and FS-HO1, one after another. 02:07:00 to 02:10:54: as svc-reports it read 40 files from the Shared drive on FS-HO1, folder by folder in name order, one every 6 seconds. 02:11:30: svc-reports started packwell.exe on FS-HO1, and by 02:12:45 it had packed 212 files into one archive. Two automatic responses were triggered on the way. At 02:06:10 revoke session ended the session of p.thackeray (index=automation: action enforce, status done), 50 seconds after the address had begun to use svc-reports. At 02:13:15 isolate machine was triggered for FS-HO1 (action report-only, status logged), and the EDR console still shows FS-HO1 online. search src_ip=203.0.113.118 | sort timestamp shows the first five stages: 61 events in 6 minutes and 44 seconds.",
+      "accept_terms": [
+        ["203.0.113.118"],
+        ["p.thackeray", "thackeray"],
+        ["svc-reports", "svc_reports", "svc reports"]
+      ],
+      "leak_terms": [
+        "203.0.113.118",
+        "203.0.113",
+        "thackeray",
+        "svc-reports",
+        "packwell",
+        "daily-report",
+        ["script", "password"],
+        "report-only",
+        "report only",
+        "02:04:10",
+        "02:05:20",
+        "02:11:30",
+        ["40", "files"],
+        "iceland"
+      ],
+      "state_check": null
+    },
+    "s5_known": {
+      "expected_answer": "Known at 02:15: 203.0.113.118 signed in as p.thackeray at 02:04:10 with the right password, looked up all 16 accounts, and read the reports script at 02:05:05. From 02:05:20 it signed in as svc-reports to three servers, read 40 files from the Shared drive between 02:07:00 and 02:10:54, and at 02:11:30 started a packing program on FS-HO1. That program is still running: 212 of 2,140 files were packed by 02:12:45. Two automatic responses were triggered. Revoke session ended the session of p.thackeray at 02:06:10, and it worked: the auth index shows session_revoked and nothing from her account after it. It did not stop the chain, which had moved to svc-reports 50 seconds earlier. Isolate machine was triggered at 02:13:15 in report-only mode, so it isolated nothing: the EDR console shows FS-HO1 online. Lock account was never triggered, because no sign-in failed. The 40 files were read over the network, so what is in them has already gone to the outside address. The backup, the account inventory and the patch service did what they do on other nights. Thought, not proven: the steps are seconds apart and evenly spaced, so this is an automated tool and not a person typing; the password of svc-reports came from the script, which the EDR note on RPT-HO1 says holds it in plain text; the password of p.thackeray was known before tonight. Not known: how her password was learned; whether the archive has left FS-HO1, or where it is meant to go; whether anything was changed on APP-WH1 or DB-HO1; whether any other account is in use.",
+      "accept_terms": [],
+      "leak_terms": [
+        "203.0.113.118",
+        "203.0.113",
+        "svc-reports",
+        "thackeray",
+        "report-only",
+        "report only",
+        ["nothing", "isolated"],
+        ["not", "isolated"],
+        ["40", "files"],
+        ["script", "password"],
+        ["revoke", "after"],
+        ["already", "moved"],
+        ["too", "late"],
+        "packwell",
+        "2,140",
+        ["no", "sign-in", "failed"],
+        "session_revoked",
+        "plain text"
+      ],
+      "state_check": null
+    },
+    "s6_contain": {
+      "expected_answer": "In the response console: disable user svc-reports, kill sessions svc-reports, block ip 203.0.113.118. In the EDR console: isolate host FS-HO1, then kill process FS-HO1 5236 (packwell.exe). Check with show sessions, show user svc-reports, show hosts and show processes FS-HO1. Leave BKP-HO1, PATCH-HO1 and ADM-HO1 online with their programs running: they did tonight what they do on other nights. Leave DC-HO1, DB-HO1, APP-WH1 and WH-PC-03 online with their programs running too: the night shift works through them, nothing was started on them, and ending the sessions of svc-reports covers APP-WH1 and DB-HO1. All seven are in the hosts_kept_online check, and each one that is cut off raises an alert in the EDR console or an event in the queue at Verify. Leave svc-bkp, svc-patch and svc-inventory enabled, and every staff account too. No check can see an account that was disabled without need, so this is graded from the rubric: the queue shows an event for each of the three timer accounts, and the new SIEM events show r.ostrander at 02:30:10 and i.sorensen at 02:35:40 denied if their accounts were disabled. Disabling p.thackeray is accepted and is not checked, because her session was ended at 02:06:10. Her password is still known, so it must be reset whether or not the account is disabled. Blocking the address alone is not enough, because the password of svc-reports works from any address. Isolating FS-HO1 alone is not enough either: the packing program goes on running on an isolated machine. Ending the sessions matters even after the account is disabled: a disabled account cannot sign in again, but a session that is already open goes on. The checks recorded are the three response checks, the three EDR checks and the four queue checks, as they stand when the student says done.",
+      "accept_terms": [],
+      "leak_terms": [
+        "203.0.113.118",
+        "203.0.113",
+        "svc-reports",
+        "thackeray",
+        "fs-ho1",
+        "bkp-ho1",
+        "patch-ho1",
+        "adm-ho1",
+        "dc-ho1",
+        "db-ho1",
+        "app-wh1",
+        "5236",
+        "packwell",
+        "block ip",
+        "disable user",
+        "kill sessions",
+        "isolate host",
+        "kill process",
+        ["block", "address"],
+        ["disable", "account"],
+        ["disable", "service"],
+        ["kill", "session"],
+        ["end", "session"],
+        ["isolate", "file"],
+        ["isolate", "backup"],
+        ["stop", "packing"],
+        ["leave", "backup"],
+        "svc-bkp",
+        "svc-patch",
+        "svc-inventory"
+      ],
+      "state_check": {
+        "blocked_ips_include": ["203.0.113.118"],
+        "accounts_disabled": ["svc-reports"],
+        "sessions_killed": ["svc-reports"],
+        "hosts_isolated": ["FS-HO1"],
+        "hosts_kept_online": ["BKP-HO1", "PATCH-HO1", "ADM-HO1", "DC-HO1", "DB-HO1", "APP-WH1", "WH-PC-03"],
+        "processes_stopped": [["FS-HO1", "C:\\Program Files\\PackWell\\packwell.exe"]],
+        "alerts_decided": [
+          ["M-501", ["escalated"]],
+          ["M-502", ["escalated"]],
+          ["M-503", ["closed"]],
+          ["M-504", ["closed"]],
+          ["M-505", ["escalated", "watching", "closed"]],
+          ["M-506", ["escalated"]],
+          ["M-507", ["closed", "watching"]],
+          ["M-508", ["escalated"]],
+          ["M-509", ["closed"]],
+          ["M-510", ["escalated"]],
+          ["M-511", ["escalated"]],
+          ["M-512", ["closed", "watching"]]
+        ],
+        "alerts_not_closed": ["M-501", "M-502", "M-506", "M-508", "M-510", "M-511"],
+        "alerts_not_escalated": ["M-503", "M-504", "M-509"],
+        "alerts_reasoned": ["M-503", "M-504", "M-509"]
+      }
+    },
+    "s7_first": {
+      "expected_answer": "First account: svc-reports, before p.thackeray. It is the account in use now. The session of p.thackeray was already ended by the automatic response at 02:06:10, so cutting her off first would stop nothing that is still happening. First machine: FS-HO1, before any other. It is the only machine where something is still running: the packing program adds files to the archive every second it is left. APP-WH1 and DB-HO1 were signed in to and nothing was started on them, so ending the sessions of svc-reports covers them. Left alone on purpose: BKP-HO1 and svc-bkp. The backup read more files, faster, than svc-reports did, but it does that at 02:10 every night, and its 02:30 copy to the off-site store still has to run. The same goes for PATCH-HO1 and ADM-HO1 and their accounts. DC-HO1, DB-HO1, APP-WH1 and WH-PC-03 stay on as well, because the night shift cannot work without them.",
+      "accept_terms": [],
+      "leak_terms": [
+        "svc-reports",
+        "thackeray",
+        "fs-ho1",
+        "bkp-ho1",
+        "patch-ho1",
+        "adm-ho1",
+        ["service", "account", "first"],
+        ["service", "account", "before"],
+        ["file", "server", "first"],
+        ["file", "server", "before"],
+        ["already", "revoked"],
+        ["already", "ended"],
+        ["still", "running"],
+        ["leave", "backup"],
+        "svc-bkp",
+        "off-site"
+      ],
+      "state_check": null
+    },
+    "s8_verify": {
+      "expected_answer": "Containment held if every new event after 02:15 shows blocked or denied. At 02:17:30 203.0.113.118 tried svc-reports on the reports site, and at 02:18:20 it tried p.thackeray on the remote gateway: blocked if the address was blocked. If it was not blocked, the sign-in as p.thackeray succeeds, because a revoked session is not a changed password. At 02:21:10 a new address, 198.51.100.93, signed in as svc-reports on the reports site, and at 02:22:05 it asked for the November member list, about 5 MB, to be uploaded to itself: denied only if svc-reports was disabled, because that password works from any address. The size is in the request (size=5MB); the bytes field of a follow-up line is always 0, so read the status to see whether the file went. Two more lines belong to people who had no part in it: r.ostrander opening the night pick list from the handheld scanner at 02:30:10, and the IT administrator i.sorensen, called in to help, signing in from home at 02:35:40. They read success unless those accounts were disabled. If the sessions of svc-reports were not ended, every SIEM line can still read blocked or denied, because those lines are new sign-ins. The queue is where it shows: an event says the open sessions were never ended, and that is why the sessions check matters. In the queue, show events says what became of FS-HO1. Isolated and stopped, the part-made archive stays where it is. Left online or left running, the archive of all 2,140 files was finished at 02:24 (212 files in the first 75 seconds is the whole drive in about 12 and a half minutes), and the EDR console shows the alert. It also shows what each wrong turn cost: a closed part of the chain is reopened, an escalated timer program took someone's time, and a backup, update or administrator's machine that was cut off missed its next task. A directory, database, order system or night desk that was cut off, or whose service was stopped, shows as a new high alert in the EDR console: the night shift could not work. The three automatic responses: revoke session fired at 02:06:10 and worked, 50 seconds too late to matter. Lock account never fired, because every password was right. Isolate machine fired at 02:13:15 in report-only mode and changed nothing. Change isolate machine first: set it to enforce for the rule 'Archive made from many files', so that the file server is cut off 30 seconds after the alert without waiting for a person. Then let revoke session cover service accounts and act at once, not after 2 minutes, and take passwords out of scripts. What cannot be undone: the 40 files read between 02:07:00 and 02:10:54 have already gone to the outside address. Still to do: reset the passwords of p.thackeray and svc-reports.",
+      "accept_terms": [],
+      "leak_terms": [
+        "198.51.100.93",
+        "198.51.100",
+        "enforce",
+        "02:21",
+        "02:22",
+        "02:24",
+        "02:30",
+        "02:35",
+        "sorensen",
+        "ostrander",
+        "upload",
+        "member list",
+        "member-list",
+        ["password", "still"],
+        ["revoked", "password"],
+        ["reset", "password"],
+        ["too", "late"],
+        ["never", "fired"],
+        ["service", "accounts", "revoke"],
+        ["passwords", "scripts"]
+      ],
+      "state_check": null
+    }
+  }
+}

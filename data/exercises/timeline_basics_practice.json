@@ -155,7 +155,7 @@
       "phase": "verify",
       "response_type": "run",
       "objective": "See what the timeline was used for.",
-      "teach": "The timeline is now fixed, as it would be once it has been handed over. The builder keeps a short log of what happened next.",
+      "teach": "The timeline is now fixed, as it would be once it has been handed over. The builder keeps a short log of what happened next. When records are handed over, people will ask where each one came from and who has handled it since. The answer is called the chain of custody: a written list of who collected each record, when, from which source, and everyone who has held it after that. A record with a gap in that list can be challenged, even if it is true. This is why the builder keeps the source beside every record. Work on copies, and leave the original logs as they were.",
       "example_command": "show events",
       "prompt": "Run the command below.",
       "criterion_id": null

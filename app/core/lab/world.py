@@ -16,6 +16,7 @@ import json
 from core.lab.agent import CHECKS as AGENT_CHECKS
 from core.lab.agent import AgentConsole
 from core.lab.alerts import CHECKS as ALERT_CHECKS
+from core.lab.alerts import TUNING_CHECKS
 from core.lab.alerts import AlertQueue
 from core.lab.attack import CHECKS as ATTACK_CHECKS
 from core.lab.attack import AttackBoard
@@ -250,7 +251,7 @@ class World:
         return ((EDR_CHECKS, self.edr), (MAIL_CHECKS, self.mail), (VULN_CHECKS, self.vulns), (ATTACK_CHECKS, self.attack),
                 (TIMELINE_CHECKS, self.timeline), (DIRECTORY_CHECKS, self.directory), (TICKET_CHECKS, self.tickets),
                 (NETCONFIG_CHECKS, self.netconfig), (BACKUP_CHECKS, self.backup), (PATCH_CHECKS, self.patch),
-                (MDM_CHECKS, self.mdm), (ALERT_CHECKS, self.alerts), (AGENT_CHECKS, self.agents))
+                (MDM_CHECKS, self.mdm), (ALERT_CHECKS + TUNING_CHECKS, self.alerts), (AGENT_CHECKS, self.agents))
 
     def can_check(self, name, value) -> bool:
         """Whether this world can read the check: it knows the name, and the value names only things the world has."""
@@ -329,6 +330,9 @@ class World:
             snap["device_changes"] = self.mdm.snapshot()
         if self.alerts is not None:
             snap["alert_decisions"] = self.alerts.snapshot()
+            if self.alerts.tuning:  # only a world that says which rules can be tuned has these
+                built = self.alerts.tuning_snapshot()
+                snap["rule_settings"], snap["rule_trials"] = built["settings"], built["trials"]
         if self.agents is not None:
             built = self.agents.snapshot()
             snap["agent_marks"], snap["agent_settings"] = built["marks"], built["settings"]

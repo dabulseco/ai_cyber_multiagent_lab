@@ -1,0 +1,352 @@
+{
+  "id": "alert_tuning_practice",
+  "title": "Practice: Tuning an Alert Rule",
+  "mode": "practice",
+  "track": "cyber",
+  "tool": "alerts",
+  "tools": [
+    "alerts"
+  ],
+  "scenario_id": "alert_tuning_league",
+  "world": "alert_tuning_league",
+  "briefing": "This is a practice walk-through. It is not graded. It is Tuesday evening, 1 December, at Tarnbrook Youth Football League. Parents and volunteers each have an account on the league's registration site. You help the league with its security alerts. Tonight you will not decide any alert. You will look at a detection rule, see how well it did last month, and choose a better setting for it. Go one command at a time, and type every command yourself.",
+  "steps": [
+    {
+      "id": "p01_rules",
+      "phase": "setup",
+      "response_type": "run",
+      "objective": "List the rules.",
+      "teach": "A detection rule watches the logs. It counts something, and it has a number. When the count reaches the number, the rule raises an alert. The number is called the threshold. Every alert in the queue was raised by a rule.",
+      "example_command": "show rules",
+      "prompt": "Type the command below into the alert queue and run it.",
+      "criterion_id": null
+    },
+    {
+      "id": "p02_rule",
+      "phase": "setup",
+      "response_type": "run",
+      "objective": "Read one rule in full.",
+      "teach": "A rule says what it counts, over how long, and how many it takes to raise an alert. The Setting line shows what is in force now. This is the rule you will work on.",
+      "example_command": "show rule Wrong passwords from one address",
+      "prompt": "Read the rule with the command below.",
+      "criterion_id": null
+    },
+    {
+      "id": "p03_counts",
+      "phase": "setup",
+      "response_type": "fact",
+      "objective": "Say what a rule counts and its number.",
+      "prompt": "What does this rule count, and how many does it take to raise an alert?",
+      "criterion_id": null
+    },
+    {
+      "id": "p04_setting",
+      "phase": "setup",
+      "response_type": "run",
+      "objective": "Read what each mistake costs.",
+      "teach": "A rule can be wrong in two ways. It can raise an alert when nothing is wrong. That is a false alarm. Its other name is a false positive. Or it can stay quiet when something is wrong. That is a missed incident. Its other name is a false negative. Each mistake has a cost. `show setting` shows what the rule counts now, what else it could count, and what each mistake costs here.",
+      "example_command": "show setting Wrong passwords from one address",
+      "prompt": "Run the command below and read the last two lines.",
+      "criterion_id": null
+    },
+    {
+      "id": "p05_costs",
+      "phase": "setup",
+      "response_type": "fact",
+      "objective": "Compare the two costs.",
+      "prompt": "Read the two costs again. Which of the two mistakes would hurt the league more?",
+      "criterion_id": null
+    },
+    {
+      "id": "p06_history",
+      "phase": "detect",
+      "response_type": "run",
+      "objective": "Read the rule's history.",
+      "teach": "The history lists every burst of wrong passwords from one address last month. Each line shows both things the rule could count. ALERTED says if the rule raised an alert with the setting it had. INCIDENT says if the league opened an incident. That means someone looked and found a real attempt to get into accounts. CLOSED AS is the note written at the time. An incident with no alert was found some other way, and its note says how.",
+      "example_command": "show history Wrong passwords from one address",
+      "prompt": "Run the command below. Read the headings, then read every line.",
+      "criterion_id": null
+    },
+    {
+      "id": "p07_precision",
+      "phase": "detect",
+      "response_type": "fact",
+      "objective": "Count precision by hand.",
+      "teach": "Precision asks: when the rule raised an alert, how often was it right? Count the lines that say yes under ALERTED. Then count how many of those lines also say yes under INCIDENT. Precision is the second count out of the first. You can leave it as a fraction.",
+      "prompt": "Count by hand. Of the alerts the rule raised last month, what fraction had an incident opened? Write it as a number out of a number.",
+      "criterion_id": null
+    },
+    {
+      "id": "p08_recall",
+      "phase": "detect",
+      "response_type": "fact",
+      "objective": "Count recall by hand.",
+      "teach": "Recall asks the other question: of the incidents that happened, how many did the rule catch? Count every line that says yes under INCIDENT, alerted or not. Then count how many of those lines also say yes under ALERTED. Recall is the second count out of the first.",
+      "prompt": "Count by hand. Of the incidents last month, what fraction did the rule alert on? Write it as a number out of a number.",
+      "criterion_id": null
+    },
+    {
+      "id": "p09_try",
+      "phase": "detect",
+      "response_type": "run",
+      "objective": "Check your hand count.",
+      "teach": "`try rule` runs a setting over the history and prints four counts. It changes nothing, so you can use it as often as you like. Start with the setting the rule has now, and check your hand counts against it. The console gives counts only. The dividing is your job.",
+      "example_command": "try rule Wrong passwords from one address at 8",
+      "prompt": "Run the command below. Do the four counts agree with yours?",
+      "criterion_id": null
+    },
+    {
+      "id": "p10_lower",
+      "phase": "investigate",
+      "response_type": "run",
+      "objective": "Move the number down.",
+      "teach": "Now move the number. With a lower number, a smaller burst is enough to raise an alert.",
+      "example_command": "try rule Wrong passwords from one address at 6",
+      "prompt": "Try a lower number with the command below.",
+      "criterion_id": null
+    },
+    {
+      "id": "p11_lower_read",
+      "phase": "investigate",
+      "response_type": "fact",
+      "objective": "Read what a lower number does.",
+      "prompt": "With the lower number, how many alerts would the rule have raised? How many incidents would it not have alerted on?",
+      "criterion_id": null
+    },
+    {
+      "id": "p12_higher",
+      "phase": "investigate",
+      "response_type": "run",
+      "objective": "Move the number up.",
+      "teach": "Now go the other way. With a higher number, the rule waits for a bigger burst before it raises an alert.",
+      "example_command": "try rule Wrong passwords from one address at 12",
+      "prompt": "Try a higher number with the command below.",
+      "criterion_id": null
+    },
+    {
+      "id": "p13_higher_read",
+      "phase": "investigate",
+      "response_type": "fact",
+      "objective": "Read what a higher number does.",
+      "prompt": "With the higher number, how many alerts would the rule have raised? How many incidents would it not have alerted on?",
+      "criterion_id": null
+    },
+    {
+      "id": "p14_trade",
+      "phase": "investigate",
+      "response_type": "explain",
+      "objective": "Say the trade in your own words.",
+      "teach": "You have now seen the rule at three numbers. Put the three results side by side before you answer.",
+      "prompt": "In your own words: what happens to false alarms and to missed incidents when the number goes down? What happens when it goes up?",
+      "criterion_id": null
+    },
+    {
+      "id": "p15_measure",
+      "phase": "investigate",
+      "response_type": "run",
+      "objective": "Count a different thing.",
+      "teach": "The number is not the only choice. A rule can also count a different thing. A parent who forgets a password sends many wrong passwords, but all for the same account. A person who is guessing passwords tries many accounts. So the count of accounts tried may tell the two apart better. The word `counting` picks what the rule counts.",
+      "example_command": "try rule Wrong passwords from one address counting accounts tried at 4",
+      "prompt": "Run the command below. Compare its counts with the ones you have seen so far.",
+      "criterion_id": null
+    },
+    {
+      "id": "p16_measure_read",
+      "phase": "investigate",
+      "response_type": "fact",
+      "objective": "Read what counting a different thing does.",
+      "prompt": "With this setting, how many false alarms would there have been last month? How many incidents would the rule not have alerted on?",
+      "criterion_id": null
+    },
+    {
+      "id": "p17_base",
+      "phase": "investigate",
+      "response_type": "fact",
+      "objective": "See why a good rule still raises false alarms.",
+      "teach": "That setting catches every incident. It is still wrong about half the time it alerts. The reason is the base rate. The base rate is how common incidents are to begin with. Run `show history` again and look at the whole list this time.",
+      "prompt": "How many of the 30 events in the history had an incident opened, and how many did not?",
+      "criterion_id": null
+    },
+    {
+      "id": "p18_set",
+      "phase": "defend",
+      "response_type": "action",
+      "objective": "Change the rule's setting.",
+      "teach": "Now choose. Here a missed incident costs far more than a false alarm. So pick the setting that caught every incident last month with the fewest false alarms. `set rule` changes the rule itself. The rule belongs to the league, so `set rule` only works from the Defend phase on. You write it the same way as `try rule`:\n\n`set rule Wrong passwords from one address counting accounts tried at 4`",
+      "prompt": "Set the rule to count accounts tried, at 4. Check it with show setting. Then press the button.",
+      "criterion_id": null
+    },
+    {
+      "id": "p19_events",
+      "phase": "verify",
+      "response_type": "run",
+      "objective": "See what your setting did next.",
+      "teach": "Four weeks have passed. Your setting is fixed now. The rule ran with it on new events that you have never seen. `show events` says how many alerts it raised, what each false alarm cost, and any incident it did not alert on.",
+      "example_command": "show events",
+      "prompt": "Run the command below and read every sentence.",
+      "criterion_id": null
+    },
+    {
+      "id": "p20_result",
+      "phase": "verify",
+      "response_type": "fact",
+      "objective": "Read what came back.",
+      "prompt": "How many alerts did the rule raise in those weeks? How many of them had no incident opened?",
+      "criterion_id": null
+    }
+  ],
+  "rubric": {
+    "criteria": []
+  },
+  "answer_key": {
+    "p01_rules": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showrules"]],
+      "feedback": "Type show rules into the alert queue as shown and run it."
+    },
+    "p02_rule": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showrule"], ["wrongpasswords"]],
+      "feedback": "Type show rule Wrong passwords from one address into the alert queue as shown and run it."
+    },
+    "p03_counts": {
+      "expected_answer": "It counts wrong passwords sent from one address in 10 minutes. It takes 8 or more to raise an alert.",
+      "accept_terms": [["password"], ["8", "eight"]],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the Counts line and the Threshold line of the rule."
+    },
+    "p04_setting": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showsetting"], ["wrongpasswords"]],
+      "feedback": "Type show setting Wrong passwords from one address into the alert queue as shown and run it."
+    },
+    "p05_costs": {
+      "expected_answer": "A missed incident (a false negative). A false alarm costs a volunteer about ten minutes on the phone. A missed incident lets a stranger read a family's contact details until someone notices.",
+      "accept_terms": [["missed", "miss", "false negative"]],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "One cost is a short phone call. The other goes on until someone notices. Name the mistake that has the second cost."
+    },
+    "p06_history": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showhistory"], ["wrongpasswords"]],
+      "feedback": "Type show history Wrong passwords from one address into the alert queue as shown and run it."
+    },
+    "p07_precision": {
+      "expected_answer": "3 out of 10. The rule raised 10 alerts, and 3 of them had an incident opened. As a decimal that is 0.3, and as a percentage it is 30%. The other 7 alerts were false alarms.",
+      "accept_terms": [["3 out of 10", "3/10", "3 / 10", "3 of 10", "3 in 10", "three out of ten", "three of ten", "three in ten", "three tenths", "three-tenths", "0.3", "0.30", "30%", "30 %", "30 percent", "30 per cent", "thirty percent", "thirty per cent", "3 out of the 10", "3 of the 10", "3 in the 10", "3 out of ten", "3 of ten", "3 out of the ten", "3 of the ten", "three out of 10", "three of 10", "three out of the 10", "three of the 10", "three out of the ten", "three of the ten", ".3"]],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "First count the lines that say yes under ALERTED. Then count how many of those lines also say yes under INCIDENT. Give the second count out of the first."
+    },
+    "p08_recall": {
+      "expected_answer": "3 out of 4. There were 4 incidents, and the rule alerted on 3 of them. As a decimal that is 0.75, and as a percentage it is 75%. LG-12 raised no alert, so it was a missed incident.",
+      "accept_terms": [["3 out of 4", "3/4", "3 / 4", "3 of 4", "3 in 4", "three out of four", "three of four", "three in four", "three quarters", "three-quarters", "three fourths", "0.75", "75%", "75 %", "75 percent", "75 per cent", "seventy-five percent", "seventy-five per cent", "3 out of the 4", "3 of the 4", "3 in the 4", "3 out of four", "3 of four", "3 out of the four", "3 of the four", "three out of 4", "three of 4", "three out of the 4", "three of the 4", "three out of the four", "three of the four", ".75"]],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "First count every line that says yes under INCIDENT. Then count how many of those lines also say yes under ALERTED. Give the second count out of the first."
+    },
+    "p09_try": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["tryrule"], ["wrongpasswords"], ["at8"]],
+      "feedback": "Type try rule Wrong passwords from one address at 8 into the alert queue as shown and run it."
+    },
+    "p10_lower": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["tryrule"], ["wrongpasswords"], ["at6"]],
+      "feedback": "Type try rule Wrong passwords from one address at 6 into the alert queue as shown and run it."
+    },
+    "p11_lower_read": {
+      "expected_answer": "16 alerts and 0 missed. Recall is now 4 out of 4, so the rule caught every incident. But precision fell from 3 out of 10 to 4 out of 16, which is 1 out of 4. A lower number catches more incidents and raises more false alarms.",
+      "accept_terms": [["16", "sixteen"], ["0", "none", "zero", "no incident", "nothing", "not any", "no missed", "no misses", "missed no", "caught all", "caught every", "all 4", "0 missed", "zero missed"]],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the first line and the last line of the four counts from your last command."
+    },
+    "p12_higher": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["tryrule"], ["wrongpasswords"], ["at12"]],
+      "feedback": "Type try rule Wrong passwords from one address at 12 into the alert queue as shown and run it."
+    },
+    "p13_higher_read": {
+      "expected_answer": "4 alerts and 2 missed. Precision rose to 2 out of 4, which is half. Recall fell to 2 out of 4, which is also half. A higher number raises fewer false alarms and misses more incidents.",
+      "accept_terms": [["4", "four"], ["2", "two"]],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the first line and the last line of the four counts from your last command."
+    },
+    "p14_trade": {
+      "expected_answer": "When the number goes down, the rule alerts on smaller bursts. It misses fewer incidents, but it raises more false alarms: at 6 it missed nothing and raised 12 false alarms. When the number goes up, it raises fewer false alarms but misses more incidents: at 12 it raised 2 false alarms and missed 2 incidents. Moving the number cannot make both better at once. You trade one mistake for the other.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null
+    },
+    "p15_measure": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["tryrule"], ["countingaccountstried"], ["at4"]],
+      "feedback": "Type the command as shown, with the words counting accounts tried before at 4, and run it."
+    },
+    "p16_measure_read": {
+      "expected_answer": "4 false alarms and 0 missed incidents. The rule raised 8 alerts and 4 had an incident opened, so precision is 4 out of 8, which is half. Recall is 4 out of 4. That is better than every number you tried while the rule counted wrong passwords.",
+      "accept_terms": [["4", "four"], ["0", "none", "zero", "no incident", "nothing", "not any", "no missed", "no misses", "missed no", "caught all", "caught every", "all 4", "0 missed", "zero missed"]],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the third line and the last line of the four counts from your last command. An alert with no incident is a false alarm."
+    },
+    "p17_base": {
+      "expected_answer": "4 had an incident opened and 26 did not. Incidents are rare here. The setting was right about 22 of the 26 ordinary events and wrong about only 4. But there were only 4 incidents to find, so those 4 mistakes are half of its alerts. When incidents are rare, even a good rule raises many false alarms. That is no reason to switch the rule off.",
+      "accept_terms": [["4", "four"], ["26", "twenty-six", "twenty six"]],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Count the lines that say yes under INCIDENT. Take that count away from the number of lines to get the rest."
+    },
+    "p18_set": {
+      "expected_answer": "set rule Wrong passwords from one address counting accounts tried at 4",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "rules_set": [["Wrong passwords from one address", "accounts tried", 4, 4]]
+      }
+    },
+    "p19_events": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showevents"]],
+      "feedback": "Type show events into the alert queue as shown and run it."
+    },
+    "p20_result": {
+      "expected_answer": "3 alerts, and 1 of them had no incident opened. The other 2 were incidents, and the rule missed none. The false alarm cost a volunteer about ten minutes. With the old setting the rule would have raised 5 alerts, 4 of them false alarms, and it would have missed an incident for six days.",
+      "accept_terms": [["3", "three"], ["1", "one"]],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the event in show events. The first sentence gives the alerts raised. The third gives the ones with no incident."
+    }
+  }
+}

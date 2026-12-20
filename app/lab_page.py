@@ -150,6 +150,9 @@ TEXT_CONSOLES = {
         "agent>", "Run agent command",
     ),
 }
+# Added to the alert queue's hint only when the world says which rules can be tuned.
+TUNING_HINT = ("Some rules here can be tuned. `show history <rule>` lists a rule's past events, and `try rule` tests a setting "
+               "against them without changing anything. `set rule` opens in the Defend phase.")
 LOCKED_NOTES = {
     "firewall": "The rules are read-only until the Defend phase.",
     "edr": "Isolating machines and killing processes are locked until the Defend phase.",
@@ -347,6 +350,8 @@ def _text_console(session: LabSession, tool: str) -> None:
     """A console whose output is plain text, exactly as the tool printed it."""
     heading, hint, prompt, button = TEXT_CONSOLES[tool]
     st.markdown(f"#### {heading}")
+    if tool == "alerts" and getattr(session.world.alerts, "tuning", None):
+        hint = f"{hint} {TUNING_HINT}"
     st.caption(hint)
     if tool in LOCKED_NOTES and not has_change_phase(session.exercise):
         st.caption(NO_FIX_NOTE)
