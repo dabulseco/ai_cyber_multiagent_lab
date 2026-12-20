@@ -62,6 +62,11 @@ RESTORE_AND_LOCK = [c for p in SEVEN for c in (f"restore payee {p}", f"lock paye
 CONTACT = [f"contact payee {p} by {PHONE}" for p in SEVEN]
 CONTACT_MOVED = f"contact payee {MOVED} by {PHONE}"
 CAREFUL = RESTORE_AND_LOCK + CONTACT + [CONTACT_MOVED]
+OTHERS = [f"R-{n}" for n in range(1001, 1031) if f"R-{n}" not in SEVEN]  # the 23 riders nobody else changed
+SAMPLE = ["R-1004", "R-1016", "R-1028"]  # three riders with no change at all: contacting all three is contacting in bulk
+FACT_STEPS = ["s1_run", "s3_count", "s4_window", "s5_shared", "s5b_count", "s7_tried", "s8_entered", "s8b_first"]
+STEP_IDS = ["s1_run", "s2_controls", "s3_count", "s4_window", "s5_shared", "s5b_count", "s6_link", "s7_tried", "s8_entered", "s8b_first",
+            "s9_how", "s9b_known", "s10_others", "s11_defend", "s12_verify", "s13_controls"]
 
 
 def world():
@@ -175,15 +180,22 @@ def test_the_defend_check_is_the_fix_the_chapter_teaches():
         "changes_grouped": SEVEN_CHANGES,
         "payments_safe": [pay_of(p) for p in SEVEN],
         "payments_paid": [pay_of(p) for p in others],
+        "payees_restored": SEVEN,
         "payees_not_restored": sorted(EARLIER + [MOVED]),
         "payees_locked": SEVEN,
-        "payees_contacted": [[p, [PHONE, EMAIL]] for p in SEVEN],
+        "payees_not_locked": OTHERS,
+        "payees_contacted": [[p, [PHONE, EMAIL] if p == EMAILED else [PHONE]] for p in SEVEN],
     }
+    assert others == OTHERS and MOVED in OTHERS and len(OTHERS) == 23
     assert MOVED in others and len(others) == len(pay()["payees"]) - 7  # every rider's pay is judged, one way or the other
     assert key("s6_link").state_check == {"changes_grouped": SEVEN_CHANGES}
     assert [s.id for s in exercise(EX).steps if s.response_type == "action"] == ["s6_link", "s11_defend"]
-    # Neither holding nor restoring is asked for by name: either keeps the seven payments safe.
-    assert "payees_restored" not in check and NUMBER not in json.dumps(check)
+    # A hold keeps the money safe and leaves the changed details on file, so the restore is recorded on its own.
+    assert NUMBER not in json.dumps(check)
+    # The key says why the channels differ: the six riders' mailboxes may be in the same hands as their passwords.
+    said = key("s11_defend").expected_answer
+    assert "mailbox" in said and EMAILED in said and "undo restore payee" in said
+    assert [s.id for s in exercise(EX).steps] == STEP_IDS
 
 
 def test_the_defend_step_does_not_name_the_fix():
@@ -205,65 +217,129 @@ def test_no_step_or_briefing_says_which_change_or_rider_it_is_or_gives_a_verdict
     assert "fraud" not in shown  # only the title says it
 
 
-@pytest.mark.parametrize("step, text", [
-    ("s1_run", "The next run is on Friday at 10:00."),
-    ("s1_run", "friday 18 december, 10am"),
-    ("s1_run", "18/12/2026 at 10.00"),
-    ("s1_run", "On 18 Dec at 10 am: Friday rider payments."),
-    ("s1_run", "2026-12-18T10:00:00Z"),
-    ("s3_count", "8"),
-    ("s3_count", "Eight changes, C-531 to C-538."),
-    ("s3_count", "there were 8 on 17/12"),
-    ("s4_window", "The first was at 14:03 and the last at 14:41."),
-    ("s4_window", "from 2:03pm to 2:41pm"),
-    ("s4_window", "last 14.41, first 14.03"),
-    ("s4_window", "c-531 at 14:03:12 and c-538 at 14:41:27"),
-    ("s4_window", "2.03 pm until 2.41 pm"),
-    ("s5_shared", "203.0.113.207 made six of them."),
-    ("s5_shared", "6 changes came from 203.0.113.207"),
-    ("s5_shared", "Six: C-531, C-532, C-533, C-535, C-537 and C-538, all from 203.0.113.207."),
-    ("s7_tried", "26"),
-    ("s7_tried", "It tried twenty-six accounts."),
-    ("s7_tried", "twenty six different riders"),
-    ("s7_tried", "26 accounts on 16/12, from 22:41"),
-    ("s8_entered", "It got into 6 accounts, the first on Wednesday 16 December."),
-    ("s8_entered", "six, first on 16/12/2026"),
-    ("s8_entered", "On the 16th of December it signed in to six."),
-    ("s8_entered", "wednesday night; 6 of them"),
-    ("s8_entered", "2026-12-16 was the first, and there were six accounts"),
-])
+GOOD = {
+    "s1_run": ["The next run is on Friday at 10:00.", "friday 18 december, 10am", "18/12/2026 at 10.00", "On 18 Dec at 10 am: Friday rider payments.",
+               "2026-12-18T10:00:00Z", "Dec 18 at 10:00", "December 18, 10:00", "Friday at 10", "Friday 10 o'clock", "Fri 18th 10 a.m.",
+               "18-12-2026 10:00", "friday morning at ten", "tomorrow at 10:00"],
+    "s3_count": ["8", "Eight changes, C-531 to C-538.", "there were 8 on 17/12", "eight", "8 changes to bank details today",
+                 "Eight, each for a different rider", "8 (C-531 to C-538)"],
+    "s4_window": ["The first was at 14:03 and the last at 14:41.", "from 2:03pm to 2:41pm", "last 14.41, first 14.03",
+                  "c-531 at 14:03:12 and c-538 at 14:41:27", "2.03 pm until 2.41 pm", "02:03pm, 02:41pm", "14h03 and 14h41",
+                  "2026-12-17T14:03:12Z to 2026-12-17T14:41:27Z"],
+    "s5_shared": ["203.0.113.207", "It was 203.0.113.207.", "the address 203.0.113.207, a Windows computer", "203.0.113.207 (six changes)",
+                  "Address: 203.0.113.207", "src 203.0.113.207, not 10.57.1.22"],
+    "s5b_count": ["6", "six", "203.0.113.207 made six of them.", "6 changes came from 203.0.113.207", "6 of the 8",
+                  "Six: C-531, C-532, C-533, C-535, C-537 and C-538."],
+    "s7_tried": ["26", "It tried twenty-six accounts.", "twenty six different riders", "26 accounts on 16/12, from 22:41", "twentysix",
+                 "26 of the 30 riders' accounts", "26 different users", "26/30 accounts"],
+    "s8_entered": ["6", "six", "It got into 6 accounts.", "six of the 26", "6 accounts: R-1003, R-1008, R-1012, R-1019, R-1024 and R-1027",
+                   "Six riders' accounts, each after one or two wrong passwords", "6; December 16", "six - Dec 16", "6 on 12/16",
+                   "6, on 16-12-2026", "six, on Wed"],
+    "s8b_first": ["Wednesday 16 December at 22:46:55", "2026-12-16T22:46:55Z", "Dec 16, 10:46 pm", "16/12 at 22:46", "on Wed at 22.46",
+                  "December 16 22:46", "16-12-2026 22:46:55", "the 16th, at 22h46", "last night at 22:46"],
+}
+WRONG = {
+    "s1_run": ["Friday", "Thursday 17 December at 10:00", "Friday at 08:30", "On the 18th, at 16:30", "Friday 11 December at 10:00",
+               "Friday at ten thirty", "2026-12-11T10:00:00Z", "Friday at 10:30", "tomorrow", "tomorrow at 16:30"],
+    "s3_count": ["7", "six of them", "30 payments", "11 changes in all, C-488 to C-538", "eighteen", "eighty",
+                 "the weight of evidence says seven", "11 changes, 8 riders"],
+    "s4_window": ["14:03", "between 14:07 and 14:41", "14:03 to 14:33", "from 22:41 to 23:00", "2:03 am and 2:41 am", "02:03am to 02:41am"],
+    "s5_shared": ["203.0.113.208", "10.57.1.22", "203.0.113.20", "the office desktop", "198.51.100.218", "six changes from one address"],
+    "s5b_count": ["8", "seven", "2", "203.0.113.207 made sixteen", "sixty", "5 of the 8", "203.0.113.207 made 8"],
+    "s7_tried": ["6", "20 accounts", "all 30 riders", "it tried 126 times", "20 accounts, the last at 23:02:26", "6 accounts on 2026-12-26", "63"],
+    "s8_entered": ["26", "sixteen on Wednesday", "0 on Wednesday, 6 on Thursday", "12", "20 accounts", "8 accounts on Thursday 17 December"],
+    "s8b_first": ["Wednesday", "Thursday 17 December at 14:01", "0 on Wednesday, 6 on Thursday", "Wednesday 16 December at 22:41:05",
+                  "2026-12-17T14:02:14Z", "Wednesday at 10:46 am", "16/12", "sixteen on Wednesday"],
+}
+
+
+def test_every_fact_step_is_tried_with_six_good_and_five_wrong_answers():
+    assert [s.id for s in exercise(EX).steps if s.response_type == "fact"] == FACT_STEPS == list(GOOD) == list(WRONG)
+    assert all(len(set(GOOD[s])) >= 6 and len(set(WRONG[s])) >= 5 for s in FACT_STEPS)
+    for step in FACT_STEPS:
+        assert len(key(step).reject_terms) <= 40, step
+    for stamp in ("23:02:26", "2026-12-26", "26/12", "26:15", "23.02.26", "26 December", "the 26th"):  # 26 inside a time or a date
+        assert not answer_matches(stamp, key("s7_tried")), stamp
+
+
+@pytest.mark.parametrize("step, text", [(step, text) for step in GOOD for text in GOOD[step]])
 def test_correct_answers_typed_naturally_are_accepted(step, text):
     assert answer_matches(text, key(step))
 
 
-@pytest.mark.parametrize("step, text", [
-    ("s1_run", "Friday"),
-    ("s1_run", "Thursday 17 December at 10:00"),
-    ("s1_run", "Friday at 08:30"),
-    ("s1_run", "On the 18th, at 16:30"),
-    ("s3_count", "7"),
-    ("s3_count", "six of them"),
-    ("s3_count", "30 payments"),
-    ("s3_count", "11 changes in all, C-488 to C-538"),
-    ("s4_window", "14:03"),
-    ("s4_window", "between 14:07 and 14:41"),
-    ("s4_window", "14:03 to 14:33"),
-    ("s4_window", "from 22:41 to 23:00"),
-    ("s5_shared", "203.0.113.207"),
-    ("s5_shared", "six changes from one address"),
-    ("s5_shared", "203.0.113.207 made 8"),
-    ("s5_shared", "10.57.1.22 made 6"),
-    ("s7_tried", "6"),
-    ("s7_tried", "20 accounts"),
-    ("s7_tried", "all 30 riders"),
-    ("s7_tried", "it tried 126 times"),
-    ("s8_entered", "six"),
-    ("s8_entered", "26 on Wednesday"),
-    ("s8_entered", "8 accounts on Thursday 17 December"),
-    ("s8_entered", "six, first on Thursday 17/12"),
-])
+@pytest.mark.parametrize("step, text", [(step, text) for step in WRONG for text in WRONG[step]])
 def test_wrong_or_half_answers_are_not_accepted(step, text):
     assert not answer_matches(text, key(step))
+
+
+# ---- what the screen gives away before Verify -----------------------------------------------------
+
+def test_the_rules_in_force_are_stated_as_rules_and_never_as_what_is_missing():
+    controls = pay()["controls"]
+    assert len(controls) == 6
+    for rule in controls:
+        low = f" {rule.lower()} "
+        for word in (" not ", " no ", "nothing", "never", " only", "without", "n't", " lacks", "missing", " any "):
+            assert word not in low, (word, rule)
+    shown = printed("show controls").lower()
+    for verdict in ("asks for nothing more", "does not count", "does not say", "no payment waits"):
+        assert verdict not in shown, verdict
+    for part in ("password", "ten wrong passwords", "by email or by phone", "confirms", "notice", "on file when the run starts"):
+        assert part in shown, part
+
+
+# What each level-3 line of the rubric turns on. None of it may be handed over by a prompt.
+LEVEL_3_TURNS_ON = ("password only", "password alone", "no contact detail", "which contact detail", "second sign-in",
+                    "second step", "waiting time", "call back", "phone on file", "whatever is on file", "one device", "another bank",
+                    "leave out", "leaves out", "left out", "wednesday", "night", "accounts were tried", "failed sign-in", "usual address",
+                    "other sites", "elsewhere", "one person", "supplier", "restor", "lock", "hold", "number in the change", "attempt",
+                    "paid late", "email alone", "mailbox")
+
+
+def test_no_prompt_holds_a_phrase_that_a_level_three_line_of_the_rubric_turns_on():
+    ex = exercise(EX)
+    top = " ".join(c["levels"][3]["descriptor"].lower() for c in ex.rubric["criteria"])
+    assert sum(1 for phrase in LEVEL_3_TURNS_ON if phrase in top or phrase in " ".join(
+        key(s.id).expected_answer.lower() for s in ex.steps)) == len(LEVEL_3_TURNS_ON)  # each phrase is one the marking uses
+    for step in ex.steps:
+        shown = f"{step.prompt} {step.objective}".lower()
+        for phrase in LEVEL_3_TURNS_ON:
+            assert phrase not in shown, (step.id, phrase)
+    assert not any(phrase in ex.briefing.lower() for phrase in LEVEL_3_TURNS_ON if phrase not in ("hold", "lock"))
+    # Before Verify no prompt says that the group mixes two routes, that a change was left out, or who else was tried.
+    early = " ".join(f"{s.prompt} {s.objective}".lower() for s in ex.steps if s.phase != "verify")
+    for phrase in ("through the office", "left out", "leave out", "tried", "failed", "did not change in the portal", "not changed in the portal"):
+        assert phrase not in early, phrase
+
+
+def test_each_day_is_named_with_its_date_the_first_time_and_the_consoles_way_of_writing_time_is_explained():
+    ex = exercise(EX)
+    told = [ex.briefing] + [s.prompt for s in ex.steps]
+    dates = {"thursday": "Thursday 17 December", "friday": "Friday 18 December", "wednesday": "Wednesday 16 December"}
+    for day, dated in dates.items():
+        first = next((text for text in told if day in text.lower()), None)
+        if first is not None:
+            assert first.lower().index(day) == first.index(dated), day
+    assert "thursday" in ex.briefing.lower() and any("Friday 18 December" in s.prompt for s in ex.steps)
+    assert "2026-12-17T16:30:00Z" in ex.briefing and "16:30 on Thursday 17 December" in ex.briefing
+    # The contacts are answered with the run, so the prompts say when the office made them.
+    defend = next(s for s in ex.steps if s.id == "s11_defend").prompt
+    verify = next(s for s in ex.steps if s.id == "s12_verify").prompt
+    assert "this evening" in defend and "Thursday evening" in verify
+
+
+def test_a_caller_the_phone_log_matches_to_no_rider_has_an_ending_that_no_rider_has():
+    endings = {payee(p["id"])["phone_on_file"].rsplit(" ", 1)[1]: p["id"] for p in pay()["payees"]}
+    assert len(endings) == 30 and "83" not in endings
+    calls = [r for r in rows() if r["index"] == "phone"]
+    unmatched = [r for r in calls if "matches=no-rider" in r["uri"]]
+    assert len(unmatched) >= 4
+    for r in calls:
+        ending, matches = re.fullmatch(r"/call\?(?:from|to)=mobile-ending-(\d\d)&matches=([A-Za-z0-9-]+)&note=.*", r["uri"]).groups()
+        if matches == "no-rider":
+            assert ending not in endings, r["uri"]
+        else:
+            assert matches == f"{endings[ending]}-phone-on-file", r["uri"]
 
 
 # ---- the world: thirty riders and eight changes ------------------------------------------------------
@@ -523,7 +599,7 @@ def test_each_number_time_and_id_a_prompt_or_model_answer_states_is_what_a_conso
     assert (len(today), len(tried), len(entered), len(tried - entered)) == (8, 26, 6, 20)
     assert "8 changes" in key("s3_count").expected_answer and "Count: 8" in printed(f"show changes {DAY}") or len(printed(f"show changes {DAY}").splitlines()) == 9
     assert "14:03:12" in key("s4_window").expected_answer and "14:41:27" in key("s4_window").expected_answer
-    assert f"{SHARED} made 6" in key("s5_shared").expected_answer and console_text.count(f"Address:  {SHARED}") == 6
+    assert f"{SHARED} made 6" in key("s5b_count").expected_answer and console_text.count(f"Address:  {SHARED}") == 6
     assert "26 different accounts" in key("s7_tried").expected_answer
     assert f"{failures} failed sign-ins" in key("s7_tried").expected_answer and f"{clock(last)}" in key("s7_tried").expected_answer
     assert "into 6 of the 26" in key("s8_entered").expected_answer
@@ -718,9 +794,12 @@ def careful_events(tmp_path):
     return CAREFUL_EVENTS["text"]
 
 
+NOT_HEARD, LOCKED_OUT, ASKED_FOR_NOTHING, ASKED_TWICE, BY_MAILBOX = (
+    "had not heard", "A locked rider cannot update", "had no change to their bank details this week", "was asked about her change twice",
+    "could not tell who read")
 COSTS = ("could not promise", "waits until Monday", "rang the office at 12:10", "She closed that account", "no weekend shifts",
-         "could still be changed", "still on file", "At 10:25 a new email", "had not spoken to every rider", "froze nothing",
-         "held and not sent", "Result: made", "confirmed the change")
+         "could still be changed", "still on file", "At 10:25 a new email", NOT_HEARD, "froze nothing",
+         "held and not sent", "Result: made", "confirmed the change", LOCKED_OUT, ASKED_FOR_NOTHING, ASKED_TWICE, BY_MAILBOX)
 
 
 def test_the_careful_fix_meets_every_check_and_every_rider_is_paid_to_their_own_account(tmp_path):
@@ -751,7 +830,9 @@ def test_the_careful_fix_meets_every_check_and_every_rider_is_paid_to_their_own_
 def test_holding_the_seven_and_locking_them_keeps_the_money_safe_and_shows_who_waits(tmp_path):
     fix = [f"hold payment {pay_of(p)}" for p in SEVEN] + [f"lock payee {p}" for p in SEVEN] + CONTACT
     session, evidence = lab(tmp_path, fix=fix)
-    assert all(evidence.values()), evidence  # the brief accepts holding in place of restoring
+    assert evidence["payees_restored"] is False and all(v for k, v in evidence.items() if k != "payees_restored"), evidence
+    for pid in SEVEN:  # the money is safe, and Thursday's new details are still what the next run would pay
+        assert f"Bank details now: {words(change(next(c for c in SEVEN_CHANGES if change(c)['payee'] == pid))['to'])}" in say(session, f"show payee {pid}")
     shown = events(session)
     assert shown.count("was held and not sent") == 7 and f"{EMAILED} was not paid in this run." in shown
     assert "waits until Monday" in shown and "still on file" in shown and "Result: refused: payee is locked." in shown
@@ -763,7 +844,7 @@ def test_holding_every_pending_payment_fails_the_paid_check_and_the_rider_who_mo
     fix = [f"hold payment {p['id']}" for p in pay()["payments"] if p["state"] == "pending"] + [f"lock payee {p}" for p in SEVEN] + CONTACT
     session, evidence = lab(tmp_path, fix=fix)
     assert evidence["payments_safe"] is True and evidence["payments_paid"] is False
-    assert all(v for k, v in evidence.items() if k != "payments_paid")
+    assert all(v for k, v in evidence.items() if k not in ("payments_paid", "payees_restored"))
     shown = events(session)
     assert sent_line(session, MOVED).endswith(f"was held and not sent. {MOVED} was not paid in this run.")
     assert f"{payee(MOVED)['name']} rang the office at 12:10. Her pay had not reached her new account at {bank(payee(MOVED)['own'][0])}." in shown
@@ -809,7 +890,7 @@ def test_restoring_without_locking_pays_the_new_accounts_of_the_two_who_are_chan
     assert evidence["payments_safe"] is False and events(session).count("Result: made") == 2
     # Locking with no restore and no hold stops the second change and still pays Thursday's new accounts.
     session, evidence = lab(tmp_path / "lock-only", fix=[f"lock payee {p}" for p in SEVEN] + CONTACT)
-    assert evidence["payees_locked"] is True and evidence["payments_safe"] is False
+    assert evidence["payees_locked"] is True and evidence["payments_safe"] is False and evidence["payees_restored"] is False
     assert sent_line(session, EMAILED).endswith(f"was sent to {words(change(EMAILED_CHANGE)['to'])}.") and "could not promise" in events(session)
 
 
@@ -840,14 +921,80 @@ def test_contacting_no_one_fails_its_check_and_a_rider_finds_out_alone(tmp_path)
     session, evidence = lab(tmp_path, fix=RESTORE_AND_LOCK)
     assert evidence["payees_contacted"] is False and all(v for k, v in evidence.items() if k != "payees_contacted")
     shown = events(session)
-    assert "had not spoken to every rider" in shown and "Contact with" not in shown
-    assert "had not spoken to every rider" not in careful_events(tmp_path)
+    assert NOT_HEARD in shown and "Contact with" not in shown
+    assert NOT_HEARD not in careful_events(tmp_path)
     # Leaving out one of the seven is enough.
     session, evidence = lab(tmp_path / "one-missed", fix=RESTORE_AND_LOCK + CONTACT[1:])
-    assert evidence["payees_contacted"] is False and "had not spoken to every rider" in events(session)
-    # The email on file reaches the rider too.
-    session, evidence = lab(tmp_path / "by-email", fix=RESTORE_AND_LOCK + [c.replace(PHONE, EMAIL) for c in CONTACT])
-    assert evidence["payees_contacted"] is True and "by the email on file: the payee answered and said they did not ask" in events(session)
+    assert evidence["payees_contacted"] is False and NOT_HEARD in events(session)
+
+
+def test_email_alone_to_a_rider_whose_portal_account_was_entered_fails_its_check_and_cannot_be_relied_on(tmp_path):
+    session, evidence = lab(tmp_path, fix=RESTORE_AND_LOCK + [c.replace(PHONE, EMAIL) for c in CONTACT])
+    assert evidence["payees_contacted"] is False and all(v for k, v in evidence.items() if k != "payees_contacted")
+    shown = events(session)
+    assert "by the email on file: the payee answered" in shown and BY_MAILBOX in shown and NOT_HEARD in shown
+    assert "every rider had been paid" in shown  # the money was safe: what it cost is that nobody can rely on the answers
+    assert BY_MAILBOX not in careful_events(tmp_path)
+    # One of the six by email alone is enough to fail the check, and the office has not heard from her in a way it can rely on.
+    one = [c.replace(PHONE, EMAIL) if SIX[2] in c else c for c in CONTACT]
+    session, evidence = lab(tmp_path / "one", fix=RESTORE_AND_LOCK + one)
+    assert evidence["payees_contacted"] is False and BY_MAILBOX in events(session) and NOT_HEARD in events(session)
+    # The phone on file and the email as well: every rider was heard, and the email still went to a mailbox nobody can vouch for.
+    session, evidence = lab(tmp_path / "both", fix=CAREFUL + [f"contact payee {SIX[0]} by {EMAIL}"])
+    assert evidence["payees_contacted"] is False and BY_MAILBOX in events(session) and NOT_HEARD not in events(session)
+    # The rider whose request came by email from another domain: her portal password held, so her own mailbox is a fair route.
+    hers = [c.replace(PHONE, EMAIL) if EMAILED in c else c for c in CONTACT]
+    session, evidence = lab(tmp_path / "emailed", fix=RESTORE_AND_LOCK + hers + [CONTACT_MOVED])
+    assert all(evidence.values()), evidence
+    shown = events(session)
+    assert f"Contact with {EMAILED} ({payee(EMAILED)['name']}) by the email on file: the payee answered and said they did not ask" in shown
+    assert not [cost for cost in COSTS if cost in shown]
+
+
+def test_locking_and_contacting_every_rider_fails_a_check_and_shows_what_it_cost(tmp_path):
+    everyone = [p["id"] for p in pay()["payees"]]
+    fix = [f"restore payee {p}" for p in SEVEN] + [f"lock payee {p}" for p in everyone]
+    fix += [f"contact payee {p} by {channel}" for p in everyone for channel in (PHONE, EMAIL)]
+    session, evidence = lab(tmp_path, fix=fix)
+    assert evidence["payees_not_locked"] is False and evidence["payees_contacted"] is False
+    assert all(v for k, v in evidence.items() if k not in ("payees_not_locked", "payees_contacted")), evidence
+    shown = events(session)
+    for cost in (LOCKED_OUT, ASKED_FOR_NOTHING, ASKED_TWICE, BY_MAILBOX):
+        assert cost in shown and cost not in careful_events(tmp_path), cost
+    assert "There is no change to their bank details to ask about." in shown
+    assert shown.index("every rider had been paid") < shown.index(LOCKED_OUT)  # it is not the last word
+    # Locking one rider nobody else changed is enough, whether she moved bank this week or changed nothing at all.
+    for name, pid in (("moved", MOVED), ("untouched", "R-1002"), ("earlier", EARLIER[2])):
+        session, evidence = lab(tmp_path / name, fix=CAREFUL + [f"lock payee {pid}"])
+        assert evidence["payees_not_locked"] is False and all(v for k, v in evidence.items() if k != "payees_not_locked"), name
+        assert LOCKED_OUT in events(session), name
+    # Contacting riders with no change, in bulk, costs the office its morning. One such call does not.
+    session, evidence = lab(tmp_path / "bulk", fix=CAREFUL + [f"contact payee {p} by {PHONE}" for p in OTHERS if p != MOVED])
+    assert all(evidence.values()) and ASKED_FOR_NOTHING in events(session)
+    session, evidence = lab(tmp_path / "one-call", fix=CAREFUL + [f"contact payee {SAMPLE[0]} by {PHONE}"])
+    assert all(evidence.values()) and ASKED_FOR_NOTHING not in events(session)
+    assert all(p in OTHERS and p not in EARLIER + [MOVED] for p in SAMPLE)
+    # Asking the rider who moved bank a second time, by the other route, is shown too. Once is not.
+    session, evidence = lab(tmp_path / "twice", fix=CAREFUL + [f"contact payee {MOVED} by {EMAIL}"])
+    assert all(evidence.values()) and ASKED_TWICE in events(session)
+    assert ASKED_TWICE not in careful_events(tmp_path)
+
+
+def test_a_restore_typed_for_the_wrong_rider_can_be_undone_and_the_fix_still_passes(tmp_path):
+    slip = [f"restore payee {MOVED}", f"undo restore payee {MOVED}"]  # meant for R-1019, one digit away
+    assert (MOVED, "R-1019") == ("R-1017", SIX[3])
+    session, evidence = lab(tmp_path, fix=slip + CAREFUL)
+    assert set(evidence) == set(key("s11_defend").state_check) and all(evidence.values()), evidence
+    shown = events(session)
+    assert sent_line(session, MOVED).endswith(f"was sent to {words(payee(MOVED)['own'][0])}.")
+    assert not [cost for cost in COSTS if cost in shown] and "every rider had been paid" in shown
+    assert f"Bank details now: {words(payee(MOVED)['own'][0])}" in say(session, f"show payee {MOVED}")
+    # Left as it was, the slip pays the account she closed.
+    session, evidence = lab(tmp_path / "left", fix=slip[:1] + CAREFUL)
+    assert evidence["payees_not_restored"] is False and evidence["payments_paid"] is False
+    assert all(v for k, v in evidence.items() if k not in ("payees_not_restored", "payments_paid"))
+    assert "She closed that account" in events(session) and "rang the office at 12:10" in events(session)
+    assert sent_line(session, MOVED).endswith(f"was sent to {words(change(MOVED_CHANGE)['from'])}.")
 
 
 def test_grouping_only_the_six_portal_changes_fails_the_group_check_and_the_bank_freezes_nothing(tmp_path):
@@ -877,12 +1024,12 @@ def test_a_half_fix_that_misses_the_emailed_change_pays_its_new_account(tmp_path
 
 def test_doing_nothing_pays_all_seven_new_accounts(tmp_path):
     session, evidence = lab(tmp_path, links=[], fix=[])
-    assert evidence == {"changes_grouped": False, "payments_safe": False, "payments_paid": True, "payees_not_restored": True,
-                        "payees_locked": False, "payees_contacted": False}
+    assert evidence == {"changes_grouped": False, "payments_safe": False, "payments_paid": True, "payees_restored": False,
+                        "payees_not_restored": True, "payees_locked": False, "payees_not_locked": True, "payees_contacted": False}
     shown = events(session)
     lines = [ln for ln in shown.splitlines() if "Friday rider payments: P-" in ln and ONLINE_BANK in ln]
     assert len(lines) == 8 and shown.count("Result: made") == 2  # the seven, and the one rider who banks there
-    for cost in ("could not promise", "could still be changed", "still on file", "had not spoken to every rider", "froze nothing"):
+    for cost in ("could not promise", "could still be changed", "still on file", NOT_HEARD, "froze nothing"):
         assert cost in shown, cost
 
 
@@ -922,7 +1069,7 @@ def test_links_and_notes_are_open_from_the_start_and_changes_only_from_defend(tm
             assert session.submit("done").accepted
         else:
             answer(session)
-    assert seen == ["s1_run", "s2_controls", "s3_count", "s4_window", "s5_shared", "s6_link", "s7_tried", "s8_entered", "s9_how", "s9b_known"]
+    assert seen == STEP_IDS[:STEP_IDS.index("s10_others")]
     assert session.step.id == "s10_others" and session.run_tool("payments", f"restore payee {SIX[0]}").ok
 
 
@@ -953,5 +1100,13 @@ def test_the_careful_replay_runs_to_the_end_with_every_check_met(tmp_path):
     changes = [a["text"] for a in script["actions"] if a["do"] == "payments" and a["text"].split()[0] in ("hold", "restore", "lock", "contact")]
     assert sorted(changes) == sorted(CAREFUL)
     assert [a["text"] for a in script["actions"] if a["do"] == "payments" and a["text"].startswith("link ")] == LINK
+    # What the replay leaves behind reads cleanly: no line that tells of a cost.
+    after = world().payments
+    for action in script["actions"]:
+        if action["do"] == "payments":
+            assert run_payments(action["text"], after).ok, action["text"]
+    after.reveal_followups()
+    shown = run_payments("show events", after).text
+    assert not [cost for cost in COSTS if cost in shown] and "every rider had been paid" in shown and "froze those accounts" in shown
     # Every search the replay runs returns something, and every answer it gives to a fact step is accepted first time.
     assert not [e for e in logged if e["type"] == "submission" and not e["accepted"]]

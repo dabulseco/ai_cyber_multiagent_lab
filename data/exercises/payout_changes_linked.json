@@ -11,7 +11,7 @@
   "world": "payout_changes_couriers",
   "prerequisite": "payments_basics_practice",
   "prerequisite_required": false,
-  "briefing": "It is 16:30 on Thursday 17 December. You look after IT and security for Lanternway Couriers, a co-operative of thirty self-employed riders. The organisation pays its riders once a week. Riders keep their own bank details up to date in the riders' portal, and the office can change them when a rider asks. This afternoon the payments lead saw that some riders' bank details had changed close together. She asked you to look before the next payment run. You have two consoles. The payments console lists each rider, the bank details on file and every change to them, the payments waiting for the next run, and the rules in force. It shows bank details only as a bank's name and four digits. The SIEM holds the co-operative's own records since 30 November: sign-ins to the riders' portal (index portal), the office mail gateway (index mail), the office phone log (index phone) and what staff did in the payment system (index office). You can read both consoles, link changes and write notes from the start. Changes to payments and payees open in the Defend phase. The payment run happens when the Verify phase begins. Nothing here touches a real network or a real bank.",
+  "briefing": "It is 16:30 on Thursday 17 December. You look after IT and security for Lanternway Couriers, a co-operative of thirty self-employed riders. The organisation pays its riders once a week. Riders keep their own bank details up to date in the riders' portal, and the office can change them when a rider asks. This afternoon the payments lead saw that some riders' bank details had changed close together. She asked you to look before the next payment run. You have two consoles. The payments console lists each rider, the bank details on file and every change to them, the payments waiting for the next run, and the rules in force. It shows bank details only as a bank's name and four digits. The SIEM holds the co-operative's own records since 30 November: sign-ins to the riders' portal (index portal), the office mail gateway (index mail), the office phone log (index phone) and what staff did in the payment system (index office). Both consoles write a time like this: 2026-12-17T16:30:00Z. That one is 16:30 on Thursday 17 December 2026. You can read both consoles, link changes and write notes from the start. Changes to payments and payees open in the Defend phase. The payment run happens when the Verify phase begins. Nothing here touches a real network or a real bank.",
   "steps": [
     {
       "id": "s1_run",
@@ -50,7 +50,15 @@
       "phase": "detect",
       "response_type": "fact",
       "objective": "Look for what the changes share.",
-      "prompt": "Read each of today's changes in full. Which address made the most of them, and how many did it make?",
+      "prompt": "Read each of today's changes in full. Which address made the most of them?",
+      "criterion_id": "c_link"
+    },
+    {
+      "id": "s5b_count",
+      "phase": "detect",
+      "response_type": "fact",
+      "objective": "See how much of today one address accounts for.",
+      "prompt": "How many of today's changes did that address make?",
       "criterion_id": "c_link"
     },
     {
@@ -73,8 +81,16 @@
       "id": "s8_entered",
       "phase": "investigate",
       "response_type": "fact",
-      "objective": "Separate the sign-ins that failed from the ones that worked.",
-      "prompt": "How many of those accounts did that address sign in to with success? On which day was its first successful sign-in?",
+      "objective": "See how far that address got.",
+      "prompt": "How many of those accounts did that address sign in to with success?",
+      "criterion_id": "c_how"
+    },
+    {
+      "id": "s8b_first",
+      "phase": "investigate",
+      "response_type": "fact",
+      "objective": "Find when it first got in.",
+      "prompt": "When was that address's first successful sign-in? Give the day and the time.",
       "criterion_id": "c_how"
     },
     {
@@ -82,7 +98,7 @@
       "phase": "investigate",
       "response_type": "explain",
       "objective": "Work out, for each change, how the person who made it reached the rider's bank details.",
-      "prompt": "For each change in your group, say how the person who asked for it got it made: through the portal, or through the office. Cite the sign-ins, the mail and the phone records that show it. Then say what the records show about any of today's changes you left out of the group.",
+      "prompt": "For each of today's changes, say how the person who asked for it got it made. Cite the sign-ins, the mail and the phone records that show it.",
       "criterion_id": "c_how"
     },
     {
@@ -97,8 +113,8 @@
       "id": "s10_others",
       "phase": "defend",
       "response_type": "explain",
-      "objective": "Decide what is owed to riders whose accounts were tried and whose bank details did not change.",
-      "prompt": "Some riders' accounts had failed sign-ins from that address, and their bank details were not changed in the portal. Say how you would list those riders, what they should be told, and by which route. The console's contact command asks a rider about a change, so this part is done in writing.",
+      "objective": "Decide whether anyone beyond today's changes needs to hear from the office.",
+      "prompt": "Think about the riders whose bank details did not change today. Does anything you found in the SIEM mean that some of them should hear from the office? If so, say which riders, how you would list them, what they should be told and by which route. The console's contact command asks a rider about a change to their bank details, so write this part instead.",
       "criterion_id": "c_defend"
     },
     {
@@ -106,7 +122,7 @@
       "phase": "defend",
       "response_type": "action",
       "objective": "Stop money going to the wrong place without stopping pay that is owed.",
-      "prompt": "Make your changes to the payments and the payees now. For each of today's changes, decide for yourself what to do about the payment, the bank details and the payee, and whom to ask about it and by which route. A contact cannot be taken back. The run starts when the Verify phase begins. Say when you are done.",
+      "prompt": "Make your changes to the payments and the payees now. For each of today's changes, decide for yourself what to do about the payment, the bank details and the payee, and whom to ask about it and by which route. The office makes each contact this evening, and a contact cannot be taken back. The run starts when the Verify phase begins. Say when you are done.",
       "criterion_id": "c_defend"
     },
     {
@@ -114,7 +130,7 @@
       "phase": "verify",
       "response_type": "explain",
       "objective": "Check with evidence where the money went and what your changes led to.",
-      "prompt": "It is now the afternoon of Friday 18 December, and the run has happened. Read what followed (show events). What was tried before the run, and what came of it? Who was paid, and to which bank details? What did the riders you contacted say? What did your choices cost anyone? Cite the events.",
+      "prompt": "It is now the afternoon of Friday 18 December, and the run has happened. Read what followed (show events). The console lists what each rider said next to the run, but the office asked them on Thursday evening. What was tried before the run, and what came of it? Who was paid, and to which bank details? What did the riders you contacted say? What did your choices cost anyone? Cite the events.",
       "criterion_id": "c_verify"
     },
     {
@@ -179,8 +195,8 @@
         "levels": [
           {"score": 0, "descriptor": "Changes nothing, or holds every payment in the run."},
           {"score": 1, "descriptor": "Protects some of the seven payments, or protects them by stopping pay that riders are owed."},
-          {"score": 2, "descriptor": "Keeps all seven payments safe and pays the rest, but misses one of: locking the seven, contacting each of them by a detail on file, leaving R-1017 as she is, a plan for the other riders whose accounts were tried."},
-          {"score": 3, "descriptor": "Restores or holds for all seven, locks all seven, contacts each by the phone on file and R-1005 never by the number in the change, leaves R-1017 and her payment alone, and writes a plan to tell the other 20 riders whose accounts were tried to change any password they use elsewhere."}
+          {"score": 2, "descriptor": "Keeps all seven payments safe and pays the rest, but misses one of: restoring the seven, locking the seven and nobody else, contacting each of them by a detail on file that can be relied on, leaving R-1017 as she is, a plan for the other riders whose accounts were tried."},
+          {"score": 3, "descriptor": "Restores all seven, locks all seven and no other rider, contacts each of the six by the phone on file and R-1005 by a detail on file and never by the number in the change, leaves R-1017 and her payment alone, and writes a plan to tell the other 20 riders whose accounts were tried to change any password they use elsewhere."}
         ]
       },
       {
@@ -200,8 +216,12 @@
     "s1_run": {
       "expected_answer": "The next run is Friday rider payments, on Friday 18 December at 10:00 (show run). It has 30 payments waiting, one for each rider, P-7031 to P-7060. The run sends each payment to the bank details on file when it starts, so there are less than 18 hours to act.",
       "accept_terms": [
-        ["friday", "18 dec", "18/12", "18.12", "18th", "12-18"],
-        ["10:00", "10.00", "10am", "10 am", "1000", "ten am", "at ten", "ten in the morning", "ten o'clock"]
+        ["friday", "tomorrow", "18 dec", "dec 18", "december 18", "18/12", "12/18", "18.12", "18th", "12-18", "18-12"],
+        ["10:00", "10.00", "10am", "10 am", "10 a.m", "1000", "10h00", "ten am", "ten a.m", "at ten", "ten in the morning", "ten o'clock", "ten o’clock", "10 o'clock", "10 o’clock", "at 10", "10 in the morning"]
+      ],
+      "reject_terms": [
+        "11 dec", "dec 11", "december 11", "11/12", "12/11", "11.12", "11th", "12-11", "11-12", "10:30", "10.30", "1030", "10:15", "10.15", "10:45",
+        "10.45", "ten thirty", "ten-thirty", "half past", "quarter"
       ],
       "leak_terms": [
         "10:00",
@@ -213,14 +233,15 @@
       "state_check": null
     },
     "s2_controls": {
-      "expected_answer": "There are two routes (show controls). In the portal, a rider changes their own bank details. The portal asks for a password and nothing more, and the change takes effect at once. Through the office, a staff member makes the change when a rider asks by email or phone. The staff member confirms the request first, but the rule does not say on which contact detail. Nothing waits after a change: the next run pays the bank details on file when it starts. So details changed on Thursday are paid on Friday. Two more rules matter. The portal locks one account after ten wrong passwords in an hour, but it does not count wrong passwords from one address across many accounts. And the notice of a change goes to the rider's email on file, which helps only if the rider reads it in time.",
+      "expected_answer": "There are two routes (show controls). In the portal, a rider changes their own bank details. The rules ask for a password at sign-in and name no other step, so a password alone is enough, and the change takes effect at once. Through the office, a staff member makes the change when a rider asks by email or phone. The staff member confirms the request with the rider first, but the rule does not say on which contact detail. No rule makes a payment wait after a change: a run pays the bank details on file when it starts. So details changed on Thursday are paid on Friday. Two more rules matter. The portal locks one account after ten wrong passwords in an hour. That rule counts by account, so it does nothing about one address that tries a few passwords on each of many accounts. And the notice of a change goes to the rider's email on file, which helps only if the rider reads it in time.",
       "accept_terms": [],
       "leak_terms": [
-        "password and nothing more",
+        "password alone",
+        "no other step",
         "takes effect at once",
         "does not say",
-        "nothing waits",
-        "across many accounts",
+        "wait after a change",
+        "counts by account",
         ["two", "routes"]
       ],
       "state_check": null
@@ -230,6 +251,7 @@
       "accept_terms": [
         ["8", "eight"]
       ],
+      "reject_terms": ["eighteen", "eighty", "weight", "height", "freight", "11", "eleven"],
       "leak_terms": [
         "8 changes",
         "eight",
@@ -241,9 +263,10 @@
     "s4_window": {
       "expected_answer": "The first was C-531 at 14:03:12 and the last was C-538 at 14:41:27. That is eight changes in just over 38 minutes.",
       "accept_terms": [
-        ["14:03", "14.03", "2:03", "2.03", "1403", "three minutes past two", "three past two"],
-        ["14:41", "14.41", "2:41", "2.41", "1441", "nineteen minutes to three", "nineteen to three"]
+        ["14:03", "14.03", "2:03", "2.03", "02:03", "02.03", "1403", "14h03", "2h03", "three minutes past two", "three past two"],
+        ["14:41", "14.41", "2:41", "2.41", "02:41", "02.41", "1441", "14h41", "2h41", "nineteen minutes to three", "nineteen to three"]
       ],
+      "reject_terms": ["03 am", "03am", "03 a.m", "41 am", "41am", "41 a.m", "12 am", "12am", "27 am", "27am", "in the morning", "at night"],
       "leak_terms": [
         "14:03",
         "14:41",
@@ -254,13 +277,25 @@
       "state_check": null
     },
     "s5_shared": {
-      "expected_answer": "203.0.113.207 made 6 of them: C-531, C-532, C-533, C-535, C-537 and C-538. All six came through the portal from the same device, a Windows computer with Firefox 102, each signed in as a different rider. The other two came from elsewhere: C-534 from 10.57.1.22, an office desktop, and C-536 from 203.0.113.208, an iPhone.",
+      "expected_answer": "203.0.113.207 made the most of them (show change C-531, and so on to C-538). Two changes came from elsewhere: C-534 from 10.57.1.22, an office desktop, and C-536 from 203.0.113.208, an iPhone.",
       "accept_terms": [
-        ["203.0.113.207"],
-        ["6", "six"]
+        ["203.0.113.207"]
       ],
       "leak_terms": [
         "203.0.113.207",
+        "firefox",
+        "windows computer"
+      ],
+      "state_check": null
+    },
+    "s5b_count": {
+      "expected_answer": "203.0.113.207 made 6 of them: C-531, C-532, C-533, C-535, C-537 and C-538. All six came through the portal from the same device, a Windows computer with Firefox 102, each signed in as a different rider.",
+      "accept_terms": [
+        ["6", "six"]
+      ],
+      "reject_terms": ["sixteen", "sixty"],
+      "leak_terms": [
+        "6 of them",
         "firefox",
         "windows computer",
         ["six", "address"],
@@ -288,8 +323,9 @@
     "s7_tried": {
       "expected_answer": "It tried 26 different accounts (search index=portal src_ip=203.0.113.207 | stats dc(user)). All of that was on the night of Wednesday 16 December, from 22:41:05 to 23:02:11: 63 failed sign-ins, a few for each account, one account after another. No rider's own sign-ins look like that. The address is in no record before that night.",
       "accept_terms": [
-        ["26", "twenty-six", "twenty six"]
+        ["26", "twenty-six", "twenty six", "twentysix"]
       ],
+      "reject_terms": [":26", "26:", "-26", "26-12", "/26", "26/12", ".26", "26.12", "26 dec", "dec 26", "december 26", "26th"],
       "leak_terms": [
         "26",
         "twenty-six",
@@ -302,18 +338,32 @@
       "state_check": null
     },
     "s8_entered": {
-      "expected_answer": "It got into 6 of the 26 (search index=portal src_ip=203.0.113.207 status=success | stats count by user). The first success was on Wednesday 16 December at 22:46:55. All six worked that night, each after one or two wrong passwords. On Thursday the same address signed in to the same six again, and each sign-in was followed by a change to bank details a minute or two later.",
+      "expected_answer": "It got into 6 of the 26 (search index=portal src_ip=203.0.113.207 status=success | stats count by user). All six worked on Wednesday night, each after one or two wrong passwords. On Thursday the same address signed in to the same six again, and each sign-in was followed by a change to bank details a minute or two later.",
       "accept_terms": [
-        ["6", "six"],
-        ["wednesday", "16 dec", "16/12", "16.12", "16th", "12-16"]
+        ["6", "six"]
       ],
+      "reject_terms": ["sixteen", "sixty", "0"],
+      "leak_terms": [
+        "status=success",
+        "6 of the 26",
+        ["six", "accounts"],
+        ["6", "accounts"]
+      ],
+      "state_check": null
+    },
+    "s8b_first": {
+      "expected_answer": "The first success was on Wednesday 16 December at 22:46:55 (search index=portal src_ip=203.0.113.207 status=success | sort timestamp | head 1). That is the night before the changes. The address held working passwords for about fifteen hours before it used them.",
+      "accept_terms": [
+        ["wednesday", "on wed", "last night", "yesterday", "16 dec", "dec 16", "december 16", "16/12", "12/16", "16.12", "16th", "12-16", "16-12"],
+        ["22:46", "22.46", "10:46", "10.46", "2246", "22h46", "10h46"]
+      ],
+      "reject_terms": ["46 am", "46am", "46 a.m", "55 am", "55am", "55 a.m", "in the morning"],
       "leak_terms": [
         "22:46",
         "wednesday",
         "16 december",
-        "status=success",
-        ["six", "accounts"],
-        ["6", "accounts"]
+        "12-16",
+        "sort timestamp"
       ],
       "state_check": null
     },
@@ -363,7 +413,7 @@
       "state_check": null
     },
     "s11_defend": {
-      "expected_answer": "For each of the seven riders in the group (R-1003, R-1005, R-1008, R-1012, R-1019, R-1024 and R-1027): restore payee, which puts back the bank details from before Thursday's change, and then lock payee, so that nobody can change them again before the run. Restore first: a locked payee cannot be restored. With the old details back and the payee locked, the payment can stay in the run and the rider is paid on time. Holding the seven payments (P-7033, P-7035, P-7038, P-7042, P-7049, P-7054 and P-7057) also keeps the money safe, but those riders are then paid late, and the wrong details stay on file. Contact each of the seven by the phone on file. Do not contact R-1005 by the number in the change: the mobile ending 83 came from the email, so it reaches whoever sent the email. Leave R-1017 alone: do not restore her and do not hold P-7047, since her change was her own and her old account is closed. A call to her phone on file to confirm is fine. Leave every other rider and payment as they are. The checks recorded are: the seven changes, and no others, in one group; the seven payments not sent to anyone but the rider; every other rider paid to their own account; R-1017 and the three riders who moved bank in earlier months not restored; the seven payees locked; and each of the seven contacted, and only by the phone or email on file.",
+      "expected_answer": "For each of the seven riders in the group (R-1003, R-1005, R-1008, R-1012, R-1019, R-1024 and R-1027): restore payee, which puts back the bank details from before Thursday's change, and then lock payee, so that nobody can change them again before the run. Restore first: a locked payee cannot be restored. If you restore the wrong rider by a slip, undo restore payee takes it back. With the old details back and the payee locked, the payment can stay in the run and the rider is paid on time. Holding the seven payments (P-7033, P-7035, P-7038, P-7042, P-7049, P-7054 and P-7057) also keeps the money safe. But those riders are then paid late, and Thursday's details stay on file for the next run, so a hold does not replace the restore. Contact each of the six riders whose portal accounts were entered (R-1003, R-1008, R-1012, R-1019, R-1024 and R-1027) by the phone on file, and not by email. Someone else holds a password of theirs, and a rider who uses one password everywhere may have lost the mailbox too. The notice of each change went to that mailbox and nobody answered it. An email may be read, or answered, by the wrong person. R-1005 is different. The password tries on her account failed, and the request came from another domain, which a person who held her real mailbox would not need. So the phone on file or the email on file will reach her, and the phone is quicker. Do not contact R-1005 by the number in the change: the mobile ending 83 came from the email, so it reaches whoever sent the email. Leave R-1017 alone: do not restore her, do not lock her and do not hold P-7047, since her change was her own and her old account is closed. One call to her phone on file to confirm is fine. Leave every other rider and payment as they are. A lock on a rider nobody else changed stops that rider updating their own details. A call about a change to a rider who has none only worries them. The checks recorded are: the seven changes, and no others, in one group; the seven payments not sent to anyone but the rider; every other rider paid to their own account; the seven riders restored; R-1017 and the three riders who moved bank in earlier months not restored; the seven payees locked, and no other rider locked; each of the six contacted by the phone on file and by nothing else; and R-1005 contacted by the phone or the email on file, and never by the number in the change.",
       "accept_terms": [],
       "leak_terms": [
         "restore payee",
@@ -375,25 +425,28 @@
         "r-1017",
         "r-1005",
         "p-7047",
+        "mailbox",
+        "not by email",
         ["restore", "lock"],
         ["do not", "hold"]
       ],
       "state_check": {
         "changes_grouped": ["C-531", "C-532", "C-533", "C-534", "C-535", "C-537", "C-538"],
         "payments_safe": ["P-7033", "P-7035", "P-7038", "P-7042", "P-7049", "P-7054", "P-7057"],
-        "payments_paid": ["P-7031", "P-7032", "P-7034", "P-7036", "P-7037", "P-7039", "P-7040", "P-7041", "P-7043", "P-7044", "P-7045",
-                          "P-7046", "P-7047", "P-7048", "P-7050", "P-7051", "P-7052", "P-7053", "P-7055", "P-7056", "P-7058", "P-7059",
-                          "P-7060"],
+        "payments_paid": ["P-7031", "P-7032", "P-7034", "P-7036", "P-7037", "P-7039", "P-7040", "P-7041", "P-7043", "P-7044", "P-7045", "P-7046",
+                          "P-7047", "P-7048", "P-7050", "P-7051", "P-7052", "P-7053", "P-7055", "P-7056", "P-7058", "P-7059", "P-7060"],
+        "payees_restored": ["R-1003", "R-1005", "R-1008", "R-1012", "R-1019", "R-1024", "R-1027"],
         "payees_not_restored": ["R-1009", "R-1015", "R-1017", "R-1022"],
         "payees_locked": ["R-1003", "R-1005", "R-1008", "R-1012", "R-1019", "R-1024", "R-1027"],
-        "payees_contacted": [["R-1003", ["phone on file", "email on file"]], ["R-1005", ["phone on file", "email on file"]],
-                             ["R-1008", ["phone on file", "email on file"]], ["R-1012", ["phone on file", "email on file"]],
-                             ["R-1019", ["phone on file", "email on file"]], ["R-1024", ["phone on file", "email on file"]],
-                             ["R-1027", ["phone on file", "email on file"]]]
+        "payees_not_locked": ["R-1001", "R-1002", "R-1004", "R-1006", "R-1007", "R-1009", "R-1010", "R-1011", "R-1013", "R-1014", "R-1015", "R-1016",
+                              "R-1017", "R-1018", "R-1020", "R-1021", "R-1022", "R-1023", "R-1025", "R-1026", "R-1028", "R-1029", "R-1030"],
+        "payees_contacted": [["R-1003", ["phone on file"]], ["R-1005", ["phone on file", "email on file"]], ["R-1008", ["phone on file"]],
+                             ["R-1012", ["phone on file"]], ["R-1019", ["phone on file"]], ["R-1024", ["phone on file"]],
+                             ["R-1027", ["phone on file"]]]
       }
     },
     "s12_verify": {
-      "expected_answer": "After the full fix the money is safe and everyone is paid. Before the run, at 08:30:14 and 08:31:28 on Friday, someone asked for the bank details of R-1012 and R-1024 to be changed again, from 198.51.100.218 on the same kind of device, to two more accounts at Pellmoor Direct (A-1 and A-2). Both were refused, because the payees were locked. Without the locks, restoring would not have been enough: the run pays what is on file at 10:00. The run then sent all 30 payments. Each of the seven riders was paid to the details they had before Thursday, and R-1017 was paid to her new account at Marlwick Bank ending 5180. Each of the seven riders answered on the phone on file and said they did not ask for the change. R-1017 said she did ask for C-536. Pellmoor Direct matched the group to what it could see and froze those accounts. The costs to look for after other choices: a held payment means a rider paid late; a restore of R-1017 sends her pay to the account she closed; a call to the mobile ending 83 gets a 'confirmation' from the person who sent the email and warns them. Next: have the seven riders, and the others whose accounts were tried, change their passwords; report the case to the bank and the police; and change the rules so that this cannot be done with a password alone.",
+      "expected_answer": "After the full fix the money is safe and everyone is paid. Before the run, at 08:30:14 and 08:31:28 on Friday, someone asked for the bank details of R-1012 and R-1024 to be changed again, from 198.51.100.218 on the same kind of device, to two more accounts at Pellmoor Direct (A-1 and A-2). Both were refused, because the payees were locked. Without the locks, restoring would not have been enough: the run pays what is on file at 10:00. The run then sent all 30 payments. Each of the seven riders was paid to the details they had before Thursday, and R-1017 was paid to her new account at Marlwick Bank ending 5180. Each of the seven riders answered on the phone on file and said they did not ask for the change. R-1017 said she did ask for C-536. Pellmoor Direct matched the group to what it could see and froze those accounts. The console lists what the riders said next to the run, at 10:00, but the office asked them on Thursday evening. The costs to look for after other choices: a held payment means a rider paid late, with Thursday's details still on file; a restore of R-1017 sends her pay to the account she closed; a call to the mobile ending 83 gets a 'confirmation' from the person who sent the email and warns them; an email to one of the six goes to a mailbox that nobody can vouch for; a lock on a rider nobody else changed turns that rider away from their own details; and calls to riders with no change fill the office phone with worried riders. Next: have the seven riders, and the others whose accounts were tried, change their passwords; report the case to the bank and the police; and change the rules so that this cannot be done with a password alone.",
       "accept_terms": [],
       "leak_terms": [
         "198.51.100.218",

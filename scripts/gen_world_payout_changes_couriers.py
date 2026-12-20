@@ -66,6 +66,7 @@ EMAILED = "R-1005"  # changed by the office, on an emailed request
 MOVED = "R-1017"  # changed her own bank details
 ATTACKED_AGAIN = ("R-1012", "R-1024")  # two of the six, on Friday at 08:30
 NOT_TRIED = ("R-1001", "R-1010", "R-1021", "R-1030")  # Wednesday night's sign-ins left these four alone
+ASKED_IN_BULK = ("R-1004", "R-1016", "R-1028")  # three riders with no change at all: contacting all three is contacting in bulk
 WITH_ONLINE_BANK = "R-1026"  # has banked with the online bank for years, with no change
 EARLIER = (("R-1009", "C-488", "2026-09-08T18:22:41Z"), ("R-1015", "C-507", "2026-10-27T07:48:15Z"),
            ("R-1022", "C-519", "2026-11-19T20:05:33Z"))  # riders who moved bank in earlier months
@@ -216,7 +217,12 @@ def payments_section():
     moved, emailed = by_id()[MOVED], by_id()[EMAILED]
     old, new = (next(d for d in details.items if d["id"] == i) for i in (usual[MOVED], now_on_file[MOVED]))
     phone, email, number = "phone on file", "email on file", "number in the change"
-    any_route = [[p, [phone, email, number] if p == EMAILED else [phone, email]] for p in seven]
+    others = [r.id for r in people if r.id not in seven]  # the riders nobody else changed: the rider who moved, and the rest
+    # The six whose portal passwords someone else holds are heard on the phone on file. The rider whose portal password
+    # held, and whose request came from another domain, may be heard on either detail on file.
+    heard = [[p, [phone, email] if p == EMAILED else [phone]] for p in seven]
+    six_by_phone = [[p, [phone]] for p in PORTAL_SIX]
+    six_by_either = [[p, [phone, email]] for p in PORTAL_SIX]
     followups = [
         follow({"not_met": {"payments_safe": seven_pay}}, "2026-12-18T10:40:00Z",
                f"The office rang {ONLINE_BANK} at 10:40 about pay sent this morning to accounts opened there this month. The bank said "
@@ -245,10 +251,23 @@ def payments_section():
                f"The call to {GIVEN_NUMBER} told the person who answered that the office was checking. At 10:25 a new email came from "
                f"{emailed.login}@{LOOKALIKE_DOMAIN}. It asked the office to send this week's pay by hand to the new account 'as the "
                "change has been confirmed'."),
-        follow({"not_met": {"payees_contacted": any_route}}, "2026-12-18T13:00:00Z",
-               "By 13:00 the office had not spoken to every rider whose bank details were changed by someone else. One of them rang in: "
-               "she had found a notice of the change in an inbox she seldom reads. She uses the same password on other sites, and nobody "
-               "had told her to change it."),
+        follow({"not_met": {"payees_reached": heard}}, "2026-12-18T13:00:00Z",
+               "By 13:00 the office had not heard, on a contact detail it could rely on, from every rider whose bank details were "
+               "changed by someone else. One of them rang in: she had found a notice of the change in an inbox she seldom reads. She "
+               "uses the same password on other sites, and nobody had told her to change it."),
+        follow([{"met": {"payees_reached": six_by_either}}, {"not_met": {"payees_contacted": six_by_phone}}], "2026-12-18T10:50:00Z",
+               "An email about Thursday's change went to the mailbox on file for at least one rider whose portal account was signed "
+               "in to from an address that is not theirs. The notice of the change went to that mailbox on Thursday, and nobody "
+               "answered it. The office could not tell who read its email or who wrote back, so it could not rely on the answer."),
+        follow({"not_met": {"payees_not_locked": others}}, "2026-12-18T12:40:00Z",
+               "A check at 12:40 found a lock on at least one rider whose bank details nobody else had changed. A locked rider cannot "
+               "update their own bank details in the portal. Riders who tried were turned away and rang the office to ask why."),
+        follow({"met": {"payees_reached": [[p, [phone, email]] for p in ASKED_IN_BULK]}}, "2026-12-18T11:15:00Z",
+               "On Thursday evening the office asked riders about a change when they had no change to their bank details this week. "
+               "Many rang back on Friday morning to ask if their pay was safe. Riders with other questions could not get through."),
+        follow([{"met": {"payees_reached": [[MOVED, [phone]]]}}, {"met": {"payees_reached": [[MOVED, [email]]]}}], "2026-12-18T12:15:00Z",
+               f"{moved.name} was asked about her change twice, by phone and by email. She had rung the office on Thursday, before "
+               "she made it, to say she was moving bank. She asked whether anyone at the office reads the phone log."),
         follow({"met": {"changes_grouped": seven_changes}}, "2026-12-18T11:00:00Z",
                f"At 11:00 the co-operative sent {ONLINE_BANK} your record of which changes belong together. It matched what the bank "
                "could see from its side, and the bank froze those accounts the same morning."),
@@ -263,13 +282,12 @@ def payments_section():
         "run": {"time": RUN_TIME, "name": RUN_NAME},
         "controls": [
             "A rider can change their own bank details in the riders' portal. The change takes effect at once.",
-            "The portal asks for a password to sign in. It asks for nothing more, and nothing more before a change to bank details.",
-            "After ten wrong passwords in an hour on one account, the portal locks that account for an hour. It does not count wrong "
-            "passwords from one address across many accounts.",
+            "The portal asks for a password to sign in. A rider who is signed in can change their bank details.",
+            "After ten wrong passwords in an hour on one account, the portal locks that account for an hour.",
             "The office may change a rider's bank details when the rider asks by email or by phone. The staff member confirms the "
-            "request first. The rule does not say which contact detail to confirm it on.",
-            "After any change to bank details, the portal sends a notice to the rider's email address on file.",
-            "No payment waits after a change. The next run pays the bank details on file when it starts.",
+            "request with the rider first.",
+            "After each change to bank details, the portal sends a notice to the rider's email address on file.",
+            "A payment run pays each rider to the bank details on file when the run starts.",
         ],
         "payees": payees, "details": details.items, "changes": changes, "payments": sent + pending,
         "verify": {"attempts": attempts},
@@ -360,6 +378,8 @@ def call(moment, staff, direction, who, matches, note):
 
 def phone_records():
     people, found = riders(), []
+    taken = {r.phone_ending for r in people} | {int(GIVEN_NUMBER.rsplit(" ", 1)[1])}
+    spare = [n for n in range(10, 100) if n not in taken]
     for day in days(SIEM_FROM, THURSDAY):
         if day.weekday() >= 5:
             continue
@@ -367,8 +387,8 @@ def phone_records():
             n = h("call", day, j)
             moment = at(day, 9 + n % 8, (n // 8) % 60, (n // 480) % 60)
             staff = DESK if n % 4 else "o.farrant"
-            if n % 3 == 0:
-                found.append(call(moment, staff, "inbound", 10 + (n // 11) % 70, "no-rider", CUSTOMER_NOTES[(n // 5) % len(CUSTOMER_NOTES)]))
+            if n % 3 == 0:  # a caller who is no rider: an ending that no rider has on file, and not the one the email gave
+                found.append(call(moment, staff, "inbound", spare[(n // 11) % len(spare)], "no-rider", CUSTOMER_NOTES[(n // 5) % len(CUSTOMER_NOTES)]))
             else:
                 r = people[(n // 13) % len(people)]
                 found.append(call(moment, staff, "inbound", r.phone_ending, f"{r.id}-phone-on-file", CALL_NOTES[(n // 5) % len(CALL_NOTES)]))
