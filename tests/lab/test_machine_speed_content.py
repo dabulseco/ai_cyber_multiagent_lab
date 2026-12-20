@@ -230,8 +230,9 @@ def test_running_the_generator_again_gives_the_same_two_files_byte_for_byte():
     module_spec.loader.exec_module(module)
     first, second = module.build(), module.build()
     assert first == second
-    assert first[0].encode("utf-8") == (WORLD_DIR / "world.json").read_bytes()
-    assert first[1].encode("utf-8") == (WORLD_DIR / "events.csv").read_bytes()
+    lf = lambda data: data.replace(b"\r\n", b"\n")  # git on Windows may check the files out with CRLF
+    assert lf(first[0].encode("utf-8")) == lf((WORLD_DIR / "world.json").read_bytes())
+    assert lf(first[1].encode("utf-8")) == lf((WORLD_DIR / "events.csv").read_bytes())
     assert "import random" not in path.read_text(encoding="utf-8") or "random.Random(" in path.read_text(encoding="utf-8")
     assert len((WORLD_DIR / "events.csv").read_text(encoding="utf-8")) < 200000  # the content review reads all of it
 
