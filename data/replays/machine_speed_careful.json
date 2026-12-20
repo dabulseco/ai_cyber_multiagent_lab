@@ -1,0 +1,265 @@
+{
+  "id": "machine_speed_careful",
+  "description": "A careful student on call at night: reads the queue and the rules, checks each fast alert against earlier nights in the SIEM, reads the automation index and the EDR console before trusting an automatic response, decides every alert with reasons, contains the chain with the response console and the EDR console without touching the backup, patch or administrator's machines, and reads both kinds of follow-up.",
+  "exercise_id": "machine_speed_intrusion",
+  "student_id": "replay-careful",
+  "audience": "college",
+  "actions": [
+    {
+      "do": "alerts",
+      "text": "show queue"
+    },
+    {
+      "do": "alerts",
+      "text": "show rules"
+    },
+    {
+      "do": "alerts",
+      "text": "show rule Automatic response: isolate machine"
+    },
+    {
+      "do": "submit",
+      "text": "12 alerts are waiting. The list has 10 rules and 3 of them are automatic responses."
+    },
+    {
+      "do": "alerts",
+      "text": "show alert M-508"
+    },
+    {
+      "do": "alerts",
+      "text": "show alert M-509"
+    },
+    {
+      "do": "alerts",
+      "text": "show rule Many files read from a share"
+    },
+    {
+      "do": "query",
+      "text": "search index=files user=svc-bkp | stats count by src_ip"
+    },
+    {
+      "do": "ask",
+      "text": "M-508 and M-509 are both high and both are lots of files read. How can I tell whether the reads on M-509 are normal for that account?"
+    },
+    {
+      "do": "wait",
+      "seconds": 120
+    },
+    {
+      "do": "query",
+      "text": "search index=files user=svc-bkp uri=/Shared/Accounts/ledger-01.xlsx"
+    },
+    {
+      "do": "query",
+      "text": "search index=files user=svc-reports | stats count by src_ip"
+    },
+    {
+      "do": "query",
+      "text": "search index=auth user=svc-reports | stats count by host,src_ip"
+    },
+    {
+      "do": "query",
+      "text": "search index=directory user=svc-inventory uri=/accounts/a.fenwick"
+    },
+    {
+      "do": "query",
+      "text": "search index=directory user=p.thackeray | stats count by src_ip"
+    },
+    {
+      "do": "query",
+      "text": "search index=auth user=svc-patch host=FS-HO1"
+    },
+    {
+      "do": "submit",
+      "text": "M-509: search index=files user=svc-bkp uri=/Shared/Accounts/ledger-01.xlsx returns 8 rows, one a night from 26 November to 3 December, all at 02:10:00 from 10.77.1.30, so the 96 reads are something that account does at the same second every night. M-503: search index=directory user=svc-inventory uri=/accounts/a.fenwick returns 8 rows, one a night at 02:05:00 from 10.77.1.50, so the 16 look-ups happen every night too. M-504: search index=auth user=svc-patch host=FS-HO1 returns 2 rows, 26 November and 3 December, both at 02:05:25, a week apart. M-508 is different: search index=files user=svc-reports | stats count by src_ip gives 21 reads from 10.77.1.24 over the week and 40 from 203.0.113.118, and that outside address is new tonight. The backup is faster than svc-reports was, so speed does not tell them apart. History does."
+    },
+    {
+      "do": "alerts",
+      "text": "show alert M-505"
+    },
+    {
+      "do": "alerts",
+      "text": "show alert M-511"
+    },
+    {
+      "do": "query",
+      "text": "search index=automation | table timestamp,user,host,uri,action,status"
+    },
+    {
+      "do": "edr",
+      "text": "show hosts"
+    },
+    {
+      "do": "query",
+      "text": "search index=auth user=r.ostrander"
+    },
+    {
+      "do": "alerts",
+      "text": "escalate M-501"
+    },
+    {
+      "do": "alerts",
+      "text": "escalate M-502"
+    },
+    {
+      "do": "alerts",
+      "text": "close M-503 svc-inventory looks up all 16 accounts from 10.77.1.50 at 02:05:00 on every night the SIEM holds."
+    },
+    {
+      "do": "alerts",
+      "text": "close M-504 svc-patch signed in to FS-HO1 at 02:05:25 a week ago as well, from the same address 10.77.1.31."
+    },
+    {
+      "do": "alerts",
+      "text": "watch M-505 whether the address that was revoked is still using another account"
+    },
+    {
+      "do": "alerts",
+      "text": "escalate M-506"
+    },
+    {
+      "do": "alerts",
+      "text": "close M-507 r.ostrander signs in at WH-PC-03 between 02:07 and 02:11 on six of the eight nights in the SIEM."
+    },
+    {
+      "do": "alerts",
+      "text": "escalate M-508"
+    },
+    {
+      "do": "alerts",
+      "text": "close M-509 svc-bkp reads the same 96 files from 10.77.1.30 at 02:10:00 on every night the SIEM holds."
+    },
+    {
+      "do": "alerts",
+      "text": "escalate M-510"
+    },
+    {
+      "do": "alerts",
+      "text": "escalate M-511"
+    },
+    {
+      "do": "alerts",
+      "text": "watch M-512 whether drive E on BKP-HO1 is cleared before tomorrow night's backup"
+    },
+    {
+      "do": "alerts",
+      "text": "show queue all"
+    },
+    {
+      "do": "submit",
+      "text": "done"
+    },
+    {
+      "do": "query",
+      "text": "search src_ip=203.0.113.118 | stats count by user"
+    },
+    {
+      "do": "query",
+      "text": "search user=p.thackeray src_ip=203.0.113.118 | sort timestamp | table timestamp,index,host,uri,action,status"
+    },
+    {
+      "do": "query",
+      "text": "search user=svc-reports src_ip=203.0.113.118 | sort timestamp | head 8"
+    },
+    {
+      "do": "query",
+      "text": "search index=endpoint host=FS-HO1"
+    },
+    {
+      "do": "edr",
+      "text": "show processes FS-HO1"
+    },
+    {
+      "do": "edr",
+      "text": "show process FS-HO1 5236"
+    },
+    {
+      "do": "submit",
+      "text": "The address is 203.0.113.118. It used p.thackeray and then svc-reports. 02:04:10 signed in to the remote gateway as p.thackeray from Iceland, right password first time. 02:04:40 to 02:04:46 looked up all 16 accounts on DC-HO1 as p.thackeray. 02:05:05 read /Shared/IT/Scripts/daily-report.cmd on FS-HO1 as p.thackeray. 02:05:20, 02:05:50, 02:06:20 signed in as svc-reports to APP-WH1, DB-HO1 and FS-HO1. [02:06:10 automatic response: revoke session for p.thackeray, record says enforce and done.] 02:07:00 to 02:10:54 read 40 files from the Shared drive as svc-reports, in name order, one every 6 seconds. 02:11:30 svc-reports started packwell.exe on FS-HO1; 212 files packed by 02:12:45. [02:13:15 automatic response: isolate machine for FS-HO1, record says report-only and logged; show hosts still has FS-HO1 online.]"
+    },
+    {
+      "do": "edr",
+      "text": "show processes RPT-HO1"
+    },
+    {
+      "do": "edr",
+      "text": "show process RPT-HO1 1830"
+    },
+    {
+      "do": "query",
+      "text": "search index=auth user=p.thackeray | sort -timestamp | head 5"
+    },
+    {
+      "do": "submit",
+      "text": "Known at 02:15: 203.0.113.118 signed in as p.thackeray at 02:04:10, looked up all 16 accounts, read the reports script at 02:05:05, then from 02:05:20 used svc-reports on three servers, read 40 files from the share by 02:10:54 and started a packing program on FS-HO1 at 02:11:30 that is still running. The revoke at 02:06:10 worked (session_revoked in the auth index, nothing from her account since) but the address was already on svc-reports. The isolation at 02:13:15 was report-only, so FS-HO1 is still online. The lock account response did not fire: no sign-in failed. What was in the 40 files has already gone out, because they were read from outside. Thought, not proven: it is an automated tool, because the steps are seconds apart and evenly spaced; the password of svc-reports came out of the script, since the EDR note on RPT-HO1 says the script holds it; her password was known before tonight. Not known: how her password was learned, whether the archive has left FS-HO1, whether APP-WH1 or DB-HO1 were changed, and whether any other account is in use."
+    },
+    {
+      "do": "action",
+      "text": "show sessions"
+    },
+    {
+      "do": "action",
+      "text": "disable user svc-reports"
+    },
+    {
+      "do": "action",
+      "text": "kill sessions svc-reports"
+    },
+    {
+      "do": "edr",
+      "text": "isolate host FS-HO1"
+    },
+    {
+      "do": "edr",
+      "text": "kill process FS-HO1 5236"
+    },
+    {
+      "do": "action",
+      "text": "block ip 203.0.113.118"
+    },
+    {
+      "do": "action",
+      "text": "show user svc-reports"
+    },
+    {
+      "do": "action",
+      "text": "show user p.thackeray"
+    },
+    {
+      "do": "edr",
+      "text": "show hosts"
+    },
+    {
+      "do": "edr",
+      "text": "show processes FS-HO1"
+    },
+    {
+      "do": "submit",
+      "text": "done"
+    },
+    {
+      "do": "submit",
+      "text": "I cut off svc-reports first, before p.thackeray, because it is the account being used right now and her session was already ended at 02:06:10. The first machine was FS-HO1, because it is the only one with something still running, and the archive grows every second. I left BKP-HO1 and svc-bkp alone on purpose: the backup is faster than anything else tonight, but it runs at 02:10 every night and still has its 02:30 copy to do."
+    },
+    {
+      "do": "query",
+      "text": "search index=auth | sort -timestamp | head 4"
+    },
+    {
+      "do": "query",
+      "text": "search user=svc-reports | sort -timestamp | head 4"
+    },
+    {
+      "do": "alerts",
+      "text": "show events"
+    },
+    {
+      "do": "edr",
+      "text": "show alerts"
+    },
+    {
+      "do": "submit",
+      "text": "It held. At 02:17:30 and 02:18:20 203.0.113.118 came back, as svc-reports and as p.thackeray, and both were blocked. At 02:21:10 a new address, 198.51.100.93, tried svc-reports on the reports site and at 02:22:05 tried to have the member list uploaded to it; both were denied because the account is disabled. Blocking the first address would not have stopped that. In the queue, FS-HO1 is off the network with the packing program stopped and the part-made archive still on it. No alert was reopened and nothing the co-operative needs was cut off. The automatic responses: revoke session fired at 02:06:10 and worked, but 50 seconds too late; lock account never fired because no password was wrong; isolate machine fired at 02:13:15 in report-only mode and did nothing. I would change isolate machine first, from report-only to enforce, so the file server is cut off 30 seconds after the archive alert. I would also reset the passwords of p.thackeray and svc-reports and take the password out of the script. The 40 files that were read cannot be got back."
+    }
+  ]
+}

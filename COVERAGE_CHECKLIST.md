@@ -5,7 +5,7 @@ Gap analysis of the lab against typical IT and Cybersecurity course expectations
 Built from the exercise files, their simulated worlds, the tabletop scenarios, evidence artifacts, and KB documents.
 It is not an official accreditation audit.
 
-**Last refreshed:** 19 December 2026, against the 33 exercises in `data/exercises/` and the 12 tabletop
+**Last refreshed:** 19 December 2026, against the 35 exercises in `data/exercises/` and the 12 tabletop
 scenarios in `data/incidents/`. For the chapter-by-chapter comparison with the companion textbook, see
 `TEXTBOOK_ALIGNMENT.md`.
 
@@ -29,7 +29,7 @@ students by default. A topic covered by tabletop only is marked as such in the n
 | Windows/Linux admin: users, groups, permissions, services | IT | 🟡 | Hands-on: directory console for users, groups, lockouts and expiry. No file permissions, services or Linux. |
 | Active Directory / identity (SSO, MFA, least privilege) | Both | ✅ | Hands-on: directory console, `directory_basics_practice`, `access_requests_directory`. MFA appears as evidence in the credential theft lab. No SSO or MFA configuration. |
 | Networking basics: TCP/IP, DNS, DHCP, subnetting, VLANs | IT | ✅ | Hands-on: network configuration console, `netconfig_basics_practice`, `office_network_three_tickets` (DHCP scopes, DNS records, gateways, addressing). No VLANs, and subnetting is not drilled. |
-| Firewalls, VPN, load balancers | Both | 🟡 | Hands-on: firewall console with rule changes, `network_basics_practice`, `ot_exposure_scan_firewall`. VPN is log evidence only. Load balancer notes are read-only tabletop evidence. |
+| Firewalls, VPN, load balancers | Both | 🟡 | Hands-on: firewall console with rule changes, `network_basics_practice`, `ot_exposure_scan_firewall`, `web_alert_exposed_admin` (close a port left open to the internet without cutting off the office). VPN is log evidence only. Load balancer notes are read-only tabletop evidence. |
 | Backup and recovery, DR/BCP | IT | ✅ | Hands-on: backup console with restore and verify, `backup_basics_practice`, `restore_requests_backup`. The practice explains RPO and RTO in words; no task sets or measures them. No DR/BCP plan. |
 | Cloud basics (IaaS/SaaS, IAM, storage) | Both | ✅ | Hands-on: `leaked_key_attack_mapping`. Tabletop: bucket misconfiguration, leaked key, billing anomaly. No cloud console. |
 | Mobile/endpoint management (MDM, BYOD) | IT | ✅ | Hands-on: MDM console, `mdm_basics_practice`, `device_requests_mdm`. Tabletop: BYOD scenario + MDM log. |
@@ -45,7 +45,7 @@ students by default. A topic covered by tabletop only is marked as such in the n
 | CIA triad, risk, threat modeling | CY | 🟡 | Implied in tabletop goals only. No STRIDE or risk-register exercise. |
 | Incident response lifecycle (NIST 800-61) | CY | ✅ | Every Cyber exercise runs Detect, Investigate, Defend, Verify. `kb/04_incident_response_basics.md` + all scenarios. NIST 800-61 is not cited. |
 | Phishing, smishing, BEC, social engineering | Both | ✅ | Hands-on: mail console, `mail_basics_practice`, `invoice_fraud_mail_headers`. Tabletop: three scenarios + email artifacts. No deepfake voice or video. |
-| Log analysis (auth, web, cloud audit, egress) | CY | ✅ | Hands-on: SIEM console, `siem_basics_practice`, `credential_theft_vpn_siem`. Strongest area. |
+| Log analysis (auth, web, cloud audit, egress) | CY | ✅ | Hands-on: SIEM console, `siem_basics_practice`, `credential_theft_vpn_siem`, `web_alert_exposed_admin` (a web log: scanner or visitor), `machine_speed_intrusion` (a week of history against one fast night). Strongest area. |
 | Insider threat | CY | ✅ | Hands-on: `insider_exfil_packets`, `insider_sabotage_timeline`. Both forbid assuming intent. |
 | Ransomware and extortion | CY | ✅ | Hands-on: `ransomware_edr_contain`. No pay-or-not decision or recovery plan. |
 | Supply chain / SBOM / dependency risk | CY | ✅ | Hands-on: `supply_chain_vuln_triage`. Tabletop: scenario + dependency diff. No SBOM. |
@@ -62,9 +62,9 @@ students by default. A topic covered by tabletop only is marked as such in the n
 | Digital forensics (disk/memory, chain of custody) | CY | 🟡 | Hands-on: timeline builder with clock correction, `timeline_basics_practice`, `insider_sabotage_timeline`. The practice explains chain of custody in words; no custody record is kept. No Autopsy/FTK/Volatility. |
 | Threat intel: MITRE ATT&CK, IOCs, STIX/TAXII | CY | 🟡 | Hands-on: ATT&CK mapping board (15 tactics, 68 techniques), `attack_basics_practice`, `leaked_key_attack_mapping`. No IOC handling or STIX/TAXII. |
 | Threat hunting methodology | CY | 🟡 | SIEM searching and a Threat Hunter agent exist. No hunt that starts without an alert, and hunting isn't taught as a method. |
-| EDR/XDR, IDS/IPS (Snort, Suricata) | CY | 🟡 | Hands-on: EDR console, `edr_basics_practice`, `ransomware_edr_contain`. No IDS/IPS rule work. |
+| EDR/XDR, IDS/IPS (Snort, Suricata) | CY | 🟡 | Hands-on: EDR console, `edr_basics_practice`, `ransomware_edr_contain`, `machine_speed_intrusion`. No IDS/IPS rule work. |
 | Cryptography, PKI, TLS | Both | ❌ | SPF, DKIM and DMARC results and TLS server names are read as evidence. Nothing is taught about how they work. |
-| Web app security (OWASP Top 10, SQLi, XSS) | CY | ❌ | WAF notes only. |
+| Web app security (OWASP Top 10, SQLi, XSS) | CY | ❌ | `web_alert_exposed_admin` covers scanning and an exposed management page from the web log. No injection or cross-site scripting. |
 | Pen testing / red team (Kali, Metasploit, Burp) | CY | ❌ | Needs a sandboxed range. |
 | Hardening and secure config (CIS Benchmarks) | Both | 🟡 | Hands-on: firewall rule changes and MDM compliance policies. No benchmarks. |
 | Governance, risk, compliance (NIST CSF, ISO 27001, HIPAA, PCI, FERPA) | Both | ❌ | The ATT&CK practice names CSF 2.0 and SP 800-53 and says what each is for. No exercise uses them, and no law is named. |
@@ -83,9 +83,9 @@ Chapters 16 and 23, the AI agent activity console and the alert queue, each with
 1. ~~Text additions to existing exercises~~ Done on 19 December 2026, in the three practice walk-throughs:
    RPO and RTO (backup), chain of custody (timeline), CSF 2.0 and SP 800-53 (ATT&CK board). The graded
    exercises were left as they were, so none of these is yet something a student is graded on.
-2. New scenarios on existing consoles. `TEXTBOOK_ALIGNMENT.md` lists five that the companion textbook
-   still promises: a web-log alert, a vendor app sign-in, a machine-paced attack, multi-account payout
-   fraud, and a hunt with no alert. (The AI agent's tool-call log and the alert queue are built.)
+2. New scenarios on existing consoles. `TEXTBOOK_ALIGNMENT.md` lists three that the companion textbook
+   still promises: a vendor app sign-in, multi-account payout fraud, and a hunt with no alert. (The AI
+   agent's tool-call log, the alert queue, the web-log alert and the machine-paced intrusion are built.)
 3. New topics with no console yet: a compliance or breach-notification scenario, a risk register, hash and
    signature verification, web application attacks.
 4. Needs real infrastructure (out of scope): pen testing, malware analysis, live forensics, scripting at

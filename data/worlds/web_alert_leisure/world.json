@@ -1,0 +1,711 @@
+{
+  "id": "web_alert_leisure",
+  "events_file": "events.csv",
+  "accounts": {},
+  "sessions": [],
+  "blocked_ips": [],
+  "network": {
+    "scanner": {
+      "name": "outside-check",
+      "ip": "192.0.2.10"
+    },
+    "zones": {
+      "internet-a": "192.0.2.0/24",
+      "internet-b": "198.51.100.0/24",
+      "internet-c": "203.0.113.0/24",
+      "web-servers": "10.66.10.0/24",
+      "office": "10.66.20.0/24",
+      "council-servers": "10.66.30.0/24"
+    },
+    "hosts": [
+      {
+        "name": "web01.otterbrook.example",
+        "ip": "10.66.10.20",
+        "services": [
+          {
+            "port": 443,
+            "service": "https",
+            "version": "nginx 1.24.0 (public booking website)"
+          },
+          {
+            "port": 8443,
+            "service": "https-alt",
+            "version": "SlotKeeper Manager 6.2 (booking manager)"
+          }
+        ]
+      },
+      {
+        "name": "frontdesk-pc1.otterbrook.example",
+        "ip": "10.66.20.12",
+        "services": []
+      },
+      {
+        "name": "frontdesk-pc2.otterbrook.example",
+        "ip": "10.66.20.13",
+        "services": []
+      },
+      {
+        "name": "frontdesk-display.otterbrook.example",
+        "ip": "10.66.20.31",
+        "services": []
+      },
+      {
+        "name": "sitecheck01.otterbrook.example",
+        "ip": "10.66.30.5",
+        "services": []
+      }
+    ],
+    "rules": [
+      {
+        "id": 10,
+        "action": "allow",
+        "proto": "tcp",
+        "src": "any",
+        "dst": "10.66.10.20",
+        "port": "443",
+        "comment": "Public booking website",
+        "added": "2024-02-05",
+        "added_by": "council IT",
+        "hits": 1284410,
+        "last_hit": "2026-12-03T07:24:00Z"
+      },
+      {
+        "id": 20,
+        "action": "allow",
+        "proto": "tcp",
+        "src": "10.66.20.0/24",
+        "dst": "10.66.10.20",
+        "port": "8443",
+        "comment": "Office staff use the booking manager",
+        "added": "2024-02-05",
+        "added_by": "council IT",
+        "hits": 20986,
+        "last_hit": "2026-12-03T06:10:29Z"
+      },
+      {
+        "id": 30,
+        "action": "allow",
+        "proto": "tcp",
+        "src": "10.66.30.5",
+        "dst": "10.66.10.20",
+        "port": "8443",
+        "comment": "Council check that the booking manager is up",
+        "added": "2024-11-18",
+        "added_by": "council IT",
+        "hits": 214560,
+        "last_hit": "2026-12-03T07:25:15Z"
+      },
+      {
+        "id": 40,
+        "action": "allow",
+        "proto": "tcp",
+        "src": "any",
+        "dst": "10.66.10.20",
+        "port": "8443",
+        "comment": "Supplier sets up the new booking manager (job LC-0612)",
+        "added": "2026-06-12",
+        "added_by": "council IT (job LC-0612)",
+        "hits": 136,
+        "last_hit": "2026-12-03T02:32:55Z",
+        "top_sources": [
+          {
+            "src": "198.51.100.9",
+            "hits": 64,
+            "first": "2026-06-12T09:41:07Z",
+            "last": "2026-06-19T15:12:54Z"
+          },
+          {
+            "src": "203.0.113.186",
+            "hits": 72,
+            "first": "2026-12-03T02:28:11Z",
+            "last": "2026-12-03T02:32:55Z"
+          }
+        ]
+      }
+    ]
+  },
+  "alerts": {
+    "rules": [
+      {
+        "name": "Same page asked for again and again",
+        "about": "One address asking for one page over and over",
+        "counts": "Requests from one address for the same page",
+        "window": "1 hour",
+        "threshold": "10 or more"
+      },
+      {
+        "name": "Wrong passwords on one member account",
+        "about": "Failed sign-ins for a single member account",
+        "counts": "Wrong passwords for one member account, from any address",
+        "window": "10 minutes",
+        "threshold": "5 or more"
+      },
+      {
+        "name": "Pages not found for one outside address",
+        "about": "Requests from outside that find nothing",
+        "counts": "Requests from one outside address that get the answer 'not found' (404)",
+        "window": "1 hour",
+        "threshold": "3 or more"
+      },
+      {
+        "name": "Many requests in a short time",
+        "about": "How fast one address asks for pages",
+        "counts": "Requests from one address, for any pages",
+        "window": "5 minutes",
+        "threshold": "100 or more"
+      },
+      {
+        "name": "Website too busy to answer",
+        "about": "Times the website tells a visitor to wait",
+        "counts": "Answers of 'too busy' (503) from the website, to any address",
+        "window": "5 minutes",
+        "threshold": "10 or more"
+      },
+      {
+        "name": "One address tries many member accounts",
+        "about": "Wrong passwords spread over many accounts",
+        "counts": "Member accounts that get a wrong password from one address",
+        "window": "10 minutes",
+        "threshold": "10 or more"
+      }
+    ],
+    "alerts": [
+      {
+        "id": "WL-01",
+        "time": "2026-12-02T18:45:15Z",
+        "rule": "Same page asked for again and again",
+        "severity": "low",
+        "entity": "10.66.30.5",
+        "summary": "162 requests for /status from 10.66.30.5",
+        "fields": {
+          "page": "/status",
+          "site": "otterbrook.example:8443",
+          "requests since 18:00": "162",
+          "first": "2026-12-02T18:00:15Z",
+          "last": "2026-12-03T07:25:15Z",
+          "network of the address": "council-servers"
+        }
+      },
+      {
+        "id": "WL-02",
+        "time": "2026-12-02T18:54:00Z",
+        "rule": "Same page asked for again and again",
+        "severity": "low",
+        "entity": "10.66.20.31",
+        "summary": "55 requests for /timetable/today from 10.66.20.31",
+        "fields": {
+          "page": "/timetable/today",
+          "site": "otterbrook.example",
+          "requests since 18:00": "55",
+          "first": "2026-12-02T18:00:00Z",
+          "last": "2026-12-03T07:24:00Z",
+          "network of the address": "office"
+        }
+      },
+      {
+        "id": "WL-03",
+        "time": "2026-12-02T20:40:49Z",
+        "rule": "Wrong passwords on one member account",
+        "severity": "medium",
+        "entity": "bronwen_t",
+        "summary": "5 wrong passwords for bronwen_t",
+        "fields": {
+          "wrong passwords": "5",
+          "first": "2026-12-02T20:38:41Z",
+          "last": "2026-12-02T20:40:49Z",
+          "address": "203.0.113.167",
+          "addresses that tried": "1"
+        }
+      },
+      {
+        "id": "WL-04",
+        "time": "2026-12-02T21:17:49Z",
+        "rule": "Pages not found for one outside address",
+        "severity": "low",
+        "entity": "198.51.100.146",
+        "summary": "3 pages not found for 198.51.100.146",
+        "fields": {
+          "pages not found": "3",
+          "first": "2026-12-02T21:17:41Z",
+          "last": "2026-12-02T21:17:49Z"
+        }
+      },
+      {
+        "id": "WL-05",
+        "time": "2026-12-02T23:13:18Z",
+        "rule": "Many requests in a short time",
+        "severity": "high",
+        "entity": "192.0.2.141",
+        "summary": "120 requests in 4 minutes from 192.0.2.141",
+        "fields": {
+          "requests since 18:00": "120",
+          "first": "2026-12-02T23:10:00Z",
+          "last": "2026-12-02T23:13:58Z",
+          "site": "otterbrook.example",
+          "browser name given": "FindwellBot/2.1"
+        }
+      },
+      {
+        "id": "WL-06",
+        "time": "2026-12-03T02:14:15Z",
+        "rule": "Pages not found for one outside address",
+        "severity": "low",
+        "entity": "203.0.113.186",
+        "summary": "275 pages not found for 203.0.113.186",
+        "fields": {
+          "pages not found": "275",
+          "first": "2026-12-03T02:14:07Z",
+          "last": "2026-12-03T02:32:47Z"
+        }
+      },
+      {
+        "id": "WL-07",
+        "time": "2026-12-03T06:00:45Z",
+        "rule": "Website too busy to answer",
+        "severity": "medium",
+        "entity": "otterbrook.example",
+        "summary": "16 answers of 'too busy' from otterbrook.example",
+        "fields": {
+          "busy answers": "16",
+          "first": "2026-12-03T06:00:00Z",
+          "last": "2026-12-03T06:01:10Z",
+          "addresses that got one": "12"
+        }
+      },
+      {
+        "id": "WL-08",
+        "time": "2026-12-03T06:53:00Z",
+        "rule": "Same page asked for again and again",
+        "severity": "low",
+        "entity": "198.51.100.212",
+        "summary": "25 requests for /classes/spin/thu-0730/places from 198.51.100.212",
+        "fields": {
+          "page": "/classes/spin/thu-0730/places",
+          "site": "otterbrook.example",
+          "requests since 18:00": "25",
+          "first": "2026-12-03T06:50:00Z",
+          "last": "2026-12-03T06:58:00Z",
+          "network of the address": "outside"
+        }
+      }
+    ],
+    "followups": [
+      {
+        "when": {
+          "met": {
+            "exposure_closed": [
+              [
+                "tcp",
+                "192.0.2.203",
+                "10.66.10.20",
+                8443
+              ]
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-04T02:41:30Z",
+          "text": "The next night a new address, 192.0.2.203, asked for the same list of pages in the same order, one every four seconds. On port 8443 it got no answer at all: the firewall dropped every request, and the members file was not reached. Whoever ran the first address still has the file from 3 December."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "exposure_closed": [
+              [
+                "tcp",
+                "192.0.2.203",
+                "10.66.10.20",
+                8443
+              ]
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-04T02:41:30Z",
+          "text": "The next night a new address, 192.0.2.203, asked for the same list of pages in the same order, one every four seconds. Port 8443 answered it. At 02:41:30 it was sent /reports/members-export.csv again: 2,419,004 bytes. Stopping one address or one network does not close a port."
+        }
+      },
+      {
+        "when": [
+          {
+            "met": {
+              "exposure_closed": [
+                [
+                  "tcp",
+                  "192.0.2.203",
+                  "10.66.10.20",
+                  8443
+                ]
+              ]
+            }
+          },
+          {
+            "not_met": {
+              "exposure_closed": [
+                [
+                  "tcp",
+                  "203.0.113.29",
+                  "10.66.10.20",
+                  8443
+                ]
+              ]
+            }
+          }
+        ],
+        "event": {
+          "time": "2026-12-05T01:52:10Z",
+          "text": "Two nights later a third address, 203.0.113.29, asked port 8443 for the members file. The firewall still lets that part of the internet through, and it was sent the file."
+        }
+      },
+      {
+        "when": [
+          {
+            "met": {
+              "exposure_closed": [
+                [
+                  "tcp",
+                  "192.0.2.203",
+                  "10.66.10.20",
+                  8443
+                ]
+              ]
+            }
+          },
+          {
+            "met": {
+              "exposure_closed": [
+                [
+                  "tcp",
+                  "203.0.113.29",
+                  "10.66.10.20",
+                  8443
+                ]
+              ]
+            }
+          },
+          {
+            "not_met": {
+              "exposure_closed": [
+                [
+                  "tcp",
+                  "198.51.100.187",
+                  "10.66.10.20",
+                  8443
+                ]
+              ]
+            }
+          }
+        ],
+        "event": {
+          "time": "2026-12-05T01:52:10Z",
+          "text": "Two nights later a third address, 198.51.100.187, asked port 8443 for the members file. The firewall still lets that part of the internet through, and it was sent the file."
+        }
+      },
+      {
+        "when": [
+          {
+            "met": {
+              "exposure_closed": [
+                [
+                  "tcp",
+                  "192.0.2.203",
+                  "10.66.10.20",
+                  8443
+                ]
+              ]
+            }
+          },
+          {
+            "met": {
+              "exposure_closed": [
+                [
+                  "tcp",
+                  "203.0.113.29",
+                  "10.66.10.20",
+                  8443
+                ]
+              ]
+            }
+          },
+          {
+            "met": {
+              "exposure_closed": [
+                [
+                  "tcp",
+                  "198.51.100.187",
+                  "10.66.10.20",
+                  8443
+                ]
+              ]
+            }
+          },
+          {
+            "not_met": {
+              "exposure_closed": [
+                [
+                  "tcp",
+                  "192.0.2.0/24",
+                  "10.66.10.20",
+                  8443
+                ],
+                [
+                  "tcp",
+                  "198.51.100.0/24",
+                  "10.66.10.20",
+                  8443
+                ],
+                [
+                  "tcp",
+                  "203.0.113.0/24",
+                  "10.66.10.20",
+                  8443
+                ]
+              ]
+            }
+          }
+        ],
+        "event": {
+          "time": "2026-12-05T09:00:00Z",
+          "text": "The council's weekly check from outside found that port 8443 still answers some addresses on the internet, so it is not closed to the internet. Nothing in the log shows that anyone has used what is left open."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "needed_connections_kept": [
+              [
+                "tcp",
+                "10.66.20.12",
+                "10.66.10.20",
+                8443
+              ]
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-03T08:05:00Z",
+          "text": "The front desk rang at 08:05. The booking manager will not open from the office, so staff cannot check members in for the 08:15 class or take bookings at the desk."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "needed_connections_kept": [
+              [
+                "tcp",
+                "10.66.30.5",
+                "10.66.10.20",
+                8443
+              ]
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-03T07:50:15Z",
+          "text": "The council's check on 10.66.30.5 reported the booking manager as down and paged the duty manager. It was not down. The check could no longer get through the firewall."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "needed_connections_kept": [
+              [
+                "tcp",
+                "203.0.113.53",
+                "10.66.10.20",
+                443
+              ]
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-03T07:58:00Z",
+          "text": "Members could not open the booking website from home. The front desk took 23 calls before the firewall was put right."
+        }
+      },
+      {
+        "when": [
+          {
+            "met": {
+              "needed_connections_kept": [
+                [
+                  "tcp",
+                  "203.0.113.53",
+                  "10.66.10.20",
+                  443
+                ]
+              ]
+            }
+          },
+          {
+            "not_met": {
+              "needed_connections_kept": [
+                [
+                  "tcp",
+                  "192.0.2.10",
+                  "10.66.10.20",
+                  443
+                ]
+              ]
+            }
+          }
+        ],
+        "event": {
+          "time": "2026-12-03T07:58:00Z",
+          "text": "Members whose home addresses are in 192.0.2.0/24 could not open the booking website. The firewall now turns that whole network away from the server, the public site included."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "alerts_not_escalated": [
+              "WL-01"
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-03T08:20:00Z",
+          "text": "Because WL-01 was escalated, the on-call engineer was called in to look at 10.66.30.5. It is the council's own check that the booking manager is up. It has asked for the same page every five minutes for two years."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "alerts_not_escalated": [
+              "WL-02"
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-03T08:25:00Z",
+          "text": "Because WL-02 was escalated, the on-call engineer unplugged 10.66.20.31 to look at it. It is the timetable display at the front desk. Members had no timetable on the wall until 10:00."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "alerts_not_escalated": [
+              "WL-03"
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-03T08:30:00Z",
+          "text": "Because WL-03 was escalated, the account of bronwen_t was locked until it could be checked. She had mistyped her own password. She could not get in to cancel a class and was charged for it."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "alerts_not_escalated": [
+              "WL-04"
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-03T08:35:00Z",
+          "text": "Because WL-04 was escalated, the on-call engineer spent forty minutes on three requests. All three were not found, and the address never came back."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "alerts_not_escalated": [
+              "WL-05"
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-03T08:40:00Z",
+          "text": "Because WL-05 was escalated, the on-call engineer cut off 192.0.2.141. It is the Findwell search service reading the public pages, as it does every night. The centre's pages began to drop out of its search results."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "alerts_not_escalated": [
+              "WL-07"
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-03T08:45:00Z",
+          "text": "Because WL-07 was escalated, the website was put into its emergency mode at 08:45. Nobody could book for an hour. The busy minute was members booking when the next day's places opened at 06:00, as they do every morning."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "alerts_not_escalated": [
+              "WL-08"
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-03T08:50:00Z",
+          "text": "Because WL-08 was escalated, the account of kofi_d was locked until it could be checked. He had been reloading one class page until a place came up. He lost the place he had just booked."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "alerts_not_closed": [
+              "WL-06"
+            ]
+          }
+        },
+        "quote": "WL-06",
+        "event": {
+          "time": "2026-12-03T11:30:00Z",
+          "text": "The service lead reopened WL-06. After the pages that were not found, the same address went on to port 8443 and was sent a file of 2,418,330 bytes. The lead told the council's data protection officer four hours later than it could have been done."
+        }
+      },
+      {
+        "when": {
+          "met": {
+            "alerts_decided": [
+              [
+                "WL-06",
+                [
+                  "escalated"
+                ]
+              ]
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-03T08:10:00Z",
+          "text": "The council's data protection officer took WL-06 as a possible loss of members' details and began the steps the law asks for when that happens."
+        }
+      },
+      {
+        "when": [
+          {
+            "met": {
+              "alerts_not_closed": [
+                "WL-06"
+              ]
+            }
+          },
+          {
+            "not_met": {
+              "alerts_decided": [
+                [
+                  "WL-06",
+                  [
+                    "escalated"
+                  ]
+                ]
+              ]
+            }
+          }
+        ],
+        "event": {
+          "time": "2026-12-03T16:00:00Z",
+          "text": "WL-06 sat in the queue all day. Nobody was told that a file of members' details had left the building until the afternoon check of the queue."
+        }
+      }
+    ]
+  }
+}

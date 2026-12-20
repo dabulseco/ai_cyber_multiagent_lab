@@ -1,6 +1,6 @@
 # Textbook-Promised Scenarios, Round 2a: Web-Log Alert and Machine-Paced Attack — Design
 
-Status: APPROVED by the instructor on 2026-12-19, including the three [my call] items put to them (where the Verify result shows, "first" graded from the written answer, no running clock). Plan: `docs/superpowers/plans/2026-12-19-textbook-scenarios-round2a.md`.
+Status: APPROVED by the instructor on 2026-12-19, including the three [my call] items put to them (where the Verify result shows, "first" graded from the written answer, no running clock). Plan: `docs/superpowers/plans/2026-12-19-textbook-scenarios-round2a.md`. Built on 2026-12-19 on the branch `feature/textbook-scenarios-round2`; an independent review found a containment that passed by cutting everything off, which was fixed with the other findings.
 Items marked **[my call]** are assumptions made by the author, not decisions made by the instructor.
 
 Parent designs: `2026-11-26-hands-on-tutor-lab-design.md` and `2026-12-16-textbook-scenarios-design.md` (round 1).

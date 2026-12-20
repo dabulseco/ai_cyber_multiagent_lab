@@ -8,9 +8,10 @@ develop the lab toward it.
 repository at commit `74c1cd5`.
 
 **Updated 16 December 2026 after the alert queue and AI agent console were built, and 19 December 2026 after
-three explanations were added to the practice walk-throughs (RPO and RTO, chain of custody, CSF and SP 800-53).**
+three explanations were added to the practice walk-throughs (RPO and RTO, chain of custody, CSF and SP 800-53)
+and the web-log alert and machine-paced intrusion exercises were built.**
 
-**Summary:** the lab aligns strongly with 9 chapters, partially with 13 and weakly with 6.
+**Summary:** the lab aligns strongly with 9 chapters, partially with 14 and weakly with 5.
 
 ## How this was done
 
@@ -42,9 +43,9 @@ or tabletop only · Weak = little or nothing.
 | 10 | Privilege escalation, lateral movement, exfiltration | Ransomware EDR lab, exfiltration packets lab, sabotage timeline | Partial | No Kerberos or domain attack techniques |
 | 11 | Social engineering, phishing forms, deepfakes, callback rule | Mail console, invoice fraud lab, gift card practice; smishing tabletop | Strong | Deepfake voice and video; writing a callback procedure |
 | 12 | Password spraying, exposed secrets, token theft | Credential theft SIEM lab, password spray practice, leaked key lab | Strong | Token theft; the chapter expects several consoles, the lab uses one |
-| 13 | Exposed services, injection, XSS, misconfiguration, patch priority | OT exposure scan and firewall lab; vulnerability triage; cloud bucket tabletop | Partial | No web attack content; no web-log "scanner or visitor" incident |
+| 13 | Exposed services, injection, XSS, misconfiguration, patch priority | `web_alert_exposed_admin` (scanner or visitor in the web log, what was reached, close the exposure, check it); OT exposure scan and firewall lab; vulnerability triage; cloud bucket tabletop | Partial | No injection or cross-site scripting content |
 | 14 | Supplier access, tampered software, app permissions, SBOM | Compromised dependency triage; supply chain tabletop | Partial | No vendor-app sign-in incident; no download verification; no SBOM |
-| 15 | Agentic attack frameworks, machine speed, what to automate | KB 05 and tabletop only | Weak | No machine-paced incident; no automation decisions |
+| 15 | Agentic attack frameworks, machine speed, what to automate | `machine_speed_intrusion` (an eleven-minute chain told from programs on a timer by their history; which automatic responses fired; what to cut off first); KB 05 and tabletop | Partial | The student reads automatic responses and says which to change, but does not design one; no framework is named or described, by design |
 | 16 | Prompt injection, agent permissions, agent tool-call logs | AI agent activity console: `agent_basics_practice`, `agent_tool_calls_injection` (read the tool-call log, find the calls a hidden instruction caused, limit the agent's tools, account and keys); prompt injection tabletop; KB 03 | Strong | The agent is simulated, so no prompt or guard rail is written or tested |
 | 17 | Data theft, staging, extortion, keeping less data, notification | Exfiltration packets lab; cloud bucket tabletop | Partial | No counting of records taken; no data minimization or notification duty |
 | 18 | Ransomware steps, 3-2-1 backups, restore tests, RTO/RPO | Ransomware EDR lab, backup console with restore verification, sabotage timeline | Strong | RPO and RTO are explained in the backup practice, not set or measured; no recovery plan or pay decision |
@@ -67,14 +68,13 @@ satisfy:
 
 | Ch | What the textbook tells students to look for |
 |---|---|
-| 13 | An alert about unusual requests to a public website, worked from the web log |
 | 14 | A trusted vendor's app signing in from an unfamiliar network |
-| 15 | Several attack stages within minutes of each other |
 | 19 | Payout details changing on several accounts in a short time |
 | 20 | A hunt with no starting alert, across weeks of identity, mail and network logs |
 
-Chapters 11, 12, 16, 17, 18, 21, 23, 24 and 25 point at things the lab already has, so those only need the
-scenario named in the textbook. Chapter 16 (an internal AI agent making tool calls that do not fit its task)
+Chapters 11, 12, 13, 15, 16, 17, 18, 21, 23, 24 and 25 point at things the lab already has, so those only need
+the scenario named in the textbook. Chapter 13 is `web_alert_exposed_admin` and Chapter 15 is
+`machine_speed_intrusion`; both recommend `alerts_basics_practice` first. Chapter 16 (an internal AI agent making tool calls that do not fit its task)
 is `agent_tool_calls_injection`, with `agent_basics_practice` first. Chapter 23 (an incident that opens with a
 queue of alerts) is `alert_queue_morning`, with `alerts_basics_practice` first.
 
@@ -100,7 +100,7 @@ queue of alerts) is `alert_queue_morning`, with `alerts_basics_practice` first.
   and about 24 are not. The missing ones include the Kerberos ticket, token reuse, denial of service, supply
   chain and AI-capability techniques. This count was not checked by hand.
 - **Hidden pages.** The crew is the lab's best match for Ch 7 and Ch 25, and the tabletop scenarios are its
-  only coverage of Ch 15 and DDoS. Ch 16 now also has a hands-on exercise, which the high school preset does
+  only coverage of DDoS. Ch 15 and Ch 16 now also have hands-on exercises, which the high school preset does
   not hide. The preset hides the crew and the tabletop scenarios.
 
 ## Recommendation
@@ -108,10 +108,10 @@ queue of alerts) is `alert_queue_morning`, with `alerts_basics_practice` first.
 Align, but selectively.
 
 1. **Build the promised scenarios first**, because the textbook already tells students they exist. This is
-   partly done: the agent tool-call log (Ch 16) and the alert queue (Ch 23) are built. Five remain: the web-log
-   alert (Ch 13), the vendor app sign-in (Ch 14), the machine-paced attack (Ch 15), multi-account payout fraud
-   (Ch 19) and the hunt with no alert (Ch 20).
-2. **Name the existing scenarios** in the textbook for Chapters 11, 12, 16, 17, 18, 21, 23, 24 and 25.
+   mostly done: the agent tool-call log (Ch 16), the alert queue (Ch 23), the web-log alert (Ch 13) and the
+   machine-paced intrusion (Ch 15) are built. Three remain: the vendor app sign-in (Ch 14), multi-account
+   payout fraud (Ch 19) and the hunt with no alert (Ch 20).
+2. **Name the existing scenarios** in the textbook for Chapters 11, 12, 13, 15, 16, 17, 18, 21, 23, 24 and 25.
 3. **Leave Ch 1, 5, 22, 27 and 28 to the textbook's own in-page simulations** rather than build consoles for
    them.
 4. **Decide the IT track separately.** It is content the textbook lacks, so the open question is whether the
