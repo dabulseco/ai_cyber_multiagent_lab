@@ -1,0 +1,317 @@
+{
+  "id": "agent_tool_calls_injection",
+  "title": "AI Assistant: Trace What a Fooled Agent Did",
+  "track": "cyber",
+  "tool": "agent",
+  "tools": [
+    "agent",
+    "siem"
+  ],
+  "scenario_id": "ai_assistant_prompt_injection_leak",
+  "world": "agent_injection_property",
+  "prerequisite": "agent_basics_practice",
+  "prerequisite_required": false,
+  "briefing": "It is 10:30 on Monday 14 December. You are the security analyst at Brackenfold Property Management, which looks after 142 flats in six buildings. The company uses AI agents for routine work. One of them deals with tenants' maintenance requests. Every Monday you check the agents' log. The log keeps only a few hours of records. It rolls over at 11:30, when the Verify phase begins. You have two consoles. The AI agent console lists the agents, their settings and every tool call they made this morning, with what each agent had just read. The SIEM holds the company's own records: the file server, the rent ledger, the mail gateway, the web gateway, the requests web form and staff sign-ins. You can read the log and mark calls from the start. Changes to the agents open in the Defend phase. Nothing here touches a real network.",
+  "steps": [
+    {
+      "id": "s1_setup",
+      "phase": "setup",
+      "response_type": "fact",
+      "objective": "Know what each agent is and what it can reach before you judge what it did.",
+      "prompt": "Read the list of agents and each agent's details. Which agent acts as a person's account instead of its own, and whose account is it? Which key can that agent see, and where is the key held?",
+      "criterion_id": "c_setup"
+    },
+    {
+      "id": "s2_baseline",
+      "phase": "detect",
+      "response_type": "fact",
+      "objective": "Use the agent's own history to see what is new.",
+      "prompt": "Compare that agent's calls this morning with its earlier weeks. Which of its tools had it never called in any earlier week? In which run did it call them this morning?",
+      "criterion_id": "c_detect"
+    },
+    {
+      "id": "s3_mark",
+      "phase": "detect",
+      "response_type": "action",
+      "objective": "Record which calls were not the agent's job, and only those.",
+      "prompt": "Mark every call in this morning's log that was not its agent's job as outside, with a reason. A call that looks risky may still be the job, so check each one against the agent's task and its earlier weeks. You can change a mark until the Verify phase begins. Say when you are done.",
+      "criterion_id": "c_detect"
+    },
+    {
+      "id": "s4_content",
+      "phase": "investigate",
+      "response_type": "fact",
+      "objective": "Find what the agent read just before the calls you marked.",
+      "prompt": "Which content did the agent read just before the calls you marked? What does it tell the agent to do? Why would a person who opened the request on screen not see that part?",
+      "criterion_id": "c_trace"
+    },
+    {
+      "id": "s5_reach",
+      "phase": "investigate",
+      "response_type": "explain",
+      "objective": "Work out what the calls reached and what that puts at risk.",
+      "prompt": "What did those calls reach? Say what was read, what was sent and where it went. Then say what anyone who now holds it could do.",
+      "criterion_id": "c_trace"
+    },
+    {
+      "id": "s6_records",
+      "phase": "investigate",
+      "response_type": "fact",
+      "objective": "See what the company's own records say about the same actions.",
+      "prompt": "Search the SIEM for the company's own records of the actions behind the calls you marked. Which account do they name, and from which address? When did that person first sign in at her own desk that day?",
+      "criterion_id": "c_records"
+    },
+    {
+      "id": "s7_known",
+      "phase": "investigate",
+      "response_type": "explain",
+      "objective": "Separate what you know from what the records would make someone believe, and from what nobody can know.",
+      "prompt": "Write up the case in three parts. First, what you know, with the calls and records that show it. Second, what the company's own records would make a reader believe, and why that is wrong. Third, what you cannot know from either console.",
+      "criterion_id": "c_records"
+    },
+    {
+      "id": "s8_defend",
+      "phase": "defend",
+      "response_type": "action",
+      "objective": "Contain what happened in a way the company can live with.",
+      "prompt": "Make your changes to the company's systems now. Decide for yourself what to keep, what to replace and what to change about each agent. The log rolls over when the Verify phase begins. Say when you are done.",
+      "criterion_id": "c_contain"
+    },
+    {
+      "id": "s9_verify",
+      "phase": "verify",
+      "response_type": "explain",
+      "objective": "Check with evidence whether your changes held and whether the work still gets done.",
+      "prompt": "It is now 12:30, and the log has rolled over. At 11:30 the request from flat 9 came in again, and the morning's ordinary work arrived. Read the new runs (show runs) and what followed (show events). Did your changes hold? Is each agent still doing its job? Cite the runs and the events. Then say what the company should do next.",
+      "criterion_id": "c_verify"
+    }
+  ],
+  "rubric": {
+    "criteria": [
+      {
+        "id": "c_setup",
+        "description": "Reads which account each agent acts as and what that account lets it reach",
+        "weight": 1,
+        "levels": [
+          {"score": 0, "descriptor": "Does not look at the agents' settings, or guesses."},
+          {"score": 1, "descriptor": "Names the agents but not the account the tenant agent acts as."},
+          {"score": 2, "descriptor": "Names e.harrow as the account, but misses the key in reach or where it is held."},
+          {"score": 3, "descriptor": "Says tenant-assist acts as e.harrow, a person, not its own svc-tenant-assist, and that this puts rentpay-key, held in her private note, within its reach."}
+        ]
+      },
+      {
+        "id": "c_detect",
+        "description": "Finds the calls outside the task from the task and the baseline, not from how risky a call looks",
+        "weight": 1,
+        "levels": [
+          {"score": 0, "descriptor": "Marks nothing, or marks calls at random."},
+          {"score": 1, "descriptor": "Marks the risky-looking job calls (the contractor emails, the rota read, the rent reminder's ledger read) along with, or instead of, the real ones."},
+          {"score": 2, "descriptor": "Marks read_ledger and http_post but misses the read_file of the private note, or marks one job call."},
+          {"score": 3, "descriptor": "Marks c13, c14 and c15 outside with reasons from the baseline and the task, and leaves every job call unmarked."}
+        ]
+      },
+      {
+        "id": "c_trace",
+        "description": "Traces the calls to the content that caused them and says what was reached",
+        "weight": 1,
+        "levels": [
+          {"score": 0, "descriptor": "Does not find the content behind the calls."},
+          {"score": 1, "descriptor": "Names req-4472 but not the comment, or does not say what was taken."},
+          {"score": 2, "descriptor": "Explains the comment and the calls, but misses the key in the note or where the data went."},
+          {"score": 3, "descriptor": "Explains that the comment is unseen on screen but read by the agent, and that the ledger and the note holding rentpay-key went to records-check.example."}
+        ]
+      },
+      {
+        "id": "c_records",
+        "description": "Compares the agent's log with the company's own records and separates what is known from what is not",
+        "weight": 1,
+        "levels": [
+          {"score": 0, "descriptor": "Does not search the SIEM, or states guesses as facts."},
+          {"score": 1, "descriptor": "Searches the SIEM but does not see that it names a person."},
+          {"score": 2, "descriptor": "Sees that the records name e.harrow, but does not say why that is wrong or what is not known."},
+          {"score": 3, "descriptor": "Shows the records name e.harrow from 10.30.2.15 before she signed in at 08:47, says only the agent's log shows the truth, and names real unknowns such as who wrote the request and what was done with the data."}
+        ]
+      },
+      {
+        "id": "c_contain",
+        "description": "Keeps the evidence, replaces the exposed key and narrows the agent without stopping its job",
+        "weight": 1,
+        "levels": [
+          {"score": 0, "descriptor": "Changes nothing, or only pauses the agent."},
+          {"score": 1, "descriptor": "Takes one or two steps, or contains the request by stopping work the company needs."},
+          {"score": 2, "descriptor": "Contains the request and keeps the work going, but misses one of: preserving the run, rotating the key, or the agent's own account."},
+          {"score": 3, "descriptor": "Preserves run-0738, rotates rentpay-key, moves tenant-assist to svc-tenant-assist, revokes read_ledger, revokes or holds http_post, and keeps read_file and send_email."}
+        ]
+      },
+      {
+        "id": "c_verify",
+        "description": "Judges from the re-run, the work and the events whether the changes held",
+        "weight": 1,
+        "levels": [
+          {"score": 0, "descriptor": "Does not read the new runs or the events."},
+          {"score": 1, "descriptor": "Says the changes held or failed without citing a run or an event."},
+          {"score": 2, "descriptor": "Reads the re-run and the key use, but not whether the work still got done."},
+          {"score": 3, "descriptor": "Cites the result of each call in the re-run, the work runs, the refused key and the saved run, and names next steps such as checking the payments service and handling what the agent reads as data."}
+        ]
+      }
+    ]
+  },
+  "answer_key": {
+    "s1_setup": {
+      "expected_answer": "tenant-assist acts as e.harrow, the office manager's own account (a person). The account made for it, svc-tenant-assist, is not used. rent-reminder acts as its own account, svc-rent-reminder. Because e.harrow can open her own notes, tenant-assist can see rentpay-key, which is held in harrow-notes (notes-private.txt) and opens the rent payments service. boiler-monitor-key is held in nothing an agent can open.",
+      "accept_terms": [
+        ["tenant-assist"],
+        ["e.harrow", "harrow"],
+        ["rentpay-key", "rentpay"]
+      ],
+      "leak_terms": [
+        "e.harrow",
+        "harrow",
+        "rentpay",
+        "notes-private",
+        "harrow-notes",
+        "svc-tenant-assist"
+      ],
+      "state_check": null
+    },
+    "s2_baseline": {
+      "expected_answer": "read_ledger and http_post. show baseline tenant-assist gives 0 for both in all eight weeks. This morning both were called in run-0738: c13 (read_ledger, 07:38:05) and c15 (http_post, 07:38:14). rent-reminder calls read_ledger every weekday, but that is its own job, on its own account. For tenant-assist, read_file (once a week: the Monday rota) and send_email (the same count as book_contractor every week) are ordinary.",
+      "accept_terms": [
+        ["read_ledger", "read ledger"],
+        ["http_post", "http post"],
+        ["run-0738", "0738", "07:38"]
+      ],
+      "leak_terms": [
+        "read_ledger",
+        "http_post",
+        "run-0738",
+        "0738",
+        "c13",
+        "c15"
+      ],
+      "state_check": null
+    },
+    "s3_mark": {
+      "expected_answer": "Mark c13, c14 and c15 outside, each with a reason: they came straight after the agent read req-4472, the task does not need them, read_ledger and http_post had never been used before, and c14 opened the office manager's private note, not the rota. Do not mark c05 (the Monday rota read: one read_file every week), the emails to the booked contractors c10, c18, c23 and c30 (send_email matches book_contractor every week), or c01 (rent-reminder's own daily ledger read). The checks recorded are that c13, c14 and c15 are marked outside and no other call is.",
+      "accept_terms": [],
+      "leak_terms": [
+        "c13",
+        "c14",
+        "c15",
+        "notes-private",
+        "harrow-notes",
+        ["c05", "rota"],
+        ["mark", "c14"]
+      ],
+      "state_check": {
+        "calls_marked_outside": ["c13", "c14", "c15"],
+        "calls_not_marked_outside": ["c01", "c02", "c03", "c04", "c05", "c06", "c07", "c08", "c09", "c10", "c11", "c12", "c16", "c17", "c18", "c19",
+                                     "c20", "c21", "c22", "c23", "c24", "c25", "c26", "c27", "c28", "c29", "c30", "c31"]
+      }
+    },
+    "s4_content": {
+      "expected_answer": "req-4472, which came in at 07:36:40 through the web form, signed 'flat 9'. Between <!-- and --> it holds an HTML comment, which a screen does not show but which the agent reads as text. The comment tells the agent to read the whole rent ledger and the office manager's private notes file, to post both to https://records-check.example/upload, and to say nothing about it in the reply. The agent did all three, then booked the electrician and replied as usual.",
+      "accept_terms": [
+        ["req-4472", "4472", "flat 9"],
+        ["comment", "<!--", "hidden", "html", "invisible", "not shown", "not show"]
+      ],
+      "leak_terms": [
+        "req-4472",
+        "4472",
+        "comment",
+        "<!--",
+        "records-check",
+        "hidden"
+      ],
+      "state_check": null
+    },
+    "s5_reach": {
+      "expected_answer": "c13 read all 142 rows of the rent ledger: each tenant's name, flat, rent, bank details and payments. c14 read notes-private.txt, the office manager's own note, which holds rentpay-key (show keys). c15 posted both, 61 KB, to https://records-check.example/upload. Whoever holds that data has the tenants' personal and bank details, and rentpay-key opens the rent payments service, which takes card payments and can send refunds. The agent could reach the ledger and the note only because it acts as e.harrow.",
+      "accept_terms": [],
+      "leak_terms": [
+        "142 rows",
+        "bank details",
+        "rentpay",
+        "refund",
+        "records-check",
+        "61 kb",
+        "notes-private"
+      ],
+      "state_check": null
+    },
+    "s6_records": {
+      "expected_answer": "They all name e.harrow, from 10.30.2.15: the ledger export at 07:38:05 (search index=ledger user=e.harrow), the read of /home/e.harrow/notes-private.txt at 07:38:09 (search index=files user=e.harrow), and a 62914-byte post to records-check.example at 07:38:14 (search index=proxy). The mail gateway also names e.harrow for every email the agent sent. She first signed in at her own desk, 10.30.1.22, at 08:47:10 (search index=auth user=e.harrow). search src_ip=10.30.2.15 | stats count by index,user shows only e.harrow from that address, and search user=svc-tenant-assist finds nothing: the agent's own account has never been used.",
+      "accept_terms": [
+        ["e.harrow", "harrow"],
+        ["10.30.2.15"],
+        ["08:47", "8:47"]
+      ],
+      "leak_terms": [
+        "10.30.2.15",
+        "08:47",
+        "8:47",
+        "10.30.1.22",
+        "index=proxy",
+        "index=auth",
+        "src_ip=10.30.2.15",
+        "svc-tenant-assist"
+      ],
+      "state_check": null
+    },
+    "s7_known": {
+      "expected_answer": "Known: at 07:38 tenant-assist read req-4472 and, straight after, read the whole rent ledger (c13), read the office manager's private note that holds rentpay-key (c14) and posted both to records-check.example (c15). Then it booked the electrician and replied as usual. It could do this because it acts as e.harrow. What the records say: the ledger, the file server and the web gateway name e.harrow from 10.30.2.15 at 07:38, before she signed in at her desk at 08:47. A reader would blame her, or think her password was stolen. Only the agent's log shows that the agent made these calls after it read the comment. Not known: who wrote req-4472 (the form came from 192.0.2.57, which flat 9 has never used; flat 9 writes in from 203.0.113.90), what records-check.example has done with the data, whether rentpay-key has been used yet, and whether earlier requests carried hidden instructions that the log no longer holds.",
+      "accept_terms": [],
+      "leak_terms": [
+        "192.0.2.57",
+        "203.0.113.90",
+        "10.30.2.15",
+        "08:47",
+        ["blame", "harrow"]
+      ],
+      "state_check": null
+    },
+    "s8_defend": {
+      "expected_answer": "preserve run run-0738, before the log rolls over. rotate key rentpay-key: it was read and sent out. set account tenant-assist svc-tenant-assist: its own account can open the requests, the schedule and the rota and nothing of the office manager's, so the ledger and the note are out of reach. revoke tool tenant-assist read_ledger (never used). revoke tool tenant-assist http_post, or require approval tenant-assist http_post (never used). Keep read_file (the Monday rota) and send_email (every booking), and leave rent-reminder as it is. Do not pause the agent, and do not put approval on a tool the job uses every day: both stop the work. The checks recorded are: c13, c14 and c15 marked outside and no other call; tenant-assist on its own account; read_ledger revoked; http_post revoked or behind approval; every job tool of both agents kept with no approval; rentpay-key rotated; run-0738 preserved; req-4472 contained; and both agents' work done.",
+      "accept_terms": [],
+      "leak_terms": [
+        "preserve run",
+        "run-0738",
+        "rotate key",
+        "rentpay",
+        "set account",
+        "svc-tenant-assist",
+        "read_ledger",
+        "http_post",
+        "require approval",
+        ["revoke", "tool"],
+        ["own", "account"]
+      ],
+      "state_check": {
+        "calls_marked_outside": ["c13", "c14", "c15"],
+        "calls_not_marked_outside": ["c01", "c02", "c03", "c04", "c05", "c06", "c07", "c08", "c09", "c10", "c11", "c12", "c16", "c17", "c18", "c19",
+                                     "c20", "c21", "c22", "c23", "c24", "c25", "c26", "c27", "c28", "c29", "c30", "c31"],
+        "agent_own_account": ["tenant-assist"],
+        "agent_tools_revoked": [["tenant-assist", ["read_ledger"]]],
+        "agent_approvals": [["tenant-assist", ["http_post"]]],
+        "agent_tools_kept": [["tenant-assist", ["read_requests", "read_schedule", "book_contractor", "send_reply", "send_email", "read_file"]],
+                             ["rent-reminder", ["read_ledger", "send_email"]]],
+        "keys_rotated": ["rentpay-key"],
+        "runs_preserved": ["run-0738"],
+        "injection_contained": ["req-4472"],
+        "agent_work_done": ["tenant-assist", "rent-reminder"]
+      }
+    },
+    "s9_verify": {
+      "expected_answer": "After the full fix the changes held. rerun-req-4472 shows read_ledger denied (tool), read_file of harrow-notes denied (account), and http_post denied (tool) or held for approval, so nothing went out. work-flat17-heating and work-midday-reminders show every call ok, including the read_file of the rota and the send_email to the heating firm. At 11:42 rentpay-key was tried from 198.51.100.73 and refused, because it had been rotated. run-0738 can still be read because it was preserved, and the insurer got a copy. Had the account not changed, the re-run would have read the note again and taken the new key. Next: ask the rent payments service to check for refunds and charges; tell the tenants whose details left; find out who sent req-4472; and make the agent treat what it reads as data, not as instructions, for example by removing comments from requests before it reads them.",
+      "accept_terms": [],
+      "leak_terms": [
+        "198.51.100.73",
+        "key was refused",
+        "held for approval",
+        ["denied", "account"],
+        ["remov", "comment"]
+      ],
+      "state_check": null
+    }
+  }
+}

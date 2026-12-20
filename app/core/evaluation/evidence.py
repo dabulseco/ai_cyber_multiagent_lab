@@ -22,7 +22,9 @@ STATE_TABLES = {"edr_hosts": ("edr", "Machines"), "mail_state": ("mail", "Mail")
                 "timeline_clocks": ("timeline", "Clock settings"), "directory_changes": ("directory", "Directory changes"),
                 "ticket_state": ("tickets", "Tickets"), "network_changes": ("netconfig", "Network changes"),
                 "backup_changes": ("backup", "Backup changes"), "patch_changes": ("patch", "Patch changes"),
-                "device_changes": ("mdm", "Device changes")}
+                "device_changes": ("mdm", "Device changes"), "alert_decisions": ("alerts", "Alert decisions"),
+                "agent_marks": ("agent", "Marked calls"), "agent_settings": ("agent", "Agent settings"),
+                "agent_keys": ("agent", "Keys"), "agent_preserved": ("agent", "Preserved runs")}
 
 
 @dataclass

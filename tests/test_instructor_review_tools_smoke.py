@@ -51,6 +51,7 @@ def _page(tmp_path, script_name):
     ("patch_rollout_careful", "Patch changes: what the student had changed", "change", "patch> move FS-01 Servers"),
     ("device_requests_careful", "Device changes: what the student had changed", "change", "mdm> retire H-0131"),
     ("change_request_careful", "Tickets: what the student had changed", "linked_to", "patch> show compliance KB5048210"),
+    ("alert_queue_careful", "Alert decisions: what the student had changed", "decision", "alerts> escalate A-113"),
 ])
 def test_the_review_page_shows_tool_output_and_the_state_left(tmp_path, script_name, heading, column, printed):
     text, tables = _page(tmp_path, script_name)
@@ -72,3 +73,22 @@ def test_the_sabotage_review_shows_the_timeline_in_order_and_the_clock_settings(
     assert list(timeline["record"])[:4] == ["H-006", "V-028", "D-012", "D-013"] and timeline["utc"].is_monotonic_increasing
     clocks = [t for t in tables if "zone" in t.columns][-1].set_index("source")
     assert clocks.loc["dc", "zone"] == "UTC-10:00" and clocks.loc["backup", "clock"] == "fast 7:00"
+
+
+@pytest.mark.parametrize("heading, column, printed", [
+    ("Marked calls: what the student had changed", "mark", "agent> mark c13 outside"),
+    ("Agent settings: what the student had changed", "approvals", "agent> set account tenant-assist svc-tenant-assist"),
+    ("Keys: what the student had changed", "rotated", "agent> rotate key rentpay-key"),
+    ("Preserved runs: what the student had changed", "run", "agent> preserve run run-0738"),
+])
+def test_the_agent_review_shows_the_calls_marked_the_settings_the_keys_and_the_preserved_runs(tmp_path, heading, column, printed):
+    # Not the "0 rows" check of the other tools: this lab's SIEM searches can legitimately return "10 rows" and the like.
+    text, tables = _page(tmp_path, "agent_injection_careful")
+    assert heading in text and printed in text
+    assert any(column in table.columns for table in tables)
+
+
+def test_the_agent_review_does_not_hold_back_what_the_instructor_reads(tmp_path):
+    # The judge is sent no console output; the instructor sees the raw text the agent read.
+    text, _ = _page(tmp_path, "agent_injection_careful")
+    assert "agent> show content req-4472" in text and "records-check.example" in text

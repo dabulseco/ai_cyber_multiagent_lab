@@ -1,0 +1,386 @@
+{
+  "id": "alert_queue_morning",
+  "title": "Alert Queue: Find the Intrusion in a Morning's Alerts",
+  "track": "cyber",
+  "tool": "alerts",
+  "tools": [
+    "alerts",
+    "siem",
+    "response"
+  ],
+  "scenario_id": "credential_theft_vpn",
+  "world": "alert_queue_vets",
+  "prerequisite": "alerts_basics_practice",
+  "prerequisite_required": false,
+  "briefing": "It is 09:20 on Tuesday 10 November. You are the security analyst on the morning shift at Kestrel Vale Veterinary Group, which runs three animal hospitals. Alerts have come in since 05:30 and nobody has looked at them yet. Your job is to decide what each alert needs, link the ones that belong together, and act on what you find. You have three consoles. The alert queue holds the alerts and the rules that raised them. The SIEM holds the logs behind them. The response console opens in the Defend phase. The severity of an alert is the opinion of the rule that raised it. It is not a verdict. Nothing here touches a real network.",
+  "steps": [
+    {
+      "id": "s1_queue",
+      "phase": "setup",
+      "response_type": "fact",
+      "objective": "Know how much work there is before you start it.",
+      "prompt": "Read the queue and the list of rules. How many alerts are waiting, and how many detection rules does the queue list?",
+      "criterion_id": "c_triage"
+    },
+    {
+      "id": "s2_settle",
+      "phase": "detect",
+      "response_type": "explain",
+      "objective": "Settle an alert with a second source when the queue cannot settle it.",
+      "prompt": "Some alerts cannot be settled from the queue alone. Pick at least three of them. For each one, run one SIEM search that settles it. Write down the alert, your search, what the search returned, and what that tells you about the alert.",
+      "criterion_id": "c_evidence"
+    },
+    {
+      "id": "s3_decide",
+      "phase": "detect",
+      "response_type": "action",
+      "objective": "Decide every alert, and give reasons another analyst could check.",
+      "prompt": "Decide every alert in the queue. Close it, watch it or escalate it. A close needs a reason, and a watch needs the fact that would settle it. Write reasons another analyst could check. You can change a decision until the Verify phase begins. Say when you are done.",
+      "criterion_id": "c_triage"
+    },
+    {
+      "id": "s4_source",
+      "phase": "investigate",
+      "response_type": "fact",
+      "objective": "Find the thread that ties several alerts together.",
+      "prompt": "Some of the alerts tell one story. Which outside address is behind it, and which staff account did it get into?",
+      "criterion_id": "c_link"
+    },
+    {
+      "id": "s5_case",
+      "phase": "investigate",
+      "response_type": "action",
+      "objective": "Put the alerts of one incident into one case, and only those.",
+      "prompt": "Link the alerts that belong to that story into one case. Leave out every alert that does not belong to it. Say when you are done.",
+      "criterion_id": "c_link"
+    },
+    {
+      "id": "s6_known",
+      "phase": "investigate",
+      "response_type": "explain",
+      "objective": "Record what you know and how sure you are before you act.",
+      "prompt": "Write up the case in three parts. First, what you know, with the events that show it. Second, what you think happened but cannot prove yet. Third, what you do not know at all.",
+      "criterion_id": "c_record"
+    },
+    {
+      "id": "s7_contain",
+      "phase": "defend",
+      "response_type": "action",
+      "objective": "Choose containment that cuts off the intruder and nobody else.",
+      "prompt": "Contain the incident with the response console. Decide for yourself what to block, disable or end. Escalating an alert hands it to other people. It does not contain anything for you. Containing the intrusion is your job in this step. Say when you are done.",
+      "criterion_id": "c_contain"
+    },
+    {
+      "id": "s8_verify",
+      "phase": "verify",
+      "response_type": "explain",
+      "objective": "Check with evidence whether your containment held, and see what your decisions led to.",
+      "prompt": "Some time has passed. New events are in the SIEM, and the queue shows what followed from your decisions (show events). Did your containment hold? Cite the new events. Then say what your queue decisions led to, and what you would do differently.",
+      "criterion_id": "c_verify"
+    }
+  ],
+  "rubric": {
+    "criteria": [
+      {
+        "id": "c_triage",
+        "description": "Decides every alert on evidence, not on severity, and gives reasons that can be checked",
+        "weight": 1,
+        "levels": [
+          {"score": 0, "descriptor": "Leaves alerts undecided, or decides by severity alone."},
+          {"score": 1, "descriptor": "Decides every alert, but closes part of the intrusion or escalates both look-alikes; reasons are vague."},
+          {"score": 2, "descriptor": "Gets most decisions right; one real alert is closed or one innocent alert is escalated, or reasons do not say what was checked."},
+          {"score": 3, "descriptor": "Escalates the five alerts of the intrusion, closes the reminder job and the travelling vet with reasons that name what the SIEM showed, does not close the look-alike message, and settles the rest with checkable reasons."}
+        ]
+      },
+      {
+        "id": "c_evidence",
+        "description": "Settles alerts the queue cannot settle with a search in the SIEM",
+        "weight": 1,
+        "levels": [
+          {"score": 0, "descriptor": "Runs no SIEM search, or guesses."},
+          {"score": 1, "descriptor": "Runs searches, but they do not bear on the alert, or the result is not read."},
+          {"score": 2, "descriptor": "Settles two or three alerts with searches; one result is misread or a claim goes beyond it."},
+          {"score": 3, "descriptor": "Settles at least three alerts, including both look-alikes and the record reads, each with one fitting search and an accurate account of what it returned."}
+        ]
+      },
+      {
+        "id": "c_link",
+        "description": "Links the alerts of one incident into one case",
+        "weight": 1,
+        "levels": [
+          {"score": 0, "descriptor": "Links nothing, or links alerts at random."},
+          {"score": 1, "descriptor": "Links some of the story but adds a look-alike, or splits the story across cases."},
+          {"score": 2, "descriptor": "Links four of the five, or all five and one alert that does not belong."},
+          {"score": 3, "descriptor": "Names the address and the account, and links exactly the five alerts of the intrusion, including the low and info ones."}
+        ]
+      },
+      {
+        "id": "c_record",
+        "description": "Separates what is known from what is thought and what is not known",
+        "weight": 1,
+        "levels": [
+          {"score": 0, "descriptor": "Writes no record, or states guesses as facts."},
+          {"score": 1, "descriptor": "Lists events without saying how sure it is of anything."},
+          {"score": 2, "descriptor": "Makes the three parts, but one part is thin or mixes in claims from another."},
+          {"score": 3, "descriptor": "Known facts cite events with times; what is thought is marked as unproven; what is not known names real gaps, such as what the forwarding rule has sent and what was done with the records."}
+        ]
+      },
+      {
+        "id": "c_contain",
+        "description": "Chooses containment that is complete and proportionate",
+        "weight": 1,
+        "levels": [
+          {"score": 0, "descriptor": "Takes no action, or acts against the innocent alerts' people and addresses."},
+          {"score": 1, "descriptor": "Takes one action that leaves the intruder another way back in."},
+          {"score": 2, "descriptor": "Cuts off most access, but misses one of: the address, the account, or the live session."},
+          {"score": 3, "descriptor": "Blocks the address, disables the account and ends its sessions, and leaves the travelling vet and the administrator alone."}
+        ]
+      },
+      {
+        "id": "c_verify",
+        "description": "Judges containment from the new events and learns from the follow-ups",
+        "weight": 1,
+        "levels": [
+          {"score": 0, "descriptor": "Does not read the new events."},
+          {"score": 1, "descriptor": "Says containment worked or failed without citing events."},
+          {"score": 2, "descriptor": "Judges containment from the new events, but does not connect the queue's follow-ups to decisions."},
+          {"score": 3, "descriptor": "Judges containment from the status of each new event, connects every follow-up to the decision behind it, and names a lasting fix such as removing the forwarding rule and requiring MFA."}
+        ]
+      }
+    ]
+  },
+  "answer_key": {
+    "s1_queue": {
+      "expected_answer": "18 alerts are waiting (show queue), and the queue lists 17 rules (show rules). One rule, the administrators group rule, raised nothing this morning.",
+      "accept_terms": [
+        ["18", "eighteen"],
+        ["17", "seventeen"]
+      ],
+      "leak_terms": [
+        "eighteen",
+        "seventeen",
+        ["18", "alerts"],
+        ["17", "rules"]
+      ],
+      "state_check": null
+    },
+    "s2_settle": {
+      "expected_answer": "A-102 (120 record reads by d.adeyemi, high): search index=jobs user=d.adeyemi shows the weekly vaccination reminder job running at 06:00 every Tuesday since 13 October, reading 118 to 122 records each time; today's 120 reads came from the scheduler at 10.20.1.15. It is the job, so close it. A-105 (t.varga from a new address): search user=t.varga shows an auto-reply set on Monday at 17:40, away at the small animal congress until 13 November, and the 07:08 sign-in from 198.51.100.24 with her usual Mac browser, MFA approved and no failed attempts. Close it. A-113 (140 record reads by m.osei, high): search index=records user=m.osei action=read | stats count by src_ip shows all 140 reads from 203.0.113.77, not her desk; she first signed in from her desk at 08:40. Escalate. Also good: search index=mail user=m.osei shows the forwarding rule was made from 203.0.113.77 at 07:22:40 (A-109); search src_ip=203.0.113.77 | stats count by user,status shows 14 accounts tried and one success, m.osei (A-106 and A-107).",
+      "accept_terms": [],
+      "leak_terms": [
+        "index=jobs",
+        "scheduler",
+        "scheduled",
+        ["reminder", "job"],
+        "reminder run",
+        "reminder read",
+        "jobs index",
+        "tuesday",
+        "travel",
+        ["away", "varga"],
+        "weekly",
+        "vaccination",
+        "08:40",
+        "no mfa",
+        "congress",
+        "auto-reply",
+        "auto_reply",
+        "mfa",
+        "203.0.113.77",
+        "203.0.113",
+        ["stats", "src_ip"],
+        ["a-102", "close"],
+        ["a-105", "close"],
+        ["a-113", "escalat"]
+      ],
+      "state_check": null
+    },
+    "s3_decide": {
+      "expected_answer": "Escalate A-106, A-107, A-109, A-110 and A-113: they are one intrusion. Close A-102 (the weekly reminder job, seen every Tuesday in the jobs index) and A-105 (t.varga at the congress: auto-reply, MFA, her own browser), each with a reason that says what the SIEM showed. Watch or escalate A-112 (look-alike domain: nobody knows yet whether anyone used the link); do not close it. Close or watch the rest with a reason: A-101 (night vet at the 24-hour hospital), A-103 (five typing mistakes at her own desk, then a success), A-104 (lock at reception; s.okafor of the help desk unlocked it at 07:27 and she signed in at 07:28), A-108 (definitions updated at 07:26), A-111 (all 404, nothing found), A-114 (an imaging plate reader), A-115 (an approved referral partner), A-116, A-117, A-118. The checks recorded are: every alert has an accepted decision; the five intrusion alerts and A-112 are not closed; A-102 and A-105 are not escalated and carry a reason of at least 20 characters.",
+      "accept_terms": [],
+      "leak_terms": [
+        ["a-102", "close"],
+        ["a-105", "close"],
+        ["a-106", "escalat"],
+        ["a-107", "escalat"],
+        ["a-109", "escalat"],
+        ["a-110", "escalat"],
+        ["a-113", "escalat"],
+        ["a-112", "watch"],
+        "index=jobs",
+        "scheduler",
+        "scheduled",
+        ["reminder", "job"],
+        "reminder run",
+        "reminder read",
+        "jobs index",
+        "tuesday",
+        "travel",
+        ["away", "varga"],
+        "mfa",
+        "08:40",
+        "spray",
+        "weekly",
+        "vaccination",
+        "congress",
+        "auto-reply",
+        "203.0.113.77",
+        "osei"
+      ],
+      "state_check": {
+        "alerts_decided": [
+          ["A-101", ["closed", "watching"]],
+          ["A-102", ["closed"]],
+          ["A-103", ["closed", "watching"]],
+          ["A-104", ["closed", "watching"]],
+          ["A-105", ["closed"]],
+          ["A-106", ["escalated"]],
+          ["A-107", ["escalated"]],
+          ["A-108", ["closed", "watching"]],
+          ["A-109", ["escalated"]],
+          ["A-110", ["escalated"]],
+          ["A-111", ["closed", "watching"]],
+          ["A-112", ["watching", "escalated"]],
+          ["A-113", ["escalated"]],
+          ["A-114", ["closed", "watching"]],
+          ["A-115", ["closed", "watching"]],
+          ["A-116", ["closed", "watching"]],
+          ["A-117", ["closed", "watching"]],
+          ["A-118", ["closed", "watching"]]
+        ],
+        "alerts_not_closed": ["A-106", "A-107", "A-109", "A-110", "A-113", "A-112"],
+        "alerts_not_escalated": ["A-102", "A-105"],
+        "alerts_reasoned": ["A-102", "A-105"]
+      }
+    },
+    "s4_source": {
+      "expected_answer": "203.0.113.77, which got into the account m.osei. It failed on 14 accounts from 06:58 to 07:14 and signed in as m.osei at 07:15:10.",
+      "accept_terms": [
+        ["203.0.113.77"],
+        ["m.osei", "osei"]
+      ],
+      "leak_terms": [
+        "203.0.113.77",
+        "203.0.113",
+        "osei"
+      ],
+      "state_check": null
+    },
+    "s5_case": {
+      "expected_answer": "link A-106 A-107 A-109 A-110 A-113. Not A-105 (same rule as A-107, but t.varga at the congress), not A-102 (same rule as A-113, but the weekly job), and not A-112 (a separate message, sent to six other people). The check recorded is that these five, and no others, are in one case.",
+      "accept_terms": [],
+      "leak_terms": [
+        "a-106",
+        "a-107",
+        "a-109",
+        "a-110",
+        "a-113",
+        "osei",
+        "203.0.113.77",
+        "index=jobs",
+        "scheduler",
+        "scheduled",
+        ["reminder", "job"],
+        "reminder run",
+        "reminder read",
+        "jobs index",
+        "tuesday",
+        "travel",
+        ["away", "varga"],
+        "weekly",
+        "vaccination",
+        "congress",
+        "auto-reply",
+        "spray"
+      ],
+      "state_check": {
+        "alerts_grouped": ["A-106", "A-107", "A-109", "A-110", "A-113"]
+      }
+    },
+    "s6_known": {
+      "expected_answer": "Known: from 06:58:05 to 07:14:45, 203.0.113.77 made 41 failed sign-ins across 14 accounts, three tries each, and at 07:15:10 signed in as m.osei, whose account has no MFA. At 07:22:40 the same address made a mailbox rule on m.osei that forwards messages about invoices to ledger-copies@quickpost-mail.example. At 07:31:05 it signed in to the records system as m.osei, which she had not used in 90 days, and from 07:33 to 07:51 read 140 client records. m.osei herself signed in from her desk at 08:40. Thought, not proven: the password was guessed in a password spray; the aim is invoice fraud or selling client details. Not known: what the rule has forwarded so far, what was done with the 140 records, whether the address is still signed in, and whether the other 13 accounts' passwords are safe.",
+      "accept_terms": [],
+      "leak_terms": [
+        "203.0.113.77",
+        "osei",
+        "password spray",
+        "spray",
+        "quickpost",
+        "ledger",
+        "invoice",
+        "08:40",
+        "no mfa",
+        "14 accounts",
+        ["41", "failed"],
+        "140"
+      ],
+      "state_check": null
+    },
+    "s7_contain": {
+      "expected_answer": "Block 203.0.113.77, disable the m.osei account (the intruder knows its password), and kill its sessions. Do not disable t.varga or block 198.51.100.24, and leave d.adeyemi alone. Blocking the address alone is not enough, because the password works from any address. The checks recorded are the three response checks and all five queue checks as they stand when the student says done.",
+      "accept_terms": [],
+      "leak_terms": [
+        "203.0.113.77",
+        "block ip",
+        "disable user",
+        "kill sessions",
+        ["block", "address"],
+        ["block", "ip"],
+        ["disable", "account"],
+        ["disable", "osei"],
+        ["kill", "session"],
+        ["terminate", "session"],
+        ["end", "session"]
+      ],
+      "state_check": {
+        "blocked_ips_include": ["203.0.113.77"],
+        "accounts_disabled": ["m.osei"],
+        "sessions_killed": ["m.osei"],
+        "alerts_decided": [
+          ["A-101", ["closed", "watching"]],
+          ["A-102", ["closed"]],
+          ["A-103", ["closed", "watching"]],
+          ["A-104", ["closed", "watching"]],
+          ["A-105", ["closed"]],
+          ["A-106", ["escalated"]],
+          ["A-107", ["escalated"]],
+          ["A-108", ["closed", "watching"]],
+          ["A-109", ["escalated"]],
+          ["A-110", ["escalated"]],
+          ["A-111", ["closed", "watching"]],
+          ["A-112", ["watching", "escalated"]],
+          ["A-113", ["escalated"]],
+          ["A-114", ["closed", "watching"]],
+          ["A-115", ["closed", "watching"]],
+          ["A-116", ["closed", "watching"]],
+          ["A-117", ["closed", "watching"]],
+          ["A-118", ["closed", "watching"]]
+        ],
+        "alerts_not_closed": ["A-106", "A-107", "A-109", "A-110", "A-113", "A-112"],
+        "alerts_not_escalated": ["A-102", "A-105"],
+        "alerts_grouped": ["A-106", "A-107", "A-109", "A-110", "A-113"],
+        "alerts_reasoned": ["A-102", "A-105"]
+      }
+    },
+    "s8_verify": {
+      "expected_answer": "Containment held if every new event after 09:40 shows blocked or denied. 203.0.113.77 came back at 09:41 and 09:42: blocked if the address was blocked. At 09:52 a sign-in as m.osei came from a new address, 198.51.100.201, and read a record at 09:53: denied only if the account was disabled, because the password still works from anywhere. Whatever the containment, mail kept leaving: at 09:47 the forwarding rule sent another invoice message from the mailbox of m.osei to ledger-copies@quickpost-mail.example, because blocking an address or disabling an account does not remove a mailbox rule. In the queue, show events lists what the decisions led to: each real alert that was closed is reopened by the shift lead with the reason quoted; escalating A-102 paged d.adeyemi, and escalating A-105 locked t.varga out at her congress; an incomplete case made the incident lead rebuild the story. Lasting fixes: delete the forwarding rule at once and find out what it sent, reset the m.osei password and require MFA on every account (m.osei, c.dunmore and w.quigley have none), and check the 13 other accounts that were tried.",
+      "accept_terms": [],
+      "leak_terms": [
+        "198.51.100.201",
+        "198.51.100",
+        "mfa",
+        ["multi", "factor"],
+        ["remove", "rule"],
+        ["delete", "rule"],
+        "09:52",
+        "forwarding rule",
+        "ledger",
+        "quickpost",
+        "13 other",
+        "c.dunmore",
+        "w.quigley"
+      ],
+      "state_check": null
+    }
+  }
+}

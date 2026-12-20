@@ -49,7 +49,7 @@ STATE_KEYS = (
     "lab_session", "lab_chat", "lab_last_query", "lab_last_action", "lab_last_scan", "lab_last_firewall",
     "lab_last_edr", "lab_last_mail", "lab_last_pcap", "lab_last_vuln", "lab_last_attack", "lab_last_timeline",
     "lab_last_directory", "lab_last_tickets", "lab_last_netconfig", "lab_last_backup", "lab_last_patch",
-    "lab_last_mdm", "lab_feedback", "lab_model_answer",
+    "lab_last_mdm", "lab_last_alerts", "lab_last_agent", "lab_feedback", "lab_model_answer",
 )
 # The consoles that print plain text: heading, hint, prompt and button for each.
 TEXT_CONSOLES = {
@@ -135,6 +135,19 @@ TEXT_CONSOLES = {
         "The phones, tablets and laptops enrolled with the organisation, the policies they must meet and the profiles that set "
         "them up. Type `help` to list the commands. Start with `show devices`. `show compliance <device>` shows each rule a device fails.",
         "mdm>", "Run device command",
+    ),
+    "alerts": (
+        "Alert queue",
+        "The alerts the detection rules raised. Start with `show queue` and `show rules`. Type `help` for the commands. "
+        "Severity is the rule's opinion. You can change a decision until the Verify step begins.",
+        "alerts>", "Run alert command",
+    ),
+    "agent": (
+        "AI agent console",
+        "The organisation's AI agents: the account each acts as, its tools, its keys, and a log of every tool call. Start with "
+        "`show agents` and `show runs`. Type `help` for the commands. You can mark calls at any time; settings open in the "
+        "Defend phase.",
+        "agent>", "Run agent command",
     ),
 }
 LOCKED_NOTES = {
@@ -413,7 +426,7 @@ def _answer_box(session: LabSession) -> None:
         if record(session.submit("done")):
             for key in ("lab_last_action", "lab_last_firewall", "lab_last_edr", "lab_last_mail", "lab_last_vuln", "lab_last_attack",
                         "lab_last_timeline", "lab_last_directory", "lab_last_tickets", "lab_last_netconfig",
-                        "lab_last_backup", "lab_last_patch", "lab_last_mdm"):
+                        "lab_last_backup", "lab_last_patch", "lab_last_mdm", "lab_last_alerts", "lab_last_agent"):
                 st.session_state.pop(key, None)
 
     def next_step() -> None:

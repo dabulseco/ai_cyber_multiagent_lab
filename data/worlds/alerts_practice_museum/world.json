@@ -1,0 +1,42 @@
+{
+  "id": "alerts_practice_museum",
+  "events_file": "events.csv",
+  "alerts": {
+    "rules": [
+      {"name": "Sign-in outside staff hours", "about": "Staff sign-ins when the museum is closed to staff", "counts": "Sign-ins by any staff account between 19:00 and 07:00", "window": "Each sign-in on its own", "threshold": "1"},
+      {"name": "Web pages not found for one visitor", "about": "Requests to the museum website that find nothing", "counts": "Requests from one address that get the answer 'not found' (404)", "window": "20 minutes", "threshold": "25 or more"},
+      {"name": "Mail storage nearly full", "about": "Mailboxes near their size limit", "counts": "Mailboxes using more than 95% of their limit", "window": "Checked every hour", "threshold": "1"},
+      {"name": "Storage nearly full", "about": "Free space on the museum's storage box", "counts": "Shared drives that are more than 90% full", "window": "Checked every hour", "threshold": "1"},
+      {"name": "Declined card payments from one address", "about": "Card payments in the online shop that the bank refuses", "counts": "Declined card payments from one address", "window": "30 minutes", "threshold": "15 or more"},
+      {"name": "Small donations above the usual number", "about": "Donations of 1.00 in the online shop", "counts": "Accepted donations of 1.00, from any address", "window": "1 hour", "threshold": "4 or more (the usual number is 0 or 1)"},
+      {"name": "Website certificate ending soon", "about": "Certificates on the museum's websites", "counts": "Website certificates that end within 14 days", "window": "Checked every day", "threshold": "1"},
+      {"name": "Removable drive plugged in", "about": "Drives plugged into museum computers", "counts": "Removable drives plugged into any museum computer", "window": "Each drive on its own", "threshold": "1"}
+    ],
+    "alerts": [
+      {"id": "MU-01", "time": "2026-10-24T06:10:40Z", "rule": "Sign-in outside staff hours", "severity": "low", "entity": "h.ashdown",
+       "summary": "Sign-in at 06:10 by h.ashdown", "fields": {"address": "10.40.1.12", "computer": "CURATOR-PC", "result": "success"}},
+      {"id": "MU-02", "time": "2026-10-24T07:28:30Z", "rule": "Web pages not found for one visitor", "severity": "low", "entity": "192.0.2.201",
+       "summary": "36 requests for missing pages from 192.0.2.201", "fields": {"requests not found": "36", "first": "07:10:00", "last": "07:28:00", "website": "www.fernhill-museum.example"}},
+      {"id": "MU-03", "time": "2026-10-24T08:15:00Z", "rule": "Mail storage nearly full", "severity": "info", "entity": "bookings",
+       "summary": "The bookings mailbox is 97% full", "fields": {"mailbox": "bookings", "used": "97%"}},
+      {"id": "MU-04", "time": "2026-10-24T09:05:00Z", "rule": "Storage nearly full", "severity": "info", "entity": "NAS-1",
+       "summary": "The shared drive on NAS-1 is 92% full", "fields": {"drive": "share", "used": "92%"}},
+      {"id": "MU-05", "time": "2026-10-24T09:42:00Z", "rule": "Declined card payments from one address", "severity": "medium", "entity": "198.51.100.66",
+       "summary": "34 declined card payments from 198.51.100.66", "fields": {"declined payments": "34", "first": "09:20:05", "last": "09:41:50", "page": "/donate"}},
+      {"id": "MU-06", "time": "2026-10-24T09:50:00Z", "rule": "Small donations above the usual number", "severity": "low", "entity": "shop.fernhill-museum.example",
+       "summary": "6 donations of 1.00 in one hour", "fields": {"donations of 1.00 accepted": "6", "in the hour up to": "09:50", "usual number in an hour": "0 or 1"}},
+      {"id": "MU-07", "time": "2026-10-24T10:05:00Z", "rule": "Website certificate ending soon", "severity": "low", "entity": "shop.fernhill-museum.example",
+       "summary": "The online shop's certificate ends in 9 days", "fields": {"ends": "2026-11-02", "days left": "9"}},
+      {"id": "MU-08", "time": "2026-10-24T10:20:00Z", "rule": "Removable drive plugged in", "severity": "high", "entity": "KIOSK-1",
+       "summary": "Removable drive on KIOSK-1", "fields": {"device": "memory card reader", "computer": "the visitor kiosk in the main hall", "result": "allowed"}}
+    ],
+    "followups": [
+      {"when": [{"met": {"alerts_grouped": ["MU-05", "MU-06"]}}, {"met": {"alerts_decided": [["MU-05", ["escalated"]], ["MU-06", ["escalated"]]]}}],
+       "event": {"time": "2026-10-24T10:45:00Z", "text": "The shop manager read your case. Each of the six donations of 1.00 used a card number that had just been tried from 198.51.100.66. Someone was testing stolen card numbers to see which ones work. The six were refunded and the card service now blocks that address."}},
+      {"when": {"met": {"alerts_decided": [["MU-07", ["watching"]]]}},
+       "event": {"time": "2026-10-24T11:30:00Z", "text": "The website volunteer saw MU-07 on the watch list and renewed the shop's certificate. It now ends on 2027-11-02."}},
+      {"when": {"not_met": {"alerts_not_closed": ["MU-06"]}}, "quote": "MU-06",
+       "event": {"time": "2026-10-24T10:45:00Z", "text": "The shop manager reopened MU-06. All six donations came from the address in MU-05."}}
+    ]
+  }
+}
