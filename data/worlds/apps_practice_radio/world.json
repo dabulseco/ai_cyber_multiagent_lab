@@ -1,0 +1,654 @@
+{
+  "id": "apps_practice_radio",
+  "events_file": "events.csv",
+  "accounts": {},
+  "sessions": [],
+  "blocked_ips": [],
+  "followups": [],
+  "apps": {
+    "now": "2026-12-16T10:00:00Z",
+    "keeps_days": 30,
+    "records_roll_over": true,
+    "permissions": [
+      {
+        "name": "read the listener list",
+        "about": "open the list of listeners who signed up: names and where to write to them"
+      },
+      {
+        "name": "send mail as the station",
+        "about": "send email that comes from the station"
+      },
+      {
+        "name": "read the donor list",
+        "about": "open the list of people who give money: names, home towns and gifts"
+      },
+      {
+        "name": "read the programme schedule",
+        "about": "see which show is on air in each hour"
+      },
+      {
+        "name": "post to the website",
+        "about": "put a new page on gorsebank-radio.example"
+      }
+    ],
+    "apps": [
+      {
+        "name": "ListenerPoll",
+        "publisher": "Quillmark Surveys",
+        "purpose": "sends the weekly listener survey by email each Thursday morning and gathers the answers",
+        "approved_by": "t.kerslake",
+        "approved_on": "2025-09-08",
+        "state": "on",
+        "asked_for": [
+          "read the listener list",
+          "send mail as the station",
+          "read the donor list"
+        ],
+        "permissions": [
+          "read the listener list",
+          "send mail as the station",
+          "read the donor list"
+        ],
+        "restricted_to": null,
+        "publisher_range": "198.51.100.36/30",
+        "keys": [
+          {
+            "name": "survey-key",
+            "created": "2025-09-08T11:00:00Z",
+            "created_by": "t.kerslake"
+          },
+          {
+            "name": "spare-key",
+            "created": "2026-03-12T19:40:00Z",
+            "created_by": "g.tregenza"
+          }
+        ]
+      },
+      {
+        "name": "AirLog",
+        "publisher": "Cuesheet Audio",
+        "purpose": "posts the track list of each show to the station's website every Sunday night",
+        "approved_by": "t.kerslake",
+        "approved_on": "2025-02-03",
+        "state": "on",
+        "asked_for": [
+          "read the programme schedule",
+          "post to the website"
+        ],
+        "permissions": [
+          "read the programme schedule",
+          "post to the website"
+        ],
+        "restricted_to": "192.0.2.27",
+        "publisher_range": "192.0.2.27",
+        "keys": [
+          {
+            "name": "log-key",
+            "created": "2025-02-03T15:30:00Z",
+            "created_by": "t.kerslake"
+          }
+        ]
+      },
+      {
+        "name": "RaffleDraw",
+        "publisher": "Luckpenny Tools",
+        "purpose": "picked the winners of the summer raffle in 2024",
+        "approved_by": "r.muldoon",
+        "approved_on": "2024-06-03",
+        "state": "on",
+        "asked_for": [
+          "read the listener list"
+        ],
+        "permissions": [
+          "read the listener list"
+        ],
+        "restricted_to": null,
+        "publisher_range": null,
+        "keys": [
+          {
+            "name": "draw-key",
+            "created": "2024-06-03T18:15:00Z",
+            "created_by": "r.muldoon"
+          }
+        ]
+      }
+    ],
+    "signins": [
+      {
+        "id": "R-101",
+        "time": "2026-11-19T09:00:00Z",
+        "app": "ListenerPoll",
+        "address": "198.51.100.37",
+        "key": "survey-key",
+        "result": "accepted"
+      },
+      {
+        "id": "R-102",
+        "time": "2026-11-26T09:00:00Z",
+        "app": "ListenerPoll",
+        "address": "198.51.100.37",
+        "key": "survey-key",
+        "result": "accepted"
+      },
+      {
+        "id": "R-103",
+        "time": "2026-12-03T09:00:00Z",
+        "app": "ListenerPoll",
+        "address": "198.51.100.37",
+        "key": "survey-key",
+        "result": "accepted"
+      },
+      {
+        "id": "R-104",
+        "time": "2026-12-10T09:00:00Z",
+        "app": "ListenerPoll",
+        "address": "198.51.100.37",
+        "key": "survey-key",
+        "result": "accepted"
+      },
+      {
+        "id": "R-105",
+        "time": "2026-12-15T03:12:00Z",
+        "app": "ListenerPoll",
+        "address": "203.0.113.41",
+        "key": "survey-key",
+        "result": "accepted"
+      },
+      {
+        "id": "R-106",
+        "time": "2026-12-15T03:20:00Z",
+        "app": "ListenerPoll",
+        "address": "203.0.113.41",
+        "key": "spare-key",
+        "result": "accepted"
+      },
+      {
+        "id": "R-201",
+        "time": "2026-11-22T22:00:00Z",
+        "app": "AirLog",
+        "address": "192.0.2.27",
+        "key": "log-key",
+        "result": "accepted"
+      },
+      {
+        "id": "R-202",
+        "time": "2026-11-29T22:00:00Z",
+        "app": "AirLog",
+        "address": "192.0.2.27",
+        "key": "log-key",
+        "result": "accepted"
+      },
+      {
+        "id": "R-203",
+        "time": "2026-12-06T22:00:00Z",
+        "app": "AirLog",
+        "address": "192.0.2.27",
+        "key": "log-key",
+        "result": "accepted"
+      },
+      {
+        "id": "R-204",
+        "time": "2026-12-13T22:00:00Z",
+        "app": "AirLog",
+        "address": "192.0.2.27",
+        "key": "log-key",
+        "result": "accepted"
+      }
+    ],
+    "activity": [
+      {
+        "signin": "R-101",
+        "time": "2026-11-19T09:00:20Z",
+        "what": "read the listener list",
+        "permission": "read the listener list",
+        "count": 1811,
+        "detail": "rows: names and where to send the survey"
+      },
+      {
+        "signin": "R-101",
+        "time": "2026-11-19T09:02:10Z",
+        "what": "sent mail",
+        "permission": "send mail as the station",
+        "count": 1811,
+        "detail": "this week's survey, one to each listener"
+      },
+      {
+        "signin": "R-102",
+        "time": "2026-11-26T09:00:20Z",
+        "what": "read the listener list",
+        "permission": "read the listener list",
+        "count": 1819,
+        "detail": "rows: names and where to send the survey"
+      },
+      {
+        "signin": "R-102",
+        "time": "2026-11-26T09:02:10Z",
+        "what": "sent mail",
+        "permission": "send mail as the station",
+        "count": 1819,
+        "detail": "this week's survey, one to each listener"
+      },
+      {
+        "signin": "R-103",
+        "time": "2026-12-03T09:00:20Z",
+        "what": "read the listener list",
+        "permission": "read the listener list",
+        "count": 1827,
+        "detail": "rows: names and where to send the survey"
+      },
+      {
+        "signin": "R-103",
+        "time": "2026-12-03T09:02:10Z",
+        "what": "sent mail",
+        "permission": "send mail as the station",
+        "count": 1827,
+        "detail": "this week's survey, one to each listener"
+      },
+      {
+        "signin": "R-104",
+        "time": "2026-12-10T09:00:20Z",
+        "what": "read the listener list",
+        "permission": "read the listener list",
+        "count": 1836,
+        "detail": "rows: names and where to send the survey"
+      },
+      {
+        "signin": "R-104",
+        "time": "2026-12-10T09:02:10Z",
+        "what": "sent mail",
+        "permission": "send mail as the station",
+        "count": 1836,
+        "detail": "this week's survey, one to each listener"
+      },
+      {
+        "signin": "R-105",
+        "time": "2026-12-15T03:12:40Z",
+        "what": "read the listener list",
+        "permission": "read the listener list",
+        "count": 1838,
+        "detail": "rows: names and where to send the survey"
+      },
+      {
+        "signin": "R-106",
+        "time": "2026-12-15T03:20:30Z",
+        "what": "read the donor list",
+        "permission": "read the donor list",
+        "count": 412,
+        "detail": "rows: names, home towns and the size of each gift"
+      },
+      {
+        "signin": "R-201",
+        "time": "2026-11-22T22:00:15Z",
+        "what": "read the schedule",
+        "permission": "read the programme schedule",
+        "count": 41,
+        "detail": "the week's shows"
+      },
+      {
+        "signin": "R-201",
+        "time": "2026-11-22T22:01:30Z",
+        "what": "posted pages",
+        "permission": "post to the website",
+        "count": 41,
+        "detail": "one track list for each show"
+      },
+      {
+        "signin": "R-202",
+        "time": "2026-11-29T22:00:15Z",
+        "what": "read the schedule",
+        "permission": "read the programme schedule",
+        "count": 42,
+        "detail": "the week's shows"
+      },
+      {
+        "signin": "R-202",
+        "time": "2026-11-29T22:01:30Z",
+        "what": "posted pages",
+        "permission": "post to the website",
+        "count": 42,
+        "detail": "one track list for each show"
+      },
+      {
+        "signin": "R-203",
+        "time": "2026-12-06T22:00:15Z",
+        "what": "read the schedule",
+        "permission": "read the programme schedule",
+        "count": 41,
+        "detail": "the week's shows"
+      },
+      {
+        "signin": "R-203",
+        "time": "2026-12-06T22:01:30Z",
+        "what": "posted pages",
+        "permission": "post to the website",
+        "count": 41,
+        "detail": "one track list for each show"
+      },
+      {
+        "signin": "R-204",
+        "time": "2026-12-13T22:00:15Z",
+        "what": "read the schedule",
+        "permission": "read the programme schedule",
+        "count": 43,
+        "detail": "the week's shows"
+      },
+      {
+        "signin": "R-204",
+        "time": "2026-12-13T22:01:30Z",
+        "what": "posted pages",
+        "permission": "post to the website",
+        "count": 43,
+        "detail": "one track list for each show"
+      }
+    ],
+    "baseline": [
+      {
+        "app": "ListenerPoll",
+        "week": "2026-W42",
+        "addresses": [
+          "198.51.100.37"
+        ],
+        "hours": "09:00-09:05",
+        "activity": {
+          "read the listener list": 1772,
+          "sent mail": 1772
+        }
+      },
+      {
+        "app": "ListenerPoll",
+        "week": "2026-W43",
+        "addresses": [
+          "198.51.100.37"
+        ],
+        "hours": "09:00-09:05",
+        "activity": {
+          "read the listener list": 1780,
+          "sent mail": 1780
+        }
+      },
+      {
+        "app": "ListenerPoll",
+        "week": "2026-W44",
+        "addresses": [
+          "198.51.100.37"
+        ],
+        "hours": "09:00-09:05",
+        "activity": {
+          "read the listener list": 1789,
+          "sent mail": 1789
+        }
+      },
+      {
+        "app": "ListenerPoll",
+        "week": "2026-W45",
+        "addresses": [
+          "198.51.100.37"
+        ],
+        "hours": "09:00-09:05",
+        "activity": {
+          "read the listener list": 1796,
+          "sent mail": 1796
+        }
+      },
+      {
+        "app": "ListenerPoll",
+        "week": "2026-W46",
+        "addresses": [
+          "198.51.100.37"
+        ],
+        "hours": "09:00-09:05",
+        "activity": {
+          "read the listener list": 1804,
+          "sent mail": 1804
+        }
+      },
+      {
+        "app": "ListenerPoll",
+        "week": "2026-W47",
+        "addresses": [
+          "198.51.100.37"
+        ],
+        "hours": "09:00-09:05",
+        "activity": {
+          "read the listener list": 1811,
+          "sent mail": 1811
+        }
+      },
+      {
+        "app": "ListenerPoll",
+        "week": "2026-W48",
+        "addresses": [
+          "198.51.100.37"
+        ],
+        "hours": "09:00-09:05",
+        "activity": {
+          "read the listener list": 1819,
+          "sent mail": 1819
+        }
+      },
+      {
+        "app": "ListenerPoll",
+        "week": "2026-W49",
+        "addresses": [
+          "198.51.100.37"
+        ],
+        "hours": "09:00-09:05",
+        "activity": {
+          "read the listener list": 1827,
+          "sent mail": 1827
+        }
+      },
+      {
+        "app": "AirLog",
+        "week": "2026-W42",
+        "addresses": [
+          "192.0.2.27"
+        ],
+        "hours": "22:00-22:05",
+        "activity": {
+          "read the schedule": 40,
+          "posted pages": 40
+        }
+      },
+      {
+        "app": "AirLog",
+        "week": "2026-W43",
+        "addresses": [
+          "192.0.2.27"
+        ],
+        "hours": "22:00-22:05",
+        "activity": {
+          "read the schedule": 42,
+          "posted pages": 42
+        }
+      },
+      {
+        "app": "AirLog",
+        "week": "2026-W44",
+        "addresses": [
+          "192.0.2.27"
+        ],
+        "hours": "22:00-22:05",
+        "activity": {
+          "read the schedule": 41,
+          "posted pages": 41
+        }
+      },
+      {
+        "app": "AirLog",
+        "week": "2026-W45",
+        "addresses": [
+          "192.0.2.27"
+        ],
+        "hours": "22:00-22:05",
+        "activity": {
+          "read the schedule": 41,
+          "posted pages": 41
+        }
+      },
+      {
+        "app": "AirLog",
+        "week": "2026-W46",
+        "addresses": [
+          "192.0.2.27"
+        ],
+        "hours": "22:00-22:05",
+        "activity": {
+          "read the schedule": 42,
+          "posted pages": 42
+        }
+      },
+      {
+        "app": "AirLog",
+        "week": "2026-W47",
+        "addresses": [
+          "192.0.2.27"
+        ],
+        "hours": "22:00-22:05",
+        "activity": {
+          "read the schedule": 41,
+          "posted pages": 41
+        }
+      },
+      {
+        "app": "AirLog",
+        "week": "2026-W48",
+        "addresses": [
+          "192.0.2.27"
+        ],
+        "hours": "22:00-22:05",
+        "activity": {
+          "read the schedule": 42,
+          "posted pages": 42
+        }
+      },
+      {
+        "app": "AirLog",
+        "week": "2026-W49",
+        "addresses": [
+          "192.0.2.27"
+        ],
+        "hours": "22:00-22:05",
+        "activity": {
+          "read the schedule": 41,
+          "posted pages": 41
+        }
+      }
+    ],
+    "verify": {
+      "time": "2027-01-20T09:00:00Z",
+      "attempts": [
+        {
+          "id": "T-1",
+          "time": "2026-12-16T23:40:00Z",
+          "app": "ListenerPoll",
+          "address": "203.0.113.41",
+          "key": "stolen:survey-key",
+          "permission": "read the listener list",
+          "what": "a try to read the listener list again with the old key",
+          "adds_key": null
+        },
+        {
+          "id": "T-2",
+          "time": "2026-12-16T23:44:00Z",
+          "app": "ListenerPoll",
+          "address": "203.0.113.41",
+          "key": "stolen:spare-key",
+          "permission": "read the donor list",
+          "what": "a try to read the donor list again",
+          "adds_key": null
+        },
+        {
+          "id": "T-3",
+          "time": "2026-12-18T02:05:00Z",
+          "app": "ListenerPoll",
+          "address": "203.0.113.43",
+          "key": "stolen:survey-key",
+          "permission": "send mail as the station",
+          "what": "a try to send email in the station's name with the old key",
+          "adds_key": null
+        },
+        {
+          "id": "T-4",
+          "time": "2027-01-12T04:30:00Z",
+          "app": "ListenerPoll",
+          "address": "192.0.2.13",
+          "key": "current:survey-key",
+          "permission": "read the listener list",
+          "what": "a try to read the listener list with a copy of the new key, which had been left in a shared file",
+          "adds_key": null
+        }
+      ],
+      "work": [
+        {
+          "id": "W-1",
+          "time": "2026-12-17T09:00:20Z",
+          "app": "ListenerPoll",
+          "address": "198.51.100.37",
+          "key": "current:survey-key",
+          "permission": "read the listener list",
+          "what": "Thursday's read of the listener list for the survey"
+        },
+        {
+          "id": "W-2",
+          "time": "2026-12-17T09:02:10Z",
+          "app": "ListenerPoll",
+          "address": "198.51.100.37",
+          "key": "current:survey-key",
+          "permission": "send mail as the station",
+          "what": "Thursday's survey email to each listener"
+        },
+        {
+          "id": "W-3",
+          "time": "2026-12-20T22:01:30Z",
+          "app": "AirLog",
+          "address": "192.0.2.27",
+          "key": "current:log-key",
+          "permission": "post to the website",
+          "what": "Sunday's track lists for the website"
+        }
+      ]
+    },
+    "followups": [
+      {
+        "when": [
+          {
+            "met": {
+              "app_attempts_stopped": [
+                "T-1",
+                "T-2",
+                "T-3",
+                "T-4"
+              ]
+            }
+          },
+          {
+            "met": {
+              "app_work_done": [
+                "ListenerPoll",
+                "AirLog"
+              ]
+            }
+          }
+        ],
+        "event": {
+          "time": "2027-01-20T09:05:00Z",
+          "text": "Nothing more was read or sent through the apps after your changes. The survey went out each Thursday and the track lists went up each Sunday."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "app_work_done": [
+              "ListenerPoll"
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-17T11:30:00Z",
+          "text": "The weekly survey did not go out. Two listeners rang the station to ask where it was."
+        }
+      }
+    ]
+  }
+}

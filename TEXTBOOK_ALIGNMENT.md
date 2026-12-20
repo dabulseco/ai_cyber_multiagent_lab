@@ -11,7 +11,11 @@ repository at commit `74c1cd5`.
 three explanations were added to the practice walk-throughs (RPO and RTO, chain of custody, CSF and SP 800-53)
 and the web-log alert, machine-paced intrusion and alert rule tuning exercises were built.**
 
-**Summary:** the lab aligns strongly with 10 chapters, partially with 13 and weakly with 5.
+**Summary:** the lab aligns strongly with 13 chapters, partially with 11 and weakly with 4.
+
+**Updated 20 December 2026:** the connected apps console and the payments console were built, with the vendor
+app sign-in (Ch 14), payout fraud (Ch 19) and hunt with no alert (Ch 20) exercises. No promised scenario is
+now missing.
 
 ## How this was done
 
@@ -44,13 +48,13 @@ or tabletop only · Weak = little or nothing.
 | 11 | Social engineering, phishing forms, deepfakes, callback rule | Mail console, invoice fraud lab, gift card practice; smishing tabletop | Strong | Deepfake voice and video; writing a callback procedure |
 | 12 | Password spraying, exposed secrets, token theft | Credential theft SIEM lab, password spray practice, leaked key lab | Strong | Token theft; the chapter expects several consoles, the lab uses one |
 | 13 | Exposed services, injection, XSS, misconfiguration, patch priority | `web_alert_exposed_admin` (scanner or visitor in the web log, what was reached, close the exposure, check it); OT exposure scan and firewall lab; vulnerability triage; cloud bucket tabletop | Partial | No injection or cross-site scripting content |
-| 14 | Supplier access, tampered software, app permissions, SBOM | Compromised dependency triage; supply chain tabletop | Partial | No vendor-app sign-in incident; no download verification; no SBOM |
+| 14 | Supplier access, tampered software, app permissions, SBOM | Connected apps console: `vendor_app_signin` (compare with the baseline, what it reached, preserve, remove and replace keys, narrow permissions, limit addresses); compromised dependency triage; supply chain tabletop | Strong | No download verification; no SBOM |
 | 15 | Agentic attack frameworks, machine speed, what to automate | `machine_speed_intrusion` (an eleven-minute chain told from programs on a timer by their history; which automatic responses fired; what to cut off first); KB 05 and tabletop | Partial | The student reads automatic responses and says which to change, but does not design one; no framework is named or described, by design |
 | 16 | Prompt injection, agent permissions, agent tool-call logs | AI agent activity console: `agent_basics_practice`, `agent_tool_calls_injection` (read the tool-call log, find the calls a hidden instruction caused, limit the agent's tools, account and keys); prompt injection tabletop; KB 03 | Strong | The agent is simulated, so no prompt or guard rail is written or tested |
 | 17 | Data theft, staging, extortion, keeping less data, notification | Exfiltration packets lab; cloud bucket tabletop | Partial | No counting of records taken; no data minimization or notification duty |
 | 18 | Ransomware steps, 3-2-1 backups, restore tests, RTO/RPO | Ransomware EDR lab, backup console with restore verification, sabotage timeline | Strong | RPO and RTO are explained in the backup practice, not set or measured; no recovery plan or pay decision |
-| 19 | Payment fraud, change-then-pay, link analysis, payment controls | Invoice fraud lab only | Partial | No multi-account payout fraud; no control design |
-| 20 | Espionage, hunting without an alert, dwell time, attribution | SIEM could support it; no such exercise | Weak | No hunt scenario; no multi-week logs; no attribution task |
+| 19 | Payment fraud, change-then-pay, link analysis, payment controls | Payments console: `payout_changes_linked` (link the changes, portal takeover and an emailed request, restore, lock, hold, contact by a detail on file); invoice fraud lab | Strong | Payment controls are read and recommended in writing, not set |
+| 20 | Espionage, hunting without an alert, dwell time, attribution | `quiet_app_hunt`: no alert, a stated hunt, six weeks of sign-in, mail and firewall records, a 30-day retention limit, the administrator's look-alike actions, every way back closed | Strong | One hunt only; attribution is a written "not known", not a task |
 | 21 | Denial of service, insiders, physical access, limits of taxonomies | Two insider labs that forbid assuming intent; DDoS tabletop | Partial | DDoS is tabletop only; nothing on physical access |
 | 22 | Seven control layers, prevent or detect, budget choices | No control-selection exercise | Weak | The book's main defense exercise has no lab counterpart |
 | 23 | Alert overload, thresholds, triage, precision and recall | Alert queue: `alerts_basics_practice`, `alert_queue_morning` (18 alerts, severity that is the rule's opinion, look-alikes settled in the SIEM, one case); rule tuning: `alert_tuning_practice`, `alert_rule_tuning` (a rule's history, precision and recall counted by hand, a setting tried and then changed, and what the next weeks brought); EDR alerts with false alarms; a false positive in vulnerability triage | Strong | Mean time to detect and dwell time are named in the chapter and not calculated in the lab; no rule is written from nothing |
@@ -63,16 +67,16 @@ or tabletop only · Weak = little or nothing.
 ## Scenarios the textbook already promises
 
 Each chapter from 8 on has a "Take it to the lab" box pointing at the companion simulator. Most say the
-matching scenario "will be named here once the lab's list is final". These are the ones the lab cannot yet
-satisfy:
+matching scenario "will be named here once the lab's list is final". As of 20 December 2026 the lab can
+satisfy every one of them. The last three built:
 
-| Ch | What the textbook tells students to look for |
-|---|---|
-| 14 | A trusted vendor's app signing in from an unfamiliar network |
-| 19 | Payout details changing on several accounts in a short time |
-| 20 | A hunt with no starting alert, across weeks of identity, mail and network logs |
+| Ch | What the textbook tells students to look for | Exercise | Practice first |
+|---|---|---|---|
+| 14 | A trusted vendor's app signing in from an unfamiliar network | `vendor_app_signin` | `apps_basics_practice` |
+| 19 | Payout details changing on several accounts in a short time | `payout_changes_linked` | `payments_basics_practice` |
+| 20 | A hunt with no starting alert, across weeks of identity, mail and network logs | `quiet_app_hunt` | `apps_basics_practice`, `siem_basics_practice` |
 
-Chapters 11, 12, 13, 15, 16, 17, 18, 21, 23, 24 and 25 point at things the lab already has, so those only need
+Chapters 11 to 21 and 23 to 25 all point at things the lab has, so they only need
 the scenario named in the textbook. Chapter 13 is `web_alert_exposed_admin` and Chapter 15 is
 `machine_speed_intrusion`; both recommend `alerts_basics_practice` first. Chapter 16 (an internal AI agent making tool calls that do not fit its task)
 is `agent_tool_calls_injection`, with `agent_basics_practice` first. Chapter 23 (an incident that opens with a
@@ -109,10 +113,11 @@ are in `alert_rule_tuning`, with `alert_tuning_practice` first.
 Align, but selectively.
 
 1. **Build the promised scenarios first**, because the textbook already tells students they exist. This is
-   mostly done: the agent tool-call log (Ch 16), the alert queue (Ch 23), the web-log alert (Ch 13) and the
-   machine-paced intrusion (Ch 15) are built. Three remain: the vendor app sign-in (Ch 14), multi-account
-   payout fraud (Ch 19) and the hunt with no alert (Ch 20).
-2. **Name the existing scenarios** in the textbook for Chapters 11, 12, 13, 15, 16, 17, 18, 21, 23, 24 and 25.
+   done: the agent tool-call log (Ch 16), the alert queue (Ch 23), the web-log alert (Ch 13), the
+   machine-paced intrusion (Ch 15), the vendor app sign-in (Ch 14), multi-account payout fraud (Ch 19) and
+   the hunt with no alert (Ch 20) are built.
+2. **Name the existing scenarios** in the textbook for Chapters 11 to 21 and 23 to 25. This is now the main
+   piece of alignment work left, and it is on the textbook's side.
 3. **Leave Ch 1, 5, 22, 27 and 28 to the textbook's own in-page simulations** rather than build consoles for
    them.
 4. **Decide the IT track separately.** It is content the textbook lacks, so the open question is whether the

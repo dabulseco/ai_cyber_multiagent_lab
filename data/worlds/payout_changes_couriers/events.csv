@@ -1,0 +1,604 @@
+timestamp,index,src_ip,user,host,uri,action,status,bytes,user_agent
+2026-11-30T06:42:49Z,portal,192.0.2.218,jonas.everleigh,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-11-30T07:17:40Z,portal,192.0.2.208,aroha.dowsett,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-11-30T07:26:08Z,portal,192.0.2.206,rafael.kettering,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-11-30T08:23:01Z,office,10.57.1.23,m.venn,pay.lanternway.example,/signin,signin,success,0,PAY-03 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-11-30T08:25:13Z,office,10.57.1.21,o.farrant,pay.lanternway.example,/signin,signin,success,0,PAY-01 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-11-30T08:36:18Z,office,10.57.1.22,t.skerry,pay.lanternway.example,/signin,signin,success,0,PAY-02 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-11-30T08:49:44Z,portal,203.0.113.210,freya.holbeck,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-11-30T09:10:36Z,portal,203.0.113.217,ines.calloway,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-11-30T10:47:28Z,portal,203.0.113.219,marek.zeller,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-11-30T12:51:47Z,phone,-,m.venn,phones.lanternway.example,/call?from=mobile-ending-54&matches=no-rider&note=a-new-customer-asking-for-prices,inbound,answered,0,-
+2026-11-30T13:02:36Z,mail,198.51.100.213,rider-desk,mail.lanternway.example,/inbound?from=olu.sedgwick@postwren.example&subject=Which-zone-am-I-in-next-week,receive,delivered,0,-
+2026-11-30T13:05:35Z,portal,203.0.113.218,yuki.jessop,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-11-30T14:04:22Z,phone,-,m.venn,phones.lanternway.example,/call?from=mobile-ending-11&matches=R-1008-phone-on-file&note=a-parcel-nobody-was-in-for,inbound,answered,0,-
+2026-11-30T14:10:02Z,portal,203.0.113.202,lucia.fenwright,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-11-30T14:21:57Z,portal,192.0.2.217,zofia.yeoward,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-11-30T14:24:44Z,mail,198.51.100.213,rider-desk,mail.lanternway.example,/inbound?from=freya.holbeck@postwren.example&subject=Which-zone-am-I-in-next-week,receive,delivered,0,-
+2026-11-30T14:31:45Z,portal,198.51.100.207,mei.arkwell,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-11-30T15:35:05Z,portal,192.0.2.219,mateo.oakhurst,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-11-30T15:56:55Z,portal,203.0.113.206,leon.underhay,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-11-30T16:18:25Z,mail,192.0.2.213,rider-desk,mail.lanternway.example,/inbound?from=agnes.penhale@quillmail.example&subject=Holiday-dates-in-January,receive,delivered,0,-
+2026-11-30T16:20:29Z,portal,198.51.100.210,callum.drayton,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-11-30T16:43:40Z,portal,192.0.2.216,elodie.northcott,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-11-30T16:46:02Z,portal,198.51.100.215,nadia.elsworth,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-11-30T17:43:06Z,portal,198.51.100.208,emeka.garrick,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-11-30T17:57:59Z,portal,198.51.100.216,olu.sedgwick,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-01T06:01:34Z,portal,203.0.113.210,freya.holbeck,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-01T06:16:06Z,portal,198.51.100.202,dmitri.copley,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-01T06:56:07Z,portal,192.0.2.218,jonas.everleigh,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-01T07:31:26Z,portal,192.0.2.219,mateo.oakhurst,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-01T07:47:20Z,portal,203.0.113.219,marek.zeller,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-01T08:13:54Z,office,10.57.1.22,t.skerry,pay.lanternway.example,/signin,signin,success,0,PAY-02 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-01T08:15:41Z,office,10.57.1.21,o.farrant,pay.lanternway.example,/signin,signin,success,0,PAY-01 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-01T08:26:56Z,portal,192.0.2.217,zofia.yeoward,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-01T08:37:20Z,office,10.57.1.23,m.venn,pay.lanternway.example,/signin,signin,success,0,PAY-03 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-01T09:25:40Z,portal,192.0.2.210,kwame.birkett,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-01T09:41:37Z,portal,192.0.2.216,elodie.northcott,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-01T10:56:49Z,portal,198.51.100.219,hana.tennant,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-01T11:08:51Z,portal,198.51.100.206,agnes.penhale,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-01T11:30:27Z,portal,192.0.2.214,petra.rusk,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-01T11:42:09Z,portal,192.0.2.202,tariq.aldergrove,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-01T11:51:22Z,portal,198.51.100.210,callum.drayton,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-01T11:59:12Z,mail,192.0.2.213,rider-desk,mail.lanternway.example,/inbound?from=hana.tennant@quillmail.example&subject=Can-I-swap-my-Saturday-shift,receive,delivered,0,-
+2026-12-01T12:37:33Z,portal,203.0.113.202,lucia.fenwright,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-01T13:16:25Z,mail,198.51.100.213,rider-desk,mail.lanternway.example,/inbound?from=marek.zeller@postwren.example&subject=Which-zone-am-I-in-next-week,receive,delivered,0,-
+2026-12-01T13:16:25Z,portal,192.0.2.215,sofia.brackenridge,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-01T13:32:20Z,phone,-,o.farrant,phones.lanternway.example,/call?from=mobile-ending-10&matches=R-1025-phone-on-file&note=a-puncture;-needs-cover,inbound,answered,0,-
+2026-12-01T14:25:25Z,portal,198.51.100.215,nadia.elsworth,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-01T14:41:46Z,phone,-,m.venn,phones.lanternway.example,/call?from=mobile-ending-81&matches=no-rider&note=a-shop-asking-where-its-delivery-is,inbound,answered,0,-
+2026-12-01T14:57:19Z,portal,203.0.113.218,yuki.jessop,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-01T17:02:28Z,portal,198.51.100.214,anton.wexcombe,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-01T17:34:08Z,portal,192.0.2.206,rafael.kettering,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-01T17:36:18Z,portal,192.0.2.208,aroha.dowsett,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-01T18:20:12Z,portal,198.51.100.207,mei.arkwell,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-01T18:27:20Z,portal,198.51.100.216,olu.sedgwick,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-01T18:28:06Z,portal,203.0.113.208,bronwen.lomax,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-01T18:28:27Z,portal,203.0.113.208,bronwen.lomax,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-01T18:58:43Z,portal,198.51.100.209,carys.vyner,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-02T06:25:31Z,portal,192.0.2.219,mateo.oakhurst,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-02T06:37:12Z,portal,198.51.100.214,anton.wexcombe,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-02T08:22:03Z,office,10.57.1.21,o.farrant,pay.lanternway.example,/signin,signin,success,0,PAY-01 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-02T08:33:05Z,office,10.57.1.23,m.venn,pay.lanternway.example,/signin,signin,success,0,PAY-03 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-02T08:44:44Z,office,10.57.1.22,t.skerry,pay.lanternway.example,/signin,signin,success,0,PAY-02 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-02T08:58:34Z,portal,192.0.2.217,zofia.yeoward,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-02T09:16:29Z,portal,203.0.113.215,hamza.ingleby,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-02T09:18:49Z,phone,-,o.farrant,phones.lanternway.example,/call?from=mobile-ending-54&matches=no-rider&note=a-new-customer-asking-for-prices,inbound,answered,0,-
+2026-12-02T09:22:58Z,portal,198.51.100.215,nadia.elsworth,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-02T10:04:52Z,portal,203.0.113.217,ines.calloway,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-02T10:41:14Z,portal,198.51.100.202,dmitri.copley,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-02T11:08:39Z,mail,198.51.100.213,rider-desk,mail.lanternway.example,/inbound?from=rafael.kettering@postwren.example&subject=Holiday-dates-in-January,receive,delivered,0,-
+2026-12-02T11:39:31Z,portal,203.0.113.202,lucia.fenwright,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-02T11:40:08Z,portal,198.51.100.216,olu.sedgwick,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-02T12:17:40Z,portal,198.51.100.219,hana.tennant,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-02T12:25:27Z,portal,198.51.100.210,callum.drayton,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-02T12:37:45Z,mail,198.51.100.213,rider-desk,mail.lanternway.example,/inbound?from=callum.drayton@postwren.example&subject=Lost-a-delivery-bag,receive,delivered,0,-
+2026-12-02T13:14:06Z,portal,192.0.2.210,kwame.birkett,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-02T13:51:20Z,portal,192.0.2.215,sofia.brackenridge,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-02T14:02:46Z,portal,192.0.2.214,petra.rusk,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-02T14:03:01Z,portal,192.0.2.214,petra.rusk,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-02T14:18:25Z,portal,203.0.113.208,bronwen.lomax,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-02T14:38:51Z,portal,198.51.100.209,carys.vyner,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-02T14:47:06Z,portal,198.51.100.206,agnes.penhale,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-02T14:56:58Z,phone,-,m.venn,phones.lanternway.example,/call?from=mobile-ending-40&matches=no-rider&note=a-shop-asking-where-its-delivery-is,inbound,answered,0,-
+2026-12-02T15:29:02Z,portal,203.0.113.206,leon.underhay,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-02T16:11:19Z,portal,198.51.100.207,mei.arkwell,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-02T16:57:33Z,portal,192.0.2.209,idris.quarmby,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-02T17:12:50Z,portal,192.0.2.208,aroha.dowsett,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-02T18:30:58Z,portal,192.0.2.206,rafael.kettering,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-03T06:07:22Z,portal,198.51.100.216,olu.sedgwick,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-03T06:53:36Z,portal,198.51.100.214,anton.wexcombe,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-03T07:09:01Z,portal,192.0.2.214,petra.rusk,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-03T07:17:55Z,portal,198.51.100.209,carys.vyner,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-03T07:29:47Z,portal,203.0.113.215,hamza.ingleby,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-03T07:31:06Z,portal,203.0.113.206,leon.underhay,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-03T07:31:32Z,portal,203.0.113.206,leon.underhay,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-03T07:55:43Z,portal,192.0.2.218,jonas.everleigh,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-03T08:01:13Z,portal,192.0.2.206,rafael.kettering,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-03T08:21:44Z,office,10.57.1.23,m.venn,pay.lanternway.example,/signin,signin,success,0,PAY-03 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-03T08:31:50Z,office,10.57.1.21,o.farrant,pay.lanternway.example,/signin,signin,success,0,PAY-01 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-03T08:38:19Z,office,10.57.1.22,t.skerry,pay.lanternway.example,/signin,signin,success,0,PAY-02 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-03T08:46:50Z,portal,198.51.100.208,emeka.garrick,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-03T09:12:44Z,mail,192.0.2.213,payments-desk,mail.lanternway.example,/inbound?from=ines.calloway@quillmail.example&subject=Thanks-for-sorting-last-week's-pay,receive,delivered,0,-
+2026-12-03T09:18:12Z,mail,198.51.100.213,rider-desk,mail.lanternway.example,/inbound?from=hamza.ingleby@postwren.example&subject=Can-I-swap-my-Saturday-shift,receive,delivered,0,-
+2026-12-03T09:26:23Z,portal,198.51.100.215,nadia.elsworth,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-03T09:34:46Z,portal,203.0.113.202,lucia.fenwright,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-03T09:35:10Z,portal,203.0.113.202,lucia.fenwright,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-03T09:54:49Z,portal,198.51.100.206,agnes.penhale,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-03T10:26:29Z,portal,192.0.2.202,tariq.aldergrove,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-03T10:48:50Z,portal,192.0.2.216,elodie.northcott,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-03T11:05:11Z,portal,192.0.2.215,sofia.brackenridge,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-03T11:22:09Z,portal,203.0.113.208,bronwen.lomax,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-03T11:42:29Z,mail,198.51.100.213,rider-desk,mail.lanternway.example,/inbound?from=idris.quarmby@postwren.example&subject=New-lights-for-the-night-shift,receive,delivered,0,-
+2026-12-03T11:47:14Z,phone,-,m.venn,phones.lanternway.example,/call?from=mobile-ending-94&matches=no-rider&note=a-shop-asking-where-its-delivery-is,inbound,answered,0,-
+2026-12-03T12:04:37Z,portal,192.0.2.219,mateo.oakhurst,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-03T12:17:58Z,portal,198.51.100.207,mei.arkwell,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-03T13:10:52Z,portal,198.51.100.219,hana.tennant,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-03T13:18:08Z,portal,192.0.2.217,zofia.yeoward,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-03T14:13:32Z,portal,203.0.113.210,freya.holbeck,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-03T14:37:42Z,mail,192.0.2.213,rider-desk,mail.lanternway.example,/inbound?from=jonas.everleigh@quillmail.example&subject=Holiday-dates-in-January,receive,delivered,0,-
+2026-12-03T15:16:11Z,phone,-,m.venn,phones.lanternway.example,/call?from=mobile-ending-21&matches=R-1018-phone-on-file&note=a-puncture;-needs-cover,inbound,answered,0,-
+2026-12-03T17:37:51Z,portal,192.0.2.210,kwame.birkett,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-03T17:49:50Z,portal,192.0.2.209,idris.quarmby,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-03T18:05:29Z,portal,203.0.113.213,samir.merrow,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-04T06:00:45Z,portal,198.51.100.210,callum.drayton,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-04T06:42:09Z,portal,203.0.113.210,freya.holbeck,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-04T07:56:58Z,portal,198.51.100.216,olu.sedgwick,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-04T08:21:46Z,office,10.57.1.23,m.venn,pay.lanternway.example,/signin,signin,success,0,PAY-03 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-04T08:22:09Z,office,10.57.1.21,o.farrant,pay.lanternway.example,/signin,signin,success,0,PAY-01 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-04T08:27:50Z,office,10.57.1.22,t.skerry,pay.lanternway.example,/signin,signin,success,0,PAY-02 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-04T08:36:58Z,portal,192.0.2.218,jonas.everleigh,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-04T08:43:25Z,portal,203.0.113.219,marek.zeller,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-04T08:53:41Z,portal,192.0.2.219,mateo.oakhurst,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-04T09:04:46Z,portal,203.0.113.217,ines.calloway,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-04T09:05:02Z,portal,203.0.113.217,ines.calloway,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-04T09:37:23Z,phone,-,o.farrant,phones.lanternway.example,/call?from=mobile-ending-37&matches=R-1016-phone-on-file&note=a-puncture;-needs-cover,inbound,answered,0,-
+2026-12-04T10:00:00Z,office,10.57.0.10,payrun,pay.lanternway.example,/run?name=friday-rider-payments&payments=30,run,success,0,-
+2026-12-04T10:24:44Z,portal,192.0.2.202,tariq.aldergrove,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-04T10:29:36Z,mail,198.51.100.213,rider-desk,mail.lanternway.example,/inbound?from=olu.sedgwick@postwren.example&subject=Which-zone-am-I-in-next-week,receive,delivered,0,-
+2026-12-04T10:57:08Z,portal,198.51.100.206,agnes.penhale,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-04T11:25:38Z,mail,192.0.2.213,rider-desk,mail.lanternway.example,/inbound?from=elodie.northcott@quillmail.example&subject=Which-zone-am-I-in-next-week,receive,delivered,0,-
+2026-12-04T12:29:48Z,portal,198.51.100.209,carys.vyner,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-04T12:43:34Z,portal,203.0.113.208,bronwen.lomax,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-04T14:12:18Z,portal,198.51.100.215,nadia.elsworth,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-04T14:27:57Z,portal,192.0.2.208,aroha.dowsett,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-04T15:45:32Z,portal,192.0.2.206,rafael.kettering,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-04T15:59:04Z,portal,203.0.113.202,lucia.fenwright,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-04T16:07:11Z,portal,203.0.113.218,yuki.jessop,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-04T16:07:57Z,portal,203.0.113.206,leon.underhay,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-04T16:46:47Z,portal,203.0.113.213,samir.merrow,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-04T16:47:06Z,phone,-,m.venn,phones.lanternway.example,/call?from=mobile-ending-64&matches=R-1007-phone-on-file&note=a-puncture;-needs-cover,inbound,answered,0,-
+2026-12-04T17:49:13Z,portal,198.51.100.208,emeka.garrick,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-04T18:29:01Z,portal,192.0.2.217,zofia.yeoward,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-04T18:47:26Z,portal,192.0.2.209,idris.quarmby,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-05T06:14:00Z,portal,203.0.113.206,leon.underhay,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-05T06:57:51Z,portal,192.0.2.217,zofia.yeoward,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-05T07:00:30Z,portal,198.51.100.215,nadia.elsworth,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-05T07:24:53Z,portal,198.51.100.209,carys.vyner,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-05T07:37:23Z,portal,203.0.113.217,ines.calloway,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-05T07:53:20Z,portal,192.0.2.214,petra.rusk,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-05T07:56:09Z,portal,203.0.113.213,samir.merrow,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-05T08:03:16Z,portal,198.51.100.208,emeka.garrick,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-05T08:03:28Z,portal,192.0.2.219,mateo.oakhurst,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-05T08:30:47Z,portal,198.51.100.206,agnes.penhale,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-05T08:43:17Z,portal,192.0.2.206,rafael.kettering,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-05T11:31:43Z,portal,203.0.113.219,marek.zeller,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-05T11:41:00Z,portal,198.51.100.219,hana.tennant,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-05T11:49:19Z,portal,198.51.100.202,dmitri.copley,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-05T12:32:01Z,portal,192.0.2.208,aroha.dowsett,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-05T13:06:06Z,portal,203.0.113.210,freya.holbeck,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-05T13:06:35Z,portal,203.0.113.210,freya.holbeck,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-05T13:11:19Z,portal,192.0.2.210,kwame.birkett,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-05T13:40:12Z,portal,192.0.2.218,jonas.everleigh,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-05T15:58:46Z,portal,198.51.100.210,callum.drayton,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-05T15:59:12Z,portal,198.51.100.210,callum.drayton,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-05T16:08:35Z,portal,203.0.113.215,hamza.ingleby,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-05T16:49:28Z,portal,203.0.113.218,yuki.jessop,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-05T17:00:54Z,portal,203.0.113.208,bronwen.lomax,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-05T17:54:04Z,portal,192.0.2.216,elodie.northcott,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-06T06:09:14Z,portal,192.0.2.209,idris.quarmby,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-06T06:27:20Z,portal,192.0.2.206,rafael.kettering,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-06T06:41:58Z,portal,198.51.100.216,olu.sedgwick,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-06T09:11:29Z,portal,192.0.2.217,zofia.yeoward,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-06T09:12:49Z,portal,192.0.2.216,elodie.northcott,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-06T09:48:18Z,portal,198.51.100.215,nadia.elsworth,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-06T10:11:41Z,portal,192.0.2.214,petra.rusk,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-06T10:18:36Z,portal,198.51.100.210,callum.drayton,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-06T10:19:31Z,portal,198.51.100.209,carys.vyner,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-06T11:47:27Z,portal,192.0.2.210,kwame.birkett,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-06T12:03:49Z,portal,192.0.2.219,mateo.oakhurst,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-06T12:36:26Z,portal,203.0.113.206,leon.underhay,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-06T12:36:52Z,portal,203.0.113.206,leon.underhay,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-06T12:50:49Z,portal,198.51.100.207,mei.arkwell,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-06T12:56:01Z,portal,198.51.100.219,hana.tennant,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-06T13:02:41Z,portal,203.0.113.217,ines.calloway,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-06T13:46:25Z,portal,203.0.113.215,hamza.ingleby,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-06T15:22:18Z,portal,192.0.2.208,aroha.dowsett,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-06T15:29:54Z,portal,198.51.100.208,emeka.garrick,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-06T17:48:52Z,portal,198.51.100.214,anton.wexcombe,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-06T18:31:36Z,portal,203.0.113.208,bronwen.lomax,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-07T06:47:30Z,portal,192.0.2.219,mateo.oakhurst,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-07T07:00:28Z,portal,198.51.100.214,anton.wexcombe,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-07T07:50:15Z,portal,192.0.2.214,petra.rusk,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-07T08:07:10Z,office,10.57.1.23,m.venn,pay.lanternway.example,/signin,signin,success,0,PAY-03 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-07T08:08:06Z,portal,198.51.100.215,nadia.elsworth,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-07T08:08:36Z,portal,198.51.100.215,nadia.elsworth,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-07T08:14:03Z,portal,203.0.113.217,ines.calloway,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-07T08:21:25Z,portal,192.0.2.206,rafael.kettering,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-07T08:28:43Z,office,10.57.1.22,t.skerry,pay.lanternway.example,/signin,signin,success,0,PAY-02 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-07T08:38:56Z,office,10.57.1.21,o.farrant,pay.lanternway.example,/signin,signin,success,0,PAY-01 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-07T08:42:13Z,portal,203.0.113.213,samir.merrow,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-07T09:24:13Z,portal,198.51.100.208,emeka.garrick,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-07T10:46:57Z,portal,192.0.2.208,aroha.dowsett,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-07T10:49:13Z,portal,198.51.100.202,dmitri.copley,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-07T11:09:49Z,portal,192.0.2.202,tariq.aldergrove,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-07T11:21:47Z,portal,203.0.113.208,bronwen.lomax,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-07T12:29:06Z,portal,198.51.100.219,hana.tennant,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-07T12:29:36Z,portal,198.51.100.219,hana.tennant,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-07T13:19:48Z,portal,192.0.2.215,sofia.brackenridge,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-07T13:46:03Z,phone,-,o.farrant,phones.lanternway.example,/call?from=mobile-ending-67&matches=no-rider&note=a-cafe-booking-a-daily-run,inbound,answered,0,-
+2026-12-07T13:46:46Z,portal,198.51.100.216,olu.sedgwick,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-07T13:47:04Z,portal,198.51.100.216,olu.sedgwick,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-07T14:02:39Z,portal,198.51.100.209,carys.vyner,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-07T14:49:47Z,portal,203.0.113.206,leon.underhay,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-07T14:58:57Z,mail,192.0.2.213,rider-desk,mail.lanternway.example,/inbound?from=elodie.northcott@quillmail.example&subject=Can-I-swap-my-Saturday-shift,receive,delivered,0,-
+2026-12-07T15:00:06Z,portal,203.0.113.210,freya.holbeck,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-07T15:00:23Z,portal,203.0.113.210,freya.holbeck,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-07T15:04:25Z,portal,192.0.2.217,zofia.yeoward,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-07T15:18:28Z,mail,198.51.100.213,rider-desk,mail.lanternway.example,/inbound?from=mateo.oakhurst@postwren.example&subject=New-lights-for-the-night-shift,receive,delivered,0,-
+2026-12-07T15:23:46Z,mail,192.0.2.213,rider-desk,mail.lanternway.example,/inbound?from=ines.calloway@quillmail.example&subject=Which-zone-am-I-in-next-week,receive,delivered,0,-
+2026-12-07T15:30:22Z,portal,203.0.113.219,marek.zeller,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-07T15:30:32Z,portal,203.0.113.218,yuki.jessop,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-07T15:47:26Z,portal,192.0.2.210,kwame.birkett,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-07T16:21:06Z,phone,-,m.venn,phones.lanternway.example,/call?from=mobile-ending-53&matches=R-1014-phone-on-file&note=running-late-for-a-shift,inbound,answered,0,-
+2026-12-07T16:28:33Z,portal,203.0.113.215,hamza.ingleby,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-07T16:30:31Z,portal,198.51.100.207,mei.arkwell,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-07T17:15:29Z,portal,192.0.2.209,idris.quarmby,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-07T17:55:22Z,portal,203.0.113.202,lucia.fenwright,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-08T06:43:39Z,portal,203.0.113.215,hamza.ingleby,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-08T06:50:49Z,portal,198.51.100.214,anton.wexcombe,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-08T07:40:52Z,portal,198.51.100.202,dmitri.copley,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-08T07:59:43Z,portal,203.0.113.202,lucia.fenwright,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-08T08:18:50Z,office,10.57.1.21,o.farrant,pay.lanternway.example,/signin,signin,success,0,PAY-01 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-08T08:31:19Z,office,10.57.1.23,m.venn,pay.lanternway.example,/signin,signin,success,0,PAY-03 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-08T08:38:55Z,office,10.57.1.22,t.skerry,pay.lanternway.example,/signin,signin,success,0,PAY-02 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-08T08:39:25Z,portal,198.51.100.207,mei.arkwell,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-08T10:25:07Z,phone,-,m.venn,phones.lanternway.example,/call?from=mobile-ending-61&matches=no-rider&note=a-new-customer-asking-for-prices,inbound,answered,0,-
+2026-12-08T10:29:02Z,portal,192.0.2.208,aroha.dowsett,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-08T11:01:22Z,portal,203.0.113.213,samir.merrow,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-08T11:08:15Z,mail,198.51.100.213,rider-desk,mail.lanternway.example,/inbound?from=rafael.kettering@postwren.example&subject=New-lights-for-the-night-shift,receive,delivered,0,-
+2026-12-08T11:34:47Z,portal,203.0.113.206,leon.underhay,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-08T11:48:45Z,portal,192.0.2.215,sofia.brackenridge,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-08T12:26:21Z,portal,192.0.2.202,tariq.aldergrove,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-08T12:31:56Z,mail,198.51.100.213,rider-desk,mail.lanternway.example,/inbound?from=hamza.ingleby@postwren.example&subject=Holiday-dates-in-January,receive,delivered,0,-
+2026-12-08T12:33:24Z,portal,192.0.2.210,kwame.birkett,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-08T13:01:59Z,mail,192.0.2.213,rider-desk,mail.lanternway.example,/inbound?from=yuki.jessop@quillmail.example&subject=Can-I-swap-my-Saturday-shift,receive,delivered,0,-
+2026-12-08T13:08:38Z,portal,192.0.2.217,zofia.yeoward,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-08T13:13:46Z,portal,198.51.100.215,nadia.elsworth,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-08T13:14:03Z,portal,198.51.100.215,nadia.elsworth,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-08T13:39:27Z,portal,203.0.113.208,bronwen.lomax,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-08T13:40:39Z,portal,192.0.2.219,mateo.oakhurst,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-08T14:00:11Z,portal,203.0.113.217,ines.calloway,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-08T15:08:32Z,portal,203.0.113.218,yuki.jessop,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-08T16:33:47Z,phone,-,m.venn,phones.lanternway.example,/call?from=mobile-ending-22&matches=R-1001-phone-on-file&note=running-late-for-a-shift,inbound,answered,0,-
+2026-12-08T16:54:21Z,portal,198.51.100.216,olu.sedgwick,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-08T17:32:33Z,portal,192.0.2.216,elodie.northcott,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-08T17:43:04Z,portal,192.0.2.218,jonas.everleigh,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-09T06:01:22Z,portal,203.0.113.213,samir.merrow,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-09T06:05:40Z,portal,203.0.113.218,yuki.jessop,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-09T07:15:57Z,portal,192.0.2.214,petra.rusk,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-09T07:19:04Z,portal,192.0.2.216,elodie.northcott,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-09T08:06:41Z,office,10.57.1.22,t.skerry,pay.lanternway.example,/signin,signin,success,0,PAY-02 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-09T08:06:42Z,portal,198.51.100.214,anton.wexcombe,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-09T08:22:46Z,portal,198.51.100.209,carys.vyner,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-09T08:31:58Z,office,10.57.1.21,o.farrant,pay.lanternway.example,/signin,signin,success,0,PAY-01 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-09T08:35:08Z,office,10.57.1.23,m.venn,pay.lanternway.example,/signin,signin,success,0,PAY-03 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-09T08:44:44Z,mail,198.51.100.213,rider-desk,mail.lanternway.example,/inbound?from=aroha.dowsett@postwren.example&subject=Cargo-bike-needs-a-new-chain,receive,delivered,0,-
+2026-12-09T09:03:02Z,portal,203.0.113.206,leon.underhay,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-09T09:30:02Z,portal,203.0.113.219,marek.zeller,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-09T10:58:27Z,phone,-,m.venn,phones.lanternway.example,/call?from=mobile-ending-54&matches=no-rider&note=a-shop-asking-where-its-delivery-is,inbound,answered,0,-
+2026-12-09T11:03:08Z,phone,-,m.venn,phones.lanternway.example,/call?from=mobile-ending-48&matches=R-1009-phone-on-file&note=asking-when-the-zones-change,inbound,answered,0,-
+2026-12-09T11:34:07Z,portal,192.0.2.210,kwame.birkett,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-09T12:53:55Z,portal,198.51.100.216,olu.sedgwick,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-09T13:18:41Z,portal,198.51.100.202,dmitri.copley,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-09T14:09:03Z,portal,192.0.2.208,aroha.dowsett,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-09T14:24:42Z,portal,192.0.2.215,sofia.brackenridge,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-09T14:30:23Z,mail,198.51.100.213,rider-desk,mail.lanternway.example,/inbound?from=aroha.dowsett@postwren.example&subject=Which-zone-am-I-in-next-week,receive,delivered,0,-
+2026-12-09T15:27:40Z,portal,192.0.2.209,idris.quarmby,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-09T15:29:09Z,portal,192.0.2.218,jonas.everleigh,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-09T15:59:36Z,mail,192.0.2.213,rider-desk,mail.lanternway.example,/inbound?from=zofia.yeoward@quillmail.example&subject=Holiday-dates-in-January,receive,delivered,0,-
+2026-12-09T17:31:06Z,mail,192.0.2.213,payments-desk,mail.lanternway.example,/inbound?from=ines.calloway@quillmail.example&subject=Can-I-have-my-November-statement,receive,delivered,0,-
+2026-12-09T17:39:22Z,portal,203.0.113.202,lucia.fenwright,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-09T18:05:03Z,portal,198.51.100.206,agnes.penhale,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-09T18:54:34Z,portal,198.51.100.210,callum.drayton,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-09T18:55:32Z,portal,203.0.113.215,hamza.ingleby,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-10T06:07:43Z,portal,203.0.113.206,leon.underhay,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-10T06:52:04Z,portal,192.0.2.209,idris.quarmby,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-10T07:07:08Z,portal,198.51.100.215,nadia.elsworth,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-10T07:17:01Z,portal,198.51.100.210,callum.drayton,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-10T07:24:32Z,portal,203.0.113.208,bronwen.lomax,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-10T08:07:18Z,portal,192.0.2.210,kwame.birkett,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-10T08:23:49Z,portal,198.51.100.207,mei.arkwell,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-10T08:24:46Z,office,10.57.1.21,o.farrant,pay.lanternway.example,/signin,signin,success,0,PAY-01 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-10T08:38:52Z,office,10.57.1.23,m.venn,pay.lanternway.example,/signin,signin,success,0,PAY-03 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-10T08:41:17Z,office,10.57.1.22,t.skerry,pay.lanternway.example,/signin,signin,success,0,PAY-02 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-10T08:42:22Z,portal,198.51.100.202,dmitri.copley,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-10T09:31:32Z,phone,-,o.farrant,phones.lanternway.example,/call?from=mobile-ending-96&matches=R-1003-phone-on-file&note=running-late-for-a-shift,inbound,answered,0,-
+2026-12-10T09:44:05Z,mail,198.51.100.213,rider-desk,mail.lanternway.example,/inbound?from=callum.drayton@postwren.example&subject=Which-zone-am-I-in-next-week,receive,delivered,0,-
+2026-12-10T10:15:56Z,portal,203.0.113.210,freya.holbeck,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-10T11:26:03Z,portal,192.0.2.217,zofia.yeoward,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-10T11:51:26Z,portal,192.0.2.219,mateo.oakhurst,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-10T12:22:36Z,phone,-,m.venn,phones.lanternway.example,/call?from=mobile-ending-96&matches=R-1003-phone-on-file&note=running-late-for-a-shift,inbound,answered,0,-
+2026-12-10T12:47:41Z,mail,198.51.100.213,rider-desk,mail.lanternway.example,/inbound?from=callum.drayton@postwren.example&subject=Cargo-bike-needs-a-new-chain,receive,delivered,0,-
+2026-12-10T13:06:47Z,portal,198.51.100.219,hana.tennant,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-10T13:19:15Z,portal,192.0.2.214,petra.rusk,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-10T13:27:06Z,portal,192.0.2.216,elodie.northcott,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-10T14:00:05Z,portal,198.51.100.209,carys.vyner,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-10T14:45:12Z,mail,198.51.100.213,rider-desk,mail.lanternway.example,/inbound?from=idris.quarmby@postwren.example&subject=New-lights-for-the-night-shift,receive,delivered,0,-
+2026-12-10T15:49:00Z,portal,203.0.113.213,samir.merrow,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-10T15:50:17Z,portal,198.51.100.216,olu.sedgwick,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-10T16:03:48Z,portal,203.0.113.215,hamza.ingleby,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-10T17:11:46Z,portal,203.0.113.202,lucia.fenwright,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-10T17:29:09Z,portal,192.0.2.218,jonas.everleigh,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-10T17:45:45Z,portal,198.51.100.214,anton.wexcombe,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-10T18:18:59Z,portal,192.0.2.215,sofia.brackenridge,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-10T18:36:26Z,portal,192.0.2.208,aroha.dowsett,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-10T18:36:45Z,portal,192.0.2.208,aroha.dowsett,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-11T06:08:29Z,portal,198.51.100.216,olu.sedgwick,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-11T06:33:08Z,portal,198.51.100.209,carys.vyner,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-11T07:57:15Z,portal,203.0.113.219,marek.zeller,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-11T08:11:46Z,office,10.57.1.23,m.venn,pay.lanternway.example,/signin,signin,success,0,PAY-03 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-11T08:15:39Z,portal,192.0.2.218,jonas.everleigh,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-11T08:23:19Z,office,10.57.1.21,o.farrant,pay.lanternway.example,/signin,signin,success,0,PAY-01 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-11T08:27:38Z,office,10.57.1.22,t.skerry,pay.lanternway.example,/signin,signin,success,0,PAY-02 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-11T09:01:40Z,portal,192.0.2.217,zofia.yeoward,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-11T09:12:41Z,portal,192.0.2.214,petra.rusk,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-11T10:00:00Z,office,10.57.0.10,payrun,pay.lanternway.example,/run?name=friday-rider-payments&payments=30,run,success,0,-
+2026-12-11T10:31:27Z,portal,198.51.100.207,mei.arkwell,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-11T11:45:03Z,portal,198.51.100.208,emeka.garrick,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-11T11:57:10Z,portal,192.0.2.209,idris.quarmby,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-11T12:37:28Z,phone,-,m.venn,phones.lanternway.example,/call?from=mobile-ending-63&matches=R-1024-phone-on-file&note=a-puncture;-needs-cover,inbound,answered,0,-
+2026-12-11T12:45:55Z,phone,-,m.venn,phones.lanternway.example,/call?from=mobile-ending-78&matches=no-rider&note=a-shop-asking-where-its-delivery-is,inbound,answered,0,-
+2026-12-11T13:07:57Z,portal,192.0.2.202,tariq.aldergrove,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-11T13:39:02Z,portal,192.0.2.216,elodie.northcott,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-11T14:02:46Z,portal,203.0.113.218,yuki.jessop,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-11T14:02:57Z,mail,192.0.2.213,rider-desk,mail.lanternway.example,/inbound?from=hana.tennant@quillmail.example&subject=Can-I-swap-my-Saturday-shift,receive,delivered,0,-
+2026-12-11T14:03:06Z,portal,203.0.113.218,yuki.jessop,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-11T14:19:56Z,mail,198.51.100.213,rider-desk,mail.lanternway.example,/inbound?from=anton.wexcombe@postwren.example&subject=Can-I-swap-my-Saturday-shift,receive,delivered,0,-
+2026-12-11T14:53:26Z,mail,198.51.100.213,rider-desk,mail.lanternway.example,/inbound?from=sofia.brackenridge@postwren.example&subject=Cargo-bike-needs-a-new-chain,receive,delivered,0,-
+2026-12-11T15:39:53Z,portal,203.0.113.202,lucia.fenwright,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-11T15:56:36Z,portal,203.0.113.206,leon.underhay,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-11T16:19:08Z,portal,192.0.2.206,rafael.kettering,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-11T16:23:31Z,portal,203.0.113.215,hamza.ingleby,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-11T17:31:29Z,portal,192.0.2.215,sofia.brackenridge,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-11T17:36:24Z,portal,192.0.2.219,mateo.oakhurst,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-11T18:18:27Z,portal,198.51.100.214,anton.wexcombe,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-12T06:15:11Z,portal,192.0.2.216,elodie.northcott,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-12T06:18:54Z,portal,192.0.2.217,zofia.yeoward,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-12T07:00:29Z,portal,203.0.113.202,lucia.fenwright,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-12T07:15:24Z,portal,192.0.2.206,rafael.kettering,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-12T07:45:58Z,portal,203.0.113.210,freya.holbeck,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-12T08:10:57Z,portal,198.51.100.210,callum.drayton,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-12T08:14:33Z,portal,198.51.100.216,olu.sedgwick,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-12T08:23:20Z,portal,192.0.2.215,sofia.brackenridge,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-12T10:25:35Z,portal,203.0.113.217,ines.calloway,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-12T10:29:26Z,portal,198.51.100.207,mei.arkwell,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-12T10:34:26Z,portal,192.0.2.210,kwame.birkett,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-12T10:40:28Z,portal,192.0.2.219,mateo.oakhurst,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-12T10:49:04Z,portal,198.51.100.215,nadia.elsworth,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-12T11:09:06Z,portal,198.51.100.219,hana.tennant,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-12T11:30:03Z,portal,198.51.100.206,agnes.penhale,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-12T12:01:24Z,portal,203.0.113.218,yuki.jessop,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-12T12:21:15Z,portal,203.0.113.206,leon.underhay,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-12T13:00:21Z,portal,198.51.100.214,anton.wexcombe,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-12T13:22:17Z,portal,198.51.100.208,emeka.garrick,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-12T13:27:25Z,portal,198.51.100.202,dmitri.copley,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-12T14:33:52Z,portal,192.0.2.209,idris.quarmby,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-12T14:34:54Z,portal,203.0.113.219,marek.zeller,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-12T15:01:46Z,portal,203.0.113.215,hamza.ingleby,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-13T06:11:38Z,portal,192.0.2.208,aroha.dowsett,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-13T08:06:26Z,portal,203.0.113.210,freya.holbeck,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-13T08:26:03Z,portal,203.0.113.208,bronwen.lomax,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-13T08:58:44Z,portal,198.51.100.206,agnes.penhale,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-13T09:03:47Z,portal,198.51.100.208,emeka.garrick,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-13T09:08:00Z,portal,192.0.2.219,mateo.oakhurst,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-13T10:24:07Z,portal,192.0.2.214,petra.rusk,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-13T10:39:06Z,portal,192.0.2.210,kwame.birkett,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-13T10:44:40Z,portal,192.0.2.209,idris.quarmby,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-13T11:46:12Z,portal,198.51.100.214,anton.wexcombe,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-13T12:01:22Z,portal,192.0.2.218,jonas.everleigh,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-13T12:45:43Z,portal,203.0.113.217,ines.calloway,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-13T12:55:21Z,portal,192.0.2.206,rafael.kettering,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-13T13:08:38Z,portal,198.51.100.210,callum.drayton,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-13T13:42:28Z,portal,203.0.113.219,marek.zeller,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-13T16:21:01Z,portal,203.0.113.206,leon.underhay,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-13T16:23:25Z,portal,198.51.100.215,nadia.elsworth,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-13T17:49:58Z,portal,192.0.2.202,tariq.aldergrove,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-13T18:50:58Z,portal,198.51.100.202,dmitri.copley,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-14T06:36:17Z,portal,192.0.2.219,mateo.oakhurst,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-14T08:13:52Z,office,10.57.1.21,o.farrant,pay.lanternway.example,/signin,signin,success,0,PAY-01 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-14T08:15:25Z,portal,192.0.2.210,kwame.birkett,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-14T08:16:27Z,office,10.57.1.23,m.venn,pay.lanternway.example,/signin,signin,success,0,PAY-03 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-14T08:18:56Z,office,10.57.1.22,t.skerry,pay.lanternway.example,/signin,signin,success,0,PAY-02 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-14T08:34:07Z,portal,198.51.100.219,hana.tennant,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-14T08:44:10Z,portal,198.51.100.214,anton.wexcombe,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-14T09:37:50Z,portal,192.0.2.218,jonas.everleigh,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-14T09:45:36Z,mail,198.51.100.213,rider-desk,mail.lanternway.example,/inbound?from=bronwen.lomax@postwren.example&subject=Late-drop-on-Mill-Lane-explained,receive,delivered,0,-
+2026-12-14T10:21:22Z,portal,198.51.100.210,callum.drayton,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-14T10:42:46Z,portal,203.0.113.213,samir.merrow,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-14T10:56:35Z,portal,198.51.100.206,agnes.penhale,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-14T11:12:20Z,portal,192.0.2.217,zofia.yeoward,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-14T11:39:32Z,portal,198.51.100.207,mei.arkwell,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-14T11:42:28Z,portal,198.51.100.215,nadia.elsworth,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-14T11:50:15Z,portal,192.0.2.208,aroha.dowsett,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-14T12:30:45Z,phone,-,m.venn,phones.lanternway.example,/call?from=mobile-ending-57&matches=no-rider&note=a-shop-asking-where-its-delivery-is,inbound,answered,0,-
+2026-12-14T12:32:13Z,portal,198.51.100.216,olu.sedgwick,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-14T13:25:24Z,mail,192.0.2.213,rider-desk,mail.lanternway.example,/inbound?from=agnes.penhale@quillmail.example&subject=New-lights-for-the-night-shift,receive,delivered,0,-
+2026-12-14T13:35:31Z,phone,-,o.farrant,phones.lanternway.example,/call?from=mobile-ending-48&matches=R-1009-phone-on-file&note=a-puncture;-needs-cover,inbound,answered,0,-
+2026-12-14T14:21:56Z,portal,203.0.113.210,freya.holbeck,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-14T14:33:20Z,portal,192.0.2.216,elodie.northcott,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-14T15:10:12Z,portal,203.0.113.202,lucia.fenwright,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-14T15:18:15Z,mail,198.51.100.213,rider-desk,mail.lanternway.example,/inbound?from=mateo.oakhurst@postwren.example&subject=Which-zone-am-I-in-next-week,receive,delivered,0,-
+2026-12-14T15:34:58Z,portal,192.0.2.214,petra.rusk,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-14T16:39:40Z,portal,203.0.113.219,marek.zeller,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-14T18:26:07Z,portal,203.0.113.215,hamza.ingleby,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-14T18:51:46Z,portal,192.0.2.215,sofia.brackenridge,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-14T18:52:11Z,portal,192.0.2.215,sofia.brackenridge,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-14T18:55:34Z,portal,192.0.2.206,rafael.kettering,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-15T07:03:39Z,portal,198.51.100.210,callum.drayton,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-15T07:08:41Z,portal,192.0.2.219,mateo.oakhurst,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-15T07:44:30Z,portal,203.0.113.206,leon.underhay,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-15T08:10:33Z,portal,203.0.113.210,freya.holbeck,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-15T08:25:35Z,office,10.57.1.22,t.skerry,pay.lanternway.example,/signin,signin,success,0,PAY-02 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-15T08:31:50Z,office,10.57.1.23,m.venn,pay.lanternway.example,/signin,signin,success,0,PAY-03 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-15T08:43:05Z,office,10.57.1.21,o.farrant,pay.lanternway.example,/signin,signin,success,0,PAY-01 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-15T09:21:01Z,portal,203.0.113.215,hamza.ingleby,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-15T09:37:00Z,portal,198.51.100.202,dmitri.copley,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-15T09:53:43Z,portal,192.0.2.216,elodie.northcott,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-15T10:29:30Z,portal,198.51.100.207,mei.arkwell,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-15T10:47:27Z,portal,192.0.2.202,tariq.aldergrove,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-15T10:56:40Z,portal,198.51.100.215,nadia.elsworth,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-15T10:57:32Z,portal,192.0.2.206,rafael.kettering,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-15T11:12:55Z,portal,192.0.2.218,jonas.everleigh,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-15T11:19:14Z,portal,203.0.113.219,marek.zeller,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-15T11:44:16Z,mail,192.0.2.213,rider-desk,mail.lanternway.example,/inbound?from=jonas.everleigh@quillmail.example&subject=Can-I-swap-my-Saturday-shift,receive,delivered,0,-
+2026-12-15T12:39:20Z,portal,198.51.100.209,carys.vyner,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-15T12:47:01Z,portal,198.51.100.208,emeka.garrick,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-15T12:49:28Z,portal,192.0.2.215,sofia.brackenridge,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-15T14:07:08Z,phone,-,m.venn,phones.lanternway.example,/call?from=mobile-ending-53&matches=R-1014-phone-on-file&note=asking-about-next-week's-shifts,inbound,answered,0,-
+2026-12-15T14:35:35Z,portal,198.51.100.206,agnes.penhale,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-15T15:40:30Z,mail,198.51.100.213,rider-desk,mail.lanternway.example,/inbound?from=callum.drayton@postwren.example&subject=New-lights-for-the-night-shift,receive,delivered,0,-
+2026-12-15T15:58:04Z,portal,203.0.113.218,yuki.jessop,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-15T16:00:34Z,portal,192.0.2.217,zofia.yeoward,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-15T16:12:48Z,mail,192.0.2.213,rider-desk,mail.lanternway.example,/inbound?from=carys.vyner@quillmail.example&subject=Can-I-swap-my-Saturday-shift,receive,delivered,0,-
+2026-12-15T16:29:57Z,phone,-,m.venn,phones.lanternway.example,/call?from=mobile-ending-80&matches=R-1005-phone-on-file&note=a-parcel-nobody-was-in-for,inbound,answered,0,-
+2026-12-15T16:50:21Z,portal,192.0.2.210,kwame.birkett,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-15T17:48:33Z,portal,192.0.2.208,aroha.dowsett,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-15T18:04:40Z,portal,203.0.113.202,lucia.fenwright,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-16T06:36:37Z,portal,192.0.2.202,tariq.aldergrove,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-16T07:01:48Z,portal,203.0.113.210,freya.holbeck,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-16T07:38:37Z,portal,198.51.100.214,anton.wexcombe,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-16T08:16:28Z,office,10.57.1.23,m.venn,pay.lanternway.example,/signin,signin,success,0,PAY-03 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-16T08:26:08Z,office,10.57.1.21,o.farrant,pay.lanternway.example,/signin,signin,success,0,PAY-01 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-16T08:30:09Z,office,10.57.1.22,t.skerry,pay.lanternway.example,/signin,signin,success,0,PAY-02 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-16T08:33:26Z,portal,198.51.100.206,agnes.penhale,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-16T09:26:30Z,portal,203.0.113.202,lucia.fenwright,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-16T10:04:03Z,mail,198.51.100.213,rider-desk,mail.lanternway.example,/inbound?from=nadia.elsworth@postwren.example&subject=Cargo-bike-needs-a-new-chain,receive,delivered,0,-
+2026-12-16T10:31:41Z,portal,198.51.100.208,emeka.garrick,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-16T10:54:40Z,portal,198.51.100.216,olu.sedgwick,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-16T10:57:50Z,phone,-,m.venn,phones.lanternway.example,/call?from=mobile-ending-68&matches=R-1029-phone-on-file&note=running-late-for-a-shift,inbound,answered,0,-
+2026-12-16T11:30:54Z,portal,198.51.100.210,callum.drayton,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-16T11:49:32Z,portal,192.0.2.218,jonas.everleigh,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-16T11:54:52Z,portal,203.0.113.206,leon.underhay,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-16T12:45:59Z,portal,192.0.2.209,idris.quarmby,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-16T13:02:42Z,mail,198.51.100.213,rider-desk,mail.lanternway.example,/inbound?from=olu.sedgwick@postwren.example&subject=Lost-a-delivery-bag,receive,delivered,0,-
+2026-12-16T13:09:16Z,portal,198.51.100.202,dmitri.copley,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-16T13:32:23Z,portal,198.51.100.209,carys.vyner,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-16T14:03:45Z,portal,198.51.100.215,nadia.elsworth,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-16T14:59:55Z,portal,192.0.2.216,elodie.northcott,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-16T15:20:09Z,phone,-,m.venn,phones.lanternway.example,/call?from=mobile-ending-68&matches=R-1029-phone-on-file&note=a-puncture;-needs-cover,inbound,answered,0,-
+2026-12-16T16:26:40Z,mail,192.0.2.213,rider-desk,mail.lanternway.example,/inbound?from=kwame.birkett@quillmail.example&subject=New-lights-for-the-night-shift,receive,delivered,0,-
+2026-12-16T16:52:33Z,portal,203.0.113.213,samir.merrow,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-16T17:17:02Z,portal,198.51.100.219,hana.tennant,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-16T17:18:28Z,portal,192.0.2.208,aroha.dowsett,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-16T17:47:07Z,portal,192.0.2.215,sofia.brackenridge,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-16T17:59:05Z,portal,192.0.2.217,zofia.yeoward,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-16T18:40:42Z,portal,203.0.113.218,yuki.jessop,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-16T18:42:14Z,portal,192.0.2.214,petra.rusk,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-16T22:41:05Z,portal,203.0.113.207,sofia.brackenridge,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:41:30Z,portal,203.0.113.207,sofia.brackenridge,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:41:48Z,portal,203.0.113.207,sofia.brackenridge,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:41:58Z,portal,203.0.113.207,aroha.dowsett,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:42:20Z,portal,203.0.113.207,aroha.dowsett,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:42:32Z,portal,203.0.113.207,aroha.dowsett,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:42:45Z,portal,203.0.113.207,hamza.ingleby,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:42:59Z,portal,203.0.113.207,hamza.ingleby,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:43:18Z,portal,203.0.113.207,hamza.ingleby,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:43:43Z,portal,203.0.113.207,zofia.yeoward,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:43:53Z,portal,203.0.113.207,zofia.yeoward,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:44:06Z,portal,203.0.113.207,zofia.yeoward,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:44:28Z,portal,203.0.113.207,dmitri.copley,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:44:49Z,portal,203.0.113.207,dmitri.copley,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:45:04Z,portal,203.0.113.207,mei.arkwell,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:45:13Z,portal,203.0.113.207,mei.arkwell,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:45:29Z,portal,203.0.113.207,mei.arkwell,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:45:39Z,portal,203.0.113.207,rafael.kettering,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:45:51Z,portal,203.0.113.207,rafael.kettering,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:46:13Z,portal,203.0.113.207,rafael.kettering,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:46:36Z,portal,203.0.113.207,carys.vyner,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:46:55Z,portal,203.0.113.207,carys.vyner,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:47:25Z,portal,203.0.113.207,olu.sedgwick,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:47:42Z,portal,203.0.113.207,olu.sedgwick,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:48:01Z,portal,203.0.113.207,olu.sedgwick,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:48:35Z,portal,203.0.113.207,idris.quarmby,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:48:45Z,portal,203.0.113.207,idris.quarmby,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:48:56Z,portal,203.0.113.207,emeka.garrick,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:49:06Z,portal,203.0.113.207,emeka.garrick,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:49:30Z,portal,203.0.113.207,emeka.garrick,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:50:05Z,portal,203.0.113.207,samir.merrow,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:50:21Z,portal,203.0.113.207,samir.merrow,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:50:33Z,portal,203.0.113.207,samir.merrow,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:50:52Z,portal,203.0.113.207,bronwen.lomax,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:51:04Z,portal,203.0.113.207,bronwen.lomax,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:51:22Z,portal,203.0.113.207,callum.drayton,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:51:33Z,portal,203.0.113.207,callum.drayton,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:51:58Z,portal,203.0.113.207,callum.drayton,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:52:48Z,portal,203.0.113.207,mateo.oakhurst,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:53:06Z,portal,203.0.113.207,mateo.oakhurst,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:53:27Z,portal,203.0.113.207,elodie.northcott,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:53:38Z,portal,203.0.113.207,elodie.northcott,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:53:58Z,portal,203.0.113.207,elodie.northcott,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:54:33Z,portal,203.0.113.207,freya.holbeck,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:54:46Z,portal,203.0.113.207,freya.holbeck,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:55:11Z,portal,203.0.113.207,freya.holbeck,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:55:27Z,portal,203.0.113.207,anton.wexcombe,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:55:51Z,portal,203.0.113.207,anton.wexcombe,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:56:09Z,portal,203.0.113.207,anton.wexcombe,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:56:27Z,portal,203.0.113.207,lucia.fenwright,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:56:50Z,portal,203.0.113.207,lucia.fenwright,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:57:07Z,portal,203.0.113.207,petra.rusk,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:57:29Z,portal,203.0.113.207,petra.rusk,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:57:43Z,portal,203.0.113.207,petra.rusk,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:58:08Z,portal,203.0.113.207,hana.tennant,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:58:19Z,portal,203.0.113.207,hana.tennant,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:58:28Z,portal,203.0.113.207,ines.calloway,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:58:46Z,portal,203.0.113.207,ines.calloway,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:59:11Z,portal,203.0.113.207,ines.calloway,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:59:28Z,portal,203.0.113.207,yuki.jessop,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:59:39Z,portal,203.0.113.207,yuki.jessop,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T22:59:58Z,portal,203.0.113.207,yuki.jessop,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T23:00:09Z,portal,203.0.113.207,nadia.elsworth,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T23:00:26Z,portal,203.0.113.207,nadia.elsworth,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T23:00:49Z,portal,203.0.113.207,leon.underhay,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T23:01:12Z,portal,203.0.113.207,leon.underhay,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T23:01:33Z,portal,203.0.113.207,leon.underhay,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T23:01:54Z,portal,203.0.113.207,kwame.birkett,riders.lanternway.example,/signin,signin,failure,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-16T23:02:11Z,portal,203.0.113.207,kwame.birkett,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-17T06:48:33Z,portal,192.0.2.218,jonas.everleigh,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-17T06:49:06Z,portal,203.0.113.215,hamza.ingleby,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-17T06:52:03Z,portal,192.0.2.214,petra.rusk,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-17T07:07:51Z,portal,192.0.2.206,rafael.kettering,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-17T07:31:07Z,portal,192.0.2.210,kwame.birkett,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-17T08:06:27Z,office,10.57.1.21,o.farrant,pay.lanternway.example,/signin,signin,success,0,PAY-01 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-17T08:10:25Z,office,10.57.1.23,m.venn,pay.lanternway.example,/signin,signin,success,0,PAY-03 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-17T08:16:41Z,office,10.57.1.22,t.skerry,pay.lanternway.example,/signin,signin,success,0,PAY-02 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-17T09:19:20Z,portal,192.0.2.209,idris.quarmby,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-17T10:17:36Z,portal,198.51.100.202,dmitri.copley,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-17T10:26:48Z,portal,203.0.113.206,leon.underhay,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-17T11:16:59Z,phone,-,m.venn,phones.lanternway.example,/call?from=mobile-ending-43&matches=R-1004-phone-on-file&note=asking-about-next-week's-shifts,inbound,answered,0,-
+2026-12-17T11:48:22Z,mail,203.0.113.216,payments-desk,mail.lanternway.example,/inbound?from=ines.calloway@quill-mail.example&subject=New-bank-details-before-Friday;-to-confirm-ring-my-new-mobile-ending-83,receive,delivered,0,-
+2026-12-17T12:47:29Z,phone,-,m.venn,phones.lanternway.example,/call?from=mobile-ending-10&matches=R-1025-phone-on-file&note=a-parcel-nobody-was-in-for,inbound,answered,0,-
+2026-12-17T12:59:09Z,portal,198.51.100.210,callum.drayton,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-17T13:08:36Z,portal,192.0.2.202,tariq.aldergrove,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-17T13:52:00Z,mail,198.51.100.213,rider-desk,mail.lanternway.example,/inbound?from=olu.sedgwick@postwren.example&subject=Can-I-swap-my-Saturday-shift,receive,delivered,0,-
+2026-12-17T14:01:56Z,portal,203.0.113.207,callum.drayton,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-17T14:03:12Z,portal,203.0.113.207,callum.drayton,riders.lanternway.example,/account/bank-details,update,success,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-17T14:03:16Z,mail,10.57.0.10,portal-notices,mail.lanternway.example,/send?to=callum.drayton@postwren.example&subject=Your-bank-details-were-changed,send,delivered,0,-
+2026-12-17T14:06:11Z,portal,203.0.113.207,olu.sedgwick,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-17T14:07:40Z,portal,203.0.113.207,olu.sedgwick,riders.lanternway.example,/account/bank-details,update,success,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-17T14:07:44Z,mail,10.57.0.10,portal-notices,mail.lanternway.example,/send?to=olu.sedgwick@postwren.example&subject=Your-bank-details-were-changed,send,delivered,0,-
+2026-12-17T14:10:33Z,phone,-,m.venn,phones.lanternway.example,/call?from=mobile-ending-74&matches=R-1017-phone-on-file&note=moving-bank;-told-she-can-change-her-details-in-the-portal,inbound,answered,0,-
+2026-12-17T14:10:54Z,portal,203.0.113.207,kwame.birkett,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-17T14:12:05Z,portal,203.0.113.207,kwame.birkett,riders.lanternway.example,/account/bank-details,update,success,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-17T14:12:09Z,mail,10.57.0.10,portal-notices,mail.lanternway.example,/send?to=kwame.birkett@quillmail.example&subject=Your-bank-details-were-changed,send,delivered,0,-
+2026-12-17T14:15:50Z,phone,-,t.skerry,phones.lanternway.example,/call?to=mobile-ending-83&matches=no-rider&note=confirming-the-bank-change-R-1005-asked-for-by-email,outbound,answered,0,-
+2026-12-17T14:19:30Z,office,10.57.1.22,t.skerry,pay.lanternway.example,/payee/R-1005/bank-details?asked-by=email&confirmed-by=call-to-mobile-ending-83,update,success,0,PAY-02 Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/126.0
+2026-12-17T14:19:34Z,mail,10.57.0.10,portal-notices,mail.lanternway.example,/send?to=ines.calloway@quillmail.example&subject=Your-bank-details-were-changed,send,delivered,0,-
+2026-12-17T14:21:16Z,portal,203.0.113.207,carys.vyner,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-17T14:22:48Z,portal,203.0.113.207,carys.vyner,riders.lanternway.example,/account/bank-details,update,success,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-17T14:22:52Z,mail,10.57.0.10,portal-notices,mail.lanternway.example,/send?to=carys.vyner@quillmail.example&subject=Your-bank-details-were-changed,send,delivered,0,-
+2026-12-17T14:26:03Z,portal,203.0.113.208,bronwen.lomax,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-17T14:27:16Z,portal,203.0.113.208,bronwen.lomax,riders.lanternway.example,/account/bank-details,update,success,0,Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Safari/604.1
+2026-12-17T14:27:20Z,mail,10.57.0.10,portal-notices,mail.lanternway.example,/send?to=bronwen.lomax@postwren.example&subject=Your-bank-details-were-changed,send,delivered,0,-
+2026-12-17T14:32:08Z,portal,203.0.113.207,emeka.garrick,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-17T14:33:09Z,portal,203.0.113.207,emeka.garrick,riders.lanternway.example,/account/bank-details,update,success,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-17T14:33:13Z,mail,10.57.0.10,portal-notices,mail.lanternway.example,/send?to=emeka.garrick@postwren.example&subject=Your-bank-details-were-changed,send,delivered,0,-
+2026-12-17T14:39:46Z,portal,203.0.113.207,elodie.northcott,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-17T14:41:27Z,portal,203.0.113.207,elodie.northcott,riders.lanternway.example,/account/bank-details,update,success,0,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Firefox/102.0
+2026-12-17T14:41:31Z,mail,10.57.0.10,portal-notices,mail.lanternway.example,/send?to=elodie.northcott@quillmail.example&subject=Your-bank-details-were-changed,send,delivered,0,-
+2026-12-17T15:01:40Z,portal,198.51.100.214,anton.wexcombe,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 13; SM-A546B) Chrome/125.0 Mobile
+2026-12-17T15:04:19Z,portal,192.0.2.215,sofia.brackenridge,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-17T15:18:18Z,portal,192.0.2.217,zofia.yeoward,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile
+2026-12-17T15:49:50Z,mail,192.0.2.213,rider-desk,mail.lanternway.example,/inbound?from=zofia.yeoward@quillmail.example&subject=Cargo-bike-needs-a-new-chain,receive,delivered,0,-
+2026-12-17T16:16:40Z,portal,203.0.113.218,yuki.jessop,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1
+2026-12-17T16:22:45Z,portal,203.0.113.210,freya.holbeck,riders.lanternway.example,/signin,signin,success,0,Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/126.0 Mobile

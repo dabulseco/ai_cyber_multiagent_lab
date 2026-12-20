@@ -18,6 +18,8 @@ from core.lab.agent import AgentConsole
 from core.lab.alerts import CHECKS as ALERT_CHECKS
 from core.lab.alerts import TUNING_CHECKS
 from core.lab.alerts import AlertQueue
+from core.lab.apps import CHECKS as APPS_CHECKS
+from core.lab.apps import AppsConsole
 from core.lab.attack import CHECKS as ATTACK_CHECKS
 from core.lab.attack import AttackBoard
 from core.lab.backup import CHECKS as BACKUP_CHECKS
@@ -35,6 +37,8 @@ from core.lab.netconfig import NetConfig
 from core.lab.network import Network, _net, port_range
 from core.lab.patch import CHECKS as PATCH_CHECKS
 from core.lab.patch import PatchManager
+from core.lab.payments import CHECKS as PAYMENTS_CHECKS
+from core.lab.payments import PaymentsConsole
 from core.lab.pcap import Capture
 from core.lab.tickets import CHECKS as TICKET_CHECKS
 from core.lab.tickets import TicketQueue
@@ -99,7 +103,10 @@ class World:
                  directory: Optional[Directory] = None, tickets: Optional[TicketQueue] = None,
                  netconfig: Optional[NetConfig] = None, backup: Optional[Backups] = None,
                  patch: Optional[PatchManager] = None, mdm: Optional[DeviceManager] = None,
-                 alerts: Optional[AlertQueue] = None, agents: Optional[AgentConsole] = None):
+                 alerts: Optional[AlertQueue] = None, agents: Optional[AgentConsole] = None,
+                 apps: Optional[AppsConsole] = None, payments: Optional[PaymentsConsole] = None):
+        self.payments = payments  # only worlds for the payments console have one
+        self.apps = apps  # only worlds for the connected apps console have one
         self.alerts = alerts  # only worlds for the alert queue have one
         self.agents = agents  # only worlds for the AI agent console have one
         self.patch = patch  # only worlds for the patch manager have one
@@ -150,6 +157,8 @@ class World:
             mdm=DeviceManager.from_spec(spec["mdm"]) if "mdm" in spec else None,
             alerts=AlertQueue.from_spec(spec["alerts"]) if "alerts" in spec else None,
             agents=AgentConsole.from_spec(spec["agents"]) if "agents" in spec else None,
+            apps=AppsConsole.from_spec(spec["apps"]) if "apps" in spec else None,
+            payments=PaymentsConsole.from_spec(spec["payments"]) if "payments" in spec else None,
         )
         # A reply on a ticket can depend on any tool's state, so the whole world has to be able to read its conditions.
         for name, value in (world.tickets.conditions() if world.tickets is not None else []):
@@ -158,6 +167,12 @@ class World:
         for name, value in (world.alerts.conditions() if world.alerts is not None else []):
             if not world.can_check(name, value):
                 raise ValueError(f"alerts: a follow-up depends on the check '{name[:40]}', which this world cannot read")
+        for name, value in (world.apps.conditions() if world.apps is not None else []):
+            if not world.can_check(name, value):
+                raise ValueError(f"apps: a follow-up depends on the check '{name[:40]}', which this world cannot read")
+        for name, value in (world.payments.conditions() if world.payments is not None else []):
+            if not world.can_check(name, value):
+                raise ValueError(f"payments: a follow-up depends on the check '{name[:40]}', which this world cannot read")
         return world
 
     # ---- response actions -------------------------------------------------
@@ -224,6 +239,8 @@ class World:
         # Replies on tickets are decided first, on the state the student left, before any other tool moves on.
         extra = self.tickets.reveal_followups(self._holds) if self.tickets is not None else 0
         extra += self.alerts.reveal_followups(self._holds) if self.alerts is not None else 0
+        extra += self.apps.reveal_followups(self._holds) if self.apps is not None else 0
+        extra += self.payments.reveal_followups(self._holds) if self.payments is not None else 0
         extra += sum(section.reveal_followups()
                      for section in (self.edr, self.mail, self.vulns, self.attack, self.timeline, self.directory,
                                      self.netconfig, self.backup, self.patch, self.mdm, self.agents)
@@ -251,7 +268,8 @@ class World:
         return ((EDR_CHECKS, self.edr), (MAIL_CHECKS, self.mail), (VULN_CHECKS, self.vulns), (ATTACK_CHECKS, self.attack),
                 (TIMELINE_CHECKS, self.timeline), (DIRECTORY_CHECKS, self.directory), (TICKET_CHECKS, self.tickets),
                 (NETCONFIG_CHECKS, self.netconfig), (BACKUP_CHECKS, self.backup), (PATCH_CHECKS, self.patch),
-                (MDM_CHECKS, self.mdm), (ALERT_CHECKS + TUNING_CHECKS, self.alerts), (AGENT_CHECKS, self.agents))
+                (MDM_CHECKS, self.mdm), (ALERT_CHECKS + TUNING_CHECKS, self.alerts), (AGENT_CHECKS, self.agents),
+                (APPS_CHECKS, self.apps), (PAYMENTS_CHECKS, self.payments))
 
     def can_check(self, name, value) -> bool:
         """Whether this world can read the check: it knows the name, and the value names only things the world has."""
@@ -337,4 +355,10 @@ class World:
             built = self.agents.snapshot()
             snap["agent_marks"], snap["agent_settings"] = built["marks"], built["settings"]
             snap["agent_keys"], snap["agent_preserved"] = built["keys"], built["preserved"]
+        if self.apps is not None:
+            built = self.apps.snapshot()
+            snap["app_marks"], snap["app_settings"], snap["app_preserved"] = built["marks"], built["settings"], built["preserved"]
+        if self.payments is not None:
+            built = self.payments.snapshot()
+            snap["payment_groups"], snap["payment_holds"], snap["payee_changes"] = built["groups"], built["holds"], built["payees"]
         return snap

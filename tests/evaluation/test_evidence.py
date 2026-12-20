@@ -97,3 +97,74 @@ def test_rule_settings_and_settings_tried_are_shown_for_an_alert_queue_exercise(
     assert list(old[first].state_tables) == ["Alert decisions"]
     assert step_evidence(_snapshot_events("s1_orient", snapshot), load())["s1_orient"].state_tables == {}
     assert step_evidence(_snapshot_events(first, {"rule_trials": "x", "rule_settings": [5, None]}), exercise)[first].state_tables == {}
+
+
+def _apps_exercise(tmp_path):
+    import json
+
+    from core.lab.exercise import load_exercise
+    key = {"expected_answer": "yes", "accept_terms": [["yes"]], "leak_terms": []}
+    data = {"id": "apps_ex", "title": "Apps", "track": "cyber", "tool": "apps", "scenario_id": "x", "world": "w", "tools": ["apps", "siem"],
+            "steps": [{"id": "a1", "phase": "defend", "prompt": "What?", "response_type": "fact", "criterion_id": None}],
+            "rubric": {"criteria": []}, "answer_key": {"a1": key}}
+    path = tmp_path / "apps_ex.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    return load_exercise(path)
+
+
+def test_marked_sign_ins_app_settings_and_preserved_records_are_shown_for_a_connected_apps_exercise(tmp_path):
+    snapshot = {
+        "app_marks": [{"signin": "S-103", "mark": "outside", "reason": "An address it never used."}],
+        "app_settings": [{"app": "LoadPlan", "state": "on", "permissions": ["read the job calendar", "read the shared drive"],
+                          "keys": ["k1 (replaced)", "k2 (removed)"], "restricted_to": "198.51.100.0/28"},
+                         {"app": "OldPoll", "state": "off", "permissions": [], "keys": [], "restricted_to": ""}],
+        "app_preserved": [{"app": "LoadPlan"}],
+    }
+    exercise = _apps_exercise(tmp_path)
+    tables = step_evidence(_snapshot_events("a1", snapshot), exercise)["a1"].state_tables
+    assert list(tables) == ["Marked sign-ins", "App settings", "Preserved records"]
+    assert tables["Marked sign-ins"] == snapshot["app_marks"] and tables["Preserved records"] == snapshot["app_preserved"]
+    assert tables["App settings"][0] == {"app": "LoadPlan", "state": "on", "permissions": "['read the job calendar', 'read the shared drive']",
+                                         "keys": "['k1 (replaced)', 'k2 (removed)']", "restricted_to": "198.51.100.0/28"}
+    assert len(tables["App settings"]) == 2
+    # Before anything is marked or preserved only the settings are shown.
+    early = step_evidence(_snapshot_events("a1", dict(snapshot, app_marks=[], app_preserved=[])), exercise)["a1"].state_tables
+    assert list(early) == ["App settings"]
+    # A session file written before the console has none of the keys, and an exercise without the console shows none of the tables.
+    assert step_evidence(_snapshot_events("a1", {"blocked_ips": []}), exercise)["a1"].state_tables == {}
+    assert step_evidence(_snapshot_events("s1_orient", snapshot), load())["s1_orient"].state_tables == {}
+    assert step_evidence(_snapshot_events("a1", {"app_marks": "x", "app_settings": [5, None], "app_preserved": None}),
+                         exercise)["a1"].state_tables == {}
+
+
+def test_groups_payments_and_payees_are_shown_for_a_payments_console_exercise(tmp_path):
+    import json
+
+    from core.lab.exercise import load_exercise
+    key = {"expected_answer": "yes", "accept_terms": [["yes"]], "leak_terms": []}
+    data = {"id": "pay_ex", "title": "Payments", "track": "cyber", "tool": "payments", "scenario_id": "x", "world": "w",
+            "tools": ["payments", "siem"],
+            "steps": [{"id": "p1", "phase": "defend", "prompt": "What?", "response_type": "fact", "criterion_id": None}],
+            "rubric": {"criteria": []}, "answer_key": {"p1": key}}
+    path = tmp_path / "pay_ex.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    exercise = load_exercise(path)
+    snapshot = {
+        "payment_groups": [{"group": "G-1", "changes": ["C-1", "C-3"]}],
+        "payment_holds": [{"payment": "P-2", "payee": "R-2", "state": "held"}, {"payment": "P-4", "payee": "R-4", "state": "released"}],
+        "payee_changes": [{"payee": "R-1", "restored": True, "locked": True, "contacted": ["phone on file", "email on file"]},
+                          {"payee": "R-2", "restored": False, "locked": False, "contacted": ["phone on file"]}],
+    }
+    tables = step_evidence(_snapshot_events("p1", snapshot), exercise)["p1"].state_tables
+    assert list(tables) == ["Groups", "Payments", "Payees"]
+    assert tables["Groups"] == [{"group": "G-1", "changes": "['C-1', 'C-3']"}] and tables["Payments"] == snapshot["payment_holds"]
+    assert tables["Payees"][0] == {"payee": "R-1", "restored": True, "locked": True, "contacted": "['phone on file', 'email on file']"}
+    assert len(tables["Payees"]) == 2
+    # Before anything is held and before any payee is touched only the groups are shown.
+    early = step_evidence(_snapshot_events("p1", dict(snapshot, payment_holds=[], payee_changes=[])), exercise)["p1"].state_tables
+    assert list(early) == ["Groups"]
+    # A session file written before the console has none of the keys, and an exercise without the console shows none of the tables.
+    assert step_evidence(_snapshot_events("p1", {"blocked_ips": []}), exercise)["p1"].state_tables == {}
+    assert step_evidence(_snapshot_events("s1_orient", snapshot), load())["s1_orient"].state_tables == {}
+    assert step_evidence(_snapshot_events("p1", {"payment_groups": "x", "payment_holds": [5, None], "payee_changes": None}),
+                         exercise)["p1"].state_tables == {}

@@ -49,7 +49,8 @@ STATE_KEYS = (
     "lab_session", "lab_chat", "lab_last_query", "lab_last_action", "lab_last_scan", "lab_last_firewall",
     "lab_last_edr", "lab_last_mail", "lab_last_pcap", "lab_last_vuln", "lab_last_attack", "lab_last_timeline",
     "lab_last_directory", "lab_last_tickets", "lab_last_netconfig", "lab_last_backup", "lab_last_patch",
-    "lab_last_mdm", "lab_last_alerts", "lab_last_agent", "lab_feedback", "lab_model_answer",
+    "lab_last_mdm", "lab_last_alerts", "lab_last_agent", "lab_last_apps", "lab_last_payments", "lab_feedback",
+    "lab_model_answer",
 )
 # The consoles that print plain text: heading, hint, prompt and button for each.
 TEXT_CONSOLES = {
@@ -148,6 +149,20 @@ TEXT_CONSOLES = {
         "`show agents` and `show runs`. Type `help` for the commands. You can mark calls at any time; settings open in the "
         "Defend phase.",
         "agent>", "Run agent command",
+    ),
+    "apps": (
+        "Connected apps console",
+        "The outside apps the organisation has let in: who approved each, its permissions, its keys, where it signs in from and "
+        "what it did. Start with `show apps` and `show signins <app>`. Type `help` for the commands. You can mark sign-ins at "
+        "any time; changes to apps open in the Defend phase.",
+        "apps>", "Run apps command",
+    ),
+    "payments": (
+        "Payments console",
+        "The payee side of the payment system: who is paid, the bank details on file and every change to them, and the "
+        "payments waiting for the next run. Start with `show payees` and `show changes`. Type `help` for the commands. You can "
+        "link changes and write notes at any time; holding a payment and changes to payees open in the Defend phase.",
+        "payments>", "Run payments command",
     ),
 }
 # Added to the alert queue's hint only when the world says which rules can be tuned.
@@ -431,7 +446,8 @@ def _answer_box(session: LabSession) -> None:
         if record(session.submit("done")):
             for key in ("lab_last_action", "lab_last_firewall", "lab_last_edr", "lab_last_mail", "lab_last_vuln", "lab_last_attack",
                         "lab_last_timeline", "lab_last_directory", "lab_last_tickets", "lab_last_netconfig",
-                        "lab_last_backup", "lab_last_patch", "lab_last_mdm", "lab_last_alerts", "lab_last_agent"):
+                        "lab_last_backup", "lab_last_patch", "lab_last_mdm", "lab_last_alerts", "lab_last_agent", "lab_last_apps",
+                        "lab_last_payments"):
                 st.session_state.pop(key, None)
 
     def next_step() -> None:

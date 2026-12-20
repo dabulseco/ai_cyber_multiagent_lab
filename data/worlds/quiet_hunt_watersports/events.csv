@@ -1,0 +1,989 @@
+timestamp,index,src_ip,user,host,uri,action,status,bytes,user_agent
+2026-11-05T03:05:52Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,44710,app key
+2026-11-05T04:00:17Z,firewall,10.93.10.30,-,203.0.113.115,10079,allow,ended,646306765,port 5061 rule 10
+2026-11-05T08:23:31Z,mail,203.0.113.103,c.yarrow,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,124181,desktop app
+2026-11-05T08:26:41Z,mail,203.0.113.103,h.quennell,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,135479,desktop app
+2026-11-05T08:31:24Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,230023,desktop app
+2026-11-05T08:43:32Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,367901,desktop app
+2026-11-05T08:55:47Z,mail,203.0.113.103,o.drewett,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,395736,desktop app
+2026-11-05T09:00:01Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,135389,desktop app
+2026-11-05T09:07:03Z,mail,203.0.113.103,j.caldbeck,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,207092,webmail
+2026-11-05T09:09:28Z,mail,203.0.113.105,a.munro,mail.meresidetrust.example,/mailbox/a.munro,read,ok,222053,phone app
+2026-11-05T09:20:59Z,mail,203.0.113.105,d.trewin,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,349152,webmail
+2026-11-05T09:23:06Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,48364,desktop app
+2026-11-05T09:35:15Z,mail,203.0.113.103,t.ibbotson,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,291867,desktop app
+2026-11-05T09:48:06Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/bookings,read,ok,46307,desktop app
+2026-11-05T09:50:11Z,mail,203.0.113.106,s.okonjo,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,75976,webmail
+2026-11-05T09:56:49Z,mail,203.0.113.103,m.pellow,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,88554,webmail
+2026-11-05T09:58:17Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/donations,read,ok,18328,desktop app
+2026-11-05T11:20:00Z,changes,-,t.ibbotson,hq-pc-09,CHG-0409,change,approved,0,Set up a laptop for the new volunteer lead
+2026-11-05T23:30:09Z,firewall,10.93.10.20,-,192.0.2.116,90,allow,ended,3756233610,port 443 rule 20
+2026-11-06T03:02:35Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,96510,app key
+2026-11-06T06:30:29Z,mail,192.0.2.122,PaddleBook,mail.meresidetrust.example,/mailbox/bookings,send,ok,4422,app key
+2026-11-06T08:16:46Z,mail,203.0.113.103,o.drewett,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,135356,desktop app
+2026-11-06T08:22:23Z,mail,203.0.113.103,t.ibbotson,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,323300,desktop app
+2026-11-06T08:26:32Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,146946,desktop app
+2026-11-06T08:37:29Z,mail,192.0.2.111,m.pellow,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,322988,webmail
+2026-11-06T08:53:20Z,mail,203.0.113.103,c.yarrow,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,240117,desktop app
+2026-11-06T09:00:03Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/bookings,read,ok,21060,desktop app
+2026-11-06T09:06:03Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,320818,desktop app
+2026-11-06T09:08:04Z,mail,203.0.113.103,h.quennell,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,282377,desktop app
+2026-11-06T09:10:21Z,mail,203.0.113.105,d.trewin,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,157713,webmail
+2026-11-06T09:24:06Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,229636,desktop app
+2026-11-06T09:35:40Z,mail,203.0.113.106,s.okonjo,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,358549,webmail
+2026-11-06T09:35:55Z,mail,203.0.113.103,j.caldbeck,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,388858,webmail
+2026-11-06T09:53:42Z,mail,203.0.113.105,a.munro,mail.meresidetrust.example,/mailbox/a.munro,read,ok,49648,phone app
+2026-11-06T10:11:52Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,158061,desktop app
+2026-11-06T10:27:12Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/donations,read,ok,104999,desktop app
+2026-11-06T23:30:02Z,firewall,10.93.10.20,-,192.0.2.116,104,allow,ended,4656885064,port 443 rule 20
+2026-11-06T23:40:12Z,firewall,10.93.10.20,-,198.51.100.114,4312,allow,ended,6455064,port 443 rule 30
+2026-11-07T02:01:39Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,192970,app key
+2026-11-07T03:04:47Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,22510,app key
+2026-11-07T06:30:27Z,mail,192.0.2.122,PaddleBook,mail.meresidetrust.example,/mailbox/bookings,send,ok,6615,app key
+2026-11-07T23:30:06Z,firewall,10.93.10.20,-,192.0.2.116,76,allow,ended,3813779712,port 443 rule 20
+2026-11-08T01:00:14Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/a.munro,read,ok,1341009,app key
+2026-11-08T01:06:26Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,6447885,app key
+2026-11-08T01:12:38Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,1568382,app key
+2026-11-08T01:18:50Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,1237821,app key
+2026-11-08T01:25:02Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,7382204,app key
+2026-11-08T01:31:14Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,962347,app key
+2026-11-08T01:37:26Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,8546941,app key
+2026-11-08T01:43:38Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,2803755,app key
+2026-11-08T01:49:50Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,5905237,app key
+2026-11-08T01:56:02Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,2109867,app key
+2026-11-08T02:02:14Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,5896289,app key
+2026-11-08T02:08:26Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,1056268,app key
+2026-11-08T02:08:30Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,181670,app key
+2026-11-08T02:14:38Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/bookings,read,ok,4730206,app key
+2026-11-08T02:20:50Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/donations,read,ok,2121063,app key
+2026-11-08T03:02:20Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,103910,app key
+2026-11-08T23:30:08Z,firewall,10.93.10.20,-,192.0.2.116,79,allow,ended,3218725519,port 443 rule 20
+2026-11-09T02:05:21Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,204270,app key
+2026-11-09T03:04:27Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,89110,app key
+2026-11-09T05:00:02Z,firewall,10.93.10.30,-,203.0.113.115,0,deny,refused,0,port 123 no rule
+2026-11-09T08:14:44Z,mail,203.0.113.103,o.drewett,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,38706,desktop app
+2026-11-09T08:22:57Z,mail,203.0.113.103,h.quennell,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,357816,desktop app
+2026-11-09T08:28:00Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,293804,desktop app
+2026-11-09T08:33:24Z,mail,203.0.113.105,d.trewin,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,244002,webmail
+2026-11-09T08:50:08Z,mail,203.0.113.103,c.yarrow,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,301990,desktop app
+2026-11-09T08:50:14Z,mail,203.0.113.103,j.caldbeck,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,178950,webmail
+2026-11-09T08:52:53Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,30266,desktop app
+2026-11-09T09:02:15Z,mail,203.0.113.105,a.munro,mail.meresidetrust.example,/mailbox/a.munro,read,ok,316249,phone app
+2026-11-09T09:02:49Z,mail,203.0.113.106,s.okonjo,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,48439,webmail
+2026-11-09T09:05:38Z,mail,203.0.113.103,m.pellow,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,47577,webmail
+2026-11-09T09:07:16Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,401115,desktop app
+2026-11-09T09:36:07Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,67002,desktop app
+2026-11-09T09:40:00Z,mail,203.0.113.103,t.ibbotson,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,380470,desktop app
+2026-11-09T09:44:16Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/donations,read,ok,11660,desktop app
+2026-11-09T10:37:08Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/bookings,read,ok,104278,desktop app
+2026-11-09T23:30:04Z,firewall,10.93.10.20,-,192.0.2.116,94,allow,ended,4525960786,port 443 rule 20
+2026-11-09T23:33:38Z,firewall,10.93.10.20,-,198.51.100.114,5765,allow,ended,10400060,port 443 rule 30
+2026-11-10T02:02:10Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,91270,app key
+2026-11-10T03:02:38Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,89110,app key
+2026-11-10T03:15:04Z,firewall,10.93.10.20,-,198.51.100.117,6,allow,ended,188053537,port 443 rule 30
+2026-11-10T03:40:07Z,firewall,10.93.10.30,-,198.51.100.117,4,allow,ended,56182432,port 443 rule 30
+2026-11-10T06:30:27Z,mail,192.0.2.122,PaddleBook,mail.meresidetrust.example,/mailbox/bookings,send,ok,2472,app key
+2026-11-10T08:13:06Z,mail,203.0.113.103,c.yarrow,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,81295,desktop app
+2026-11-10T08:32:44Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,239322,desktop app
+2026-11-10T08:43:43Z,mail,203.0.113.105,a.munro,mail.meresidetrust.example,/mailbox/a.munro,read,ok,133480,phone app
+2026-11-10T08:48:50Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,287649,desktop app
+2026-11-10T09:08:30Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,388381,desktop app
+2026-11-10T09:14:27Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/bookings,read,ok,10473,desktop app
+2026-11-10T09:15:45Z,mail,203.0.113.103,m.pellow,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,313529,webmail
+2026-11-10T09:24:52Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/donations,read,ok,41467,desktop app
+2026-11-10T09:27:17Z,mail,203.0.113.103,j.caldbeck,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,293761,webmail
+2026-11-10T09:35:58Z,mail,203.0.113.103,o.drewett,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,46246,desktop app
+2026-11-10T09:43:12Z,mail,203.0.113.106,s.okonjo,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,87978,webmail
+2026-11-10T09:43:21Z,mail,203.0.113.105,d.trewin,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,202762,webmail
+2026-11-10T09:47:17Z,mail,203.0.113.103,h.quennell,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,258686,desktop app
+2026-11-10T09:57:16Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,132206,desktop app
+2026-11-10T09:59:59Z,mail,203.0.113.103,t.ibbotson,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,186145,desktop app
+2026-11-10T14:05:00Z,changes,-,t.ibbotson,RotaBoard,CHG-0412,change,approved,0,Add the winter sessions calendar to RotaBoard
+2026-11-10T23:30:07Z,firewall,10.93.10.20,-,192.0.2.116,109,allow,ended,4779677577,port 443 rule 20
+2026-11-11T03:00:38Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,44710,app key
+2026-11-11T06:30:27Z,mail,192.0.2.122,PaddleBook,mail.meresidetrust.example,/mailbox/bookings,send,ok,2182,app key
+2026-11-11T08:05:50Z,mail,203.0.113.103,h.quennell,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,200422,desktop app
+2026-11-11T08:08:06Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,276518,desktop app
+2026-11-11T08:20:13Z,mail,203.0.113.105,d.trewin,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,324842,webmail
+2026-11-11T08:41:18Z,mail,203.0.113.105,a.munro,mail.meresidetrust.example,/mailbox/a.munro,read,ok,171255,phone app
+2026-11-11T09:09:49Z,mail,203.0.113.103,m.pellow,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,144578,webmail
+2026-11-11T09:13:45Z,mail,203.0.113.106,s.okonjo,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,212274,webmail
+2026-11-11T09:21:05Z,mail,203.0.113.103,t.ibbotson,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,290776,desktop app
+2026-11-11T09:29:55Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/bookings,read,ok,84037,desktop app
+2026-11-11T09:35:25Z,mail,203.0.113.103,j.caldbeck,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,270670,webmail
+2026-11-11T09:45:35Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,136931,desktop app
+2026-11-11T09:47:12Z,mail,203.0.113.103,c.yarrow,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,103114,desktop app
+2026-11-11T09:57:04Z,mail,203.0.113.103,o.drewett,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,208730,desktop app
+2026-11-11T10:26:36Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,157317,desktop app
+2026-11-11T23:30:02Z,firewall,10.93.10.20,-,192.0.2.116,81,allow,ended,3455920728,port 443 rule 20
+2026-11-12T02:00:33Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,102570,app key
+2026-11-12T03:01:30Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,111310,app key
+2026-11-12T04:00:17Z,firewall,10.93.10.30,-,203.0.113.115,10079,allow,ended,613922344,port 5061 rule 10
+2026-11-12T08:37:09Z,mail,203.0.113.103,t.ibbotson,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,210655,desktop app
+2026-11-12T08:41:44Z,mail,203.0.113.105,d.trewin,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,190221,webmail
+2026-11-12T08:46:54Z,mail,203.0.113.106,s.okonjo,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,385895,webmail
+2026-11-12T08:54:54Z,mail,203.0.113.103,h.quennell,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,282065,desktop app
+2026-11-12T08:57:52Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,387079,desktop app
+2026-11-12T09:05:09Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,241500,desktop app
+2026-11-12T09:14:26Z,mail,203.0.113.103,c.yarrow,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,66285,desktop app
+2026-11-12T09:18:22Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,103413,desktop app
+2026-11-12T09:26:11Z,mail,203.0.113.103,o.drewett,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,167733,desktop app
+2026-11-12T09:26:24Z,mail,203.0.113.105,a.munro,mail.meresidetrust.example,/mailbox/a.munro,read,ok,260312,phone app
+2026-11-12T09:30:00Z,changes,-,t.ibbotson,hq-fw01,CHG-0415,change,approved,0,Firewall rule 40 for the monthly payroll file from hq-files01 to Tallyford Payroll 198.51.100.119 port 22
+2026-11-12T09:33:56Z,mail,203.0.113.103,j.caldbeck,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,168428,webmail
+2026-11-12T09:46:21Z,mail,203.0.113.103,m.pellow,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,214103,webmail
+2026-11-12T10:25:02Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/donations,read,ok,61304,desktop app
+2026-11-12T10:25:42Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/bookings,read,ok,32553,desktop app
+2026-11-12T10:43:22Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,45278,desktop app
+2026-11-12T23:30:03Z,firewall,10.93.10.20,-,192.0.2.116,74,allow,ended,3847473934,port 443 rule 20
+2026-11-13T02:08:51Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,147770,app key
+2026-11-13T03:03:48Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,22510,app key
+2026-11-13T09:02:54Z,mail,203.0.113.103,t.ibbotson,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,175995,desktop app
+2026-11-13T09:09:33Z,mail,192.0.2.111,m.pellow,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,204578,webmail
+2026-11-13T09:18:40Z,mail,203.0.113.105,d.trewin,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,122823,webmail
+2026-11-13T09:21:45Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,223538,desktop app
+2026-11-13T09:30:23Z,mail,203.0.113.105,a.munro,mail.meresidetrust.example,/mailbox/a.munro,read,ok,181612,phone app
+2026-11-13T09:36:05Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,231675,desktop app
+2026-11-13T09:38:02Z,mail,203.0.113.106,s.okonjo,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,369993,webmail
+2026-11-13T09:42:59Z,mail,203.0.113.103,j.caldbeck,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,26211,webmail
+2026-11-13T09:45:56Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/donations,read,ok,159533,desktop app
+2026-11-13T09:55:13Z,mail,203.0.113.103,o.drewett,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,368777,desktop app
+2026-11-13T10:01:48Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,184254,desktop app
+2026-11-13T10:03:20Z,mail,203.0.113.103,h.quennell,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,350970,desktop app
+2026-11-13T10:27:39Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,106829,desktop app
+2026-11-13T10:58:12Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/bookings,read,ok,41096,desktop app
+2026-11-13T23:30:03Z,firewall,10.93.10.20,-,192.0.2.116,121,allow,ended,5811207347,port 443 rule 20
+2026-11-13T23:40:35Z,firewall,10.93.10.20,-,198.51.100.114,7193,allow,ended,11098799,port 443 rule 30
+2026-11-14T02:07:00Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,159070,app key
+2026-11-14T03:02:16Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,118710,app key
+2026-11-14T06:30:26Z,mail,192.0.2.122,PaddleBook,mail.meresidetrust.example,/mailbox/bookings,send,ok,4668,app key
+2026-11-14T23:30:09Z,firewall,10.93.10.20,-,192.0.2.116,122,allow,ended,5943661392,port 443 rule 20
+2026-11-15T01:00:16Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/a.munro,read,ok,7039301,app key
+2026-11-15T01:06:28Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,4051590,app key
+2026-11-15T01:12:40Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,2999594,app key
+2026-11-15T01:18:52Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,1690850,app key
+2026-11-15T01:25:04Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,5846049,app key
+2026-11-15T01:31:16Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,2406744,app key
+2026-11-15T01:37:28Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,8265502,app key
+2026-11-15T01:43:40Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,1244138,app key
+2026-11-15T01:49:52Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,8171100,app key
+2026-11-15T01:56:04Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,5295839,app key
+2026-11-15T02:02:16Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,6467168,app key
+2026-11-15T02:04:39Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,102570,app key
+2026-11-15T02:08:28Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,7213295,app key
+2026-11-15T02:14:40Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/bookings,read,ok,6448309,app key
+2026-11-15T02:20:52Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/donations,read,ok,7534230,app key
+2026-11-15T03:02:02Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,111310,app key
+2026-11-15T06:30:23Z,mail,192.0.2.122,PaddleBook,mail.meresidetrust.example,/mailbox/bookings,send,ok,5554,app key
+2026-11-15T23:30:09Z,firewall,10.93.10.20,-,192.0.2.116,111,allow,ended,4909484823,port 443 rule 20
+2026-11-16T02:03:52Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,102570,app key
+2026-11-16T03:00:56Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,96510,app key
+2026-11-16T05:00:02Z,firewall,10.93.10.30,-,203.0.113.115,0,deny,refused,0,port 123 no rule
+2026-11-16T08:23:13Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,200951,desktop app
+2026-11-16T08:25:22Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,316104,desktop app
+2026-11-16T08:50:35Z,mail,203.0.113.103,m.pellow,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,114949,webmail
+2026-11-16T08:58:35Z,mail,203.0.113.105,a.munro,mail.meresidetrust.example,/mailbox/a.munro,read,ok,376720,phone app
+2026-11-16T09:00:29Z,mail,203.0.113.103,o.drewett,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,314378,desktop app
+2026-11-16T09:13:53Z,mail,203.0.113.103,h.quennell,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,247381,desktop app
+2026-11-16T09:21:06Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,172742,desktop app
+2026-11-16T09:33:53Z,mail,203.0.113.105,d.trewin,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,96748,webmail
+2026-11-16T09:36:18Z,mail,203.0.113.106,s.okonjo,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,115294,webmail
+2026-11-16T09:36:44Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,37981,desktop app
+2026-11-16T09:36:45Z,mail,203.0.113.103,j.caldbeck,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,60357,webmail
+2026-11-16T09:40:18Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/donations,read,ok,90033,desktop app
+2026-11-16T09:42:44Z,mail,203.0.113.103,c.yarrow,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,67334,desktop app
+2026-11-16T09:43:39Z,mail,203.0.113.103,t.ibbotson,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,199143,desktop app
+2026-11-16T10:41:09Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/bookings,read,ok,150312,desktop app
+2026-11-16T23:30:04Z,firewall,10.93.10.20,-,192.0.2.116,123,allow,ended,5047507704,port 443 rule 20
+2026-11-17T02:07:46Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,113870,app key
+2026-11-17T03:02:23Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,74310,app key
+2026-11-17T03:15:04Z,firewall,10.93.10.20,-,198.51.100.117,5,allow,ended,385184334,port 443 rule 30
+2026-11-17T03:40:07Z,firewall,10.93.10.30,-,198.51.100.117,4,allow,ended,76452770,port 443 rule 30
+2026-11-17T08:19:55Z,mail,203.0.113.105,a.munro,mail.meresidetrust.example,/mailbox/a.munro,read,ok,297084,phone app
+2026-11-17T08:23:25Z,mail,203.0.113.103,c.yarrow,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,113495,desktop app
+2026-11-17T08:30:44Z,mail,203.0.113.106,s.okonjo,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,244241,webmail
+2026-11-17T08:52:51Z,mail,203.0.113.103,m.pellow,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,148951,webmail
+2026-11-17T09:02:00Z,signin,203.0.113.103,r.entwistle,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-17T09:03:54Z,signin,203.0.113.103,t.ibbotson,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-17T09:04:01Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,316094,desktop app
+2026-11-17T09:07:35Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,303265,desktop app
+2026-11-17T09:08:34Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,64301,desktop app
+2026-11-17T09:13:30Z,mail,203.0.113.103,o.drewett,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,171105,desktop app
+2026-11-17T09:19:58Z,signin,203.0.113.105,d.trewin,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-17T09:20:32Z,mail,203.0.113.103,t.ibbotson,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,247169,desktop app
+2026-11-17T09:22:45Z,signin,203.0.113.103,j.caldbeck,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-17T09:29:58Z,signin,203.0.113.103,h.quennell,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-17T09:32:15Z,mail,203.0.113.103,j.caldbeck,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,196479,webmail
+2026-11-17T09:55:47Z,mail,203.0.113.105,d.trewin,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,310304,webmail
+2026-11-17T10:02:55Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/bookings,read,ok,106368,desktop app
+2026-11-17T10:08:47Z,mail,203.0.113.103,h.quennell,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,174818,desktop app
+2026-11-17T10:19:37Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/donations,read,ok,92402,desktop app
+2026-11-17T10:31:37Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,93244,desktop app
+2026-11-17T23:30:07Z,firewall,10.93.10.20,-,192.0.2.116,90,allow,ended,3962951370,port 443 rule 20
+2026-11-18T02:07:25Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,34770,app key
+2026-11-18T03:02:21Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,66910,app key
+2026-11-18T08:04:03Z,signin,203.0.113.103,o.drewett,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-18T08:09:38Z,signin,203.0.113.103,j.caldbeck,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-18T08:18:17Z,signin,203.0.113.103,b.hallworth,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-18T08:21:27Z,mail,203.0.113.103,j.caldbeck,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,128216,webmail
+2026-11-18T08:37:14Z,mail,203.0.113.103,o.drewett,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,57524,desktop app
+2026-11-18T08:39:52Z,signin,203.0.113.103,h.quennell,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-18T08:46:33Z,signin,203.0.113.103,f.gathercole,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-18T08:47:58Z,signin,203.0.113.103,t.ibbotson,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-18T08:49:15Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,103330,desktop app
+2026-11-18T08:51:45Z,signin,203.0.113.105,d.trewin,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-18T08:52:10Z,signin,203.0.113.103,c.yarrow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-18T08:52:51Z,signin,203.0.113.105,a.munro,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-18T08:54:23Z,signin,203.0.113.103,r.entwistle,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-18T08:55:18Z,mail,203.0.113.103,h.quennell,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,297451,desktop app
+2026-11-18T08:59:38Z,signin,203.0.113.106,s.okonjo,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-18T09:03:36Z,mail,203.0.113.105,d.trewin,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,129481,webmail
+2026-11-18T09:05:29Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,136642,desktop app
+2026-11-18T09:08:36Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,169021,desktop app
+2026-11-18T09:09:10Z,mail,203.0.113.103,c.yarrow,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,216052,desktop app
+2026-11-18T09:11:19Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/bookings,read,ok,91526,desktop app
+2026-11-18T09:11:24Z,mail,203.0.113.103,t.ibbotson,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,108788,desktop app
+2026-11-18T09:12:21Z,mail,203.0.113.106,s.okonjo,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,241298,webmail
+2026-11-18T09:18:54Z,mail,203.0.113.105,a.munro,mail.meresidetrust.example,/mailbox/a.munro,read,ok,355608,phone app
+2026-11-18T10:10:28Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,55034,desktop app
+2026-11-18T10:20:38Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/donations,read,ok,84865,desktop app
+2026-11-18T20:11:35Z,signin,192.0.2.107,t.ibbotson,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-18T23:30:05Z,firewall,10.93.10.20,-,192.0.2.116,103,allow,ended,4517884880,port 443 rule 20
+2026-11-18T23:35:08Z,firewall,10.93.10.20,-,198.51.100.114,2884,allow,ended,2762872,port 443 rule 30
+2026-11-19T03:06:03Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,15110,app key
+2026-11-19T04:00:17Z,firewall,10.93.10.30,-,203.0.113.115,10079,allow,ended,689919968,port 5061 rule 10
+2026-11-19T06:30:26Z,mail,192.0.2.122,PaddleBook,mail.meresidetrust.example,/mailbox/bookings,send,ok,2758,app key
+2026-11-19T08:11:16Z,signin,203.0.113.103,f.gathercole,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-19T08:11:20Z,signin,203.0.113.103,h.quennell,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-19T08:24:38Z,signin,203.0.113.103,c.yarrow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-19T08:33:55Z,mail,203.0.113.103,h.quennell,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,190198,desktop app
+2026-11-19T08:45:25Z,mail,203.0.113.103,c.yarrow,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,390256,desktop app
+2026-11-19T08:45:29Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,202467,desktop app
+2026-11-19T08:48:15Z,signin,203.0.113.103,t.ibbotson,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-19T08:52:19Z,signin,203.0.113.103,m.pellow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-19T08:58:49Z,signin,203.0.113.103,o.drewett,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-19T09:02:57Z,mail,203.0.113.103,o.drewett,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,375335,desktop app
+2026-11-19T09:03:55Z,signin,203.0.113.103,j.caldbeck,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-19T09:04:51Z,signin,203.0.113.105,d.trewin,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-19T09:11:18Z,signin,203.0.113.106,s.okonjo,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-19T09:15:50Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/donations,read,ok,152148,desktop app
+2026-11-19T09:16:10Z,signin,203.0.113.105,a.munro,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-19T09:20:04Z,mail,203.0.113.103,t.ibbotson,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,217861,desktop app
+2026-11-19T09:23:44Z,signin,203.0.113.103,r.entwistle,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-19T09:26:32Z,mail,203.0.113.105,a.munro,mail.meresidetrust.example,/mailbox/a.munro,read,ok,125126,phone app
+2026-11-19T09:27:27Z,signin,203.0.113.103,b.hallworth,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-19T09:27:28Z,mail,203.0.113.103,m.pellow,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,22908,webmail
+2026-11-19T09:41:28Z,mail,203.0.113.105,d.trewin,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,122095,webmail
+2026-11-19T09:41:47Z,mail,203.0.113.103,j.caldbeck,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,134230,webmail
+2026-11-19T09:45:12Z,mail,203.0.113.106,s.okonjo,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,145254,webmail
+2026-11-19T09:52:01Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,166041,desktop app
+2026-11-19T09:57:37Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,103527,desktop app
+2026-11-19T10:05:22Z,firewall,10.93.10.20,-,198.51.100.119,38,allow,ended,2310440,port 22 rule 40
+2026-11-19T10:47:25Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,110416,desktop app
+2026-11-19T10:56:32Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/bookings,read,ok,127359,desktop app
+2026-11-19T23:30:03Z,firewall,10.93.10.20,-,192.0.2.116,120,allow,ended,6181491840,port 443 rule 20
+2026-11-20T02:06:55Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,159070,app key
+2026-11-20T03:03:14Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,15110,app key
+2026-11-20T06:30:27Z,mail,192.0.2.122,PaddleBook,mail.meresidetrust.example,/mailbox/bookings,send,ok,6576,app key
+2026-11-20T08:31:30Z,signin,203.0.113.103,o.drewett,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-20T08:43:31Z,signin,203.0.113.103,j.caldbeck,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-20T08:57:37Z,signin,203.0.113.103,f.gathercole,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-20T08:57:45Z,signin,203.0.113.103,h.quennell,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-20T08:58:57Z,mail,203.0.113.103,o.drewett,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,94271,desktop app
+2026-11-20T09:02:33Z,signin,203.0.113.103,b.hallworth,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-20T09:06:19Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,253181,desktop app
+2026-11-20T09:08:28Z,signin,203.0.113.103,r.entwistle,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-20T09:12:27Z,mail,203.0.113.103,j.caldbeck,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,245529,webmail
+2026-11-20T09:15:06Z,signin,203.0.113.103,c.yarrow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-20T09:17:03Z,signin,203.0.113.103,t.ibbotson,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-20T09:19:28Z,mail,203.0.113.103,h.quennell,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,214753,desktop app
+2026-11-20T09:20:57Z,signin,203.0.113.106,s.okonjo,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-20T09:21:38Z,mail,203.0.113.103,c.yarrow,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,27627,desktop app
+2026-11-20T09:23:47Z,signin,203.0.113.105,a.munro,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-20T09:26:47Z,signin,192.0.2.111,m.pellow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-20T09:29:11Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,74000,desktop app
+2026-11-20T09:35:59Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,158901,desktop app
+2026-11-20T09:37:30Z,mail,203.0.113.105,a.munro,mail.meresidetrust.example,/mailbox/a.munro,read,ok,298661,phone app
+2026-11-20T09:38:15Z,mail,203.0.113.103,t.ibbotson,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,392581,desktop app
+2026-11-20T09:50:30Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/bookings,read,ok,146994,desktop app
+2026-11-20T09:53:38Z,mail,203.0.113.106,s.okonjo,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,292499,webmail
+2026-11-20T09:55:53Z,mail,192.0.2.111,m.pellow,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,57949,webmail
+2026-11-20T10:17:58Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/donations,read,ok,41814,desktop app
+2026-11-20T10:58:08Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,69740,desktop app
+2026-11-20T23:30:04Z,firewall,10.93.10.20,-,192.0.2.116,98,allow,ended,4386069674,port 443 rule 20
+2026-11-20T23:41:26Z,firewall,10.93.10.20,-,198.51.100.114,6481,allow,ended,11289902,port 443 rule 30
+2026-11-21T02:02:52Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,215570,app key
+2026-11-21T03:05:55Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,111310,app key
+2026-11-21T06:30:25Z,mail,192.0.2.122,PaddleBook,mail.meresidetrust.example,/mailbox/bookings,send,ok,2593,app key
+2026-11-21T23:30:07Z,firewall,10.93.10.20,-,192.0.2.116,97,allow,ended,4056746610,port 443 rule 20
+2026-11-22T01:00:17Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/a.munro,read,ok,3631446,app key
+2026-11-22T01:06:29Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,2526161,app key
+2026-11-22T01:12:41Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,1816868,app key
+2026-11-22T01:18:53Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,5305256,app key
+2026-11-22T01:25:05Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,6140502,app key
+2026-11-22T01:31:17Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,5554537,app key
+2026-11-22T01:37:29Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,8899807,app key
+2026-11-22T01:43:41Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,509795,app key
+2026-11-22T01:49:53Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,4187135,app key
+2026-11-22T01:56:05Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,5403619,app key
+2026-11-22T02:02:17Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,6275192,app key
+2026-11-22T02:05:59Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,125170,app key
+2026-11-22T02:08:29Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,4698104,app key
+2026-11-22T02:14:41Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/bookings,read,ok,8056995,app key
+2026-11-22T02:20:53Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/donations,read,ok,8104656,app key
+2026-11-22T03:02:16Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,59510,app key
+2026-11-22T06:30:27Z,mail,192.0.2.122,PaddleBook,mail.meresidetrust.example,/mailbox/bookings,send,ok,2466,app key
+2026-11-22T18:40:27Z,signin,192.0.2.108,h.quennell,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-22T18:42:02Z,mail,192.0.2.108,h.quennell,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,18224,phone app
+2026-11-22T23:30:05Z,firewall,10.93.10.20,-,192.0.2.116,125,allow,ended,5820725125,port 443 rule 20
+2026-11-23T02:07:00Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,159070,app key
+2026-11-23T03:03:46Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,29910,app key
+2026-11-23T05:00:02Z,firewall,10.93.10.30,-,203.0.113.115,0,deny,refused,0,port 123 no rule
+2026-11-23T06:30:25Z,mail,192.0.2.122,PaddleBook,mail.meresidetrust.example,/mailbox/bookings,send,ok,2412,app key
+2026-11-23T08:02:44Z,signin,203.0.113.103,j.caldbeck,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-23T08:08:34Z,signin,203.0.113.105,a.munro,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-23T08:12:39Z,signin,203.0.113.106,s.okonjo,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-23T08:21:00Z,signin,203.0.113.103,m.pellow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-23T08:22:24Z,mail,203.0.113.103,j.caldbeck,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,155634,webmail
+2026-11-23T08:24:06Z,signin,203.0.113.103,c.yarrow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-23T08:25:57Z,signin,203.0.113.103,f.gathercole,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-23T08:26:44Z,signin,203.0.113.103,r.entwistle,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-23T08:29:25Z,mail,203.0.113.103,c.yarrow,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,334999,desktop app
+2026-11-23T08:33:22Z,signin,203.0.113.103,t.ibbotson,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-23T08:39:14Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,267044,desktop app
+2026-11-23T08:41:00Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,215836,desktop app
+2026-11-23T08:43:10Z,mail,203.0.113.106,s.okonjo,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,137782,webmail
+2026-11-23T08:45:52Z,signin,203.0.113.105,d.trewin,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-23T08:46:04Z,mail,203.0.113.105,a.munro,mail.meresidetrust.example,/mailbox/a.munro,read,ok,247917,phone app
+2026-11-23T08:49:11Z,mail,203.0.113.103,m.pellow,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,296169,webmail
+2026-11-23T08:50:08Z,signin,203.0.113.103,b.hallworth,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-23T08:58:53Z,mail,203.0.113.105,d.trewin,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,315285,webmail
+2026-11-23T09:09:37Z,mail,203.0.113.103,t.ibbotson,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,78236,desktop app
+2026-11-23T09:15:09Z,signin,203.0.113.103,h.quennell,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-23T09:16:34Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,289707,desktop app
+2026-11-23T09:24:06Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,42571,desktop app
+2026-11-23T09:31:44Z,mail,203.0.113.103,h.quennell,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,229940,desktop app
+2026-11-23T09:51:53Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/donations,read,ok,28740,desktop app
+2026-11-23T10:05:59Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/bookings,read,ok,11224,desktop app
+2026-11-23T23:30:03Z,firewall,10.93.10.20,-,192.0.2.116,82,allow,ended,3551952180,port 443 rule 20
+2026-11-24T02:03:07Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,215570,app key
+2026-11-24T03:05:45Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,52110,app key
+2026-11-24T03:15:04Z,firewall,10.93.10.20,-,198.51.100.117,5,allow,ended,167187358,port 443 rule 30
+2026-11-24T03:40:07Z,firewall,10.93.10.30,-,198.51.100.117,2,allow,ended,25965641,port 443 rule 30
+2026-11-24T06:30:29Z,mail,192.0.2.122,PaddleBook,mail.meresidetrust.example,/mailbox/bookings,send,ok,4216,app key
+2026-11-24T08:17:35Z,signin,203.0.113.103,o.drewett,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-24T08:23:55Z,signin,203.0.113.103,h.quennell,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-24T08:33:44Z,signin,203.0.113.106,s.okonjo,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-24T08:38:33Z,signin,203.0.113.103,j.caldbeck,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-24T08:39:23Z,signin,203.0.113.103,c.yarrow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-24T08:42:49Z,signin,203.0.113.105,a.munro,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-24T08:47:33Z,mail,203.0.113.103,c.yarrow,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,365637,desktop app
+2026-11-24T08:51:04Z,signin,203.0.113.103,r.entwistle,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-24T08:52:11Z,signin,203.0.113.105,d.trewin,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-24T08:56:47Z,mail,203.0.113.106,s.okonjo,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,376307,webmail
+2026-11-24T08:57:03Z,mail,203.0.113.103,o.drewett,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,146341,desktop app
+2026-11-24T08:57:31Z,mail,203.0.113.103,h.quennell,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,347174,desktop app
+2026-11-24T08:58:29Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,87415,desktop app
+2026-11-24T09:05:36Z,mail,203.0.113.103,j.caldbeck,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,310051,webmail
+2026-11-24T09:07:02Z,signin,203.0.113.103,t.ibbotson,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-24T09:08:51Z,mail,203.0.113.105,a.munro,mail.meresidetrust.example,/mailbox/a.munro,read,ok,214263,phone app
+2026-11-24T09:10:18Z,signin,203.0.113.103,b.hallworth,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-24T09:10:44Z,signin,203.0.113.103,m.pellow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-24T09:15:02Z,mail,203.0.113.105,d.trewin,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,33172,webmail
+2026-11-24T09:21:15Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,376119,desktop app
+2026-11-24T09:21:50Z,signin,203.0.113.103,f.gathercole,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-24T09:26:11Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,279069,desktop app
+2026-11-24T09:37:59Z,mail,203.0.113.103,m.pellow,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,380997,webmail
+2026-11-24T09:40:00Z,mail,203.0.113.103,t.ibbotson,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,317401,desktop app
+2026-11-24T09:55:00Z,changes,-,t.ibbotson,GiftLedger,CHG-0419,change,approved,0,New key gl-2026 for GiftLedger because key gl-2025 runs out on 30 November
+2026-11-24T10:03:18Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/bookings,read,ok,50173,desktop app
+2026-11-24T10:05:27Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,149238,desktop app
+2026-11-24T10:12:00Z,signin,203.0.113.103,t.ibbotson,id.meresidetrust.example,/apps/GiftLedger/keys/gl-2026,add_app_key,success,0,browser
+2026-11-24T10:40:34Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/donations,read,ok,93162,desktop app
+2026-11-24T23:30:07Z,firewall,10.93.10.20,-,192.0.2.116,100,allow,ended,4878975500,port 443 rule 20
+2026-11-25T02:06:39Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,147770,app key
+2026-11-25T03:06:09Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,103910,app key
+2026-11-25T06:30:27Z,mail,192.0.2.122,PaddleBook,mail.meresidetrust.example,/mailbox/bookings,send,ok,2474,app key
+2026-11-25T08:05:50Z,signin,203.0.113.103,b.hallworth,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-25T08:07:01Z,signin,203.0.113.106,s.okonjo,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-25T08:12:09Z,signin,203.0.113.103,o.drewett,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-25T08:13:27Z,mail,203.0.113.106,s.okonjo,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,188703,webmail
+2026-11-25T08:25:39Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,147879,desktop app
+2026-11-25T08:29:02Z,signin,203.0.113.103,f.gathercole,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-25T08:35:44Z,mail,203.0.113.103,o.drewett,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,356527,desktop app
+2026-11-25T08:43:04Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/bookings,read,ok,35574,desktop app
+2026-11-25T08:43:24Z,signin,203.0.113.103,c.yarrow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-25T08:43:56Z,signin,203.0.113.103,t.ibbotson,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-25T08:46:36Z,signin,203.0.113.103,h.quennell,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-25T08:46:44Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,305544,desktop app
+2026-11-25T08:51:45Z,mail,203.0.113.103,t.ibbotson,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,245042,desktop app
+2026-11-25T09:07:26Z,mail,203.0.113.103,h.quennell,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,352507,desktop app
+2026-11-25T09:13:26Z,signin,203.0.113.103,m.pellow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-25T09:13:44Z,signin,203.0.113.103,r.entwistle,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-25T09:17:09Z,mail,203.0.113.103,c.yarrow,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,201122,desktop app
+2026-11-25T09:21:34Z,signin,203.0.113.105,d.trewin,id.meresidetrust.example,/signin,signin,failure,0,browser
+2026-11-25T09:22:01Z,signin,203.0.113.105,d.trewin,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-25T09:23:59Z,signin,203.0.113.105,a.munro,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-25T09:26:04Z,signin,203.0.113.103,j.caldbeck,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-25T09:30:39Z,mail,203.0.113.103,m.pellow,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,213701,webmail
+2026-11-25T09:33:11Z,mail,203.0.113.105,d.trewin,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,250279,webmail
+2026-11-25T09:45:36Z,mail,203.0.113.103,j.caldbeck,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,341658,webmail
+2026-11-25T09:50:11Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,118085,desktop app
+2026-11-25T09:59:47Z,mail,203.0.113.105,a.munro,mail.meresidetrust.example,/mailbox/a.munro,read,ok,260727,phone app
+2026-11-25T10:15:13Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/donations,read,ok,58200,desktop app
+2026-11-25T11:18:39Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,86470,desktop app
+2026-11-25T11:44:39Z,firewall,10.93.10.20,-,198.51.100.114,5047,allow,ended,10063718,port 443 rule 30
+2026-11-25T23:30:02Z,firewall,10.93.10.20,-,192.0.2.116,87,allow,ended,4262358636,port 443 rule 20
+2026-11-26T03:04:43Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,89110,app key
+2026-11-26T04:00:17Z,firewall,10.93.10.30,-,203.0.113.115,10079,allow,ended,621255523,port 5061 rule 10
+2026-11-26T08:00:59Z,signin,203.0.113.103,m.pellow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-26T08:08:03Z,signin,203.0.113.105,a.munro,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-26T08:14:21Z,signin,203.0.113.106,s.okonjo,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-26T08:16:27Z,signin,203.0.113.103,o.drewett,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-26T08:16:34Z,mail,203.0.113.103,m.pellow,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,141487,webmail
+2026-11-26T08:23:26Z,signin,203.0.113.103,r.entwistle,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-26T08:24:59Z,signin,203.0.113.103,b.hallworth,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-26T08:25:46Z,mail,203.0.113.106,s.okonjo,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,135923,webmail
+2026-11-26T08:26:10Z,signin,203.0.113.103,j.caldbeck,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-26T08:36:56Z,mail,203.0.113.103,j.caldbeck,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,190728,webmail
+2026-11-26T08:42:35Z,mail,203.0.113.105,a.munro,mail.meresidetrust.example,/mailbox/a.munro,read,ok,359510,phone app
+2026-11-26T08:44:36Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,198605,desktop app
+2026-11-26T08:45:17Z,mail,203.0.113.103,o.drewett,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,212468,desktop app
+2026-11-26T08:48:47Z,signin,203.0.113.103,h.quennell,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-26T08:51:55Z,signin,203.0.113.103,t.ibbotson,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-26T08:58:38Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,115901,desktop app
+2026-11-26T09:04:06Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,108252,desktop app
+2026-11-26T09:08:59Z,mail,203.0.113.103,h.quennell,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,37403,desktop app
+2026-11-26T09:10:51Z,signin,203.0.113.103,c.yarrow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-26T09:12:32Z,signin,203.0.113.105,d.trewin,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-26T09:16:05Z,signin,203.0.113.103,f.gathercole,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-26T09:18:52Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/bookings,read,ok,63934,desktop app
+2026-11-26T09:19:26Z,mail,203.0.113.103,c.yarrow,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,241711,desktop app
+2026-11-26T09:22:51Z,mail,203.0.113.105,d.trewin,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,255478,webmail
+2026-11-26T09:30:04Z,mail,203.0.113.103,t.ibbotson,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,246389,desktop app
+2026-11-26T09:41:23Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,39853,desktop app
+2026-11-26T10:08:54Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/donations,read,ok,158523,desktop app
+2026-11-26T23:30:09Z,firewall,10.93.10.20,-,192.0.2.116,83,allow,ended,4057098930,port 443 rule 20
+2026-11-27T02:04:26Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,57370,app key
+2026-11-27T03:03:09Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,96510,app key
+2026-11-27T08:04:46Z,signin,192.0.2.111,m.pellow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-27T08:14:42Z,signin,203.0.113.103,j.caldbeck,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-27T08:15:01Z,signin,203.0.113.103,t.ibbotson,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-27T08:17:03Z,mail,192.0.2.111,m.pellow,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,361924,webmail
+2026-11-27T08:31:56Z,mail,203.0.113.103,j.caldbeck,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,71474,webmail
+2026-11-27T08:38:53Z,signin,203.0.113.103,b.hallworth,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-27T08:42:59Z,mail,203.0.113.103,t.ibbotson,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,95803,desktop app
+2026-11-27T08:47:46Z,signin,203.0.113.105,a.munro,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-27T08:49:42Z,signin,203.0.113.103,h.quennell,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-27T08:52:07Z,signin,203.0.113.103,f.gathercole,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-27T08:53:58Z,mail,203.0.113.105,a.munro,mail.meresidetrust.example,/mailbox/a.munro,read,ok,367966,phone app
+2026-11-27T08:59:27Z,signin,203.0.113.103,o.drewett,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-27T08:59:57Z,signin,203.0.113.103,c.yarrow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-27T09:02:53Z,mail,203.0.113.103,h.quennell,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,373333,desktop app
+2026-11-27T09:13:40Z,signin,203.0.113.103,r.entwistle,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-27T09:15:36Z,mail,203.0.113.103,o.drewett,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,352710,desktop app
+2026-11-27T09:16:58Z,signin,203.0.113.105,d.trewin,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-27T09:17:02Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,158950,desktop app
+2026-11-27T09:20:15Z,mail,203.0.113.103,c.yarrow,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,182737,desktop app
+2026-11-27T09:22:14Z,mail,203.0.113.105,d.trewin,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,170206,webmail
+2026-11-27T09:26:13Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,296353,desktop app
+2026-11-27T09:44:01Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/bookings,read,ok,43327,desktop app
+2026-11-27T09:46:40Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,326907,desktop app
+2026-11-27T10:26:43Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,67390,desktop app
+2026-11-27T10:47:16Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/donations,read,ok,112416,desktop app
+2026-11-27T23:30:05Z,firewall,10.93.10.20,-,192.0.2.116,126,allow,ended,5061460824,port 443 rule 20
+2026-11-28T02:02:10Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,159070,app key
+2026-11-28T03:04:54Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,44710,app key
+2026-11-28T06:30:29Z,mail,192.0.2.122,PaddleBook,mail.meresidetrust.example,/mailbox/bookings,send,ok,2193,app key
+2026-11-28T23:30:09Z,firewall,10.93.10.20,-,192.0.2.116,122,allow,ended,5902178220,port 443 rule 20
+2026-11-28T23:53:37Z,firewall,10.93.10.20,-,198.51.100.114,7204,allow,ended,13125688,port 443 rule 30
+2026-11-29T01:00:15Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/a.munro,read,ok,7484417,app key
+2026-11-29T01:06:27Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,2931627,app key
+2026-11-29T01:12:39Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,4010766,app key
+2026-11-29T01:18:51Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,5537246,app key
+2026-11-29T01:25:03Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,1210152,app key
+2026-11-29T01:31:15Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,6786760,app key
+2026-11-29T01:37:27Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,7882104,app key
+2026-11-29T01:43:39Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,1011119,app key
+2026-11-29T01:49:51Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,6228921,app key
+2026-11-29T01:56:03Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,6037731,app key
+2026-11-29T02:02:15Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,1473980,app key
+2026-11-29T02:08:27Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,2047780,app key
+2026-11-29T02:08:44Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,102570,app key
+2026-11-29T02:14:39Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/bookings,read,ok,2334939,app key
+2026-11-29T02:20:51Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/donations,read,ok,3729317,app key
+2026-11-29T03:02:47Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,52110,app key
+2026-11-29T06:30:29Z,mail,192.0.2.122,PaddleBook,mail.meresidetrust.example,/mailbox/bookings,send,ok,7173,app key
+2026-11-29T23:30:02Z,firewall,10.93.10.20,-,192.0.2.116,101,allow,ended,4841362684,port 443 rule 20
+2026-11-30T02:06:23Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,181670,app key
+2026-11-30T03:05:04Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,29910,app key
+2026-11-30T05:00:02Z,firewall,10.93.10.30,-,203.0.113.115,0,deny,refused,0,port 123 no rule
+2026-11-30T06:30:24Z,mail,192.0.2.122,PaddleBook,mail.meresidetrust.example,/mailbox/bookings,send,ok,7854,app key
+2026-11-30T08:00:44Z,signin,203.0.113.103,m.pellow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-30T08:03:14Z,signin,203.0.113.103,j.caldbeck,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-30T08:14:53Z,signin,203.0.113.103,r.entwistle,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-30T08:17:36Z,signin,203.0.113.105,d.trewin,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-30T08:20:56Z,signin,203.0.113.103,b.hallworth,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-30T08:27:53Z,mail,203.0.113.103,j.caldbeck,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,32106,webmail
+2026-11-30T08:31:21Z,signin,203.0.113.106,s.okonjo,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-30T08:33:30Z,mail,203.0.113.103,m.pellow,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,235403,webmail
+2026-11-30T08:35:45Z,mail,203.0.113.106,s.okonjo,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,143938,webmail
+2026-11-30T08:37:05Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,23674,desktop app
+2026-11-30T08:38:10Z,signin,203.0.113.103,c.yarrow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-30T08:39:58Z,signin,203.0.113.103,o.drewett,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-30T08:48:52Z,mail,203.0.113.105,d.trewin,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,385702,webmail
+2026-11-30T08:54:20Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,39718,desktop app
+2026-11-30T08:55:36Z,mail,203.0.113.103,c.yarrow,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,233825,desktop app
+2026-11-30T09:02:41Z,mail,203.0.113.103,o.drewett,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,197978,desktop app
+2026-11-30T09:12:08Z,signin,203.0.113.105,a.munro,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-30T09:12:48Z,signin,203.0.113.103,t.ibbotson,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-30T09:20:27Z,mail,203.0.113.105,a.munro,mail.meresidetrust.example,/mailbox/a.munro,read,ok,106823,phone app
+2026-11-30T09:28:13Z,signin,203.0.113.103,f.gathercole,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-30T09:40:52Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/bookings,read,ok,44070,desktop app
+2026-11-30T09:45:57Z,mail,203.0.113.103,t.ibbotson,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,398830,desktop app
+2026-11-30T09:56:01Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,126048,desktop app
+2026-11-30T10:07:14Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,216618,desktop app
+2026-11-30T11:01:17Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/donations,read,ok,158135,desktop app
+2026-11-30T21:02:09Z,signin,192.0.2.107,t.ibbotson,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-11-30T23:30:07Z,firewall,10.93.10.20,-,192.0.2.116,117,allow,ended,5976584757,port 443 rule 20
+2026-12-01T02:01:41Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,204270,app key
+2026-12-01T03:02:50Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,37310,app key
+2026-12-01T03:15:04Z,firewall,10.93.10.20,-,198.51.100.117,5,allow,ended,119276982,port 443 rule 30
+2026-12-01T03:40:07Z,firewall,10.93.10.30,-,198.51.100.117,2,allow,ended,75715732,port 443 rule 30
+2026-12-01T06:30:29Z,mail,192.0.2.122,PaddleBook,mail.meresidetrust.example,/mailbox/bookings,send,ok,2810,app key
+2026-12-01T08:05:10Z,signin,203.0.113.103,j.caldbeck,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-01T08:18:16Z,signin,203.0.113.103,f.gathercole,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-01T08:18:52Z,signin,203.0.113.103,r.entwistle,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-01T08:21:23Z,mail,203.0.113.103,j.caldbeck,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,297658,webmail
+2026-12-01T08:22:05Z,signin,203.0.113.106,s.okonjo,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-01T08:27:15Z,signin,203.0.113.103,o.drewett,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-01T08:36:10Z,signin,203.0.113.103,t.ibbotson,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-01T08:39:06Z,mail,203.0.113.106,s.okonjo,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,383483,webmail
+2026-12-01T08:42:48Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,220618,desktop app
+2026-12-01T08:44:01Z,signin,203.0.113.103,m.pellow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-01T08:46:46Z,mail,203.0.113.103,o.drewett,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,32392,desktop app
+2026-12-01T08:50:46Z,signin,203.0.113.103,h.quennell,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-01T08:51:04Z,mail,203.0.113.103,m.pellow,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,192072,webmail
+2026-12-01T08:52:36Z,mail,203.0.113.103,t.ibbotson,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,173989,desktop app
+2026-12-01T08:55:19Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,111767,desktop app
+2026-12-01T09:02:50Z,mail,203.0.113.103,h.quennell,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,359337,desktop app
+2026-12-01T09:05:24Z,signin,203.0.113.105,a.munro,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-01T09:13:07Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/donations,read,ok,74300,desktop app
+2026-12-01T09:20:35Z,signin,203.0.113.105,d.trewin,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-01T09:22:28Z,mail,203.0.113.105,a.munro,mail.meresidetrust.example,/mailbox/a.munro,read,ok,306817,phone app
+2026-12-01T09:25:05Z,signin,203.0.113.103,c.yarrow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-01T09:37:48Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,124329,desktop app
+2026-12-01T09:58:20Z,mail,203.0.113.105,d.trewin,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,21160,webmail
+2026-12-01T10:00:24Z,mail,203.0.113.103,c.yarrow,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,274486,desktop app
+2026-12-01T23:30:10Z,firewall,10.93.10.20,-,192.0.2.116,72,allow,ended,3363208632,port 443 rule 20
+2026-12-02T02:04:54Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,91270,app key
+2026-12-02T03:02:59Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,66910,app key
+2026-12-02T06:30:29Z,mail,192.0.2.122,PaddleBook,mail.meresidetrust.example,/mailbox/bookings,send,ok,2739,app key
+2026-12-02T08:22:11Z,signin,203.0.113.105,d.trewin,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-02T08:43:54Z,mail,203.0.113.105,d.trewin,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,116596,webmail
+2026-12-02T08:50:29Z,signin,203.0.113.103,h.quennell,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-02T08:55:57Z,signin,203.0.113.103,j.caldbeck,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-02T08:59:03Z,signin,203.0.113.106,s.okonjo,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-02T09:01:37Z,signin,203.0.113.103,f.gathercole,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-02T09:04:00Z,signin,203.0.113.105,a.munro,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-02T09:07:37Z,signin,203.0.113.103,o.drewett,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-02T09:09:09Z,signin,203.0.113.103,t.ibbotson,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-02T09:09:48Z,signin,203.0.113.103,b.hallworth,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-02T09:09:49Z,signin,203.0.113.103,r.entwistle,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-02T09:15:59Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,23917,desktop app
+2026-12-02T09:19:12Z,signin,203.0.113.103,c.yarrow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-02T09:19:37Z,mail,203.0.113.103,h.quennell,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,23853,desktop app
+2026-12-02T09:19:54Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,71472,desktop app
+2026-12-02T09:20:57Z,signin,203.0.113.103,m.pellow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-02T09:24:26Z,mail,203.0.113.106,s.okonjo,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,367067,webmail
+2026-12-02T09:24:32Z,mail,203.0.113.105,a.munro,mail.meresidetrust.example,/mailbox/a.munro,read,ok,174937,phone app
+2026-12-02T09:25:38Z,mail,203.0.113.103,t.ibbotson,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,96192,desktop app
+2026-12-02T09:27:30Z,mail,203.0.113.103,c.yarrow,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,62414,desktop app
+2026-12-02T09:29:17Z,mail,203.0.113.103,m.pellow,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,118229,webmail
+2026-12-02T09:32:41Z,mail,203.0.113.103,j.caldbeck,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,320291,webmail
+2026-12-02T09:34:29Z,mail,203.0.113.103,o.drewett,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,380248,desktop app
+2026-12-02T09:44:12Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/bookings,read,ok,36428,desktop app
+2026-12-02T09:45:16Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,118623,desktop app
+2026-12-02T10:15:16Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/donations,read,ok,71093,desktop app
+2026-12-02T10:20:01Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,49524,desktop app
+2026-12-02T16:10:00Z,changes,-,t.ibbotson,staff-accounts,CHG-0423,change,approved,0,List every account for the trustees' yearly audit. To be run from home this evening
+2026-12-02T19:38:44Z,signin,192.0.2.107,t.ibbotson,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-02T19:42:10Z,signin,192.0.2.107,t.ibbotson,id.meresidetrust.example,/admin/accounts,list_accounts,success,6120,browser
+2026-12-02T23:30:09Z,firewall,10.93.10.20,-,192.0.2.116,120,allow,ended,5626101000,port 443 rule 20
+2026-12-03T03:03:45Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,89110,app key
+2026-12-03T04:00:17Z,firewall,10.93.10.30,-,203.0.113.115,10079,allow,ended,662286208,port 5061 rule 10
+2026-12-03T08:06:21Z,signin,203.0.113.106,s.okonjo,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-03T08:08:42Z,signin,203.0.113.103,c.yarrow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-03T08:20:48Z,mail,203.0.113.106,s.okonjo,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,119610,webmail
+2026-12-03T08:29:07Z,signin,203.0.113.103,f.gathercole,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-03T08:30:48Z,mail,203.0.113.103,c.yarrow,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,278787,desktop app
+2026-12-03T08:40:13Z,signin,203.0.113.103,b.hallworth,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-03T08:42:53Z,signin,203.0.113.103,t.ibbotson,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-03T08:57:23Z,signin,203.0.113.103,j.caldbeck,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-03T08:58:09Z,signin,203.0.113.105,a.munro,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-03T08:59:26Z,signin,203.0.113.103,m.pellow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-03T08:59:41Z,signin,203.0.113.103,h.quennell,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-03T09:00:14Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,111267,desktop app
+2026-12-03T09:01:40Z,signin,203.0.113.103,o.drewett,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-03T09:02:00Z,signin,203.0.113.103,r.entwistle,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-03T09:07:40Z,mail,203.0.113.103,o.drewett,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,291061,desktop app
+2026-12-03T09:08:27Z,mail,203.0.113.103,m.pellow,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,238291,webmail
+2026-12-03T09:09:16Z,mail,203.0.113.103,t.ibbotson,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,67830,desktop app
+2026-12-03T09:09:26Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,60889,desktop app
+2026-12-03T09:10:02Z,signin,203.0.113.105,d.trewin,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-03T09:21:16Z,mail,203.0.113.105,a.munro,mail.meresidetrust.example,/mailbox/a.munro,read,ok,35326,phone app
+2026-12-03T09:21:45Z,mail,203.0.113.103,h.quennell,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,293162,desktop app
+2026-12-03T09:28:57Z,mail,203.0.113.103,j.caldbeck,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,82522,webmail
+2026-12-03T09:30:25Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,173844,desktop app
+2026-12-03T09:46:22Z,mail,203.0.113.105,d.trewin,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,319113,webmail
+2026-12-03T10:07:18Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,96761,desktop app
+2026-12-03T10:13:53Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/donations,read,ok,60633,desktop app
+2026-12-03T10:13:56Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/bookings,read,ok,155163,desktop app
+2026-12-03T23:30:02Z,firewall,10.93.10.20,-,192.0.2.116,82,allow,ended,3601268620,port 443 rule 20
+2026-12-03T23:58:39Z,firewall,10.93.10.20,-,198.51.100.114,4323,allow,ended,7612803,port 443 rule 30
+2026-12-04T02:06:44Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,46070,app key
+2026-12-04T03:04:34Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,44710,app key
+2026-12-04T06:30:27Z,mail,192.0.2.122,PaddleBook,mail.meresidetrust.example,/mailbox/bookings,send,ok,4504,app key
+2026-12-04T08:01:45Z,signin,203.0.113.103,h.quennell,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-04T08:03:56Z,signin,203.0.113.103,b.hallworth,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-04T08:07:37Z,signin,203.0.113.105,a.munro,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-04T08:14:13Z,signin,203.0.113.103,c.yarrow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-04T08:17:52Z,mail,203.0.113.105,a.munro,mail.meresidetrust.example,/mailbox/a.munro,read,ok,170914,phone app
+2026-12-04T08:25:47Z,mail,203.0.113.103,c.yarrow,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,227252,desktop app
+2026-12-04T08:26:43Z,mail,203.0.113.103,h.quennell,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,21000,desktop app
+2026-12-04T08:28:54Z,signin,203.0.113.105,d.trewin,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-04T08:29:38Z,signin,203.0.113.106,s.okonjo,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-04T08:31:25Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,164557,desktop app
+2026-12-04T08:45:20Z,mail,203.0.113.106,s.okonjo,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,339262,webmail
+2026-12-04T08:50:14Z,signin,203.0.113.103,f.gathercole,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-04T08:55:18Z,mail,203.0.113.105,d.trewin,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,108311,webmail
+2026-12-04T09:11:43Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/bookings,read,ok,51609,desktop app
+2026-12-04T09:14:41Z,signin,203.0.113.103,r.entwistle,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-04T09:16:45Z,signin,203.0.113.103,o.drewett,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-04T09:16:50Z,signin,203.0.113.103,t.ibbotson,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-04T09:17:48Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,397600,desktop app
+2026-12-04T09:24:15Z,signin,192.0.2.111,m.pellow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-04T09:34:26Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,33186,desktop app
+2026-12-04T09:34:51Z,mail,203.0.113.103,o.drewett,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,139842,desktop app
+2026-12-04T09:38:53Z,mail,192.0.2.111,m.pellow,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,113726,webmail
+2026-12-04T09:41:56Z,mail,203.0.113.103,t.ibbotson,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,242785,desktop app
+2026-12-04T10:16:22Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/donations,read,ok,101607,desktop app
+2026-12-04T10:34:43Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,90956,desktop app
+2026-12-04T23:30:07Z,firewall,10.93.10.20,-,192.0.2.116,73,allow,ended,3169008256,port 443 rule 20
+2026-12-05T02:08:55Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,113870,app key
+2026-12-05T03:01:37Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,103910,app key
+2026-12-05T06:30:28Z,mail,192.0.2.122,PaddleBook,mail.meresidetrust.example,/mailbox/bookings,send,ok,6591,app key
+2026-12-05T23:30:07Z,firewall,10.93.10.20,-,192.0.2.116,75,allow,ended,3573640050,port 443 rule 20
+2026-12-06T01:00:13Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/a.munro,read,ok,8823408,app key
+2026-12-06T01:06:25Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,7423199,app key
+2026-12-06T01:12:37Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,1799667,app key
+2026-12-06T01:18:49Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,2672080,app key
+2026-12-06T01:25:01Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,6768379,app key
+2026-12-06T01:31:13Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,6817377,app key
+2026-12-06T01:37:25Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,975099,app key
+2026-12-06T01:43:37Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,5396109,app key
+2026-12-06T01:49:49Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,4042317,app key
+2026-12-06T01:56:01Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,1822411,app key
+2026-12-06T02:02:13Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,8405245,app key
+2026-12-06T02:08:25Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,6994288,app key
+2026-12-06T02:09:24Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,215570,app key
+2026-12-06T02:14:37Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/bookings,read,ok,8470404,app key
+2026-12-06T02:20:49Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/donations,read,ok,2878244,app key
+2026-12-06T03:02:46Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,22510,app key
+2026-12-06T06:30:23Z,mail,192.0.2.122,PaddleBook,mail.meresidetrust.example,/mailbox/bookings,send,ok,2519,app key
+2026-12-06T19:05:51Z,signin,192.0.2.108,h.quennell,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-06T19:07:26Z,mail,192.0.2.108,h.quennell,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,48760,phone app
+2026-12-06T23:30:07Z,firewall,10.93.10.20,-,192.0.2.116,82,allow,ended,4124531612,port 443 rule 20
+2026-12-07T00:03:05Z,firewall,10.93.10.20,-,198.51.100.114,6013,allow,ended,5808558,port 443 rule 30
+2026-12-07T02:07:19Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,159070,app key
+2026-12-07T03:01:32Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,89110,app key
+2026-12-07T05:00:02Z,firewall,10.93.10.30,-,203.0.113.115,0,deny,refused,0,port 123 no rule
+2026-12-07T06:30:28Z,mail,192.0.2.122,PaddleBook,mail.meresidetrust.example,/mailbox/bookings,send,ok,7722,app key
+2026-12-07T08:07:03Z,signin,203.0.113.103,r.entwistle,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-07T08:08:44Z,signin,203.0.113.105,d.trewin,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-07T08:10:18Z,signin,203.0.113.103,b.hallworth,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-07T08:12:25Z,signin,203.0.113.103,c.yarrow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-07T08:16:21Z,mail,203.0.113.105,d.trewin,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,113483,webmail
+2026-12-07T08:27:29Z,signin,203.0.113.106,s.okonjo,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-07T08:30:39Z,signin,203.0.113.105,a.munro,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-07T08:31:01Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,344410,desktop app
+2026-12-07T08:32:57Z,mail,203.0.113.103,c.yarrow,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,325746,desktop app
+2026-12-07T08:35:26Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,203646,desktop app
+2026-12-07T08:44:39Z,signin,203.0.113.103,j.caldbeck,id.meresidetrust.example,/signin,signin,failure,0,browser
+2026-12-07T08:45:06Z,signin,203.0.113.103,j.caldbeck,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-07T08:45:27Z,signin,203.0.113.103,o.drewett,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-07T08:46:28Z,signin,203.0.113.103,f.gathercole,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-07T08:49:50Z,mail,203.0.113.106,s.okonjo,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,317617,webmail
+2026-12-07T08:50:45Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,337690,desktop app
+2026-12-07T08:57:04Z,mail,203.0.113.105,a.munro,mail.meresidetrust.example,/mailbox/a.munro,read,ok,360766,phone app
+2026-12-07T08:57:47Z,mail,203.0.113.103,o.drewett,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,332354,desktop app
+2026-12-07T09:15:11Z,mail,203.0.113.103,j.caldbeck,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,233437,webmail
+2026-12-07T09:15:29Z,signin,203.0.113.103,t.ibbotson,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-07T09:22:04Z,signin,203.0.113.103,m.pellow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-07T09:22:41Z,mail,203.0.113.103,t.ibbotson,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,297132,desktop app
+2026-12-07T09:23:53Z,signin,203.0.113.103,h.quennell,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-07T09:33:34Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/bookings,read,ok,29053,desktop app
+2026-12-07T09:43:54Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,75252,desktop app
+2026-12-07T09:44:38Z,mail,203.0.113.103,h.quennell,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,284476,desktop app
+2026-12-07T09:55:04Z,mail,203.0.113.103,m.pellow,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,179317,webmail
+2026-12-07T10:12:27Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/donations,read,ok,46296,desktop app
+2026-12-07T23:30:03Z,firewall,10.93.10.20,-,192.0.2.116,89,allow,ended,3617998274,port 443 rule 20
+2026-12-08T02:07:41Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,125170,app key
+2026-12-08T03:06:02Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,29910,app key
+2026-12-08T03:15:04Z,firewall,10.93.10.20,-,198.51.100.117,7,allow,ended,414401040,port 443 rule 30
+2026-12-08T03:40:07Z,firewall,10.93.10.30,-,198.51.100.117,2,allow,ended,65827298,port 443 rule 30
+2026-12-08T06:30:28Z,mail,192.0.2.122,PaddleBook,mail.meresidetrust.example,/mailbox/bookings,send,ok,2585,app key
+2026-12-08T08:05:30Z,signin,203.0.113.105,d.trewin,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-08T08:20:31Z,signin,203.0.113.103,r.entwistle,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-08T08:25:18Z,signin,203.0.113.103,b.hallworth,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-08T08:26:26Z,signin,203.0.113.106,s.okonjo,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-08T08:32:34Z,mail,203.0.113.106,s.okonjo,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,179330,webmail
+2026-12-08T08:33:33Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,33938,desktop app
+2026-12-08T08:34:52Z,signin,203.0.113.103,m.pellow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-08T08:34:58Z,signin,203.0.113.103,j.caldbeck,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-08T08:35:52Z,mail,203.0.113.105,d.trewin,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,293060,webmail
+2026-12-08T08:40:00Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,342662,desktop app
+2026-12-08T08:48:46Z,signin,203.0.113.103,t.ibbotson,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-08T08:49:49Z,signin,203.0.113.103,f.gathercole,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-08T08:58:21Z,mail,203.0.113.103,j.caldbeck,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,234016,webmail
+2026-12-08T09:02:32Z,signin,203.0.113.103,c.yarrow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-08T09:03:27Z,signin,203.0.113.103,h.quennell,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-08T09:08:12Z,mail,203.0.113.103,m.pellow,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,54501,webmail
+2026-12-08T09:09:48Z,mail,203.0.113.103,t.ibbotson,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,127637,desktop app
+2026-12-08T09:09:53Z,mail,203.0.113.103,h.quennell,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,100015,desktop app
+2026-12-08T09:14:06Z,mail,203.0.113.103,c.yarrow,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,294827,desktop app
+2026-12-08T09:17:02Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,37089,desktop app
+2026-12-08T09:19:48Z,signin,203.0.113.105,a.munro,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-08T09:26:50Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,112776,desktop app
+2026-12-08T09:45:48Z,mail,203.0.113.105,a.munro,mail.meresidetrust.example,/mailbox/a.munro,read,ok,147447,phone app
+2026-12-08T10:01:22Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/bookings,read,ok,133156,desktop app
+2026-12-08T10:03:26Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/donations,read,ok,48278,desktop app
+2026-12-08T10:40:00Z,changes,-,t.ibbotson,hq-phones01,CHG-0426,change,approved,0,Phone system update booked for Tuesday night
+2026-12-08T23:30:02Z,firewall,10.93.10.20,-,192.0.2.116,95,allow,ended,4315764595,port 443 rule 20
+2026-12-09T03:01:13Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,111310,app key
+2026-12-09T06:30:27Z,mail,192.0.2.122,PaddleBook,mail.meresidetrust.example,/mailbox/bookings,send,ok,2391,app key
+2026-12-09T08:01:27Z,signin,203.0.113.106,s.okonjo,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-09T08:01:51Z,signin,203.0.113.103,m.pellow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-09T08:11:02Z,signin,203.0.113.103,h.quennell,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-09T08:20:05Z,signin,203.0.113.103,j.caldbeck,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-09T08:20:38Z,signin,203.0.113.105,d.trewin,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-09T08:20:42Z,signin,203.0.113.103,o.drewett,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-09T08:27:16Z,mail,203.0.113.103,o.drewett,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,221349,desktop app
+2026-12-09T08:27:25Z,mail,203.0.113.103,m.pellow,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,246892,webmail
+2026-12-09T08:40:41Z,mail,203.0.113.106,s.okonjo,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,258426,webmail
+2026-12-09T08:44:43Z,signin,203.0.113.103,t.ibbotson,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-09T08:47:01Z,mail,203.0.113.103,h.quennell,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,330163,desktop app
+2026-12-09T08:47:14Z,mail,203.0.113.103,j.caldbeck,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,232388,webmail
+2026-12-09T08:48:22Z,signin,203.0.113.103,f.gathercole,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-09T08:49:25Z,signin,203.0.113.105,a.munro,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-09T08:54:50Z,mail,203.0.113.105,d.trewin,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,36139,webmail
+2026-12-09T09:00:28Z,signin,203.0.113.103,b.hallworth,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-09T09:06:13Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,294206,desktop app
+2026-12-09T09:16:34Z,mail,203.0.113.103,t.ibbotson,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,378222,desktop app
+2026-12-09T09:20:15Z,signin,203.0.113.103,c.yarrow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-09T09:23:28Z,signin,203.0.113.103,r.entwistle,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-09T09:28:45Z,mail,203.0.113.105,a.munro,mail.meresidetrust.example,/mailbox/a.munro,read,ok,140745,phone app
+2026-12-09T09:34:54Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,189123,desktop app
+2026-12-09T09:38:50Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,39520,desktop app
+2026-12-09T09:40:15Z,mail,203.0.113.103,c.yarrow,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,62863,desktop app
+2026-12-09T10:06:17Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,153910,desktop app
+2026-12-09T10:15:38Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/donations,read,ok,145155,desktop app
+2026-12-09T11:06:12Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/bookings,read,ok,71401,desktop app
+2026-12-09T20:30:18Z,signin,192.0.2.107,t.ibbotson,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-09T23:30:10Z,firewall,10.93.10.20,-,192.0.2.116,77,allow,ended,3124158422,port 443 rule 20
+2026-12-10T02:05:12Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,79970,app key
+2026-12-10T03:06:13Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,89110,app key
+2026-12-10T04:00:17Z,firewall,10.93.10.30,-,203.0.113.115,10079,allow,ended,635508067,port 5061 rule 10
+2026-12-10T06:30:23Z,mail,192.0.2.122,PaddleBook,mail.meresidetrust.example,/mailbox/bookings,send,ok,7986,app key
+2026-12-10T08:03:48Z,signin,203.0.113.105,a.munro,id.meresidetrust.example,/signin,signin,failure,0,browser
+2026-12-10T08:04:15Z,signin,203.0.113.105,a.munro,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-10T08:10:25Z,signin,203.0.113.103,j.caldbeck,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-10T08:10:44Z,signin,203.0.113.103,t.ibbotson,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-10T08:12:32Z,signin,203.0.113.105,d.trewin,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-10T08:16:55Z,mail,203.0.113.103,t.ibbotson,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,24459,desktop app
+2026-12-10T08:19:54Z,signin,203.0.113.103,c.yarrow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-10T08:20:46Z,signin,203.0.113.103,b.hallworth,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-10T08:22:26Z,mail,203.0.113.103,j.caldbeck,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,62806,webmail
+2026-12-10T08:31:22Z,signin,203.0.113.103,o.drewett,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-10T08:32:32Z,mail,203.0.113.105,a.munro,mail.meresidetrust.example,/mailbox/a.munro,read,ok,336990,phone app
+2026-12-10T08:36:01Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,187908,desktop app
+2026-12-10T08:36:55Z,signin,203.0.113.103,m.pellow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-10T08:46:08Z,signin,203.0.113.103,r.entwistle,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-10T08:47:42Z,mail,203.0.113.105,d.trewin,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,336138,webmail
+2026-12-10T08:47:58Z,signin,203.0.113.103,f.gathercole,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-10T08:50:53Z,mail,203.0.113.103,c.yarrow,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,285496,desktop app
+2026-12-10T08:56:47Z,mail,203.0.113.103,o.drewett,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,363516,desktop app
+2026-12-10T09:02:21Z,mail,203.0.113.103,m.pellow,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,117658,webmail
+2026-12-10T09:05:14Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,74601,desktop app
+2026-12-10T09:09:43Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/bookings,read,ok,102776,desktop app
+2026-12-10T09:19:02Z,signin,203.0.113.106,s.okonjo,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-10T09:20:48Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,406287,desktop app
+2026-12-10T09:28:45Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,52759,desktop app
+2026-12-10T09:29:33Z,signin,203.0.113.103,h.quennell,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-10T09:30:29Z,mail,203.0.113.106,s.okonjo,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,270569,webmail
+2026-12-10T10:04:37Z,mail,203.0.113.103,h.quennell,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,32587,desktop app
+2026-12-10T10:43:30Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/donations,read,ok,158366,desktop app
+2026-12-10T23:30:08Z,firewall,10.93.10.20,-,192.0.2.116,77,allow,ended,3483515035,port 443 rule 20
+2026-12-11T02:06:38Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,113870,app key
+2026-12-11T03:00:27Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,118710,app key
+2026-12-11T04:17:06Z,firewall,10.93.10.20,-,198.51.100.114,5760,allow,ended,11220480,port 443 rule 30
+2026-12-11T06:30:28Z,mail,192.0.2.122,PaddleBook,mail.meresidetrust.example,/mailbox/bookings,send,ok,2290,app key
+2026-12-11T08:08:31Z,signin,203.0.113.103,c.yarrow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-11T08:15:14Z,signin,203.0.113.103,j.caldbeck,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-11T08:20:27Z,mail,203.0.113.103,c.yarrow,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,94014,desktop app
+2026-12-11T08:22:46Z,signin,192.0.2.111,m.pellow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-11T08:23:39Z,signin,203.0.113.103,b.hallworth,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-11T08:25:41Z,signin,203.0.113.103,f.gathercole,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-11T08:26:52Z,mail,203.0.113.103,j.caldbeck,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,193210,webmail
+2026-12-11T08:29:41Z,signin,203.0.113.103,r.entwistle,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-11T08:33:06Z,mail,192.0.2.111,m.pellow,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,341316,webmail
+2026-12-11T08:34:22Z,signin,203.0.113.105,d.trewin,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-11T08:44:00Z,signin,203.0.113.103,o.drewett,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-11T08:46:59Z,signin,203.0.113.103,t.ibbotson,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-11T08:47:48Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,109922,desktop app
+2026-12-11T08:49:25Z,mail,203.0.113.103,o.drewett,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,152721,desktop app
+2026-12-11T08:50:41Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,238945,desktop app
+2026-12-11T08:53:09Z,mail,203.0.113.105,d.trewin,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,60112,webmail
+2026-12-11T09:04:16Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/bookings,read,ok,15762,desktop app
+2026-12-11T09:04:19Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,345875,desktop app
+2026-12-11T09:07:47Z,signin,203.0.113.106,s.okonjo,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-11T09:12:01Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/donations,read,ok,159761,desktop app
+2026-12-11T09:21:16Z,signin,203.0.113.103,h.quennell,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-11T09:21:41Z,mail,203.0.113.103,t.ibbotson,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,139698,desktop app
+2026-12-11T09:46:00Z,mail,203.0.113.103,h.quennell,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,246407,desktop app
+2026-12-11T09:47:23Z,mail,203.0.113.106,s.okonjo,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,89741,webmail
+2026-12-11T10:08:29Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,127788,desktop app
+2026-12-11T15:15:00Z,changes,-,t.ibbotson,MailVault,CHG-0428,change,approved,0,Bring one person's mail back from the Sunday archive as a yearly check
+2026-12-11T23:30:03Z,firewall,10.93.10.20,-,192.0.2.116,90,allow,ended,3755663820,port 443 rule 20
+2026-12-12T02:06:48Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,159070,app key
+2026-12-12T03:01:10Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,44710,app key
+2026-12-12T06:30:23Z,mail,192.0.2.122,PaddleBook,mail.meresidetrust.example,/mailbox/bookings,send,ok,2843,app key
+2026-12-12T23:30:05Z,firewall,10.93.10.20,-,192.0.2.116,103,allow,ended,4298538861,port 443 rule 20
+2026-12-13T01:00:13Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/a.munro,read,ok,7079414,app key
+2026-12-13T01:06:25Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,2872056,app key
+2026-12-13T01:12:37Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,6989603,app key
+2026-12-13T01:18:49Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,4920479,app key
+2026-12-13T01:25:01Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,8782666,app key
+2026-12-13T01:31:13Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,8422733,app key
+2026-12-13T01:37:25Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,3503504,app key
+2026-12-13T01:43:37Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,5219439,app key
+2026-12-13T01:49:49Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,4558230,app key
+2026-12-13T01:56:01Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,5543529,app key
+2026-12-13T02:02:13Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,2826150,app key
+2026-12-13T02:08:25Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,2776522,app key
+2026-12-13T02:14:37Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/bookings,read,ok,4690687,app key
+2026-12-13T02:20:49Z,mail,198.51.100.134,MailVault,mail.meresidetrust.example,/mailbox/donations,read,ok,2243103,app key
+2026-12-13T03:01:28Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,74310,app key
+2026-12-13T23:30:11Z,firewall,10.93.10.20,-,192.0.2.116,117,allow,ended,5015431512,port 443 rule 20
+2026-12-14T02:05:00Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,204270,app key
+2026-12-14T03:01:26Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,59510,app key
+2026-12-14T05:00:02Z,firewall,10.93.10.30,-,203.0.113.115,0,deny,refused,0,port 123 no rule
+2026-12-14T06:30:23Z,mail,192.0.2.122,PaddleBook,mail.meresidetrust.example,/mailbox/bookings,send,ok,2153,app key
+2026-12-14T08:03:03Z,signin,203.0.113.103,b.hallworth,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-14T08:08:03Z,signin,203.0.113.103,c.yarrow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-14T08:12:55Z,signin,203.0.113.103,h.quennell,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-14T08:17:56Z,signin,203.0.113.103,j.caldbeck,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-14T08:26:19Z,mail,203.0.113.103,h.quennell,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,241505,desktop app
+2026-12-14T08:26:58Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,245448,desktop app
+2026-12-14T08:32:40Z,signin,203.0.113.103,t.ibbotson,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-14T08:39:49Z,mail,203.0.113.103,c.yarrow,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,397756,desktop app
+2026-12-14T08:43:10Z,mail,203.0.113.103,j.caldbeck,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,25577,webmail
+2026-12-14T08:47:00Z,signin,203.0.113.103,m.pellow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-14T08:49:13Z,signin,203.0.113.105,d.trewin,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-14T08:54:35Z,signin,203.0.113.105,a.munro,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-14T08:56:00Z,signin,203.0.113.103,f.gathercole,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-14T08:59:52Z,mail,203.0.113.103,t.ibbotson,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,138909,desktop app
+2026-12-14T09:00:40Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/bookings,read,ok,76225,desktop app
+2026-12-14T09:00:58Z,mail,203.0.113.105,d.trewin,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,374477,webmail
+2026-12-14T09:06:06Z,signin,203.0.113.106,s.okonjo,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-14T09:12:47Z,mail,203.0.113.103,m.pellow,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,59370,webmail
+2026-12-14T09:16:20Z,mail,203.0.113.106,s.okonjo,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,250906,webmail
+2026-12-14T09:16:54Z,signin,203.0.113.103,o.drewett,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-14T09:21:27Z,mail,203.0.113.105,a.munro,mail.meresidetrust.example,/mailbox/a.munro,read,ok,339011,phone app
+2026-12-14T09:30:02Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,342557,desktop app
+2026-12-14T09:55:24Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/donations,read,ok,108023,desktop app
+2026-12-14T09:56:07Z,mail,203.0.113.103,o.drewett,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,406663,desktop app
+2026-12-14T23:30:10Z,firewall,10.93.10.20,-,192.0.2.116,93,allow,ended,3737187609,port 443 rule 20
+2026-12-15T02:06:30Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,68670,app key
+2026-12-15T03:05:26Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,111310,app key
+2026-12-15T03:15:04Z,firewall,10.93.10.20,-,198.51.100.117,7,allow,ended,269052581,port 443 rule 30
+2026-12-15T03:40:07Z,firewall,10.93.10.30,-,198.51.100.117,5,allow,ended,51277528,port 443 rule 30
+2026-12-15T04:19:35Z,firewall,10.93.10.20,-,198.51.100.114,3160,allow,open,5403600,port 443 rule 30
+2026-12-15T06:30:28Z,mail,192.0.2.122,PaddleBook,mail.meresidetrust.example,/mailbox/bookings,send,ok,7227,app key
+2026-12-15T08:00:07Z,signin,203.0.113.103,b.hallworth,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-15T08:13:22Z,signin,203.0.113.103,f.gathercole,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-15T08:16:45Z,signin,203.0.113.103,m.pellow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-15T08:21:26Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,232678,desktop app
+2026-12-15T08:25:09Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,347178,desktop app
+2026-12-15T08:38:38Z,signin,203.0.113.103,c.yarrow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-15T08:40:51Z,signin,203.0.113.103,t.ibbotson,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-15T08:41:16Z,mail,203.0.113.103,m.pellow,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,345605,webmail
+2026-12-15T08:44:15Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/bookings,read,ok,149119,desktop app
+2026-12-15T09:02:18Z,mail,203.0.113.103,t.ibbotson,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,273697,desktop app
+2026-12-15T09:06:54Z,mail,203.0.113.103,c.yarrow,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,207657,desktop app
+2026-12-15T09:07:01Z,signin,203.0.113.105,d.trewin,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-15T09:09:15Z,signin,203.0.113.103,r.entwistle,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-15T09:10:00Z,changes,-,t.ibbotson,hq-pc-14,CHG-0430,change,approved,0,Swap the screen on the front desk computer
+2026-12-15T09:15:09Z,signin,203.0.113.103,o.drewett,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-15T09:21:23Z,signin,203.0.113.105,a.munro,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-15T09:25:01Z,signin,203.0.113.106,s.okonjo,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-15T09:27:04Z,signin,203.0.113.103,j.caldbeck,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-15T09:27:50Z,signin,203.0.113.103,h.quennell,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-15T09:28:00Z,mail,203.0.113.105,a.munro,mail.meresidetrust.example,/mailbox/a.munro,read,ok,140431,phone app
+2026-12-15T09:34:22Z,mail,203.0.113.103,o.drewett,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,103091,desktop app
+2026-12-15T09:36:25Z,mail,203.0.113.103,h.quennell,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,257915,desktop app
+2026-12-15T09:38:00Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,409538,desktop app
+2026-12-15T09:42:33Z,mail,203.0.113.106,s.okonjo,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,191476,webmail
+2026-12-15T09:44:52Z,mail,203.0.113.105,d.trewin,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,34369,webmail
+2026-12-15T09:45:29Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/donations,read,ok,159003,desktop app
+2026-12-15T09:47:21Z,mail,203.0.113.103,j.caldbeck,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,374953,webmail
+2026-12-15T10:26:18Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,139438,desktop app
+2026-12-15T23:30:08Z,firewall,10.93.10.20,-,192.0.2.116,90,allow,ended,3967845570,port 443 rule 20
+2026-12-16T02:04:59Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,79970,app key
+2026-12-16T03:03:00Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,66910,app key
+2026-12-16T06:30:23Z,mail,192.0.2.122,PaddleBook,mail.meresidetrust.example,/mailbox/bookings,send,ok,5266,app key
+2026-12-16T08:08:44Z,signin,203.0.113.103,f.gathercole,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-16T08:11:00Z,signin,203.0.113.103,j.caldbeck,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-16T08:15:03Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,365063,desktop app
+2026-12-16T08:35:20Z,signin,203.0.113.105,d.trewin,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-16T08:42:23Z,mail,203.0.113.103,j.caldbeck,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,32144,webmail
+2026-12-16T08:51:46Z,signin,203.0.113.103,o.drewett,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-16T08:58:02Z,signin,203.0.113.106,s.okonjo,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-16T09:02:04Z,mail,203.0.113.105,d.trewin,mail.meresidetrust.example,/mailbox/d.trewin,read,ok,194839,webmail
+2026-12-16T09:03:28Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/donations,read,ok,144041,desktop app
+2026-12-16T09:08:09Z,signin,203.0.113.103,h.quennell,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-16T09:09:13Z,signin,203.0.113.103,c.yarrow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-16T09:10:05Z,signin,203.0.113.103,t.ibbotson,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-16T09:11:37Z,mail,203.0.113.103,h.quennell,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,179664,desktop app
+2026-12-16T09:18:28Z,mail,203.0.113.103,o.drewett,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,53211,desktop app
+2026-12-16T09:18:35Z,signin,203.0.113.103,r.entwistle,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-16T09:20:12Z,signin,203.0.113.103,m.pellow,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-16T09:21:44Z,signin,203.0.113.103,b.hallworth,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-16T09:21:51Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,117839,desktop app
+2026-12-16T09:24:56Z,signin,203.0.113.105,a.munro,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-16T09:26:31Z,mail,203.0.113.103,m.pellow,mail.meresidetrust.example,/mailbox/m.pellow,read,ok,41550,webmail
+2026-12-16T09:32:49Z,mail,203.0.113.103,t.ibbotson,mail.meresidetrust.example,/mailbox/t.ibbotson,read,ok,122015,desktop app
+2026-12-16T09:35:36Z,mail,203.0.113.106,s.okonjo,mail.meresidetrust.example,/mailbox/s.okonjo,read,ok,248507,webmail
+2026-12-16T09:46:41Z,mail,203.0.113.103,c.yarrow,mail.meresidetrust.example,/mailbox/c.yarrow,read,ok,316410,desktop app
+2026-12-16T09:56:57Z,mail,203.0.113.105,a.munro,mail.meresidetrust.example,/mailbox/a.munro,read,ok,201738,phone app
+2026-12-16T09:58:17Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/b.hallworth,read,ok,364464,desktop app
+2026-12-16T10:27:24Z,mail,203.0.113.103,b.hallworth,mail.meresidetrust.example,/mailbox/bookings,read,ok,112745,desktop app
+2026-12-16T10:40:26Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,115727,desktop app
+2026-12-16T23:30:03Z,firewall,10.93.10.20,-,192.0.2.116,107,allow,ended,4738601037,port 443 rule 20
+2026-12-17T02:05:28Z,mail,198.51.100.114,PaddleBook,mail.meresidetrust.example,/mailbox/h.quennell,read,ok,102570,app key
+2026-12-17T03:05:58Z,mail,203.0.113.128,GiftLedger,mail.meresidetrust.example,/mailbox/donations,read,ok,29910,app key
+2026-12-17T04:00:17Z,firewall,10.93.10.30,-,203.0.113.115,299,allow,open,18400000,port 5061 rule 10
+2026-12-17T06:30:27Z,mail,192.0.2.122,PaddleBook,mail.meresidetrust.example,/mailbox/bookings,send,ok,2529,app key
+2026-12-17T08:06:03Z,signin,203.0.113.103,j.caldbeck,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-17T08:14:00Z,signin,203.0.113.103,r.entwistle,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-17T08:18:23Z,mail,203.0.113.103,j.caldbeck,mail.meresidetrust.example,/mailbox/j.caldbeck,read,ok,63427,webmail
+2026-12-17T08:27:09Z,signin,203.0.113.103,f.gathercole,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-17T08:29:28Z,signin,203.0.113.103,o.drewett,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-17T08:38:09Z,signin,203.0.113.103,h.quennell,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-17T08:41:45Z,signin,203.0.113.103,t.ibbotson,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-17T08:44:29Z,signin,203.0.113.103,b.hallworth,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-17T08:44:49Z,mail,203.0.113.103,r.entwistle,mail.meresidetrust.example,/mailbox/r.entwistle,read,ok,393412,desktop app
+2026-12-17T08:45:09Z,mail,203.0.113.103,f.gathercole,mail.meresidetrust.example,/mailbox/f.gathercole,read,ok,160331,desktop app
+2026-12-17T08:46:09Z,signin,203.0.113.106,s.okonjo,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-17T08:47:32Z,signin,203.0.113.105,d.trewin,id.meresidetrust.example,/signin,signin,success,0,browser
+2026-12-17T08:48:08Z,mail,203.0.113.103,o.drewett,mail.meresidetrust.example,/mailbox/o.drewett,read,ok,377081,desktop app

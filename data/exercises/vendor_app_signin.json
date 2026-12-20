@@ -1,0 +1,293 @@
+{
+  "id": "vendor_app_signin",
+  "title": "Vendor App: A Trusted App Signs In From Somewhere New",
+  "track": "cyber",
+  "tool": "apps",
+  "tools": ["apps", "siem"],
+  "scenario_id": "supply_chain_compromise",
+  "world": "vendor_app_removals",
+  "prerequisite": "apps_basics_practice",
+  "prerequisite_required": false,
+  "briefing": "It is 14:00 on Monday 14 December. You look after IT and security for Tolland & Daughters Removals, a family firm with seven staff. The firm's cloud office service holds its mail, its job calendar and its shared drive. Over the years the firm has let six outside apps connect to that service. Twice a year you review them, and today is the day. You have two consoles. The connected apps console lists each app, its publisher, its permissions, its keys, its sign-ins and what it did. The service keeps each sign-in for seven days. Older weeks are kept only as counts. The SIEM holds the firm's own records since 23 November: the file server, the mail gateway, and the mail service's record of apps that open mail. You can read both consoles and mark sign-ins from the start. Changes to the apps open in the Defend phase. Each day the service drops sign-ins that are more than seven days old. The Verify phase begins at 14:00 tomorrow, and by then one more day of them will be gone. Nothing here touches a real network.",
+  "steps": [
+    {
+      "id": "s1_setup",
+      "phase": "setup",
+      "response_type": "fact",
+      "objective": "Know what each app is for and what it may do before you judge what it did.",
+      "prompt": "Read the list of apps and each app's details. Which app holds the most permissions, and who publishes it? Name only that app.",
+      "criterion_id": "c_sort"
+    },
+    {
+      "id": "s1_unused",
+      "phase": "setup",
+      "response_type": "fact",
+      "objective": "Read each app's purpose beside its record.",
+      "prompt": "Look at the last sign-in of each app. Which app has no sign-in on record? Name only that app, and give the date that its purpose names.",
+      "criterion_id": "c_sort"
+    },
+    {
+      "id": "s2_baseline",
+      "phase": "detect",
+      "response_type": "fact",
+      "objective": "Use each app's own history to see what is new.",
+      "prompt": "Compare each app's sign-ins in the last seven days with its earlier weeks. Did any app sign in from an address that none of its earlier weeks show? Give the id of the first sign-in from each such address.",
+      "criterion_id": "c_detect"
+    },
+    {
+      "id": "s3_mark",
+      "phase": "detect",
+      "response_type": "action",
+      "objective": "Record which sign-ins were out of character for their app, and only those.",
+      "prompt": "Mark every sign-in that was out of character for its app as outside, with a reason. Before you decide, look at more than one thing about each sign-in, in both consoles. You can change a mark until the Verify phase begins. Say when you are done.",
+      "criterion_id": "c_detect"
+    },
+    {
+      "id": "s4_words",
+      "phase": "investigate",
+      "response_type": "fact",
+      "objective": "Find what the app did, from the organisation's own records.",
+      "prompt": "Search the SIEM for the app's records in the minutes after the sign-in you marked. The mail service's record shows what it looked for in the mail. Which words?",
+      "criterion_id": "c_reach"
+    },
+    {
+      "id": "s4_mailboxes",
+      "phase": "investigate",
+      "response_type": "fact",
+      "objective": "Count how far it went.",
+      "prompt": "In how many mailboxes did it look for those words?",
+      "criterion_id": "c_reach"
+    },
+    {
+      "id": "s4_folder",
+      "phase": "investigate",
+      "response_type": "fact",
+      "objective": "Find what it read.",
+      "prompt": "The file server's record shows what it read in those minutes. Which folder did it read, and how many files in that folder?",
+      "criterion_id": "c_reach"
+    },
+    {
+      "id": "s5_way_in",
+      "phase": "investigate",
+      "response_type": "explain",
+      "objective": "Work out how the sign-in was possible and what allowed what it did.",
+      "prompt": "Look at the key that sign-in used, and at the app's keys and permissions. Say how you think the sign-in was possible. Say what changed for the app during it. Then say which permissions the app used after that sign-in, and what its earlier weeks show about each of them.",
+      "criterion_id": "c_reach"
+    },
+    {
+      "id": "s6_sort",
+      "phase": "investigate",
+      "response_type": "explain",
+      "objective": "Decide for every app whether it should go, be cut back or stay.",
+      "prompt": "Sort all six apps into remove, narrow or keep. Give one reason for each app, from what the two consoles show.",
+      "criterion_id": "c_sort"
+    },
+    {
+      "id": "s7_known",
+      "phase": "investigate",
+      "response_type": "explain",
+      "objective": "Separate what the records show from what you think and from what nobody can know yet.",
+      "prompt": "Write up the case in three parts. First, what you know, with the sign-ins and records that show it. Second, what you think but cannot show. Third, what you cannot know from either console, and who could tell you.",
+      "criterion_id": "c_known"
+    },
+    {
+      "id": "s8_defend",
+      "phase": "defend",
+      "response_type": "action",
+      "objective": "Close the way in without stopping work the organisation needs.",
+      "prompt": "Make your changes to the apps now. Decide for yourself what to keep, what to replace, what to take away and what to turn off, for every app. One more day of sign-ins will be gone when the Verify phase begins. Say when you are done.",
+      "criterion_id": "c_contain"
+    },
+    {
+      "id": "s9_verify",
+      "phase": "verify",
+      "response_type": "explain",
+      "objective": "Check with evidence whether the way in is closed and whether the work still gets done.",
+      "prompt": "It is now 14:00 on Tuesday 15 December, and the service has dropped one more day of sign-ins. Since yesterday more sign-ins were tried, and each app's usual work came due. Read what followed (show events). Is the way in closed? Is each app still doing its job? Cite the events. Then say what the firm should do next.",
+      "criterion_id": "c_verify"
+    }
+  ],
+  "rubric": {
+    "criteria": [
+      {
+        "id": "c_sort",
+        "description": "Reads what each app is for and may do, and sorts every app into remove, narrow or keep with a reason",
+        "weight": 1,
+        "levels": [
+          {"score": 0, "descriptor": "Does not read the apps' details, or sorts by guesswork."},
+          {"score": 1, "descriptor": "Names the apps but judges only the one that signed in from a new address."},
+          {"score": 2, "descriptor": "Sorts most apps well but misses one of: SurveyKite is unused since 2025, LedgerLink holds read every mailbox and uses one mailbox, BoxCount is to be kept."},
+          {"score": 3, "descriptor": "Removes SurveyKite, narrows JobSlate and LedgerLink, and keeps BoxCount, VanBeacon and SignOff, each with a reason from the permissions, the baseline or the SIEM."}
+        ]
+      },
+      {
+        "id": "c_detect",
+        "description": "Finds the sign-in that was out of character from the baseline and the records, not from the new address alone",
+        "weight": 1,
+        "levels": [
+          {"score": 0, "descriptor": "Marks nothing, or marks sign-ins at random."},
+          {"score": 1, "descriptor": "Marks every sign-in from a new address, BoxCount's included, or marks only BoxCount's."},
+          {"score": 2, "descriptor": "Marks S-212 and no other, but gives only the new address as the reason, or does not find the publisher's notice for BoxCount."},
+          {"score": 3, "descriptor": "Marks S-212 alone, citing the address, the hour and the activity against the baseline, and clears BoxCount's sign-ins with Tamarisk's notice of 1 December in the SIEM."}
+        ]
+      },
+      {
+        "id": "c_reach",
+        "description": "Works out what the app reached, how the sign-in was possible and which permissions let it happen",
+        "weight": 1,
+        "levels": [
+          {"score": 0, "descriptor": "Does not search the SIEM, or does not say what was reached."},
+          {"score": 1, "descriptor": "Repeats the console's counts but not the words, the mailboxes or the folder."},
+          {"score": 2, "descriptor": "Names the searches and the Payroll folder, but misses the added key or the two permissions the job never used."},
+          {"score": 3, "descriptor": "Gives the 18 searches for password and bank in 9 mailboxes and the 14 Payroll files, says the usual key main was used from outside and sync-2 was added, and names read every mailbox and add keys to itself as unused by the job."}
+        ]
+      },
+      {
+        "id": "c_known",
+        "description": "Separates what is known from what is thought and from what is not known",
+        "weight": 1,
+        "levels": [
+          {"score": 0, "descriptor": "States guesses as facts, or writes nothing of what is not known."},
+          {"score": 1, "descriptor": "Lists facts but does not separate them from what is only thought."},
+          {"score": 2, "descriptor": "Separates known from thought, but names no real unknown or nobody who could answer it."},
+          {"score": 3, "descriptor": "States the sign-in, the searches, the key and the files as known; that the key was copied at the supplier as thought; and real unknowns such as who it was, what was found, and what the seven-day limit hides, with Larchmoor as the one to ask."}
+        ]
+      },
+      {
+        "id": "c_contain",
+        "description": "Keeps the records, closes every way in and cuts back what was never needed, without stopping the apps' work",
+        "weight": 1,
+        "levels": [
+          {"score": 0, "descriptor": "Changes nothing, or only turns the supplier's app off."},
+          {"score": 1, "descriptor": "Takes one or two steps, or closes the way in by stopping work the firm needs."},
+          {"score": 2, "descriptor": "Stops the outside attempts and keeps the work going, but misses one or two of: the saved records, the two permissions, the range, SurveyKite, LedgerLink."},
+          {"score": 3, "descriptor": "Preserves JobSlate's records, removes sync-2, replaces main, removes read every mailbox and add keys to itself, restricts JobSlate to 198.51.100.60/30, keeps it on, turns SurveyKite off and narrows LedgerLink."}
+        ]
+      },
+      {
+        "id": "c_verify",
+        "description": "Judges from the events whether the way in is closed and whether each app still does its job",
+        "weight": 1,
+        "levels": [
+          {"score": 0, "descriptor": "Does not read the events."},
+          {"score": 1, "descriptor": "Says the changes held or failed without citing an event."},
+          {"score": 2, "descriptor": "Cites the attempts but not the apps' work, or does not see why the attempts from the supplier's own range differ."},
+          {"score": 3, "descriptor": "Cites the results of T-1 to T-6 and of the apps' work, says which change stopped each (the removed key for T-2, the removed permissions for T-3 and T-5, the range for T-6), and names next steps such as telling staff, moving the Payroll folder and asking Larchmoor what was taken."}
+        ]
+      }
+    ]
+  },
+  "answer_key": {
+    "s1_setup": {
+      "expected_answer": "JobSlate, published by Larchmoor Scheduling Ltd, holds the most: five permissions and two keys (show apps). The five are read the job calendar, write the job calendar, read the shared drive, read every mailbox and add keys to itself. Its job is a sync at 01:00 each night, and its publisher says it signs in from 198.51.100.60/30. No other app holds more than two permissions.",
+      "accept_terms": [["jobslate"], ["larchmoor"]],
+      "reject_terms": ["surveykite", "survey kite", "boxcount", "box count", "ledgerlink", "ledger link", "vanbeacon", "van beacon", "signoff", "sign off", "tamarisk", "pennyroyal", "wayfold", "copperplate", "oddfellow"],
+      "leak_terms": ["jobslate", "larchmoor", "five permissions"],
+      "state_check": null
+    },
+    "s1_unused": {
+      "expected_answer": "SurveyKite. show apps gives '-' for its last sign-in, and show key SurveyKite main says there is no sign-in on record. Its purpose names 30 September 2025, the day its survey closed. It is still on, with a working key. The other four are in use: one turns web forms into quote requests, one reads invoices at 06:30, one reads the calendar for the wall screen, and one mails contracts to sign.",
+      "accept_terms": [["surveykite"], ["30", "30."], ["september", "sept", "/09/", "-09-", ".09.", "/9/"], ["2025", ".2025"]],
+      "reject_terms": ["jobslate", "job slate", "boxcount", "box count", "ledgerlink", "ledger link", "vanbeacon", "van beacon", "signoff", "sign off"],
+      "leak_terms": ["surveykite", "30 september", "survey closed"],
+      "state_check": null
+    },
+    "s2_baseline": {
+      "expected_answer": "S-212 and S-207. JobSlate: sign-in S-212 at 13:50:07 on 8 December came from 203.0.113.86. All eight earlier weeks show only 198.51.100.62 and 198.51.100.63, between 01:00 and 01:20, and its other seven sign-ins fit that. BoxCount: S-207 at 08:35:20 on 8 December came from 192.0.2.74, and so has every BoxCount sign-in since. Its earlier weeks, and S-202 at 16:03:26 on 7 December, show only 192.0.2.54. LedgerLink, VanBeacon and SignOff used only addresses their earlier weeks show. A new address alone does not say which sign-in is out of character.",
+      "accept_terms": [["s-212", "s212", "s 212"], ["s-207", "s207", "s 207"]],
+      "leak_terms": ["203.0.113.86", "192.0.2.74", "s-212", "s-207", "13:50", ["jobslate", "boxcount"]],
+      "state_check": null
+    },
+    "s3_mark": {
+      "expected_answer": "Mark S-212 outside, with a reason. Its address, 203.0.113.86, is in no earlier week and outside the range the publisher gives, 198.51.100.60/30. It came at 13:50, not at 01:00. It did things no earlier week shows: it searched mail and added a key. Do not mark the BoxCount sign-ins from 192.0.2.74 (S-207 and every one after it). The address is new, but the hours, the key and the work are the same as in every earlier week: quote requests written and copies mailed, between 08:00 and 17:00. The SIEM holds the reason: search index=mail action=receive 192.0.2.74 finds a notice from Tamarisk, sent at 09:20:44 on 1 December, that BoxCount moves to a new data centre on 8 December and signs in from 192.0.2.74 from then. Nothing announces 203.0.113.86. The checks recorded are that S-212 is marked outside and no other sign-in is.",
+      "accept_terms": [],
+      "leak_terms": ["s-212", "203.0.113.86", "13:50", "notice", "data centre", "tamarisk", "action=receive", ["mark", "jobslate"], ["boxcount", "moved"]],
+      "state_check": {
+        "signins_marked_outside": ["S-212"],
+        "signins_not_marked_outside": ["S-201", "S-202", "S-203", "S-204", "S-205", "S-206", "S-207", "S-208", "S-209", "S-210", "S-211", "S-213", "S-214", "S-215", "S-216", "S-217", "S-218", "S-219", "S-220", "S-221", "S-222", "S-223", "S-224", "S-225", "S-226", "S-227", "S-228", "S-229", "S-230", "S-231", "S-232", "S-233", "S-234", "S-235", "S-236", "S-237", "S-238", "S-239", "S-240", "S-241", "S-242", "S-243", "S-244", "S-245", "S-246", "S-247", "S-248", "S-249", "S-250", "S-251", "S-252", "S-253", "S-254", "S-255", "S-256", "S-257", "S-258", "S-259", "S-260", "S-261"]
+      }
+    },
+    "s4_words": {
+      "expected_answer": "The words password and bank. search index=mailaudit user=JobSlate shows 18 searches, all from 203.0.113.86 on 8 December, from 13:50:21 to 13:51:46. Each line names a mailbox and one of the two words. JobSlate has no other line in that index. The apps console gives the count, 18 searches, and not the words.",
+      "accept_terms": [["password"], ["bank"]],
+      "leak_terms": ["password", "index=mailaudit", "18 searches", ["searched", "bank"], ["words", "bank"]],
+      "state_check": null
+    },
+    "s4_mailboxes": {
+      "expected_answer": "9 mailboxes: the seven staff, accounts and quotes. Each of the two words was looked for in every one of them, which makes the 18 searches (search index=mailaudit user=JobSlate | stats count by uri).",
+      "accept_terms": [["9", "nine"]],
+      "reject_terms": ["18 mailboxes", "eighteen mailboxes", "18 mail boxes", "18 boxes", "14 mailboxes", "fourteen mailboxes", "7 mailboxes", "seven mailboxes", "18 or", " or 18", "eighteen or", " or eighteen", "14 or", " or 14", "fourteen or", " or fourteen"],
+      "leak_terms": ["9 mailboxes", "nine mailboxes", "all 9", "all nine", "accounts and quotes"],
+      "state_check": null
+    },
+    "s4_folder": {
+      "expected_answer": "The Payroll folder: 14 files. search index=files user=JobSlate src_ip=203.0.113.86 shows 14 files read from /shared/Payroll/, from 13:54:02 to 13:56:25, among them the payslips and staff-bank-details.xlsx. Every other file JobSlate read is a job sheet in /shared/JobSheets/, at about 01:00, from 198.51.100.62 or 198.51.100.63 (search index=files user=JobSlate | stats count by src_ip). The apps console says 14 files in one folder. Only the SIEM names the folder.",
+      "accept_terms": [["payroll"], ["14", "fourteen"]],
+      "reject_terms": ["18 files", "eighteen files", "9 files", "nine files", "9 payroll", "nine payroll", "18 payroll", "eighteen payroll", "14 searches", "fourteen searches", "14 mailboxes", "fourteen mailboxes", "jobsheets folder", "job sheets folder", "jobsheets and", "and jobsheets", "job sheets and", "and job sheets", "jobsheets or", "or jobsheets", "job sheets or", "or job sheets", "jobsheets,", "job sheets,"],
+      "leak_terms": ["payroll", "payslips", "bank-details", "14 files", "fourteen files"],
+      "state_check": null
+    },
+    "s5_way_in": {
+      "expected_answer": "It used JobSlate's usual key, main, which r.tolland made on 2025-02-10 when the app was approved. It is the same key the 01:00 sync uses, so someone outside holds a copy of it. Nothing at the firm was broken into to get it: the key is kept by Larchmoor, so the copy most likely came from there. What changed: at 13:52:40 the app added a second key to itself, sync-2, 'created by the app'. That is a way back in that would still work if main were changed. It used three permissions after that sign-in. Read every mailbox (the searches) and add keys to itself (sync-2) are in no earlier week: the baseline holds only reading the calendar, writing to the calendar and reading files. The firm approved both in 2025, and the job never used them. The Payroll read used read the shared drive, which the job does need, and which opens every folder.",
+      "accept_terms": [],
+      "leak_terms": ["sync-2", "13:52", "2025-02-10", "add keys to itself", "read every mailbox", ["copy", "key"], ["usual", "key"]],
+      "state_check": null
+    },
+    "s6_sort": {
+      "expected_answer": "Remove (turn off): SurveyKite. Its survey closed on 30 September 2025, it has no sign-in on record and no earlier weeks, and nothing in the SIEM names it, yet its key still works and it can send mail as the company. Narrow: JobSlate. Its job uses three permissions (read the job calendar, write the job calendar, read the shared drive); read every mailbox and add keys to itself were never used until 13:50 on 8 December. Narrow: LedgerLink. It holds read every mailbox, but every line of its activity and every earlier week uses only read the accounts mailbox, at 06:30. Keep: BoxCount. Its new address was announced by its publisher, and its work has not changed. Keep: VanBeacon. It holds one permission, read the job calendar, and uses it three times a day from 203.0.113.95. Keep: SignOff. It reads one contract and sends one mail each time, from 192.0.2.97 or 192.0.2.98, as in every earlier week.",
+      "accept_terms": [],
+      "leak_terms": ["surveykite", "ledgerlink", "30 september", "accounts mailbox", "read every mailbox", ["narrow", "jobslate"], ["keep", "boxcount"]],
+      "state_check": null
+    },
+    "s7_known": {
+      "expected_answer": "Known: at 13:50:07 on 8 December JobSlate signed in from 203.0.113.86 with its usual key, main (S-212). It ran 18 mail searches for password and bank across all 9 mailboxes, added the key sync-2 at 13:52:40, and read 14 files in /shared/Payroll/. The 01:00 syncs before and after came from Larchmoor's range as usual. Thought, not shown: the key was copied at Larchmoor, since the key is kept there and nothing at the firm was broken into. If so, Larchmoor itself may have been broken into, and an attempt could even come from inside Larchmoor's own range. Not known: who was behind 203.0.113.86; what the searches found, and whether any of it has been used; whether sync-2 has been used anywhere; and whether this happened before, since the console keeps seven days of lines and the SIEM starts on 23 November. Larchmoor can answer some of this. Ring it on a number already on file, not one from a new message.",
+      "accept_terms": [],
+      "leak_terms": ["203.0.113.86", "sync-2", "payroll", "13:52", ["copied", "larchmoor"], ["inside", "range"]],
+      "state_check": null
+    },
+    "s8_defend": {
+      "expected_answer": "preserve records JobSlate, before the sign-in of 8 December rolls off. remove key JobSlate sync-2: the app made it at 13:52:40 and no honest work uses it. replace key JobSlate main: a copy is outside, and replacing it gives Larchmoor a new one, so the 01:00 sync goes on. remove permission JobSlate read every mailbox and remove permission JobSlate add keys to itself: the job never used either, and without them even a sign-in from Larchmoor's own range cannot search mail or make keys. restrict app JobSlate to 198.51.100.60/30, the range its publisher gives, so that no key of the app works from anywhere else. Keep JobSlate on, with read the job calendar, write the job calendar and read the shared drive. turn off app SurveyKite. remove permission LedgerLink read every mailbox, and keep read the accounts mailbox. Leave BoxCount, VanBeacon and SignOff as they are: replacing a key that nobody else holds only costs a call to its publisher. Do not turn JobSlate off and do not remove its key main: both stop the night's sync. The checks recorded are: S-212 marked outside and no other sign-in; JobSlate's records preserved; sync-2 removed; main replaced; the two permissions removed from JobSlate and read every mailbox from LedgerLink; every permission a job uses kept; JobSlate restricted to its publisher's range; the five working apps on and SurveyKite off; the other four keys left alone; attempts T-1 to T-6 stopped; and every app's work done.",
+      "accept_terms": [],
+      "leak_terms": ["preserve records", "sync-2", "replace key", "remove key", "remove permission", "restrict app", "198.51.100.60", "surveykite", "ledgerlink", "add keys to itself", "read every mailbox", ["turn", "off"]],
+      "state_check": {
+        "signins_marked_outside": ["S-212"],
+        "signins_not_marked_outside": ["S-201", "S-202", "S-203", "S-204", "S-205", "S-206", "S-207", "S-208", "S-209", "S-210", "S-211", "S-213", "S-214", "S-215", "S-216", "S-217", "S-218", "S-219", "S-220", "S-221", "S-222", "S-223", "S-224", "S-225", "S-226", "S-227", "S-228", "S-229", "S-230", "S-231", "S-232", "S-233", "S-234", "S-235", "S-236", "S-237", "S-238", "S-239", "S-240", "S-241", "S-242", "S-243", "S-244", "S-245", "S-246", "S-247", "S-248", "S-249", "S-250", "S-251", "S-252", "S-253", "S-254", "S-255", "S-256", "S-257", "S-258", "S-259", "S-260", "S-261"],
+        "app_records_preserved": ["JobSlate"],
+        "app_keys_removed": [
+          ["JobSlate", ["sync-2"]]
+        ],
+        "app_keys_replaced": [
+          ["JobSlate", ["main"]]
+        ],
+        "app_keys_kept": [
+          ["BoxCount", ["main"]],
+          ["LedgerLink", ["main"]],
+          ["VanBeacon", ["main"]],
+          ["SignOff", ["main"]]
+        ],
+        "app_permissions_removed": [
+          ["JobSlate", ["read every mailbox", "add keys to itself"]],
+          ["LedgerLink", ["read every mailbox"]]
+        ],
+        "app_permissions_kept": [
+          ["JobSlate", ["read the job calendar", "write the job calendar", "read the shared drive"]],
+          ["BoxCount", ["write the job calendar", "send mail as the company"]],
+          ["LedgerLink", ["read the accounts mailbox"]],
+          ["VanBeacon", ["read the job calendar"]],
+          ["SignOff", ["read the shared drive", "send mail as the company"]]
+        ],
+        "apps_restricted": [["JobSlate", "198.51.100.60/30"]],
+        "apps_on": ["JobSlate", "BoxCount", "LedgerLink", "VanBeacon", "SignOff"],
+        "apps_off": ["SurveyKite"],
+        "app_attempts_stopped": ["T-1", "T-2", "T-3", "T-4", "T-5", "T-6"],
+        "app_work_done": ["JobSlate", "BoxCount", "LedgerLink", "VanBeacon", "SignOff"]
+      }
+    },
+    "s9_verify": {
+      "expected_answer": "After the full fix the way in is closed and the work goes on. Each change stopped something. T-1 at 21:40:15, from 203.0.113.86 with the old copy of main, was denied (key), because main had been replaced. T-2 at 21:44:50 came from 198.51.100.62, inside Larchmoor's own range, with sync-2. The address rule could not stop it. It was denied (key) only because sync-2 had been removed. T-3 at 03:15:30, from 198.51.100.63 with the key Larchmoor holds now, tried to add another key. It was denied (permission) only because JobSlate can no longer add keys to itself, so the key that T-4 tried at 03:16:40 from 203.0.113.87 was never made. T-5 at 03:21:10, again from inside the range with the current key, tried to search every mailbox. It was denied (permission) only because JobSlate can no longer read every mailbox. T-6 at 03:27:45 used the current key from 203.0.113.89, and only the range stopped it: denied (address). Larchmoor wrote at 11:20 that someone had been inside its systems since 7 December. W-1 to W-3, the 01:00 sync, were done, and so was the work of VanBeacon, LedgerLink, BoxCount and SignOff (W-4 to W-9). One more day of sign-ins rolled off at 14:00 for the apps whose records were not saved. The saved records of JobSlate still show S-212, and went to Larchmoor. Next: tell the staff whose mail and pay details were read, and have them change any password that was in their mail; ask the bank to watch the accounts in staff-bank-details.xlsx; move the Payroll folder out of the shared drive, since read the shared drive opens every folder; ask Larchmoor what else was taken and when its own systems are clean; and check what an app asks for when it is approved, not after.",
+      "accept_terms": [],
+      "leak_terms": ["203.0.113.87", "203.0.113.89", "198.51.100.63", "03:15", "03:27", "sync-3", "denied (permission)", "denied (key)", "denied (address)", ["only", "permission"], ["only", "range"], ["inside", "range"]],
+      "state_check": null
+    }
+  }
+}
