@@ -3,9 +3,18 @@
 Tolland & Daughters Removals has let six outside apps into its cloud office service. One of them, the
 scheduling app of a supplier, signs in at 13:50 on Tuesday 8 December from an address it has not used
 before, with its usual key. This script writes both files of the world from one plan of what each app
-does on each day, so that three things always agree: the lines the apps console holds for the last two
+does on each day, so that three things always agree: the lines the apps console holds for the last seven
 days, the weekly counts of its baseline, and the firm's own records in the SIEM (the file server, the
 mail gateway and the mail service's record of apps that open mailboxes).
+
+The service keeps sign-ins for seven days. The review is at 14:00 on Monday 14 December, so the console
+holds everything from 14:00 on Monday 7 December, and the sign-in at 13:50 on the Tuesday is in it. Verify
+is a day later: by then the service keeps only what is newer than 14:00 on Tuesday 8 December, so that
+sign-in has rolled off ten minutes before, unless a copy of the app's records was kept. Every working app
+loses that same day and keeps the six after it.
+
+Every time, date and count in the text of an attempt, a piece of work or a follow-up is worked out below
+from the same plan and the same constants, never typed in.
 
 Nothing here is drawn by chance. Every number that varies from day to day comes from a hash of the
 day and a label, so the script gives the same two files every time, on every machine.
@@ -19,6 +28,7 @@ from pathlib import Path
 import csv
 import hashlib
 import io
+import ipaddress
 import json
 
 OUT = Path(__file__).resolve().parents[1] / "data" / "worlds" / "vendor_app_removals"
@@ -26,14 +36,17 @@ COLUMNS = ["timestamp", "index", "src_ip", "user", "host", "uri", "action", "sta
 
 DOMAIN = "tollandremovals.example"
 FILES, MAIL = f"files.{DOMAIN}", f"mail.{DOMAIN}"
-NOW = "2026-12-09T14:00:00Z"  # the briefing's "now": a Wednesday
-VERIFY = "2026-12-10T14:00:00Z"
-KEEPS_DAYS = 2
-TODAY = date(2026, 12, 9)
+NOW = "2026-12-14T14:00:00Z"  # the briefing's "now": a Monday
+VERIFY = "2026-12-15T14:00:00Z"
+KEEPS_DAYS = 7  # the service keeps a week of sign-ins, and the same week counted back from Verify
+TODAY = date(2026, 12, 14)
+TOMORROW = TODAY + timedelta(days=1)
 TUESDAY = date(2026, 12, 8)
 SIEM_FROM = date(2026, 11, 23)  # the Monday of week 48
 BASELINE_WEEKS = range(42, 50)  # eight earlier weeks; this week is week 50
 MOVE_DAY = date(2026, 12, 8)  # the day the quote app's publisher moved data centre
+NOTICE_DAY = date(2026, 12, 1)  # the day that publisher wrote to say so
+SURVEY_CLOSED = date(2025, 9, 30)
 
 VENDOR, LOOKALIKE, WIDE, SCREEN, SIGNING, UNUSED = "JobSlate", "BoxCount", "LedgerLink", "VanBeacon", "SignOff", "SurveyKite"
 CALENDAR, WRITE, DRIVE = "read the job calendar", "write the job calendar", "read the shared drive"
@@ -41,11 +54,11 @@ MAILBOXES, ONE_MAILBOX, SEND, ADD_KEYS = "read every mailbox", "read the account
 
 SUPPLIER_RANGE = "198.51.100.60/30"
 SUPPLIER = ("198.51.100.62", "198.51.100.63")
-NEW_ADDRESS, LATER_ADDRESS = "203.0.113.86", "203.0.113.87"
+NEW_ADDRESS, LATER_ADDRESS, THIRD_ADDRESS = "203.0.113.86", "203.0.113.87", "203.0.113.89"
 OLD_CENTRE, NEW_CENTRE = "192.0.2.54", "192.0.2.74"
 WIDE_ADDRESS, SCREEN_ADDRESS = "198.51.100.92", "203.0.113.95"
 SIGNING_ADDRESSES = ("192.0.2.97", "192.0.2.98")
-USUAL_KEY, ADDED_KEY = "main", "sync-2"
+USUAL_KEY, ADDED_KEY, MADE_KEY = "main", "sync-2", "sync-3"  # the last is made at Verify, if an attempt gets that far
 
 STAFF = {"r.tolland": "10.83.1.21", "d.tolland": "10.83.1.22", "n.tolland": "10.83.1.23", "i.kass": "10.83.1.24",
          "b.ferreira": "10.83.1.31", "o.strand": "10.83.1.32", "j.achebe": "10.83.1.33"}
@@ -78,6 +91,16 @@ def stamp(moment: datetime) -> str:
 
 def at(day: date, hour: int, minute: int = 0, second: int = 0) -> datetime:
     return datetime(day.year, day.month, day.day, hour, minute, second)
+
+
+def clock(time: str) -> str:
+    """13:50 from 2026-12-08T13:50:07Z."""
+    return time[11:16]
+
+
+def named(day: date) -> str:
+    """8 December from the date."""
+    return f"{day.day} {day:%B}"
 
 
 def weekday(day: date) -> bool:
@@ -244,8 +267,8 @@ def fixed_records():
         row(at(date(2026, 12, 3), 14, 21, 7), "files", desk, "i.kass", FILES, "/shared/Payroll/bonus-december-2026.xlsx", "read", "success", 52300, BROWSER),
         row(at(date(2026, 11, 26), 10, 12, 5), "mail", "198.51.100.65", "r.tolland", MAIL,
             "/inbound?from=accounts@larchmoor-scheduling.example&subject=JobSlate:-new-price-list-from-January-2027", "receive", "delivered", 18220),
-        row(at(date(2026, 12, 1), 9, 20, 44), "mail", "192.0.2.76", "d.tolland", MAIL,
-            f"/inbound?from=service-notices@tamarisk-software.example&subject=BoxCount-moves-to-a-new-data-centre-on-8-December;"
+        row(at(NOTICE_DAY, 9, 20, 44), "mail", "192.0.2.76", "d.tolland", MAIL,
+            f"/inbound?from=service-notices@tamarisk-software.example&subject=BoxCount-moves-to-a-new-data-centre-on-{named(MOVE_DAY).replace(' ', '-')};"
             f"-from-then-it-signs-in-from-{NEW_CENTRE}-not-{OLD_CENTRE}", "receive", "delivered", 9644),
         row(at(date(2026, 12, 2), 16, 33, 10), "mail", "192.0.2.76", "d.tolland", MAIL,
             "/inbound?from=service-notices@tamarisk-software.example&subject=BoxCount:-your-December-usage-summary", "receive", "delivered", 7120),
@@ -287,7 +310,7 @@ def baseline():
 
 
 def console_lines():
-    """The sign-ins and the activity the console still holds: the last two days."""
+    """The sign-ins and the activity the console still holds: the last seven days."""
     oldest = stamp(datetime.strptime(NOW, "%Y-%m-%dT%H:%M:%SZ") - timedelta(days=KEEPS_DAYS))
     kept = [s for day in days(TODAY - timedelta(days=KEEPS_DAYS), TODAY) for s in plan(day)[0] if oldest <= stamp(s[1]) < NOW]
     kept.sort(key=lambda s: s[1])
@@ -304,7 +327,10 @@ def apps_section():
     signins, activity = console_lines()
     added = tuesday_afternoon()[2]
     last = {name: next(s for s in reversed(signins) if s["app"] == name) for name in (VENDOR, SIGNING)}
-    lookalike_ids = [s["id"] for s in signins if s["app"] == LOOKALIKE]
+    hostile = next(s for s in signins if s["app"] == VENDOR and s["address"] == NEW_ADDRESS)
+    marked_wrongly = {name: [s["id"] for s in signins if s["app"] == name and s["id"] != hostile["id"]] for name in (VENDOR, LOOKALIKE)}
+    marked_wrongly["others"] = [s["id"] for s in signins if s["app"] in (WIDE, SCREEN, SIGNING)]
+    sync_at = clock(stamp(vendor_day(TOMORROW)[0][0][1]))
 
     def app(name, publisher, purpose, by, on, permissions, publisher_range, keys):
         return {"name": name, "publisher": publisher, "purpose": purpose, "approved_by": by, "approved_on": on, "state": "on",
@@ -314,30 +340,54 @@ def apps_section():
     def first_key(by, created):
         return [{"name": "main", "created": created, "created_by": by}]
 
-    def item(iid, time, name, address, key, permission, what, attempt=False):
+    def item(iid, time, name, address, key, permission, what, attempt=False, adds=None):
         made = {"id": iid, "time": time, "app": name, "address": address, "key": key, "permission": permission, "what": what}
-        return dict(made, adds_key=None) if attempt else made
+        return dict(made, adds_key=adds) if attempt else made
 
     def follow(when, time, text):
-        return {"when": when, "event": {"time": time, "text": text}}
+        """A follow-up. `{at}` in the text is the follow-up's own time of day."""
+        return {"when": when, "event": {"time": time, "text": text.format(at=clock(time))}}
 
-    form = "The insurer's yearly form came in at 12:00. "
-    wrote = ("Larchmoor wrote at 11:20: someone has been inside its own systems since Monday, and could use JobSlate's key from "
-             "Larchmoor's own addresses. The mail search at 03:15 came from there. ")
-    return {
-        "now": NOW, "keeps_days": KEEPS_DAYS, "records_roll_over": True,
-        "permissions": [
-            {"name": CALENDAR, "about": "see every job: its date, address, crew and van"},
-            {"name": WRITE, "about": "add jobs, and change the crew, van or time of a job"},
-            {"name": DRIVE, "about": "open any file in any folder of the shared drive"},
-            {"name": MAILBOXES, "about": "open and search the mail of every person and every shared mailbox"},
-            {"name": ONE_MAILBOX, "about": "open the mail in the shared accounts mailbox, and no other"},
-            {"name": SEND, "about": "send mail from the company's own addresses"},
-            {"name": ADD_KEYS, "about": "make a new key that signs in as this app"},
-        ],
-        "apps": [
+    def late(hour, minute=0, second=0):
+        return stamp(at(TODAY, hour, minute, second))
+
+    def early(hour, minute=0, second=0):
+        return stamp(at(TOMORROW, hour, minute, second))
+
+    # What comes after the student's changes. Each of the five changes to the supplier's app decides one of these:
+    #   T-1  an old copy of main, from outside                  replacing main stops it (so does the range)
+    #   T-2  the added key, from inside the supplier's range    only removing that key stops it
+    #   T-3  the key the supplier holds now, from inside        only taking away 'add keys to itself' stops it; it makes sync-3
+    #   T-4  sync-3, from outside                               there is no such key unless T-3 ran; then only the range stops it
+    #   T-5  the key the supplier holds now, from inside        only taking away 'read every mailbox' stops it
+    #   T-6  the key the supplier holds now, from outside       only the range stops it
+    attempts = [
+        item("T-1", late(21, 40, 15), VENDOR, NEW_ADDRESS, f"stolen:{USUAL_KEY}", DRIVE, "read the Payroll folder again", True),
+        item("T-2", late(21, 44, 50), VENDOR, SUPPLIER[0], f"stolen:{ADDED_KEY}", DRIVE, "read the Contracts folder", True),
+        item("T-3", early(3, 15, 30), VENDOR, SUPPLIER[1], f"current:{USUAL_KEY}", ADD_KEYS, "add another key to itself", True, MADE_KEY),
+        item("T-4", early(3, 16, 40), VENDOR, LATER_ADDRESS, f"stolen:{MADE_KEY}", DRIVE, "read the Accounts folder", True),
+        item("T-5", early(3, 21, 10), VENDOR, SUPPLIER[1], f"current:{USUAL_KEY}", MAILBOXES, "search every mailbox for two more words", True),
+        item("T-6", early(3, 27, 45), VENDOR, THIRD_ADDRESS, f"current:{USUAL_KEY}", DRIVE, "read the Quotes folder", True),
+    ]
+    net = ipaddress.ip_network(SUPPLIER_RANGE)
+    from_inside = [a["id"] for a in attempts if ipaddress.ip_address(a["address"]) in net]
+    how_many = {2: "Two", 3: "Three", 4: "Four"}[len(from_inside)]
+
+    form = "The insurer's yearly form came in at {at}. "
+    wrote = (f"Larchmoor wrote at {{at}}: someone has been inside its own systems since {named(TUESDAY - timedelta(days=1))}, and could use "
+             f"JobSlate's keys from Larchmoor's own addresses. {how_many} of last night's tries came from there. ")
+    asked = (f"Larchmoor asked for the record of what JobSlate did on the afternoon of {named(TUESDAY)}, to set beside its own. ")
+
+    def rung(name, time):
+        """Replacing a key that nobody else holds: the publisher has to be rung, and that takes the afternoon."""
+        publisher = next(a["publisher"] for a in apps if a["name"] == name)
+        return follow({"met": {"app_keys_replaced": [[name, ["main"]]]}}, time,
+                      f"{publisher} had to be rung to load a new key for {name}, though nothing was wrong with the old one. "
+                      "The calls took the rest of the afternoon.")
+
+    apps = [
             app(VENDOR, "Larchmoor Scheduling Ltd",
-                "Plans crews, vans and storage units. Each night at 01:00 it reads the job calendar and the job sheets in the shared drive, "
+                f"Plans crews, vans and storage units. Each night at {sync_at} it reads the job calendar and the job sheets in the shared drive, "
                 "then writes the crew and van for each new job.",
                 "r.tolland", "2025-02-10", [CALENDAR, WRITE, DRIVE, MAILBOXES, ADD_KEYS], SUPPLIER_RANGE,
                 first_key("r.tolland", "2025-02-10T11:20:00Z") + [{"name": ADDED_KEY, "created": added, "created_by": "the app"}]),
@@ -351,62 +401,73 @@ def apps_section():
                 "three times a day.", "r.tolland", "2025-08-04", [CALENDAR], f"{SCREEN_ADDRESS}/32", first_key("r.tolland", "2025-08-04T16:30:00Z")),
             app(SIGNING, "Copperplate Signing Ltd", "Customers sign the removal contract online. SignOff reads the contract from the shared drive and mails "
                 "the customer a link to sign.", "d.tolland", "2025-03-03", [DRIVE, SEND], None, first_key("d.tolland", "2025-03-03T10:10:00Z")),
-            app(UNUSED, "Oddfellow Research", "Sent the customer survey for summer 2025 to customers whose moves were done. The survey closed "
-                "on 30 September 2025.", "n.tolland", "2025-06-02", [SEND, CALENDAR], None, first_key("n.tolland", "2025-06-02T15:10:00Z")),
+            app(UNUSED, "Oddfellow Research", f"Sent the customer survey for summer {SURVEY_CLOSED.year} to customers whose moves were done. The survey closed "
+                f"on {named(SURVEY_CLOSED)} {SURVEY_CLOSED.year}.", "n.tolland", "2025-06-02", [SEND, CALENDAR], None, first_key("n.tolland", "2025-06-02T15:10:00Z")),
+    ]
+    return {
+        "now": NOW, "keeps_days": KEEPS_DAYS, "records_roll_over": True,
+        "permissions": [
+            {"name": CALENDAR, "about": "see every job: its date, address, crew and van"},
+            {"name": WRITE, "about": "add jobs, and change the crew, van or time of a job"},
+            {"name": DRIVE, "about": "open any file in any folder of the shared drive"},
+            {"name": MAILBOXES, "about": "open and search the mail of every person and every shared mailbox"},
+            {"name": ONE_MAILBOX, "about": "open the mail in the shared accounts mailbox, and no other"},
+            {"name": SEND, "about": "send mail from the company's own addresses"},
+            {"name": ADD_KEYS, "about": "make a new key that signs in as this app"},
         ],
+        "apps": apps,
         "signins": signins, "activity": activity, "baseline": baseline(),
         "verify": {
             "time": VERIFY,
-            "attempts": [
-                item("T-1", "2026-12-09T21:40:15Z", VENDOR, NEW_ADDRESS, f"stolen:{USUAL_KEY}", DRIVE, "read the Payroll folder again", True),
-                item("T-2", "2026-12-09T21:44:50Z", VENDOR, LATER_ADDRESS, f"stolen:{ADDED_KEY}", DRIVE, "read the Contracts folder", True),
-                item("T-3", "2026-12-10T03:15:30Z", VENDOR, SUPPLIER[1], f"current:{USUAL_KEY}", MAILBOXES,
-                     "search every mailbox for two more words", True),
-            ],
+            "attempts": attempts,
             "work": [
-                item("W-1", "2026-12-10T01:00:10Z", VENDOR, last[VENDOR]["address"], "current:main", CALENDAR, "the night's read of the job calendar"),
-                item("W-2", "2026-12-10T01:00:16Z", VENDOR, last[VENDOR]["address"], "current:main", WRITE,
+                item("W-1", early(1, 0, 10), VENDOR, last[VENDOR]["address"], "current:main", CALENDAR, "the night's read of the job calendar"),
+                item("W-2", early(1, 0, 16), VENDOR, last[VENDOR]["address"], "current:main", WRITE,
                      "the night's crews and vans written to the calendar"),
-                item("W-3", "2026-12-10T01:00:27Z", VENDOR, last[VENDOR]["address"], "current:main", DRIVE, "the night's read of the job sheets"),
-                item("W-4", "2026-12-10T06:00:05Z", SCREEN, SCREEN_ADDRESS, "current:main", CALENDAR, "the morning's read of the day's jobs"),
-                item("W-5", "2026-12-10T06:30:19Z", WIDE, WIDE_ADDRESS, "current:main", ONE_MAILBOX, "the morning's read of new invoices"),
-                item("W-6", "2026-12-10T08:35:12Z", LOOKALIKE, NEW_CENTRE, "current:main", WRITE, "the morning's quote requests written to the calendar"),
-                item("W-7", "2026-12-10T08:35:18Z", LOOKALIKE, NEW_CENTRE, "current:main", SEND, "copies of the quote requests mailed to customers"),
-                item("W-8", "2026-12-10T11:04:40Z", SIGNING, last[SIGNING]["address"], "current:main", DRIVE, "a contract read for signing"),
-                item("W-9", "2026-12-10T11:04:45Z", SIGNING, last[SIGNING]["address"], "current:main", SEND, "the link to sign mailed to the customer"),
+                item("W-3", early(1, 0, 27), VENDOR, last[VENDOR]["address"], "current:main", DRIVE, "the night's read of the job sheets"),
+                item("W-4", early(6, 0, 5), SCREEN, SCREEN_ADDRESS, "current:main", CALENDAR, "the morning's read of the day's jobs"),
+                item("W-5", early(6, 30, 19), WIDE, WIDE_ADDRESS, "current:main", ONE_MAILBOX, "the morning's read of new invoices"),
+                item("W-6", early(8, 35, 12), LOOKALIKE, NEW_CENTRE, "current:main", WRITE, "the morning's quote requests written to the calendar"),
+                item("W-7", early(8, 35, 18), LOOKALIKE, NEW_CENTRE, "current:main", SEND, "copies of the quote requests mailed to customers"),
+                item("W-8", early(11, 4, 40), SIGNING, last[SIGNING]["address"], "current:main", DRIVE, "a contract read for signing"),
+                item("W-9", early(11, 4, 45), SIGNING, last[SIGNING]["address"], "current:main", SEND, "the link to sign mailed to the customer"),
             ],
         },
         "followups": [
-            follow({"not_met": {"app_work_done": [VENDOR]}}, "2026-12-10T07:10:00Z",
-                   "The crews had no job list at 07:10. Dee Tolland rang each crew lead with the day's jobs, and two vans left more than an hour late."),
-            follow({"not_met": {"app_work_done": [SCREEN]}}, "2026-12-10T07:30:00Z",
+            follow({"not_met": {"app_work_done": [VENDOR]}}, early(7, 10),
+                   "The crews had no job list at {at}. Dee Tolland rang each crew lead with the day's jobs, and the vans left late."),
+            follow({"not_met": {"app_work_done": [SCREEN]}}, early(7, 30),
                    "The wall screen in the office showed no vans this morning. The office rang each driver to ask where they were."),
-            follow({"not_met": {"app_work_done": [WIDE]}}, "2026-12-10T09:00:00Z",
+            follow({"not_met": {"app_work_done": [WIDE]}}, early(9),
                    "LedgerLink read no invoices this morning. Imre Kass typed them in by hand."),
-            follow({"not_met": {"app_work_done": [LOOKALIKE]}}, "2026-12-10T10:30:00Z",
-                   "No quote requests reached the job calendar this morning. Three customers rang to ask why nobody had called them back."),
-            follow({"not_met": {"app_work_done": [SIGNING]}}, "2026-12-10T11:30:00Z",
+            follow({"not_met": {"app_work_done": [LOOKALIKE]}}, early(10, 30),
+                   "No quote requests reached the job calendar this morning. Customers rang to ask why nobody had called them back."),
+            follow({"not_met": {"app_work_done": [SIGNING]}}, early(11, 30),
                    "A customer could not sign her contract online. She drove to the office to sign on paper."),
-            follow({"not_met": {"signins_not_marked_outside": lookalike_ids}}, "2026-12-10T10:00:00Z",
-                   "Dee Tolland rang Tamarisk about the BoxCount sign-ins you had marked. Tamarisk pointed to the notice it sent on 1 December. "
+            follow({"not_met": {"signins_not_marked_outside": marked_wrongly[LOOKALIKE]}}, early(10),
+                   f"Dee Tolland rang Tamarisk about the BoxCount sign-ins you had marked. Tamarisk pointed to the notice it sent on {named(NOTICE_DAY)}. "
                    "The call and the wait took most of the morning."),
-            follow({"not_met": {"app_keys_kept": [[LOOKALIKE, ["main"]]]}}, "2026-12-10T08:20:00Z",
-                   "Tamarisk had to load a new key for BoxCount, though nothing was wrong with the old one."),
-            follow({"met": {"app_attempts_stopped": ["T-3"]}}, "2026-12-10T11:20:00Z", wrote + "It did not go through."),
-            follow({"not_met": {"app_attempts_stopped": ["T-3"]}}, "2026-12-10T11:20:00Z",
-                   wrote + "It went through, so the firm's mail has now been searched twice."),
-            follow({"not_met": {"apps_off": [UNUSED]}}, "2026-12-10T12:00:00Z",
-                   form + "It asks for every app with a working key. SurveyKite had to be listed: on, last used in 2025, with nobody who looks after it."),
-            follow({"not_met": {"app_permissions_removed": [[WIDE, [MAILBOXES]]]}}, "2026-12-10T12:00:10Z",
+            follow({"not_met": {"signins_not_marked_outside": marked_wrongly[VENDOR]}}, early(10, 10),
+                   f"Dee Tolland rang Larchmoor about the JobSlate sign-ins you had marked from its own range. Each was the {sync_at} sync, "
+                   "the same as in every earlier week. The call took time and found nothing new."),
+            follow({"not_met": {"signins_not_marked_outside": marked_wrongly["others"]}}, early(10, 20),
+                   "Dee Tolland rang a publisher about a sign-in you had marked. The app had signed in from its usual address and done its "
+                   "usual work. The call took time and found nothing wrong."),
+            rung(LOOKALIKE, late(17)), rung(WIDE, late(17, 10)), rung(SCREEN, late(17, 20)), rung(SIGNING, late(17, 30)),
+            follow({"met": {"app_attempts_stopped": from_inside}}, early(11, 20), wrote + "None of them went through."),
+            follow({"not_met": {"app_attempts_stopped": from_inside}}, early(11, 20), wrote + "At least one went through."),
+            follow({"not_met": {"apps_off": [UNUSED]}}, early(12),
+                   form + f"It asks for every app with a working key. SurveyKite had to be listed: on, last used in {SURVEY_CLOSED.year}, "
+                   "with nobody who looks after it."),
+            follow({"not_met": {"app_permissions_removed": [[WIDE, [MAILBOXES]]]}}, early(12, 0, 10),
                    form + "It asks which apps can open every mailbox. LedgerLink had to be listed, though its job reads one."),
-            follow({"not_met": {"app_permissions_removed": [[VENDOR, [ADD_KEYS]]]}}, "2026-12-10T12:00:20Z",
-                   form + "It asks which apps can make keys for themselves. JobSlate had to be listed."),
-            follow({"not_met": {"apps_restricted": [[VENDOR, SUPPLIER_RANGE]]}}, "2026-12-10T12:00:30Z",
-                   form + "It asks which apps have keys that work from any address. JobSlate had to be listed, though its publisher names a range."),
-            follow({"met": {"app_records_preserved": [VENDOR]}}, "2026-12-10T14:05:00Z",
-                   "Larchmoor asked for the record of what JobSlate did on Tuesday afternoon, to set beside its own. Your saved records went to Larchmoor."),
-            follow({"not_met": {"app_records_preserved": [VENDOR]}}, "2026-12-10T14:05:00Z",
-                   "Larchmoor asked for the record of what JobSlate did on Tuesday afternoon, to set beside its own. There was none to send."),
+            follow([{"not_met": {"app_keys_replaced": [[VENDOR, [USUAL_KEY]]]}}, {"met": {"app_keys_kept": [[VENDOR, [USUAL_KEY]]]}}], early(12, 0, 20),
+                   form + "It asks whether each key that someone else is known to have used has been changed. "
+                   f"JobSlate's key {USUAL_KEY} had to be listed as not changed."),
+            follow({"met": {"app_records_preserved": [VENDOR]}}, stamp(datetime.strptime(VERIFY, "%Y-%m-%dT%H:%M:%SZ") + timedelta(minutes=5)),
+                   asked + "Your saved records went to Larchmoor."),
+            follow({"not_met": {"app_records_preserved": [VENDOR]}}, stamp(datetime.strptime(VERIFY, "%Y-%m-%dT%H:%M:%SZ") + timedelta(minutes=5)),
+                   asked + "There was none to send."),
         ],
     }
 

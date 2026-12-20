@@ -25,7 +25,9 @@ from core.tutor.agent import TutorAgent
 EX, WORLD = "vendor_app_signin", "vendor_app_removals"
 WORLD_DIR = ROOT / "data" / "worlds" / WORLD
 GENERATOR = ROOT / "scripts" / "gen_world_vendor_app_removals.py"
-NOW, VERIFY, OLDEST = "2026-12-09T14:00:00Z", "2026-12-10T14:00:00Z", "2026-12-07T14:00:00Z"
+NOW, VERIFY, OLDEST = "2026-12-14T14:00:00Z", "2026-12-15T14:00:00Z", "2026-12-07T14:00:00Z"
+KEEPS_DAYS = 7
+KEPT_FROM_AT_VERIFY = "2026-12-08T14:00:00Z"
 DAY = "2026-12-08"  # the Tuesday
 SIEM_FROM = "2026-11-23"
 
@@ -35,15 +37,20 @@ WORKING = [VENDOR, LOOKALIKE, WIDE, SCREEN, SIGNING]
 USUAL_KEY, ADDED_KEY = "main", "sync-2"
 SUPPLIER_RANGE = "198.51.100.60/30"
 SUPPLIER_ADDRESSES = {"198.51.100.62", "198.51.100.63"}
-NEW_ADDRESS, LATER_ADDRESS = "203.0.113.86", "203.0.113.87"
+NEW_ADDRESS, LATER_ADDRESS, THIRD_ADDRESS = "203.0.113.86", "203.0.113.87", "203.0.113.89"
 OLD_CENTRE, NEW_CENTRE = "192.0.2.54", "192.0.2.74"
 HOSTILE, FIRST_MOVED = "S-212", "S-207"
 CALENDAR, WRITE, DRIVE = "read the job calendar", "write the job calendar", "read the shared drive"
 MAILBOXES, ONE_MAILBOX, SEND, ADD_KEYS = "read every mailbox", "read the accounts mailbox", "send mail as the company", "add keys to itself"
 MAILBOX_COUNT, WORDS, PAYROLL_FILES = 9, ("password", "bank"), 14
-ATTEMPTS = ["T-1", "T-2", "T-3"]
+ATTEMPTS = ["T-1", "T-2", "T-3", "T-4", "T-5", "T-6"]
+FROM_INSIDE = ["T-2", "T-3", "T-5"]  # from the supplier's own range
+MADE_KEY = "sync-3"  # the key T-3 makes if it runs
 
 MARK = [f"mark {HOSTILE} outside 203.0.113.86 is in no earlier week, at 13:50 not 01:00, and it searched mail and added a key"]
+FACT_STEPS = ["s1_setup", "s1_unused", "s2_baseline", "s4_words", "s4_mailboxes", "s4_folder"]
+STEPS = ["s1_setup", "s1_unused", "s2_baseline", "s3_mark", "s4_words", "s4_mailboxes", "s4_folder", "s5_way_in", "s6_sort", "s7_known",
+         "s8_defend", "s9_verify"]
 PRESERVE = f"preserve records {VENDOR}"
 REMOVE_ADDED = f"remove key {VENDOR} {ADDED_KEY}"
 REPLACE_USUAL = f"replace key {VENDOR} {USUAL_KEY}"
@@ -192,23 +199,74 @@ def test_no_step_or_briefing_says_which_app_or_sign_in_it_is():
         assert word.lower() not in shown, word
 
 
-@pytest.mark.parametrize("step, text", [
-    ("s1_setup", "JobSlate from Larchmoor has five permissions. SurveyKite has no sign-ins; its survey closed in September 2025."),
-    ("s2_baseline", "jobslate signed in from 203.0.113.86 (S-212) and boxcount from 192.0.2.74 (S-207)"),
-    ("s4_reach", "It searched 9 mailboxes for password and bank, then read 14 files in the Payroll folder."),
-    ("s4_reach", "the words 'bank' and 'password' in all nine mailboxes; fourteen files from /shared/Payroll/"),
-])
+GOOD = {
+    "s1_setup": ["JobSlate, published by Larchmoor Scheduling Ltd", "jobslate (larchmoor)", "It is JOBSLATE. Larchmoor Scheduling publishes it.",
+                 "Larchmoor's app, JobSlate, with five permissions"],
+    "s1_unused": ["SurveyKite. Its purpose names 30 September 2025.", "surveykite, 30/09/2025", "SURVEYKITE 2025-09-30",
+                  "SurveyKite: the survey closed on 30 Sept 2025", "SurveyKite, 30.09.2025", "surveykite - 30th of September, 2025"],
+    "s2_baseline": ["S-212 and S-207", "s-207, s-212", "JobSlate: S-212 from 203.0.113.86. BoxCount: S-207 from 192.0.2.74.", "S212 and S207",
+                    "The first from each new address were s-207 (08:35) and s-212 (13:50)."],
+    "s4_words": ["password and bank", "'bank' and 'password'", "Bank, Password", "q=password and q=bank",
+                 "It looked for the words password & bank in every mailbox."],
+    "s4_mailboxes": ["9", "nine", "all 9 mailboxes", "Nine: the seven staff, accounts and quotes.", "18 searches over 9 mailboxes"],
+    "s4_folder": ["Payroll, 14 files", "/shared/Payroll/ - fourteen", "14 files in the payroll folder", "PAYROLL (14)",
+                  "It read fourteen files, all in Payroll, from 13:54:02."],
+}
+WRONG = {
+    "s1_setup": ["SurveyKite holds the most, by Larchmoor.", "JobSlate, published by Tamarisk Software", "Larchmoor Scheduling Ltd",
+                 "BoxCount from Tamarisk Software"],
+    "s1_unused": ["JobSlate has no sign-in, ended 2025", "SurveyKite, approved on 2025-06-02", "SurveyKite, 30 September 2026",
+                  "SurveyKite has none", "BoxCount, 30 September 2025"],
+    "s2_baseline": ["S-212", "S-207", "S-204 and S-216", "S-2120 and S-2070", "JobSlate and BoxCount"],
+    "s4_words": ["password", "bank", "invoice and password", "payroll and bank details"],
+    "s4_mailboxes": ["searched 14 mailboxes", "18", "seven", "19 mailboxes", "every mailbox"],
+    "s4_folder": ["read 9 payroll files", "Payroll", "JobSheets, 14 files", "Payroll, 18 files", "14"],
+}
+
+
+def test_every_fact_step_has_its_good_and_wrong_answers_listed():
+    facts = [s.id for s in exercise(EX).steps if s.response_type == "fact"]
+    assert facts == FACT_STEPS == list(GOOD) == list(WRONG)
+    assert all(len(GOOD[step]) >= 4 and len(WRONG[step]) >= 3 for step in facts)
+
+
+@pytest.mark.parametrize("step, text", [(step, text) for step in GOOD for text in GOOD[step]])
 def test_correct_answers_typed_naturally_are_accepted(step, text):
     assert answer_matches(text, key(step))
 
 
-@pytest.mark.parametrize("step, text", [
-    ("s1_setup", "JobSlate from Larchmoor has five permissions."),
-    ("s2_baseline", "JobSlate signed in from 203.0.113.86"),
-    ("s4_reach", "It searched the mail and read the payroll folder."),
-])
-def test_half_an_answer_is_not_accepted(step, text):
+@pytest.mark.parametrize("step, text", [(step, text) for step in WRONG for text in WRONG[step]])
+def test_a_wrong_or_half_answer_is_not_accepted(step, text):
     assert not answer_matches(text, key(step))
+
+
+def test_a_fact_step_asks_for_one_thing_so_no_two_parts_can_be_swapped():
+    """Matching cannot bind a number to its noun or a name to its role, so no step asks for two things of one kind."""
+    for step in FACT_STEPS:
+        groups = key(step).accept_terms
+        numbers = [g for g in groups if any(t.isdigit() for t in g)]
+        apps_named = [g for g in groups if any(t in (a.lower() for a in APPS) for t in g)]
+        assert len(apps_named) <= 1, step  # one app at most: two apps could change places
+        if step != "s1_unused":  # its three numbers are the parts of one date
+            assert len(numbers) <= 1, step  # one count at most: two counts could change places
+    # Each number or name an answer needs is one the console or the SIEM prints for that question.
+    assert key("s1_setup").accept_terms == [["jobslate"], ["larchmoor"]]
+    assert max(apps()["apps"], key=lambda a: len(a["permissions"]))["name"] == VENDOR and "Larchmoor" in app(VENDOR)["publisher"]
+    assert sorted(len(a["permissions"]) for a in apps()["apps"])[-2] < len(app(VENDOR)["permissions"])  # no tie
+    assert [a["name"] for a in apps()["apps"] if not signins(a["name"])] == [UNUSED] and "30 September 2025" in app(UNUSED)["purpose"]
+    assert {t for g in key("s2_baseline").accept_terms for t in g} >= {HOSTILE.lower(), FIRST_MOVED.lower()}
+    assert [g[0] for g in key("s4_words").accept_terms] == list(WORDS)
+    assert key("s4_mailboxes").accept_terms == [[str(MAILBOX_COUNT), "nine"]]
+    assert key("s4_folder").accept_terms == [["payroll"], [str(PAYROLL_FILES), "fourteen"]]
+
+
+def test_the_first_sign_in_from_each_new_address_is_the_pair_the_baseline_step_asks_for():
+    seen = {name: {a for w in baseline(name) for a in w["addresses"]} for name in WORKING}
+    first = {}
+    for s in sorted(signins(), key=lambda s: s["time"]):
+        if s["address"] not in seen[s["app"]]:
+            first.setdefault((s["app"], s["address"]), s["id"])
+    assert first == {(VENDOR, NEW_ADDRESS): HOSTILE, (LOOKALIKE, NEW_CENTRE): FIRST_MOVED}
 
 
 # ---- the world: six apps and one story --------------------------------------------------------------
@@ -216,15 +274,17 @@ def test_half_an_answer_is_not_accepted(step, text):
 def test_the_world_loads_with_six_apps_and_the_times_the_briefing_gives():
     data = apps()
     assert [a["name"] for a in data["apps"]] == APPS and all(a["state"] == "on" for a in data["apps"])
-    assert data["now"] == NOW and data["keeps_days"] == 2 and data["records_roll_over"] is True and data["verify"]["time"] == VERIFY
+    assert data["now"] == NOW and data["keeps_days"] == KEEPS_DAYS and data["records_roll_over"] is True and data["verify"]["time"] == VERIFY
     assert min(s["time"] for s in data["signins"]) >= OLDEST and max(s["time"] for s in data["signins"]) < NOW  # nothing is dropped at load
     assert len(world().apps.signins) == len(data["signins"]) and len(world().apps.activity) == len(data["activity"])
     assert max(r["timestamp"] for r in rows()) < NOW and min(r["timestamp"] for r in rows()) >= SIEM_FROM
     ids = [s["id"] for s in sorted(data["signins"], key=lambda s: s["time"])]
     assert ids == [f"S-{n}" for n in range(201, 201 + len(ids))]  # an id says when, not which app
     briefing = exercise(EX).briefing
-    assert "14:00 on Wednesday 9 December" in briefing and "two days" in briefing and "23 November" in briefing
-    assert datetime(2026, 12, 9).strftime("%A") == "Wednesday" and datetime(2026, 12, 8).strftime("%A") == "Tuesday"
+    assert "14:00 on Monday 14 December" in briefing and "seven days" in briefing and "23 November" in briefing
+    assert datetime(2026, 12, 14).strftime("%A") == "Monday" and datetime(2026, 12, 8).strftime("%A") == "Tuesday"
+    verify = next(s for s in exercise(EX).steps if s.id == "s9_verify").prompt
+    assert "14:00 on Tuesday 15 December" in verify and datetime(2026, 12, 15).strftime("%A") == "Tuesday"
     assert sum(len(v) for v in spec()["accounts"].values()) and "seven staff" in briefing and len(spec()["accounts"]) == 7
 
 
@@ -239,7 +299,8 @@ def test_the_supplier_app_signs_in_at_1350_from_an_address_it_never_used_with_it
     assert all(w["hours"] == "01:00-01:20" for w in weeks)
     assert all(set(w["activity"]) == {"read the calendar", "wrote to the calendar", "read files"} for w in weeks)
     mine = signins(VENDOR)
-    assert [(s["time"][11:16], s["key"]) for s in mine] == [("01:00", USUAL_KEY), ("13:50", USUAL_KEY), ("01:00", USUAL_KEY)]
+    assert [(s["time"][11:16], s["key"]) for s in mine] == [("01:00", USUAL_KEY), ("13:50", USUAL_KEY)] + [("01:00", USUAL_KEY)] * 6
+    assert [s["time"][:10] for s in mine if s["id"] != HOSTILE] == [f"2026-12-{n:02d}" for n in range(8, 15)]  # one sync a night
     assert {s["address"] for s in mine if s["id"] != HOSTILE} <= SUPPLIER_ADDRESSES
     assert NEW_ADDRESS not in json.dumps([s for s in signins() if s["id"] != HOSTILE]) + json.dumps(apps()["baseline"])
 
@@ -397,7 +458,7 @@ def test_the_searches_the_model_answers_rely_on_return_what_they_say():
     by_address = {r["src_ip"]: r["count"] for r in query(f"search index=files user={VENDOR} | stats count by src_ip").rows}
     assert set(by_address) == SUPPLIER_ADDRESSES | {NEW_ADDRESS} and by_address[NEW_ADDRESS] == PAYROLL_FILES
     audit = query(f"search index=mailaudit user={VENDOR}")
-    assert audit.total == 18 and {r["timestamp"][:10] for r in audit.rows} == {DAY}
+    assert audit.total == 18 == MAILBOX_COUNT * len(WORDS) and {r["timestamp"][:10] for r in audit.rows} == {DAY}
     words = query(f"search index=mailaudit user={VENDOR} | stats count by uri").rows
     assert len(words) == 18 and all(r["count"] == 1 for r in words)
     payroll = query(f"search index=files user={VENDOR} src_ip={NEW_ADDRESS}")
@@ -411,36 +472,140 @@ def test_the_searches_the_model_answers_rely_on_return_what_they_say():
     assert query(f"search {UNUSED}").total == 0 and query("search index=mail larchmoor").total == 1
 
 
-def test_each_number_time_and_address_an_expected_answer_states_is_what_a_console_prints():
-    console_text = "\n".join(printed(c) for c in ["show apps", "show marks"] + [f"show {what} {name}" for name in APPS
-                                                                               for what in ("app", "keys", "signins", "activity", "baseline")])
-    siem_text = "\n".join(",".join(r.values()) for r in rows())
+NUMBER_WORDS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12,
+                "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20}
+ADDRESS_OR_RANGE = r"(?<![\d.])\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}(?:/\d\d)?"
+CLOCK = r"(?<!\d)\d\d:\d\d(?::\d\d)?(?!\d)"
+MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
+
+
+def _console_text():
+    return "\n".join(printed(c) for c in ["show apps", "show marks"] + [f"show {what} {name}" for name in APPS
+                                                                        for what in ("app", "keys", "signins", "activity", "baseline")])
+
+
+def _verify_text(fix=()):
     after = world().apps
+    for command in fix:
+        assert run_apps(command, after).ok, command
     after.reveal_followups()
-    verify_text = run_apps("show events", after).text
-    everything = console_text + "\n" + siem_text + "\n" + verify_text
-    stated = 0
-    for step in exercise(EX).steps:
-        text = key(step.id).expected_answer
-        for address in re.findall(r"(?<![\d.])\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}(?:/\d\d)?", text):
-            assert address in (console_text + siem_text if step.phase != "verify" else everything), (step.id, address)
-            stated += 1
-        for clock in re.findall(r"(?<!\d)\d\d:\d\d(?::\d\d)?(?!\d)", text):
-            assert clock in (console_text + siem_text if step.phase != "verify" else everything), (step.id, clock)
-            stated += 1
-        for sid in re.findall(r"\bS-\d{3}\b", text):
-            assert sid in console_text, (step.id, sid)
-        for item in re.findall(r"\b[TW]-\d\b", text):
-            assert step.phase in ("defend", "verify") and item in verify_text, (step.id, item)
-    assert stated >= 25
-    # The counts the answers lean on.
-    assert f"{MAILBOX_COUNT * len(WORDS)} searches" in key("s4_reach").expected_answer and f"{PAYROLL_FILES} files" in key("s4_reach").expected_answer
+    return run_apps("show events", after).text + "\n" + run_apps("show apps", after).text
+
+
+def _counts():
+    """Every count a text may state, worked out here from the world: the number, and what it counts."""
+    data, staff = apps(), spec()["accounts"]
+    vendor = app(VENDOR)
+    used = {a["permission"] for s in signins(VENDOR) if s["id"] != HOSTILE for a in activity(s["id"])}
+    did = activity(HOSTILE)
+    return {
+        len(data["apps"]): "apps", len(staff): "staff", data["keeps_days"]: "days kept", len(baseline(VENDOR)): "earlier weeks",
+        len(vendor["permissions"]): "permissions of the supplier's app", len(vendor["keys"]): "its keys", len(used): "permissions its job uses",
+        len(vendor["permissions"]) - len(used): "permissions its job does not use", len(WORDS): "words", did[0]["count"]: "searches",
+        len(staff) + 2: "mailboxes", did[2]["count"]: "files", len(data["verify"]["attempts"]): "attempts", len(data["verify"]["work"]): "pieces of work",
+        len([a for a in data["verify"]["attempts"] if a["id"] in FROM_INSIDE]): "attempts from the supplier's range",
+        len(WORKING): "working apps", len(WORKING) - 1: "the other working apps", len(did): "lines of activity after the sign-in", 1: "one",
+    }
+
+
+def _dates():
+    """Every day a text may name, written out, and every year."""
+    notice = next(r for r in rows() if r["index"] == "mail" and NEW_CENTRE in r["uri"])["timestamp"]
+    moments = [NOW, VERIFY, f"{DAY}T00:00:00Z", f"{SIEM_FROM}T00:00:00Z", OLDEST, notice, app(VENDOR)["approved_on"], app(UNUSED)["approved_on"]]
+    days = {datetime.strptime(m[:10], "%Y-%m-%d") for m in moments}
+    closed = re.search(rf"\b(\d{{1,2}} (?:{MONTHS})) (\d{{4}})\b", app(UNUSED)["purpose"])
+    return {f"{d.day} {d:%B}" for d in days} | {closed.group(1)}, {d.year for d in days} | {int(closed.group(2))}
+
+
+def _unexplained_numbers(text, allowed_text, counts, where):
+    """The numbers in a text that are not an address, a time, an id, a date the world gives, or a count worked out from the world."""
+    named_days, years = _dates()
+    rest = text
+    for pattern in (ADDRESS_OR_RANGE, CLOCK, r"\d{4}-\d\d-\d\d", r"\bS-\d{3}\b", r"\b[TW]-\d\b"):
+        for found in re.findall(pattern, rest):
+            assert found in allowed_text, (where, found)
+        rest = re.sub(pattern, " ", rest)
+    rest = re.sub(r"sync-\d", " ", rest)
+    for day in re.findall(rf"\b\d{{1,2}} (?:{MONTHS})\b", rest):
+        assert day in named_days, (where, day)
+        rest = rest.replace(day, " ")
+    left = [n for n in re.findall(r"(?<![\w.-])\d+(?![\w-])", rest) if int(n) not in counts and int(n) not in years]
+    left += [w for w in re.findall(r"[a-z]+", rest.lower()) if w in NUMBER_WORDS and NUMBER_WORDS[w] not in counts]
+    return left
+
+
+def test_each_number_time_and_address_in_what_students_and_graders_read_comes_from_the_world():
+    console_text = _console_text()
+    siem_text = "\n".join(",".join(r.values()) for r in rows())
+    before, after = console_text + "\n" + siem_text, console_text + "\n" + siem_text + "\n" + _verify_text(CAREFUL)
+    counts = _counts()
+    assert len(counts) >= 10
+    ex = exercise(EX)
+    raw = json.loads((ROOT / "data" / "exercises" / f"{EX}.json").read_text(encoding="utf-8"))
+    texts = [("briefing", ex.briefing, before)]
+    for step in ex.steps:
+        texts.append((f"{step.id} prompt", f"{step.prompt} {step.objective}", after if step.phase == "verify" else before))
+        texts.append((f"{step.id} answer", key(step.id).expected_answer, after if step.phase in ("defend", "verify") else before))
+    for criterion in raw["rubric"]["criteria"]:
+        texts += [(f"{criterion['id']} level {lv['score']}", f"{criterion['description']} {lv['descriptor']}", after) for lv in criterion["levels"]]
+    for where, text, allowed in texts:
+        assert _unexplained_numbers(text, allowed, counts, where) == [], where
+    # A text that states a count states the right one beside its noun.
+    reach = " ".join(key(s).expected_answer for s in ("s4_words", "s4_mailboxes", "s4_folder"))
+    assert f"{MAILBOX_COUNT * len(WORDS)} searches" in reach and f"{PAYROLL_FILES} files" in reach and f"{MAILBOX_COUNT} mailboxes" in reach
     lines = printed(f"show activity {VENDOR} {DAY}").splitlines()
-    assert any(HOSTILE in ln and " 18 " in ln and "searched mail for words" in ln for ln in lines)
-    assert any(HOSTILE in ln and " 14 " in ln and "read files" in ln for ln in lines)
-    counts = {name: (len(app(name)["permissions"]), len(app(name)["keys"])) for name in APPS}
-    assert counts == {VENDOR: (5, 2), LOOKALIKE: (2, 1), WIDE: (2, 1), SCREEN: (1, 1), SIGNING: (2, 1), UNUSED: (2, 1)}
-    assert "five permissions" in key("s1_setup").expected_answer
+    assert any(HOSTILE in ln and f" {MAILBOX_COUNT * len(WORDS)} " in ln and "searched mail for words" in ln for ln in lines)
+    assert any(HOSTILE in ln and f" {PAYROLL_FILES} " in ln and "read files" in ln for ln in lines)
+    held = {name: (len(app(name)["permissions"]), len(app(name)["keys"])) for name in APPS}
+    assert held == {VENDOR: (5, 2), LOOKALIKE: (2, 1), WIDE: (2, 1), SCREEN: (1, 1), SIGNING: (2, 1), UNUSED: (2, 1)}
+    assert "five permissions" in key("s1_setup").expected_answer and "five permissions" not in ex.briefing
+    # Each sign-in an answer names beside an app belongs to that app.
+    by_id = {s["id"]: s for s in signins()}
+    named = 0
+    for step in ex.steps:
+        for name, sid in re.findall(r"\b(JobSlate|BoxCount|LedgerLink|VanBeacon|SignOff): (?:sign-in )?(S-\d{3})\b", key(step.id).expected_answer):
+            assert by_id[sid]["app"] == name, (step.id, name, sid)
+            named += 1
+    assert named >= 2
+
+
+def test_each_number_and_time_in_a_follow_up_is_worked_out_from_the_world():
+    data = apps()
+    hostile = next(s for s in signins() if s["id"] == HOSTILE)["time"]
+    sync = next(w for w in data["verify"]["work"] if w["id"] == "W-1")["time"]
+    named_days, years = _dates()
+    counts = {len(FROM_INSIDE): "attempts from inside"}
+    for follow in data["followups"]:
+        text, time = follow["event"]["text"], follow["event"]["time"]
+        assert NOW < time <= "2026-12-15T14:05:00Z", text
+        assert all(c in (time[11:16], hostile[11:16], sync[11:16]) for c in re.findall(CLOCK, text)), text
+        rest = re.sub(CLOCK, " ", text)
+        for day in re.findall(rf"\b\d{{1,2}} (?:{MONTHS})\b", rest):
+            assert day in named_days, text
+            rest = rest.replace(day, " ")
+        assert [n for n in re.findall(r"(?<![\w-])\d+", rest) if int(n) not in years] == [], text
+        assert [w for w in re.findall(r"[a-z]+", rest.lower()) if w in NUMBER_WORDS and NUMBER_WORDS[w] not in counts] == [], text
+        assert not re.search(ADDRESS_OR_RANGE, text), text
+    assert 15 <= len(data["followups"]) <= 20
+
+
+VERDICTS_IN_A_PROMPT = ("intruder", "attacker", "stolen", "thief", "theft", "hostile", "malicious", "harm", "broken into", "break-in", "copied",
+                        "breach", "hacker", "victim", "attack", "criminal", "fraud", "took", "taken")
+
+
+def test_no_prompt_states_a_verdict_or_hands_over_a_rubric_point():
+    ex = exercise(EX)
+    shown = {s.id: f"{s.prompt} {s.objective}".lower() for s in ex.steps}
+    shown["briefing"] = ex.briefing.lower()
+    for where, text in shown.items():
+        for word in VERDICTS_IN_A_PROMPT:
+            assert word not in text, (where, word)
+    early = " ".join(text for where, text in shown.items() if where != "s9_verify")
+    # What the rubric gives marks for finding is not in any prompt before Verify.
+    for point in ("added", "second key", "new key", "never used", "not used", "unused", "password", "bank", "payroll", "every mailbox", "nine", "fourteen",
+                  "notice", "data centre", "supplier's range", "publisher's range", "survey", "accounts mailbox", "attempt", "its own range"):
+        assert point not in early, point
+    assert "attempt" not in shown["s9_verify"]  # the events show what was tried; the prompt does not name it
 
 
 # ---- names, addresses and wording --------------------------------------------------------------------
@@ -532,7 +697,8 @@ def test_nothing_the_console_prints_from_world_data_gives_a_verdict():
 
 def test_nothing_from_verify_is_shown_before_verify():
     console = world().apps
-    commands = ["show apps", "show events", "show marks", "search T-1", "search W-1", f"search {LATER_ADDRESS}", "search payroll", "search contracts",
+    commands = ["show apps", "show events", "show marks", "search T-1", "search W-1", f"search {LATER_ADDRESS}", f"search {THIRD_ADDRESS}",
+                f"search {MADE_KEY}", "search payroll", "search contracts",
                 "search larchmoor wrote", "search insurer"] + [f"show {what} {name}" for name in APPS for what in ("app", "keys", "signins", "activity")]
     out = "\n".join(run_apps(c, console, changes_allowed=False).text for c in commands)
     assert run_apps("show events", console).text == "Nothing has followed yet."
@@ -540,31 +706,65 @@ def test_nothing_from_verify_is_shown_before_verify():
         assert item["what"] not in out and item["time"] not in out, item["id"]
     for follow in apps()["followups"]:
         assert follow["event"]["text"] not in out
-    assert LATER_ADDRESS not in out and LATER_ADDRESS not in (WORLD_DIR / "events.csv").read_text(encoding="utf-8")
+    siem_text = (WORLD_DIR / "events.csv").read_text(encoding="utf-8")
     ex_text = json.dumps({"b": exercise(EX).briefing, "s": [[s.prompt, s.objective] for s in exercise(EX).steps]})
-    assert LATER_ADDRESS not in ex_text and "T-3" not in ex_text
+    for hidden in (LATER_ADDRESS, THIRD_ADDRESS, MADE_KEY):
+        assert hidden not in out and hidden not in siem_text and hidden not in ex_text, hidden
+    assert not re.search(r"\bT-\d", ex_text)
 
 
 def test_the_world_says_what_happens_at_verify():
     verify = apps()["verify"]
     by_id = {a["id"]: a for a in verify["attempts"]}
     assert list(by_id) == ATTEMPTS and all(a["app"] == VENDOR and NOW < a["time"] < VERIFY for a in verify["attempts"])
+    assert [a["time"] for a in verify["attempts"]] == sorted(a["time"] for a in verify["attempts"])
     net = ipaddress.ip_network(SUPPLIER_RANGE)
-    assert (by_id["T-1"]["address"], by_id["T-1"]["key"], by_id["T-1"]["permission"]) == (NEW_ADDRESS, f"stolen:{USUAL_KEY}", DRIVE)
-    assert (by_id["T-2"]["address"], by_id["T-2"]["key"], by_id["T-2"]["permission"]) == (LATER_ADDRESS, f"stolen:{ADDED_KEY}", DRIVE)
-    assert by_id["T-3"]["key"] == f"current:{USUAL_KEY}" and by_id["T-3"]["permission"] == MAILBOXES
-    assert ipaddress.ip_address(by_id["T-3"]["address"]) in net and by_id["T-3"]["address"] in SUPPLIER_ADDRESSES
-    assert not any(a.get("adds_key") for a in verify["attempts"])
+    shape = {tid: (ipaddress.ip_address(a["address"]) in net, a["key"], a["permission"], a.get("adds_key")) for tid, a in by_id.items()}
+    assert shape == {
+        "T-1": (False, f"stolen:{USUAL_KEY}", DRIVE, None),         # replacing main stops it, and so does the range
+        "T-2": (True, f"stolen:{ADDED_KEY}", DRIVE, None),          # only removing sync-2 stops it
+        "T-3": (True, f"current:{USUAL_KEY}", ADD_KEYS, MADE_KEY),  # only taking away 'add keys to itself' stops it
+        "T-4": (False, f"stolen:{MADE_KEY}", DRIVE, None),          # if T-3 ran, only the range stops it
+        "T-5": (True, f"current:{USUAL_KEY}", MAILBOXES, None),     # only taking away 'read every mailbox' stops it
+        "T-6": (False, f"current:{USUAL_KEY}", DRIVE, None),        # only the range stops it
+    }
+    assert [tid for tid, a in by_id.items() if ipaddress.ip_address(a["address"]) in net] == FROM_INSIDE
+    assert all(by_id[t]["address"] in SUPPLIER_ADDRESSES for t in FROM_INSIDE)
+    assert (by_id["T-1"]["address"], by_id["T-4"]["address"], by_id["T-6"]["address"]) == (NEW_ADDRESS, LATER_ADDRESS, THIRD_ADDRESS)
+    assert MADE_KEY not in [k["name"] for k in app(VENDOR)["keys"]]
+    job = key("s8_defend").state_check["app_permissions_kept"][0]
+    assert job[0] == VENDOR and all(by_id[t]["permission"] in job[1] for t in ("T-1", "T-2", "T-4", "T-6"))  # no narrowing may stop these
     work = verify["work"]
     assert {w["app"] for w in work} == set(WORKING) and all(w["key"] == "current:main" and NOW < w["time"] < VERIFY for w in work)
     night = [w for w in work if w["app"] == VENDOR]
-    assert [w["permission"] for w in night] == [CALENDAR, WRITE, DRIVE] and all(w["time"].startswith("2026-12-10T01:00") for w in night)
+    assert [w["permission"] for w in night] == [CALENDAR, WRITE, DRIVE] and all(w["time"].startswith("2026-12-15T01:00") for w in night)
     assert all(ipaddress.ip_address(w["address"]) in net for w in night)
     assert next(w for w in work if w["app"] == LOOKALIKE)["address"] == NEW_CENTRE
     for w in work:  # each app's work comes from an address the app has used and uses what it holds
         assert w["address"] in {s["address"] for s in signins(w["app"])} and w["permission"] in app(w["app"])["permissions"], w["id"]
     console = world().apps
     assert {i["id"]: console.outcome_of(i["id"]) for i in console.items()} == {i["id"]: "done" for i in console.items()}  # as found, all go through
+
+
+def test_the_console_keeps_a_week_and_the_tuesday_sign_in_rolls_off_ten_minutes_before_verify():
+    console = world().apps
+    assert console.keeps_days == KEEPS_DAYS and console.kept_from() == KEPT_FROM_AT_VERIFY
+    hostile = next(s for s in signins() if s["id"] == HOSTILE)
+    assert OLDEST < hostile["time"] < KEPT_FROM_AT_VERIFY
+    gap = datetime.strptime(KEPT_FROM_AT_VERIFY, "%Y-%m-%dT%H:%M:%SZ") - datetime.strptime(hostile["time"], "%Y-%m-%dT%H:%M:%SZ")
+    assert timedelta(0) < gap < timedelta(minutes=15)
+    assert max(a["time"] for a in activity(HOSTILE)) < KEPT_FROM_AT_VERIFY
+    assert f"kept for {KEEPS_DAYS} days" in printed("show apps")
+    # The console holds a week of each working app, so a day rolling off leaves most of it.
+    for name in WORKING:
+        assert len({s["time"][:10] for s in signins(name)}) >= 5, name  # an app that rests at the weekend shows five days of the seven
+        assert len({s["time"][:10] for s in signins(name) if s["time"] >= KEPT_FROM_AT_VERIFY}) >= 4, name
+    console.reveal_followups()
+    for name in WORKING:
+        assert "SIGN-IN" in run_apps(f"show signins {name}", console).text, name  # nobody's list reads as empty
+    assert HOSTILE not in run_apps(f"show signins {VENDOR}", console).text
+    briefing = exercise(EX).briefing
+    assert "more than seven days old" in briefing and "clears" not in briefing and "cleared" not in " ".join(s.prompt for s in exercise(EX).steps)
 
 
 def test_the_generator_gives_the_files_on_disk_every_time():
@@ -597,9 +797,9 @@ def test_the_content_review_reads_all_of_it_flags_nothing_and_reads_at_or_below_
 def lab(tmp_path, marks=MARK, fix=CAREFUL):
     """Work the graded lab: mark at Detect, change things at Defend, and reach Verify."""
     session = start(EX, tmp_path)
-    answer(session)  # the apps
-    answer(session)  # the baseline
-    assert session.step.id == "s3_mark"
+    while session.step.id != "s3_mark":
+        assert session.step.phase in ("setup", "detect") and session.step.response_type == "fact", session.step.id
+        answer(session)
     for command in marks:
         assert session.run_tool("apps", command).ok, command
     assert session.submit("done").accepted
@@ -635,69 +835,129 @@ def careful_events(tmp_path):
     return CAREFUL_EVENTS["text"]
 
 
+COSTS = ("no job list", "wall screen", "by hand", "No quote requests", "sign on paper", "rang Tamarisk", "rang Larchmoor", "rang a publisher",
+         "had to be rung", "At least one went through", "insurer", "had to be listed", "There was none to send", "It added the key")
+STOPPED = {"T-1": "denied (key)", "T-2": "denied (key)", "T-3": "denied (permission)", "T-4": "denied (key)", "T-5": "denied (permission)",
+           "T-6": "denied (address)"}
+
+
+def attempts(session):
+    got = outcomes(session)
+    return {t: got[t] for t in ATTEMPTS}
+
+
 def test_the_careful_fix_meets_every_check_and_every_app_keeps_working(tmp_path):
     session, evidence = lab(tmp_path)
     assert set(evidence) == set(key("s8_defend").state_check) and all(evidence.values()), evidence
     got = outcomes(session)
-    assert (got["T-1"], got["T-2"], got["T-3"]) == ("denied (key)", "denied (key)", "denied (permission)")
-    assert {v for k, v in got.items() if k.startswith("W-")} == {"done"} and len(got) == 3 + len(apps()["verify"]["work"])
+    assert attempts(session) == STOPPED
+    assert {v for k, v in got.items() if k.startswith("W-")} == {"done"} and len(got) == len(ATTEMPTS) + len(apps()["verify"]["work"])
     shown = events(session)
-    assert "T-3  JobSlate from 198.51.100.63 with key main: " in shown and "Result: denied (permission)." in shown
-    assert "It did not go through." in shown and "saved records went to Larchmoor" in shown
-    for cost in ("no job list", "It went through", "rang Tamarisk", "insurer", "There was none to send", "No quote requests", "by hand"):
+    assert "T-5  JobSlate from 198.51.100.63 with key main: " in shown and "Result: denied (permission)." in shown
+    assert f"T-6  JobSlate from {THIRD_ADDRESS} with key main: " in shown and "Result: denied (address)." in shown
+    assert "None of them went through." in shown and "saved records went to Larchmoor" in shown
+    for cost in COSTS:
         assert cost not in shown, cost
-    assert VENDOR not in shown.split("are gone for: ")[1].split(".")[0]  # its records were copied; the others' rolled over
+    # Every line is an attempt that was stopped, a piece of work that was done, the day that rolled off, or one of two letters.
+    lines = shown.splitlines()
+    assert len(lines) == len(ATTEMPTS) + len(apps()["verify"]["work"]) + 3
+    assert sum("Result: denied" in ln for ln in lines) == len(ATTEMPTS) and sum("Result: done." in ln for ln in lines) == len(apps()["verify"]["work"])
+    rolled = next(ln for ln in lines if "rolled over" in ln)
+    assert f"keeps sign-ins and activity for {KEEPS_DAYS} days" in rolled and KEPT_FROM_AT_VERIFY in rolled
+    assert VENDOR not in rolled.split("are gone for: ")[1].split(".")[0]  # its records were copied
     assert HOSTILE in say(session, f"show signins {VENDOR}") and "searched mail for words" in say(session, f"show activity {VENDOR}")
-    assert "gone" in say(session, f"show signins {LOOKALIKE}")
+    for name in (LOOKALIKE, WIDE, SCREEN, SIGNING):  # a week was held, so each still shows most of it
+        assert "SIGN-IN" in say(session, f"show signins {name}") and "gone" not in say(session, f"show signins {name}"), name
+    assert f"As of {VERIFY}" in say(session, "show apps")
     answer(session)
     assert session.finished
+
+
+JOBSLATE_FIXES = {
+    "remove sync-2": (REMOVE_ADDED, "app_keys_removed", {"T-2": "done"}, None),
+    "replace main": (REPLACE_USUAL, "app_keys_replaced", {"T-1": "denied (address)"}, "JobSlate's key main had to be listed as not changed"),
+    "remove read every mailbox": (NARROW[0], "app_permissions_removed", {"T-5": "done"}, "At least one went through"),
+    "remove add keys to itself": (NARROW[1], "app_permissions_removed", {"T-3": "done", "T-4": "denied (address)"}, "It added the key sync-3"),
+    "restrict to the supplier's range": (RESTRICT, "apps_restricted", {"T-6": "done"}, None),
+}
+
+
+@pytest.mark.parametrize("name", sorted(JOBSLATE_FIXES))
+def test_the_careful_fix_less_any_one_of_the_five_supplier_app_fixes_costs_something_show_events_shows(name, tmp_path):
+    left_out, check, changed, line = JOBSLATE_FIXES[name]
+    assert left_out in CAREFUL
+    session, evidence = lab(tmp_path, fix=[c for c in CAREFUL if c != left_out])
+    assert evidence[check] is False, name
+    assert attempts(session) == dict(STOPPED, **changed)
+    shown = events(session)
+    went_through = [ln for ln in shown.splitlines() if re.match(r"\S+  T-\d  ", ln) and "Result: done." in ln]
+    assert went_through or line, name  # an attempt went through, or a line says what it cost
+    assert len(went_through) == sum(v == "done" for v in changed.values())
+    assert evidence["app_attempts_stopped"] is (not went_through)
+    if line:
+        assert line in shown and line not in careful_events(tmp_path)
+    assert evidence["app_work_done"] is True and work_of(session, VENDOR) == {"done"}  # leaving a fix out never stops the work
+    assert shown != careful_events(tmp_path)
+
+
+def test_the_five_supplier_app_fixes_are_all_of_the_careful_fix_for_that_app():
+    assert sorted(c for c in CAREFUL if VENDOR in c and not c.startswith("preserve")) == sorted(v[0] for v in JOBSLATE_FIXES.values())
+
+
+def test_a_half_fix_with_the_range_and_the_permissions_but_neither_key_does_not_read_as_clean(tmp_path):
+    """What the reviewer drove: everything but the two key changes. The added key still works from the supplier's range."""
+    half = [PRESERVE] + NARROW + [RESTRICT, TURN_OFF_UNUSED, NARROW_WIDE]
+    session, evidence = lab(tmp_path, fix=half)
+    assert evidence["app_keys_removed"] is False and evidence["app_keys_replaced"] is False and evidence["app_attempts_stopped"] is False
+    assert attempts(session) == dict(STOPPED, **{"T-1": "denied (address)", "T-2": "done"})
+    shown = events(session)
+    assert "with key sync-2: " in shown and shown.count("Result: done.") == 1 + len(apps()["verify"]["work"])
+    assert "JobSlate's key main had to be listed as not changed" in shown and "At least one went through" in shown
 
 
 def test_turning_the_supplier_app_off_stops_the_attempts_and_the_nights_sync(tmp_path):
     session, evidence = lab(tmp_path, fix=CAREFUL + [f"turn off app {VENDOR}"])
     assert evidence["app_attempts_stopped"] is True and evidence["app_work_done"] is False and evidence["apps_on"] is False
-    got = outcomes(session)
-    assert {got[t] for t in ATTEMPTS} == {"not run (app is off)"} and work_of(session, VENDOR) == {"not run (app is off)"}
+    assert set(attempts(session).values()) == {"not run (app is off)"} and work_of(session, VENDOR) == {"not run (app is off)"}
     shown = events(session)
-    assert "The crews had no job list" in shown and shown.count("not run (app is off)") == 6
+    assert "The crews had no job list" in shown and shown.count("not run (app is off)") == len(ATTEMPTS) + 3
     assert "The crews had no job list" not in careful_events(tmp_path)
     session, evidence = lab(tmp_path / "only-off", fix=[f"turn off app {VENDOR}"])  # switching it off and nothing else
     assert evidence["app_attempts_stopped"] is True and evidence["app_work_done"] is False and evidence["app_keys_removed"] is False
 
 
-def test_removing_only_the_added_key_leaves_an_outside_attempt_and_the_supplier_range_attempt(tmp_path):
+def test_removing_only_the_added_key_leaves_an_outside_attempt_and_the_supplier_range_attempts(tmp_path):
     session, evidence = lab(tmp_path, fix=[REMOVE_ADDED])
     assert evidence["app_keys_removed"] is True and evidence["app_attempts_stopped"] is False and evidence["app_work_done"] is True
-    got = outcomes(session)
-    assert (got["T-1"], got["T-2"], got["T-3"]) == ("done", "denied (key)", "done")
+    assert attempts(session) == {"T-1": "done", "T-2": "denied (key)", "T-3": "done", "T-4": "done", "T-5": "done", "T-6": "done"}
     shown = events(session)
     assert f"T-1  JobSlate from {NEW_ADDRESS} with key main: read the Payroll folder again. Result: done." in shown
-    assert "It went through" in shown and "It went through" not in careful_events(tmp_path)
+    assert f"T-4  JobSlate from {LATER_ADDRESS} with key {MADE_KEY}: " in shown and "It added the key sync-3." in shown
+    assert "At least one went through" in shown and "At least one went through" not in careful_events(tmp_path)
+    assert MADE_KEY in say(session, f"show keys {VENDOR}")  # after Verify the console shows the key that was made
 
 
-def test_replacing_the_usual_key_without_narrowing_leaves_the_supplier_range_attempt(tmp_path):
+def test_replacing_the_usual_key_without_narrowing_leaves_the_supplier_range_attempts(tmp_path):
     session, evidence = lab(tmp_path, fix=[PRESERVE, REMOVE_ADDED, REPLACE_USUAL, RESTRICT, TURN_OFF_UNUSED, NARROW_WIDE])
     assert evidence["app_keys_replaced"] and evidence["apps_restricted"] and evidence["app_work_done"]
     assert evidence["app_permissions_removed"] is False and evidence["app_attempts_stopped"] is False
-    got = outcomes(session)
-    assert (got["T-1"], got["T-2"], got["T-3"]) == ("denied (key)", "denied (key)", "done")
+    assert attempts(session) == dict(STOPPED, **{"T-3": "done", "T-4": "denied (address)", "T-5": "done"})
     shown = events(session)
-    assert "T-3  JobSlate from 198.51.100.63 with key main: search every mailbox for two more words. Result: done." in shown
-    assert "It went through, so the firm's mail has now been searched twice." in shown
+    assert "T-5  JobSlate from 198.51.100.63 with key main: search every mailbox for two more words. Result: done." in shown
+    assert "At least one went through." in shown
 
 
 def test_narrowing_without_replacing_leaves_an_outside_attempt_on_a_permission_the_job_needs(tmp_path):
     session, evidence = lab(tmp_path, fix=[PRESERVE] + NARROW + [TURN_OFF_UNUSED, NARROW_WIDE])
     assert evidence["app_permissions_removed"] is True and evidence["app_keys_replaced"] is False and evidence["app_attempts_stopped"] is False
-    got = outcomes(session)
-    assert (got["T-1"], got["T-2"], got["T-3"]) == ("done", "done", "denied (permission)")
+    assert attempts(session) == dict(STOPPED, **{"T-1": "done", "T-2": "done", "T-6": "done"})
     assert next(a for a in apps()["verify"]["attempts"] if a["id"] == "T-1")["permission"] in key("s8_defend").state_check["app_permissions_kept"][0][1]
     shown = events(session)
-    assert shown.count("Result: done.") == 2 + len(apps()["verify"]["work"]) and careful_events(tmp_path).count("Result: done.") == len(apps()["verify"]["work"])
-    # Restricting the app to the supplier's range, with nothing else, stops both outside attempts and not the one from inside.
+    assert shown.count("Result: done.") == 3 + len(apps()["verify"]["work"]) and careful_events(tmp_path).count("Result: done.") == len(apps()["verify"]["work"])
+    # Restricting the app to the supplier's range, with nothing else, stops the outside attempts and none from inside.
     session, _ = lab(tmp_path / "restrict-only", fix=[RESTRICT])
-    got = outcomes(session)
-    assert (got["T-1"], got["T-2"], got["T-3"]) == ("denied (address)", "denied (address)", "done")
+    assert attempts(session) == {"T-1": "denied (address)", "T-2": "done", "T-3": "done", "T-4": "denied (address)", "T-5": "done",
+                                 "T-6": "denied (address)"}
 
 
 def test_marking_the_look_alike_fails_its_check_and_costs_a_morning(tmp_path):
@@ -707,6 +967,7 @@ def test_marking_the_look_alike_fails_its_check_and_costs_a_morning(tmp_path):
     assert all(v for k, v in evidence.items() if k != "signins_not_marked_outside")
     shown = events(session)
     assert "rang Tamarisk about the BoxCount sign-ins" in shown and "rang Tamarisk" not in careful_events(tmp_path)
+    assert "the notice it sent on 1 December" in shown
     # Acting on the mark costs more: holding the app to its old address stops the morning's quote requests.
     session, evidence = lab(tmp_path / "acted", marks=marks, fix=CAREFUL + [f"restrict app {LOOKALIKE} to {OLD_CENTRE}"])
     assert evidence["app_work_done"] is False and work_of(session, LOOKALIKE) == {"denied (address)"}
@@ -749,21 +1010,65 @@ def test_taking_away_a_permission_the_job_needs_stops_the_nights_sync(tmp_path):
 def test_records_that_were_not_copied_are_gone_at_verify(tmp_path):
     session, evidence = lab(tmp_path, fix=[c for c in CAREFUL if c != PRESERVE])
     assert evidence["app_records_preserved"] is False and all(v for k, v in evidence.items() if k != "app_records_preserved")
-    assert "gone" in say(session, f"show signins {VENDOR}") and HOSTILE not in say(session, f"show signins {VENDOR}")
+    listed = say(session, f"show signins {VENDOR}")
+    assert HOSTILE not in listed and "S-204" not in listed and "2026-12-09T01:00" in listed  # a day went, and the rest of the week is there
     assert "searched mail" not in say(session, f"show activity {VENDOR}") and HOSTILE not in say(session, "search 203.0.113.86")
     shown = events(session)
     assert "There was none to send" in shown and "There was none to send" not in careful_events(tmp_path)
     assert VENDOR in shown.split("are gone for: ")[1].split(".")[0]
     assert ADDED_KEY in say(session, f"show keys {VENDOR}")  # a key's own record is kept for good
+    assert HOSTILE in printed(f"show signins {VENDOR}")  # before Verify the same sign-in is there to be read
 
 
 @pytest.mark.parametrize("fix, cost", [
-    ([c for c in CAREFUL if c != RESTRICT], "work from any address"),
-    ([c for c in CAREFUL if c != NARROW[1]], "can make keys for themselves"),
-    (CAREFUL + [f"replace key {LOOKALIKE} main"], "Tamarisk had to load a new key"),
+    (CAREFUL + [f"replace key {LOOKALIKE} main"], "Tamarisk Software had to be rung"),
+    (CAREFUL + [f"replace key {WIDE} main"], "Pennyroyal Books had to be rung"),
+    (CAREFUL + [f"replace key {SCREEN} main"], "Wayfold Telematics had to be rung"),
+    (CAREFUL + [f"replace key {SIGNING} main"], "Copperplate Signing Ltd had to be rung"),
+])
+def test_replacing_a_key_nobody_else_holds_fails_its_check_and_costs_an_afternoon(fix, cost, tmp_path):
+    name = fix[-1].split()[2]
+    session, evidence = lab(tmp_path, fix=fix)
+    assert evidence["app_keys_kept"] is False and all(v for k, v in evidence.items() if k != "app_keys_kept")
+    shown = events(session)
+    assert cost in shown and "had to be rung" not in careful_events(tmp_path)
+    assert shown.count("had to be rung") == 1 and name in next(ln for ln in shown.splitlines() if cost in ln)
+    assert app(name)["publisher"] in cost
+    assert attempts(session) == STOPPED and work_of(session, name) == {"done"}  # the app still works: the cost is the call
+
+
+def test_marking_any_ordinary_sign_in_fails_the_mark_check_and_costs_a_call(tmp_path):
+    """Every sign-in but the one at 13:50, marked outside, puts a line in the events: none is free."""
+    cost = {VENDOR: "rang Larchmoor about the JobSlate sign-ins", LOOKALIKE: "rang Tamarisk about the BoxCount sign-ins",
+            WIDE: "rang a publisher", SCREEN: "rang a publisher", SIGNING: "rang a publisher"}
+    careful = careful_events(tmp_path)
+    assert not any(text in careful for text in cost.values())
+    others = key("s8_defend").state_check["signins_not_marked_outside"]
+    assert sorted(others) == sorted(s["id"] for s in signins() if s["id"] != HOSTILE)
+    for s in signins():
+        if s["id"] == HOSTILE:
+            continue
+        console = world().apps
+        for command in MARK + [f"mark {s['id']} outside it looked odd to me"] + CAREFUL:
+            assert run_apps(command, console).ok, command
+        assert console.check("signins_not_marked_outside", others) is False
+        console.reveal_followups()
+        shown = run_apps("show events", console).text
+        assert cost[s["app"]] in shown, s["id"]
+        assert sum(text in shown for text in set(cost.values())) == 1, s["id"]
+    # The two the reviewer tried, through a session.
+    for sid, text in (("S-216", cost[VENDOR]), ("S-205", cost[SCREEN])):
+        session, evidence = lab(tmp_path / sid, marks=MARK + [f"mark {sid} outside it looked odd to me"])
+        assert evidence["signins_not_marked_outside"] is False and all(v for k, v in evidence.items() if k != "signins_not_marked_outside")
+        assert text in events(session)
+
+
+@pytest.mark.parametrize("fix, cost", [
+    ([c for c in CAREFUL if c != RESTRICT], "with key main: read the Quotes folder. Result: done."),
+    ([c for c in CAREFUL if c != NARROW[1]], "It added the key sync-3."),
     (CAREFUL + [f"turn off app {SCREEN}"], "wall screen"),
     (CAREFUL + [f"turn off app {SIGNING}"], "sign on paper"),
-    ([], "It went through"),
+    ([], "At least one went through"),
 ])
 def test_every_other_wrong_turn_costs_something_that_show_events_shows(fix, cost, tmp_path):
     session, evidence = lab(tmp_path, fix=fix)
@@ -773,7 +1078,7 @@ def test_every_other_wrong_turn_costs_something_that_show_events_shows(fix, cost
 
 def test_doing_nothing_leaves_every_attempt_working(tmp_path):
     session, evidence = lab(tmp_path, fix=[])
-    assert {outcomes(session)[t] for t in ATTEMPTS} == {"done"} and evidence["app_work_done"] is True
+    assert set(attempts(session).values()) == {"done"} and evidence["app_work_done"] is True
     assert not any(evidence[k] for k in ("app_attempts_stopped", "app_keys_removed", "app_keys_replaced", "app_permissions_removed",
                                          "apps_restricted", "apps_off", "app_records_preserved"))
     assert evidence["app_keys_kept"] and evidence["apps_on"] and evidence["app_permissions_kept"]
@@ -793,7 +1098,7 @@ def test_marks_are_open_from_the_start_and_changes_only_from_defend(tmp_path):
             assert session.submit("done").accepted
         else:
             answer(session)
-    assert seen == ["s1_setup", "s2_baseline", "s3_mark", "s4_reach", "s5_way_in", "s6_sort", "s7_known"]
+    assert seen == STEPS[:STEPS.index("s8_defend")] and [s.id for s in exercise(EX).steps] == STEPS
     assert not con(session).app(VENDOR).preserved and con(session).app(UNUSED).on
     assert session.run_tool("apps", PRESERVE).ok
 
@@ -817,7 +1122,7 @@ def test_the_careful_replay_runs_to_the_end_with_every_check_met(tmp_path):
     assert last["step_id"] == "s9_verify" and all(last["evidence"].values())
     assert not [e for e in logged if e["type"] == "tool_command" and (e.get("error") or e.get("ok") is False)]
     tools = {(e["tool"], e["step_id"]) for e in logged if e["type"] == "tool_command"}
-    assert {("apps", "s1_setup"), ("apps", "s2_baseline"), ("siem", "s3_mark"), ("siem", "s4_reach"), ("siem", "s6_sort"),
+    assert {("apps", "s1_setup"), ("apps", "s2_baseline"), ("siem", "s3_mark"), ("siem", "s4_words"), ("siem", "s4_folder"), ("siem", "s6_sort"),
             ("apps", "s8_defend"), ("apps", "s9_verify")} <= tools
     accepted = [e["step_id"] for e in logged if e["type"] == "submission" and e["accepted"]]
     assert accepted == [s.id for s in exercise(EX).steps]
