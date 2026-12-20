@@ -196,6 +196,48 @@ def test_counting_the_other_thing_beats_every_number_on_the_first_and_still_aler
     assert "base rate" in steps()["p17_base"].teach.lower()
 
 
+@pytest.mark.parametrize("said", ["16 alerts and no missed incidents", "16 alerts, no misses", "sixteen alerts, missed no incidents",
+                                  "16 alerts and it caught all 4 incidents", "16 alerts, caught every incident", "16 alerts, 0 missed",
+                                  "16 alerts, zero missed"])
+def test_a_lower_number_read_in_plain_words_is_accepted(said):
+    assert answer_matches(said, key("p11_lower_read")), said
+
+
+@pytest.mark.parametrize("said", ["4 false alarms, no missed incidents", "4 false alarms, no misses", "four false alarms and it caught all",
+                                  "4 false alarms, caught every incident", "4 false alarms, 0 missed", "4 false alarms, zero missed"])
+def test_counting_accounts_read_in_plain_words_is_accepted(said):
+    assert answer_matches(said, key("p16_measure_read")), said
+
+
+@pytest.mark.parametrize("step_id, said", [("p11_lower_read", "10 alerts and no missed incidents"),
+                                           ("p11_lower_read", "12 alerts, caught every incident"),
+                                           ("p11_lower_read", "8 alerts, no misses"),
+                                           ("p16_measure_read", "7 false alarms, no missed incidents"),
+                                           ("p16_measure_read", "12 false alarms, caught all of them")])
+def test_a_wrong_count_of_alerts_still_fails_however_the_misses_are_put(step_id, said):
+    assert not answer_matches(said, key(step_id)), said
+
+
+@pytest.mark.parametrize("said", ["3 out of the 10", "3 of the 10", "three out of 10", "3 out of ten", ".3", "three of the ten",
+                                  "three out of the ten", "3 of ten", "three of 10"])
+def test_close_forms_of_the_precision_are_accepted(said):
+    assert answer_matches(said, key("p07_precision")), said
+
+
+@pytest.mark.parametrize("said", ["3 of the 4", "3 out of the 4", "three out of four", ".75", "three out of 4", "3 out of four",
+                                  "three of the four", "three out of the four", "3 of four", "three of 4"])
+def test_close_forms_of_the_recall_are_accepted(said):
+    assert answer_matches(said, key("p08_recall")), said
+
+
+def test_the_outside_addresses_keep_to_this_world_s_own_range():
+    # Other worlds with an alert queue take outside addresses ending 150 to 199; this one keeps to 220 to 249.
+    addresses = set(re.findall(r"(?<![\d.])\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}(?![\d.])", all_text()))
+    outside = {a for a in addresses if not a.startswith("10.")}
+    assert outside and all(220 <= int(a.rsplit(".", 1)[1]) <= 249 for a in outside), sorted(
+        a for a in outside if not 220 <= int(a.rsplit(".", 1)[1]) <= 249)
+
+
 def test_the_weeks_that_follow_reward_the_new_setting_and_would_have_cost_the_old_one():
     q = queue()
     assert run_alerts(ACTIONS["p18_set"][0], q).ok
@@ -337,8 +379,10 @@ def test_the_generator_writes_the_same_bytes_as_the_files_that_ship():
     module_spec.loader.exec_module(module)
     world_text, events_text = module.build()
     assert module.build() == (world_text, events_text)
-    assert (WORLD_DIR / "world.json").read_bytes() == world_text.encode("utf-8")
-    assert (WORLD_DIR / "events.csv").read_bytes() == events_text.encode("utf-8")
+    def same_lines(raw: bytes) -> bytes:  # a Windows checkout may turn the shipped files' line endings into CRLF
+        return raw.replace(b"\r\n", b"\n")
+    assert same_lines((WORLD_DIR / "world.json").read_bytes()) == same_lines(world_text.encode("utf-8"))
+    assert same_lines((WORLD_DIR / "events.csv").read_bytes()) == same_lines(events_text.encode("utf-8"))
     assert events_text.splitlines() == ["timestamp,index,src_ip,user,host,uri,action,status,bytes,user_agent"]  # no SIEM here
 
 

@@ -1,6 +1,6 @@
 # Alert Rule Tuning: Thresholds, Precision and Recall (Chapter 23) — Design
 
-Status: APPROVED by the instructor on 2026-12-19, including its three [my call] items. Plan: `docs/superpowers/plans/2026-12-19-alert-rule-tuning.md`.
+Status: APPROVED by the instructor on 2026-12-19, including its three [my call] items. Plan: `docs/superpowers/plans/2026-12-19-alert-rule-tuning.md`. Built on 2026-12-19 and merged into `feature/textbook-scenarios-round2`; an independent review's findings were fixed (rule 2 now accepts 137 to 180 MB, precision and recall are separate steps).
 Items marked **[my call]** are assumptions made by the author, not decisions made by the instructor.
 
 Parent designs: `2026-11-26-hands-on-tutor-lab-design.md` and `2026-12-16-textbook-scenarios-design.md` (the

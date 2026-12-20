@@ -11,7 +11,7 @@
   "world": "alert_tuning_buses",
   "prerequisite": "alert_tuning_practice",
   "prerequisite_required": false,
-  "briefing": "It is 09:00 on Tuesday 1 December. You are a security analyst at Thistledown Buses, a regional bus operator with three depots. The security lead says the alert queue raises too many alerts, and nobody can read them all. She has asked you to review three detection rules: Portal failed sign-ins, Timetable large downloads and Out-of-hours sign-ins. For each rule, the queue keeps last month's history. It shows what the rule looked at, what it alerted on and how each alert was closed. You can try a setting against that history as often as you like. Trying changes nothing. You can change a setting once you reach the Defend phase. The SIEM holds the logs for November. Your settings will run for the next four weeks, and in the Verify phase you will see what they led to. Nothing here touches a real network.",
+  "briefing": "It is 09:00 on Tuesday 1 December. You are a security analyst at Fellgate Buses, a regional bus operator with three depots. The security lead says the alert queue raises too many alerts, and nobody can read them all. She has asked you to review three detection rules: Portal failed sign-ins, Timetable large downloads and Out-of-hours sign-ins. For each rule, the queue keeps last month's history. It shows what the rule looked at, what it alerted on and how each alert was closed. You can try a setting against that history as often as you like. Trying changes nothing. You can change a setting once you reach the Defend phase. The SIEM holds the logs for November. Your settings will run for the next four weeks, and in the Verify phase you will see what they led to. Nothing here touches a real network.",
   "steps": [
     {
       "id": "s1_rules",
@@ -25,8 +25,16 @@
       "id": "s2_precision",
       "phase": "detect",
       "response_type": "fact",
-      "objective": "Measure a rule with numbers you counted yourself.",
-      "prompt": "Take the rule Portal failed sign-ins as it stands. Count by hand from its history. What was its precision last month? What was its recall? Give each one as a fraction or as a percentage.",
+      "objective": "Measure how often a rule is right, with numbers you counted yourself.",
+      "prompt": "Take the rule Portal failed sign-ins as it stands. Count by hand from its history. What was its precision last month? Give it as a fraction or as a percentage.",
+      "criterion_id": "c_count"
+    },
+    {
+      "id": "s2_recall",
+      "phase": "detect",
+      "response_type": "fact",
+      "objective": "Measure what a rule misses, with numbers you counted yourself.",
+      "prompt": "Stay with the same rule as it stands, and count by hand again. What was its recall last month? Give it as a fraction or as a percentage.",
       "criterion_id": "c_count"
     },
     {
@@ -135,9 +143,9 @@
         "weight": 1,
         "levels": [
           {"score": 0, "descriptor": "Gives no reason, or picks the number with the fewest alerts."},
-          {"score": 1, "descriptor": "Names a number for the download rule without counts, or leaves it at 100, or sets it above 420."},
-          {"score": 2, "descriptor": "Chooses a number from 140 to 420 and gives its counts, but uses only one of the two costs."},
-          {"score": 3, "descriptor": "States both costs of the download rule, shows that no number is clean, chooses a number from 140 to 420 that clears the print job, and defends it by weighing night pages for the on-call planner against duty rosters leaving unseen."}
+          {"score": 1, "descriptor": "Names a number for the download rule without counts, or leaves it at 100, or sets it above 180."},
+          {"score": 2, "descriptor": "Chooses a number from 137 to 180 and gives its counts, but uses only one of the two costs."},
+          {"score": 3, "descriptor": "States both costs of the download rule, shows that no number is clean, chooses a number from 137 to 180 that clears the print job and keeps every incident a number can catch, and defends it by weighing daytime checks for the on-call planner against duty rosters leaving unseen."}
         ]
       },
       {
@@ -185,32 +193,41 @@
       "state_check": null
     },
     "s2_precision": {
-      "expected_answer": "Precision is 4/16, which is 25%: the rule raised 16 alerts and 4 of them had an incident opened. Recall is 4/6, which is 67%: the history holds 6 incidents and the rule alerted on 4 of them. PF-09 and PF-22 are incidents with 9 and 8 failed sign-ins, under the number, so they raised no alert.",
+      "expected_answer": "Precision is 4/16, which is 25%: the rule raised 16 alerts and 4 of them had an incident opened. The other 12 alerts were false alarms.",
       "accept_terms": [
-        ["4/16", "1/4", "2/8", ".25", "25%", "25 %", "25 percent", "25 per cent", "4 of 16", "4 of the 16", "4 out of 16", "4 in 16", "four of 16", "four of the 16", "1 in 4", "one in four", "quarter"],
-        ["4/6", "2/3", ".67", ".667", ".66", ".666", "67%", "66%", "67 %", "66 %", "66.7", "66.6", "67 percent", "66 percent", "67 per cent", "66 per cent", "4 of 6", "4 of the 6", "4 out of 6", "4 in 6", "four of 6", "four of the 6", "2 in 3", "two in three", "two thirds", "two-thirds"]
+        ["4/16", "4 / 16", "1/4", "2/8", ".25", "0.25", "25%", "25 %", "25 percent", "25 per cent", "4 of 16", "4 of the 16", "4 out of 16", "4 out of the 16", "4 in 16", "four of 16", "four of the 16", "four out of 16", "1 in 4", "one in four", "a quarter", "one quarter", "one fourth", "a fourth"]
       ],
       "leak_terms": [
         "4/16",
         "1/4",
+        "25%",
+        "0.25",
+        "25 percent",
+        "quarter",
+        ["16", "alerts"],
+        ["4", "16"],
+        ["12", "false"]
+      ],
+      "state_check": null
+    },
+    "s2_recall": {
+      "expected_answer": "Recall is 4/6, which is 67%: the history holds 6 incidents and the rule alerted on 4 of them. PF-09 and PF-22 are incidents with 9 and 8 failed sign-ins, under the number, so they raised no alert.",
+      "accept_terms": [
+        ["4/6", "4 / 6", "2/3", ".67", "0.67", ".667", ".66", ".666", "67%", "66%", "67 %", "66 %", "66.7", "66.6", "67 percent", "66 percent", "67 per cent", "66 per cent", "4 of 6", "4 of the 6", "4 out of 6", "4 out of the 6", "4 in 6", "four of 6", "four of the 6", "four out of 6", "2 in 3", "two in three", "two thirds", "two-thirds"]
+      ],
+      "leak_terms": [
         "4/6",
         "2/3",
-        "25%",
         "67%",
         "66%",
-        "0.25",
         "0.67",
-        "25 percent",
         "67 percent",
-        "quarter",
         "two thirds",
         "two-thirds",
         "pf-09",
         "pf-22",
-        ["16", "alerts"],
         ["6", "incidents"],
         ["4", "incident"],
-        ["4", "16"],
         ["4", "6"]
       ],
       "state_check": null
@@ -304,7 +321,7 @@
       "state_check": null
     },
     "s7_set": {
-      "expected_answer": "set rule Portal failed sign-ins counting different accounts tried at 6. Any number from 5 to 8 is accepted there, but the rule must count different accounts tried. set rule Timetable large downloads at 180. Any number of megabytes from 140 to 420 is accepted: 100 as it stood is too low, and above 420 the rule loses an incident it caught. Out-of-hours sign-ins stays as it started, counting sign-ins in one night at 1. The checks recorded are rules_set for the first two rules and rules_unchanged for the third.",
+      "expected_answer": "set rule Portal failed sign-ins counting different accounts tried at 6. Any number from 5 to 8 is accepted there, but the rule must count different accounts tried. set rule Timetable large downloads at 180. Any number of megabytes from 137 to 180 is accepted: at 136 or below the rule still pages for the print job, whose largest run was 136 MB, and above 180 it gives up TD-31, the 180 MB roster copy, an incident it caught. Out-of-hours sign-ins stays as it started, counting sign-ins in one night at 1. The checks recorded are rules_set for the first two rules and rules_unchanged for the third.",
       "accept_terms": [],
       "leak_terms": [
         "different accounts",
@@ -314,8 +331,7 @@
         "unchanged",
         "untouched",
         "as it started",
-        "140",
-        "420",
+        "137",
         "180",
         "at 6",
         "5 to 8",
@@ -323,18 +339,19 @@
         ["third", "rule"],
         ["stay", "out-of-hours"],
         ["keep", "out-of-hours"],
-        ["between", "5", "8"]
+        ["between", "5", "8"],
+        ["between", "137"]
       ],
       "state_check": {
         "rules_set": [
           ["Portal failed sign-ins", "different accounts tried", 5, 8],
-          ["Timetable large downloads", "megabytes downloaded", 140, 420]
+          ["Timetable large downloads", "megabytes downloaded", 137, 180]
         ],
         "rules_unchanged": ["Out-of-hours sign-ins"]
       }
     },
     "s8_reasons": {
-      "expected_answer": "Portal failed sign-ins now counts different accounts tried at 6: 6 alerts, 6 with an incident, 0 without, 0 missed, against 16 alerts and 2 missed before. It ends the 15-minute calls to the depots and also catches the two slow guessers. Timetable large downloads is at 180: 16 alerts, 3 with an incident, 13 without, 1 missed. That is 10 fewer pages for the on-call planner than at 100, 8 of them the print job, and it still catches every incident a number can catch. A missed incident there means the duty rosters leave unseen, which is far worse than a 30-minute page, so the number stays as low as the smallest incident it caught. A student who puts more weight on the night pages can defend a number up to 420: 6 alerts, 2 with an incident, 4 without, 2 missed. Out-of-hours sign-ins is kept, counting sign-ins in one night at 1: 30 alerts, 4 with an incident, 26 without, 0 missed. Each false alarm costs about two minutes and wakes nobody, and any higher number loses at least 3 of the 4 incidents.",
+      "expected_answer": "Portal failed sign-ins now counts different accounts tried at 6: 6 alerts, 6 with an incident, 0 without, 0 missed, against 16 alerts and 2 missed before. It ends the 15-minute calls to the depots and also catches the two slow guessers. Timetable large downloads is at 180: 16 alerts, 3 with an incident, 13 without, 1 missed. That is 10 fewer pages for the on-call planner than at 100, 8 of them the print job, and it still catches every incident a number can catch. At 137, just above the print job, it is 18 alerts, 3 with an incident, 15 without, 1 missed. Every alert left from 137 up is a planner's download in working hours, checked by day, so each step from 137 to 180 saves a few daytime checks and loses nothing. Above 180 the rule gives up TD-31, the 180 MB roster copy, an incident it caught. A missed incident there means the duty rosters leave unseen, which is far worse than a 30-minute daytime check, so the number goes no higher than the smallest incident it caught. Out-of-hours sign-ins is kept, counting sign-ins in one night at 1: 30 alerts, 4 with an incident, 26 without, 0 missed. Each false alarm costs about two minutes and wakes nobody, and any higher number loses at least 3 of the 4 incidents.",
       "accept_terms": [],
       "leak_terms": [
         "different accounts",
@@ -343,9 +360,9 @@
         "alone",
         "unchanged",
         "untouched",
-        "140",
-        "420",
+        "137",
         "180",
+        "td-31",
         "svc_dutysheets",
         "print job",
         "night-bus",
@@ -359,10 +376,11 @@
       "state_check": null
     },
     "s9_result": {
-      "expected_answer": "With the settings above, show events says this. Portal failed sign-ins, counting different accounts tried at 6, raised 2 alerts and both had an incident opened. Nothing was missed, as the history said. Timetable large downloads at 180 raised 10 alerts: 2 had an incident opened, 8 paged the on-call planner for nothing, and 1 incident raised no alert. That one was roster pages read a few at a time at night, under 1 MB an hour. Out-of-hours sign-ins, as it started, raised 25 alerts: 2 had an incident opened and 23 cost the morning analyst about two minutes each. It was the first alert on both night incidents. Other choices cost more. On failed sign-ins, every number above 9 misses the address that tried 9 driver accounts once each, and 9 or lower raises 8 or more false alarms. The download rule at 400 raises only 4 alerts but misses the 205 MB copied by a planner in working hours, and above 470 it catches nothing. The out-of-hours rule at 2 misses both night sign-ins, and the roster pages are found three weeks later.",
+      "expected_answer": "With the settings above, show events says this. Portal failed sign-ins, counting different accounts tried at 6, raised 3 alerts: 2 had an incident opened and 1 did not. Nothing was missed, as the history said. The false alarm was eight new drivers trying their new PINs at the Ashby Road depot terminal on their first day: 8 accounts at one terminal, more than any depot burst in the history, so the history could not show that cost. Any number from 5 to 8 raises it. At 9 it would not have, but 9 missed PF-22 in the history, and from 10 up the rule misses the address that tried 9 driver accounts. Timetable large downloads at 180 raised 10 alerts: 2 had an incident opened, 8 paged the on-call planner for nothing, and 1 incident raised no alert. That one was roster pages read a few at a time at night, under 1 MB an hour. Out-of-hours sign-ins, as it started, raised 25 alerts: 2 had an incident opened and 23 cost the morning analyst about two minutes each. It was the first alert on both night incidents. Other choices cost more. On failed sign-ins, every number above 9 misses the address that tried 9 driver accounts once each, and 9 or lower raises 8 or more false alarms. The download rule at 400 raises only 4 alerts but misses the 205 MB copied by a planner in working hours, and above 470 it catches nothing. The out-of-hours rule at 2 misses both night sign-ins, and the roster pages are found three weeks later.",
       "accept_terms": [],
       "leak_terms": [
         "9 driver accounts",
+        "new drivers",
         "under 1 mb",
         "205",
         "470",

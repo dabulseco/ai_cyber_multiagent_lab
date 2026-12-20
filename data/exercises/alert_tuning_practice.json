@@ -247,14 +247,14 @@
     },
     "p07_precision": {
       "expected_answer": "3 out of 10. The rule raised 10 alerts, and 3 of them had an incident opened. As a decimal that is 0.3, and as a percentage it is 30%. The other 7 alerts were false alarms.",
-      "accept_terms": [["3 out of 10", "3/10", "3 / 10", "3 of 10", "3 in 10", "three out of ten", "three of ten", "three in ten", "three tenths", "three-tenths", "0.3", "0.30", "30%", "30 %", "30 percent", "30 per cent", "thirty percent", "thirty per cent"]],
+      "accept_terms": [["3 out of 10", "3/10", "3 / 10", "3 of 10", "3 in 10", "three out of ten", "three of ten", "three in ten", "three tenths", "three-tenths", "0.3", "0.30", "30%", "30 %", "30 percent", "30 per cent", "thirty percent", "thirty per cent", "3 out of the 10", "3 of the 10", "3 in the 10", "3 out of ten", "3 of ten", "3 out of the ten", "3 of the ten", "three out of 10", "three of 10", "three out of the 10", "three of the 10", "three out of the ten", "three of the ten", ".3"]],
       "leak_terms": [],
       "state_check": null,
       "feedback": "First count the lines that say yes under ALERTED. Then count how many of those lines also say yes under INCIDENT. Give the second count out of the first."
     },
     "p08_recall": {
       "expected_answer": "3 out of 4. There were 4 incidents, and the rule alerted on 3 of them. As a decimal that is 0.75, and as a percentage it is 75%. LG-12 raised no alert, so it was a missed incident.",
-      "accept_terms": [["3 out of 4", "3/4", "3 / 4", "3 of 4", "3 in 4", "three out of four", "three of four", "three in four", "three quarters", "three-quarters", "three fourths", "0.75", "75%", "75 %", "75 percent", "75 per cent", "seventy-five percent", "seventy-five per cent"]],
+      "accept_terms": [["3 out of 4", "3/4", "3 / 4", "3 of 4", "3 in 4", "three out of four", "three of four", "three in four", "three quarters", "three-quarters", "three fourths", "0.75", "75%", "75 %", "75 percent", "75 per cent", "seventy-five percent", "seventy-five per cent", "3 out of the 4", "3 of the 4", "3 in the 4", "3 out of four", "3 of four", "3 out of the four", "3 of the four", "three out of 4", "three of 4", "three out of the 4", "three of the 4", "three out of the four", "three of the four", ".75"]],
       "leak_terms": [],
       "state_check": null,
       "feedback": "First count every line that says yes under INCIDENT. Then count how many of those lines also say yes under ALERTED. Give the second count out of the first."
@@ -277,7 +277,7 @@
     },
     "p11_lower_read": {
       "expected_answer": "16 alerts and 0 missed. Recall is now 4 out of 4, so the rule caught every incident. But precision fell from 3 out of 10 to 4 out of 16, which is 1 out of 4. A lower number catches more incidents and raises more false alarms.",
-      "accept_terms": [["16", "sixteen"], ["0", "none", "zero", "no incident", "nothing", "not any"]],
+      "accept_terms": [["16", "sixteen"], ["0", "none", "zero", "no incident", "nothing", "not any", "no missed", "no misses", "missed no", "caught all", "caught every", "all 4", "0 missed", "zero missed"]],
       "leak_terms": [],
       "state_check": null,
       "feedback": "Read the first line and the last line of the four counts from your last command."
@@ -313,7 +313,7 @@
     },
     "p16_measure_read": {
       "expected_answer": "4 false alarms and 0 missed incidents. The rule raised 8 alerts and 4 had an incident opened, so precision is 4 out of 8, which is half. Recall is 4 out of 4. That is better than every number you tried while the rule counted wrong passwords.",
-      "accept_terms": [["4", "four"], ["0", "none", "zero", "no incident", "nothing", "not any"]],
+      "accept_terms": [["4", "four"], ["0", "none", "zero", "no incident", "nothing", "not any", "no missed", "no misses", "missed no", "caught all", "caught every", "all 4", "0 missed", "zero missed"]],
       "leak_terms": [],
       "state_check": null,
       "feedback": "Read the third line and the last line of the four counts from your last command. An alert with no incident is a false alarm."

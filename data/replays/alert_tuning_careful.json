@@ -39,7 +39,11 @@
     },
     {
       "do": "submit",
-      "text": "Precision is 4/16, so 25%: 16 alerts and 4 of them had an incident opened. Recall is 4/6, so 67%: 6 incidents in the history and 4 of them raised an alert."
+      "text": "Precision is 4/16, so 25%: 16 alerts and 4 of them had an incident opened."
+    },
+    {
+      "do": "submit",
+      "text": "Recall is 4/6, so 67%: 6 incidents in the history and 4 of them raised an alert."
     },
     {
       "do": "alerts",
@@ -71,7 +75,7 @@
     },
     {
       "do": "query",
-      "text": "search index=auth src_ip=198.51.100.89 | stats count by user"
+      "text": "search index=auth src_ip=198.51.100.154 | stats count by user"
     },
     {
       "do": "alerts",
@@ -179,7 +183,7 @@
     },
     {
       "do": "submit",
-      "text": "Portal failed sign-ins raised 2 alerts and both had an incident opened, with nothing missed, as the history said it would. Timetable large downloads raised 10 alerts: 2 had an incident, 8 paged the planner for nothing, and 1 incident raised no alert, the roster pages read under 1 MB an hour. I expected about that from last month. Out-of-hours sign-ins raised 25 alerts, 2 with an incident and 23 without, and it was the first alert on both night incidents. I would keep all three settings and ask for the night-bus team to be checked against the rota by the rule itself."
+      "text": "Portal failed sign-ins raised 3 alerts: 2 had an incident opened and 1 did not, eight new drivers at one depot terminal on their first day, more accounts than any depot burst last month. Nothing was missed, as the history said it would. Timetable large downloads raised 10 alerts: 2 had an incident, 8 paged the planner for nothing, and 1 incident raised no alert, the roster pages read under 1 MB an hour. I expected about that from last month. Out-of-hours sign-ins raised 25 alerts, 2 with an incident and 23 without, and it was the first alert on both night incidents. I would keep all three settings and ask for the night-bus team to be checked against the rota by the rule itself."
     },
     {
       "do": "submit",

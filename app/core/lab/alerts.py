@@ -72,10 +72,11 @@ TUNING_HELP = (
     "  set rule <rule> [counting <measure>] at <number>   change the setting, from the Defend phase\n"
 )
 UNKNOWN_COMMAND = "Error: unknown command. Type 'help' for available commands."
-NOT_TUNABLE = "Error: that rule cannot be tuned here. 'show rules' lists the rules."
+NOT_TUNABLE = "Error: no rule of that name can be tuned here. Check the spelling; 'show rules' lists the rules."
 SETTINGS_LOCKED = "Error: rule settings are read-only until the Defend phase. You can use show and try now."
-NUMBER_NEEDED = "Error: the number must be a whole number from 1 to 1,000,000."
-NUMBER_RE = re.compile(r"[0-9]{1,7}")
+NUMBER_NEEDED = "Error: the number must be a whole number from 1 to 1,000,000, written with the digits 0 to 9 only."
+NUMBER_RE = re.compile(r"[0-9]+")  # ASCII digits only; leading zeros are dropped before the range is checked
+SEPARATORS = ("at", "counting")  # the words that divide a 'try rule' or 'set rule' command, so never part of a measure
 LOCKED = "Error: the alert queue is read-only now."
 ACTED_ON = ("Error: the follow-ups from your decisions and cases are already in. "
             "You can still read everything and add notes.")
@@ -237,7 +238,7 @@ class AlertQueue:
         if (not isinstance(measures, list) or not 1 <= len(measures) <= MAX_MEASURES
                 or not all(_measure_name(m) for m in measures) or len({m.lower() for m in measures}) != len(measures)):
             raise ValueError(f"alerts: {label} needs one to {MAX_MEASURES} different measures, each a name of at most "
-                             f"{MAX_MEASURE_CHARS} characters with single spaces and without the word 'counting'")
+                             f"{MAX_MEASURE_CHARS} characters with single spaces and without the words 'at' or 'counting'")
         setting = raw.get("setting")
         measure = _measure_in(measures, setting.get("measure")) if isinstance(setting, dict) else None
         if measure is None or not _whole(setting.get("number"), 1):
@@ -437,7 +438,7 @@ def _whole(value, least: int) -> bool:
 
 def _measure_name(value) -> bool:
     return (isinstance(value, str) and bool(value) and len(value) <= MAX_MEASURE_CHARS and value == " ".join(value.split())
-            and value == _text(value, MAX_MEASURE_CHARS) and "counting" not in value.lower().split())
+            and value == _text(value, MAX_MEASURE_CHARS) and not set(SEPARATORS) & set(value.lower().split()))
 
 
 def _measure_in(measures: List[str], name) -> Optional[str]:
@@ -526,7 +527,11 @@ def _show_alert(queue: AlertQueue, a: Alert) -> ToolResult:
 
 
 def _rule_text(r: Rule, tuned: Optional[Tuning] = None) -> str:
-    text = f"Rule {r.name}\n  About:     {r.about}\n  Counts:    {r.counts}\n  Over:      {r.window}\n  Threshold: {r.threshold}"
+    counts, threshold = r.counts, r.threshold
+    if tuned is not None and (tuned.measure, tuned.number) != tuned.started:  # the world's words now describe the start only
+        counts = f"{tuned.measure} (when the review began: {r.counts})"
+        threshold = f"{tuned.number} or more (when the review began: {r.threshold})"
+    text = f"Rule {r.name}\n  About:     {r.about}\n  Counts:    {counts}\n  Over:      {r.window}\n  Threshold: {threshold}"
     if tuned is not None:  # the words above are the world's and do not move, so the setting in force is said as well
         text += f"\n  Setting:   {_setting_words(tuned.measure, tuned.number)} or more now. 'show setting' says more."
     return text
@@ -580,9 +585,10 @@ def _setting_asked(queue: AlertQueue, words: List[str], rest: str) -> Tuple[Tuni
         measure = _measure_in(entry.measures, name[cut + 10:])
         if measure is None:
             raise _Mistake(f"Error: that rule cannot count that. It can count: {', '.join(entry.measures)}.")
-    if not NUMBER_RE.fullmatch(number) or not 1 <= int(number) <= MAX_NUMBER:
+    digits = number.lstrip("0") if NUMBER_RE.fullmatch(number) else ""
+    if not digits or len(digits) > len(str(MAX_NUMBER)) or not 1 <= int(digits) <= MAX_NUMBER:
         raise _Mistake(NUMBER_NEEDED)
-    return entry, measure or entry.measure, int(number)
+    return entry, measure or entry.measure, int(digits)
 
 
 def _try_rule(queue: AlertQueue, words: List[str], rest: str) -> ToolResult:

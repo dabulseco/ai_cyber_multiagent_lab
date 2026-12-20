@@ -27,10 +27,10 @@ OUT = Path(__file__).resolve().parents[1] / "data" / "worlds" / "alert_tuning_bu
 
 R1, R2, R3 = "Portal failed sign-ins", "Timetable large downloads", "Out-of-hours sign-ins"
 FAILED, ACCOUNTS, MEGABYTES, NIGHT = "failed sign-ins", "different accounts tried", "megabytes downloaded", "sign-ins in one night"
-PORTAL = "portal.thistledownbuses.example"
-TIMETABLE = "timetable.thistledownbuses.example"
-ROTA = "rota.thistledownbuses.example"
-MB = 1048576
+PORTAL = "portal.fellgatebuses.example"
+TIMETABLE = "timetable.fellgatebuses.example"
+ROTA = "rota.fellgatebuses.example"
+MB = 1_000_000  # a megabyte is a million bytes, so bytes divided by a million give the history's numbers
 WIN = "Mozilla/5.0 (Windows NT 10.0)"
 LINUX = "Mozilla/5.0 (X11; Linux x86_64)"
 
@@ -41,7 +41,7 @@ DEPOTS = {
     "N": ("Northmoor", "10.61.12.5", ["drv3308", "drv3315", "drv3329", "drv3334"]),
 }
 DESKS = {
-    "c.oyelaran": "10.61.20.11", "m.fenwick": "10.61.20.12", "r.dunleavy": "10.61.20.13", "e.thackeray": "10.61.20.14",
+    "c.ndiaye": "10.61.20.11", "m.fenwick": "10.61.20.12", "r.dunleavy": "10.61.20.13", "e.thackeray": "10.61.20.14",
     "h.varley": "10.61.20.15", "p.lindqvist": "10.61.20.16", "a.dragomir": "10.61.20.17",  # the planners
     "t.brannigan": "10.61.10.31", "g.abernethy": "10.61.10.30", "i.petrakis": "10.61.50.9",
 }
@@ -57,9 +57,9 @@ STUCK = "Closed: a stuck key on the Quarry Lane depot terminal. 4 drivers kept t
 R1_HISTORY = [
     (1, "06:10:00", "A", 3, 1, None), (3, "05:12:00", "A", 14, 1, None), (3, "13:35:00", "N", 4, 2, None),
     (4, "05:18:00", "A", 5, 1, None), (4, "13:41:00", "Q", 22, 3, None), (5, "05:20:00", "N", 11, 2, None),
-    (5, "19:42:00", "198.51.100.89", 36, 12, "Incident opened: an outside address tried 12 accounts, 3 passwords each. Address blocked."),
+    (5, "19:42:00", "198.51.100.154", 36, 12, "Incident opened: an outside address tried 12 accounts, 3 passwords each. Address blocked."),
     (6, "05:25:00", "Q", 6, 2, None),
-    (6, "23:05:00", "203.0.113.131", 9, 9, "No alert: 9 failures is under the number. The address got into a supervisor's account "
+    (6, "23:05:00", "203.0.113.153", 9, 9, "No alert: 9 failures is under the number. The address got into a supervisor's account "
                                            "36 minutes later. Found from the out-of-hours alert."),
     (7, "05:05:00", "Q", 38, 4, STUCK), (8, "06:20:00", "N", 7, 3, None), (10, "05:10:00", "Q", 8, 2, None),
     (10, "13:52:00", "A", 17, 2, None),
@@ -67,25 +67,25 @@ R1_HISTORY = [
     (11, "13:44:00", "A", 9, 3, None), (12, "05:31:00", "N", 12, 1, None), (13, "05:14:00", "N", 4, 1, None),
     (14, "13:36:00", "Q", 26, 3, None), (15, "06:05:00", "Q", 6, 1, None), (17, "05:08:00", "A", 10, 1, None),
     (18, "05:22:00", "N", 5, 2, None),
-    (18, "22:30:00", "203.0.113.218", 8, 8, "No alert: 8 failures is under the number. Incident opened two days later, "
+    (18, "22:30:00", "203.0.113.158", 8, 8, "No alert: 8 failures is under the number. Incident opened two days later, "
                                             "after the weekly log review."),
     (19, "13:47:00", "N", 19, 2, None), (20, "13:39:00", "A", 3, 2, None), (21, "05:15:00", "A", 31, 4, None),
     (22, "06:15:00", "Q", 7, 1, None),
-    (22, "16:08:00", "198.51.100.134", 45, 15, "Incident opened: an outside address tried 15 accounts, 3 passwords each. Address blocked."),
+    (22, "16:08:00", "198.51.100.161", 45, 15, "Incident opened: an outside address tried 15 accounts, 3 passwords each. Address blocked."),
     (24, "05:19:00", "N", 8, 4, None), (25, "05:26:00", "Q", 13, 2, None), (26, "13:50:00", "A", 9, 2, None),
-    (26, "20:14:00", "192.0.2.47", 16, 8, "Incident opened: an outside address tried 8 accounts, 2 passwords each. Address blocked."),
+    (26, "20:14:00", "192.0.2.164", 16, 8, "Incident opened: an outside address tried 8 accounts, 2 passwords each. Address blocked."),
     (27, "05:11:00", "Q", 6, 3, None), (28, "13:58:00", "N", 15, 3, None), (29, "06:25:00", "A", 4, 3, None),
 ]
 R1_NEXT = [
     (2, "05:14:00", "A", 12, 1, None), (3, "13:40:00", "Q", 7, 2, None), (5, "05:09:00", "N", 25, 3, None),
     (8, "19:20:00", "198.51.100.158", 9, 9, "An outside address tried 9 driver accounts once each. Found 6 days later, "
                                             "when one driver's shifts had been swapped."),
-    (9, "09:30:00", "A", 11, 5, "Closed: five new drivers at the Ashby Road depot terminal on their first day, with new PINs."),
+    (9, "09:30:00", "A", 11, 8, "Closed: eight new drivers at the Ashby Road depot terminal on their first day, with new PINs."),
     (10, "05:22:00", "Q", 31, 2, None), (12, "13:51:00", "N", 5, 1, None), (15, "05:17:00", "A", 40, 4, None),
-    (17, "21:05:00", "192.0.2.249", 30, 15, "An outside address tried 15 accounts, 2 passwords each, late in the evening."),
+    (17, "21:05:00", "192.0.2.181", 30, 15, "An outside address tried 15 accounts, 2 passwords each, late in the evening."),
     (19, "05:28:00", "Q", 18, 2, None), (22, "13:45:00", "N", 9, 3, None), (23, "05:11:00", "A", 14, 2, None),
 ]
-SUPERVISOR_IN = ("2026-11-06T23:41:10Z", "203.0.113.131", "t.brannigan")  # the guessing that worked, 36 minutes on
+SUPERVISOR_IN = ("2026-11-06T23:41:10Z", "203.0.113.153", "t.brannigan")  # the guessing that worked, 36 minutes on
 
 # ---- rule 2: (day, clock, account, megabytes, what was exported, incident, closing note) ----------------------------
 PACK, STOPS, SCHOOLS, FILING, ROSTERS = ("timetable-pack?season=winter", "stop-displays", "school-services",
@@ -96,31 +96,31 @@ JOB_NOTE = "Closed: on-call planner paged at 04:31. The duty sheet print job."
 SLOW_NOTE = "No alert. Roster pages read one by one for five hours, under 1 MB an hour. Found from the out-of-hours sign-in alert."
 R2_JOB_SIZES = {3: 104, 6: 112, 10: 108, 13: 121, 17: 117, 20: 131, 24: 124, 27: 136}  # Tuesdays and Fridays at 04:30
 R2_PLANNERS = [
-    (2, "10:15:00", "h.varley", 38, STOPS), (3, "09:12:00", "c.oyelaran", 152, PACK), (4, "11:30:00", "r.dunleavy", 214, SCHOOLS),
+    (2, "10:15:00", "h.varley", 38, STOPS), (3, "09:12:00", "c.ndiaye", 152, PACK), (4, "11:30:00", "r.dunleavy", 214, SCHOOLS),
     (5, "15:45:00", "h.varley", 166, STOPS), (6, "14:10:00", "e.thackeray", 455, PACK), (9, "10:05:00", "e.thackeray", 305, SCHOOLS),
     (9, "14:20:00", "p.lindqvist", 52, STOPS), (10, "14:38:00", "a.dragomir", 195, PACK), (11, "10:20:00", "p.lindqvist", 615, PACK),
     (12, "09:40:00", "a.dragomir", 64, STOPS), (12, "16:22:00", "p.lindqvist", 262, SCHOOLS), (16, "09:50:00", "m.fenwick", 348, PACK),
-    (18, "13:15:00", "h.varley", 236, STOPS), (19, "11:05:00", "c.oyelaran", 77, SCHOOLS), (19, "14:55:00", "h.varley", 940, FILING),
+    (18, "13:15:00", "h.varley", 236, STOPS), (19, "11:05:00", "c.ndiaye", 77, SCHOOLS), (19, "14:55:00", "h.varley", 940, FILING),
     (20, "10:44:00", "r.dunleavy", 396, PACK), (23, "15:08:00", "a.dragomir", 288, SCHOOLS), (25, "16:10:00", "m.fenwick", 91, STOPS),
-    (26, "11:52:00", "p.lindqvist", 372, PACK), (30, "11:25:00", "c.oyelaran", 530, PACK),
+    (26, "11:52:00", "p.lindqvist", 372, PACK), (30, "11:25:00", "c.ndiaye", 530, PACK),
 ]
 R2_INCIDENTS = [  # (day, clock, account, megabytes, address it came from, closing note)
-    (13, "02:50:00", "c.oyelaran", 760, "192.0.2.196", "Incident opened: used from an outside address at night. The full duty roster was downloaded."),
-    (17, "01:20:00", "m.fenwick", 0, "198.51.100.222", SLOW_NOTE),
-    (24, "23:40:00", "r.dunleavy", 420, "203.0.113.37", "Incident opened: used from an outside address at night. Driver contact lists were downloaded."),
+    (13, "02:50:00", "c.ndiaye", 760, "192.0.2.196", "Incident opened: used from an outside address at night. The full duty roster was downloaded."),
+    (17, "01:20:00", "m.fenwick", 0, "198.51.100.172", SLOW_NOTE),
+    (24, "23:40:00", "r.dunleavy", 420, "203.0.113.177", "Incident opened: used from an outside address at night. Driver contact lists were downloaded."),
     (27, "15:20:00", "e.thackeray", 180, DESKS["e.thackeray"], "Incident opened: a planner working out notice copied the duty roster to a private drive."),
 ]
 R2_NEXT_JOBS = {4: 103, 8: 118, 11: 109, 15: 127, 18: 134, 22: 115, 25: 122}
 R2_NEXT = [  # (day, clock, account, megabytes, incident, closing note)
     (2, "10:10:00", "h.varley", 45, False, QUIET), (3, "14:30:00", "a.dragomir", 150, False, None),
-    (7, "09:45:00", "c.oyelaran", 240, False, None), (8, "15:20:00", "m.fenwick", 88, False, QUIET),
+    (7, "09:45:00", "c.ndiaye", 240, False, None), (8, "15:20:00", "m.fenwick", 88, False, QUIET),
     (9, "11:15:00", "r.dunleavy", 330, False, None),
     (9, "16:05:00", "a.dragomir", 205, True, "A planner about to leave copied 205 MB of duty rosters in the afternoon, from a desk, in working hours."),
     (10, "01:35:00", "p.lindqvist", 0, True, "Roster pages read a few at a time for six hours at night, under 1 MB an hour. No number on this rule can alert on that."),
-    (11, "13:50:00", "c.oyelaran", 175, False, None), (14, "10:30:00", "m.fenwick", 440, False, None),
+    (11, "13:50:00", "c.ndiaye", 175, False, None), (14, "10:30:00", "m.fenwick", 440, False, None),
     (15, "14:12:00", "r.dunleavy", 198, False, None), (16, "09:20:00", "h.varley", 610, False, None),
     (18, "00:20:00", "h.varley", 470, True, "A planner's account, used from an outside address at night, downloaded 470 MB of duty rosters in one go."),
-    (21, "11:40:00", "c.oyelaran", 275, False, None), (22, "15:33:00", "m.fenwick", 365, False, None),
+    (21, "11:40:00", "c.ndiaye", 275, False, None), (22, "15:33:00", "m.fenwick", 365, False, None),
     (23, "10:02:00", "r.dunleavy", 890, False, None),
 ]
 
@@ -130,15 +130,15 @@ TEAM_SIGN_INS = [1, 2, 1, 3, 1, 2, 1, 1, 2, 2, 1, 1, 1, 3, 1, 2, 1, 1, 1, 2, 3, 
 TEAM_SIGN_INS_NEXT = [1, 1, 2, 2, 1, 1, 1, 3, 1, 1, 2, 1, 2, 1, 1, 1, 1, 3, 2, 1, 1]
 NEXT_NIGHT_BUS_NIGHTS = [4, 5, 11, 12, 18, 19, 26]
 R3_OTHERS = [  # (day, clocks of each sign-in that night, account, address, incident, closing note)
-    (6, ["23:41:10"], "t.brannigan", "203.0.113.131", True,
+    (6, ["23:41:10"], "t.brannigan", "203.0.113.153", True,
      "Incident opened: a supervisor's account from an outside address. The only alert on password guessing that began 36 minutes before."),
     (11, ["23:02:30", "+00:48:10"], "i.petrakis", DESKS["i.petrakis"], False, "Closed: the IT engineer, patching the portal in the agreed window."),
-    (13, ["02:15:20"], "c.oyelaran", "192.0.2.196", True,
+    (13, ["02:15:20"], "c.ndiaye", "192.0.2.196", True,
      "Incident opened: a planner's account from an outside address. This alert came 35 minutes before the large download alert."),
-    (17, ["01:12:40"], "m.fenwick", "198.51.100.222", True,
+    (17, ["01:12:40"], "m.fenwick", "198.51.100.172", True,
      "Incident opened: a planner's account from an outside address. The only alert: roster pages were then read too slowly for any other rule."),
     (19, ["20:35:15"], "g.abernethy", DESKS["g.abernethy"], False, "Closed: the Ashby Road depot manager, working late on the winter rota."),
-    (24, ["23:10:05", "23:36:50"], "r.dunleavy", "203.0.113.37", True,
+    (24, ["23:10:05", "23:36:50"], "r.dunleavy", "203.0.113.177", True,
      "Incident opened: a planner's account from an outside address. This alert came 30 minutes before the large download alert."),
 ]
 R3_NEXT_OTHERS = [  # (day, clock, account, sign-ins, incident, closing note)
@@ -412,7 +412,7 @@ def world() -> dict:
                 {"when": {"not_met": {"rules_unchanged": [R3]}},
                  "event": {"time": "2026-12-29T09:15:00Z",
                            "text": f"'{R3}' was changed, so the single sign-ins of 10 December at 01:26 and 17 December at 23:52 "
-                                   "raised no alert. Nobody looked at either account. The roster pages read on 10 December were "
+                                   "raised no alert on it. Nobody looked at the account used on 10 December: the roster pages read that night were "
                                    "found three weeks later, when drivers began to get calls from strangers who knew their shifts."}},
             ],
             "tuning": [

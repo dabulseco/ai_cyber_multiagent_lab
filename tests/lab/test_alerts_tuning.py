@@ -286,7 +286,7 @@ def test_a_mistake_is_an_error_line_and_changes_nothing(q, verb, tail):
                                      "show history " + "x" * 880, "try rule Large upload at 5", "set rule nope at 5"])
 def test_a_rule_that_cannot_be_tuned_says_so(q, command):
     out = run(q, command)
-    assert not out.ok and out.text == NOT_TUNABLE == "Error: that rule cannot be tuned here. 'show rules' lists the rules."
+    assert not out.ok and out.text == NOT_TUNABLE == NEW_NOT_TUNABLE
 
 
 @pytest.mark.parametrize("command", ["show history " + RULE, "show setting " + RULE, f"try rule {RULE} at 5",
@@ -517,3 +517,59 @@ def test_the_snapshot_of_decisions_is_unchanged_by_tuning(q, plain):
     run(q, "escalate AL-101")
     run(plain, "escalate AL-101")
     assert q.snapshot() == plain.snapshot()
+
+
+# ---- review fixes --------------------------------------------------------------------------------
+
+NEW_NOT_TUNABLE = "Error: no rule of that name can be tuned here. Check the spelling; 'show rules' lists the rules."
+
+
+@pytest.mark.parametrize("command", [f"try rule 'Portal failed sign-ins' at 5", f"try rule {RULE} counting at 5",
+                                     f"try rule {RULE} at at 5", "show history", "show setting", "show history Large upload"])
+def test_a_typo_and_an_untunable_rule_get_a_line_true_for_both(q, plain, command):
+    assert NOT_TUNABLE == NEW_NOT_TUNABLE
+    assert run(q, command).text == NOT_TUNABLE
+    assert run(plain, command).text == NOT_TUNABLE
+
+
+def test_show_rule_after_a_change_states_one_current_setting(q, plain):
+    before = run(q, "show rule " + RULE).text
+    assert before.splitlines()[:5] == run(plain, "show rule " + RULE).text.splitlines()
+    run(q, f"set rule {RULE} counting {ACCOUNTS} at 7")
+    after = run(q, "show rule " + RULE).text.splitlines()
+    counts = next(line for line in after if line.strip().startswith("Counts:"))
+    threshold = next(line for line in after if line.strip().startswith("Threshold:"))
+    assert counts.split("Counts:")[1].strip().startswith(ACCOUNTS)
+    assert threshold.split("Threshold:")[1].strip().startswith("7 or more")
+    assert "when the review began" in counts.lower() and "when the review began" in threshold.lower()
+    assert any(f"counting {ACCOUNTS} at 7 or more now" in line for line in after)
+    run(q, f"set rule {RULE} counting {FAILED} at 10")  # put back: the screen is as it began
+    assert run(q, "show rule " + RULE).text == before
+
+
+@pytest.mark.parametrize("number", ["5", "05", "0000005", "00000005", "0" * 30 + "5", "01000000"])
+def test_leading_zeros_are_accepted_whatever_their_number(q, number):
+    out = run(q, f"try rule {RULE} at {number}")
+    assert out.ok and q.trials[-1]["number"] == int(number)
+
+
+@pytest.mark.parametrize("number", ["0", "00000000", "0" * 20, "01000001", "٥", "+5", "-5", "5.0", "5e0", "５"])
+def test_a_number_out_of_range_or_not_in_ascii_digits_is_refused(q, number):
+    out = run(q, f"try rule {RULE} at {number}")
+    assert not out.ok and out.text.startswith("Error:") and "1,000,000" in out.text and q.trials == []
+
+
+def _two_measures(second):
+    return entry(measures=[FAILED, second], setting={"measure": FAILED, "number": 10},
+                 history=[{**HISTORY[0], "values": {FAILED: 1, second: 2}}], next=[])
+
+
+@pytest.mark.parametrize("bad", ["hits at 3", "AT the door", "hits At", "Counting sheep", "COUNTING"])
+def test_a_measure_holding_the_word_at_or_counting_is_refused_at_load(bad):
+    with pytest.raises(ValueError, match="^alerts:.*'at'"):
+        AlertQueue.from_spec(_two_measures(bad))
+
+
+def test_a_measure_holding_at_inside_a_word_still_loads():
+    assert AlertQueue.from_spec(_two_measures("hits")).tuning[0].measures == [FAILED, "hits"]
+    assert AlertQueue.from_spec(_two_measures("attempts at-night")).tuning[0].measures == [FAILED, "attempts at-night"]

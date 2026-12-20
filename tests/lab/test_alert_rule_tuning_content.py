@@ -34,9 +34,14 @@ PRINT_JOB, PRINT_SERVER = "svc_dutysheets", "10.61.30.20"
 CONTROLLERS = {"d.whitlock", "f.ogunleye", "s.marchetti", "y.tanaka"}
 CONTROL_ROOM = {"10.61.40.11", "10.61.40.12", "10.61.40.13"}
 NOW = "2026-12-01T09:00:00Z"  # the briefing's "now": the SIEM holds nothing later
-MB = 1048576
+MB = 1_000_000  # a megabyte in the SIEM is a million bytes, so a student dividing by a million gets the history's numbers
 CAREFUL = [f"set rule {R1} counting {ACCOUNTS} at 6", f"set rule {R2} at 180"]
 SET_STEP, LAST_DEFEND_STEP = "s7_set", "s8_reasons"
+STEP_IDS = ["s1_rules", "s2_precision", "s2_recall", "s3_trade", "s4_groups", "s5_downloads", "s6_night", "s7_set",
+            "s8_reasons", "s9_result", "s10_blind"]
+R2_LOW, R2_HIGH = 137, 180  # just above the print job's largest run, and the smallest incident the rule caught
+MY_FILES = [ROOT / "scripts" / "gen_world_alert_tuning_buses.py", WORLD_DIR / "world.json", WORLD_DIR / "events.csv",
+            ROOT / "data" / "exercises" / f"{EX}.json", ROOT / "data" / "replays" / "alert_tuning_careful.json"]
 
 
 def spec():
@@ -92,6 +97,16 @@ def test_the_exercise_loads_fits_its_world_and_is_named_as_the_brief_says():
     assert ex.prerequisite == "alert_tuning_practice" and ex.prerequisite_required is False
     assert ex.scenario_id == "credential_theft_vpn" and ex.world == WORLD and spec()["id"] == WORLD
     assert phases_used(ex) == ("setup", "detect", "investigate", "defend", "verify")
+
+
+def test_eleven_steps_with_precision_and_recall_asked_one_at_a_time():
+    ex = exercise(EX)
+    assert [step.id for step in ex.steps] == STEP_IDS
+    precision, recall = (next(step for step in ex.steps if step.id == sid) for sid in ("s2_precision", "s2_recall"))
+    assert precision.response_type == recall.response_type == "fact" and precision.phase == recall.phase == "detect"
+    assert precision.criterion_id == recall.criterion_id == "c_count"
+    assert "precision" in precision.prompt.lower() and "recall" not in precision.prompt.lower()
+    assert "recall" in recall.prompt.lower() and "precision" not in recall.prompt.lower()
 
 
 def test_six_criteria_every_step_counts_toward_one_and_no_step_teaches():
@@ -190,22 +205,43 @@ def test_the_hand_count_of_rule_1_agrees_with_the_console_and_the_answer_key():
     assert "precision" not in table.lower() and "recall" not in table.lower() and "%" not in table
     body = table.splitlines()[2:]
     assert sum(1 for line in body if re.search(r"\byes\s+(yes|no)\b", line)) == 16  # ALERTED yes
-    expected = key("s2_precision").expected_answer
-    assert "4/16" in expected and "4/6" in expected and "25%" in expected and "67%" in expected
+    assert "4/16" in key("s2_precision").expected_answer and "25%" in key("s2_precision").expected_answer
+    assert "4/6" in key("s2_recall").expected_answer and "67%" in key("s2_recall").expected_answer
 
 
 @pytest.mark.parametrize("given", [
-    "Precision 4/16, recall 4/6.", "precision is 1/4 and recall is 2/3", "0.25 precision, 0.67 recall",
-    "Precision: 25%. Recall: 67%.", "25 percent and 66.7 percent", "precision 0.25; recall 0.667",
-    "4 of 16 alerts had an incident; 4 of 6 incidents raised an alert", "a quarter of the alerts, two thirds of the incidents"])
-def test_precision_and_recall_are_taken_as_a_fraction_a_decimal_or_a_percentage(given):
+    "4/16", "4 out of 16", "4 of the 16 alerts", "a quarter", "1/4", ".25", "0.25", "25%", "25 percent", "Precision is 4/16, so 25%.",
+    "4 of 16 alerts had an incident"])
+def test_precision_is_taken_as_a_fraction_a_decimal_or_a_percentage(given):
     assert answer_matches(given, key("s2_precision"))
 
 
-@pytest.mark.parametrize("given", ["Precision 12/16, recall 4/6.", "Precision 4/16, recall 2/6.", "25% and 33%", "75% and 67%",
-                                   "precision 0.25", "recall 2/3", "16 alerts and 6 incidents", "0.4 and 0.6"])
-def test_a_wrong_or_half_given_count_is_not_taken(given):
-    assert not answer_matches(given, key("s2_precision"))
+@pytest.mark.parametrize("given", [
+    "4/6", "4 out of 6", "4 of the 6 incidents", "2/3", "two thirds", ".67", "0.67", "67%", "66%", "Recall is 4/6, so 67%.",
+    "4 of 6 incidents raised an alert"])
+def test_recall_is_taken_as_a_fraction_a_decimal_or_a_percentage(given):
+    assert answer_matches(given, key("s2_recall"))
+
+
+@pytest.mark.parametrize("step, given", [
+    ("s2_precision", "4/6"), ("s2_precision", "67%"), ("s2_precision", "two thirds"), ("s2_precision", "12/16"), ("s2_precision", "75%"),
+    ("s2_precision", "16 alerts"), ("s2_precision", "0.4"),
+    ("s2_recall", "4/16"), ("s2_recall", "25%"), ("s2_recall", "a quarter"), ("s2_recall", "2/6"), ("s2_recall", "33%"),
+    ("s2_recall", "6 incidents"), ("s2_recall", "0.6")])
+def test_a_wrong_or_swapped_count_is_not_taken(step, given):
+    assert not answer_matches(given, key(step))
+
+
+def test_precision_and_recall_given_the_wrong_way_round_are_refused_in_a_session(tmp_path):
+    session = start(EX, tmp_path)
+    answer(session)
+    assert session.step.id == "s2_precision"
+    for wrong in ("Precision is 4/6.", "Precision is 67%.", "two thirds"):
+        assert not session.submit(wrong).accepted and session.step.id == "s2_precision", wrong
+    assert session.submit("4 out of 16").accepted and session.step.id == "s2_recall"
+    for wrong in ("Recall is 4/16.", "Recall is 25%.", "a quarter"):
+        assert not session.submit(wrong).accepted and session.step.id == "s2_recall", wrong
+    assert session.submit("two thirds").accepted and session.step.id == "s3_trade"
 
 
 def test_the_set_up_answer_is_the_number_of_alerts_each_rule_raised():
@@ -241,6 +277,22 @@ def test_the_world_states_the_two_costs_of_rule_2():
     shown = run_alerts(f"show setting {R2}", world().alerts).text
     assert "on-call planner" in shown and "paged" in shown and "night" in shown
     assert "duty rosters" in shown and "home address" in shown
+
+
+def test_the_accepted_range_for_rule_2_runs_from_just_above_the_print_job_to_the_smallest_incident_it_caught():
+    history = tuning(R2)["history"]
+    assert next(entry for entry in key(SET_STEP).state_check["rules_set"] if entry[0] == R2) == [R2, MEGABYTES, R2_LOW, R2_HIGH]
+    jobs = [e["values"][MEGABYTES] for e in history if e["entity"] == PRINT_JOB]
+    caught = [e["values"][MEGABYTES] for e in history if e["incident"] and e["values"][MEGABYTES] > 0]
+    assert R2_LOW == max(jobs) + 1 and R2_HIGH == min(caught)
+    queue = world().alerts
+    at_low = run_alerts(f"try rule {R2} at {R2_LOW}", queue).text
+    for number in range(R2_LOW, 141):  # just above the print job counts the same as a round 140
+        assert run_alerts(f"try rule {R2} at {number}", queue).text == at_low, number
+    assert run_alerts(f"try rule {R2} at {R2_HIGH + 1}", queue).text != run_alerts(f"try rule {R2} at {R2_HIGH}", queue).text
+    for e in history:  # every page at the low end or above with no incident is a planner's check in working hours
+        if not e["incident"] and e["values"][MEGABYTES] >= R2_LOW:
+            assert e["entity"] != PRINT_JOB and "08:00" < e["time"][11:16] < "18:00", e["id"]
 
 
 def test_the_accepted_range_for_rule_2_excludes_both_extremes():
@@ -440,7 +492,7 @@ def test_the_model_answers_use_searches_that_exist_and_numbers_the_data_gives():
         caught, false_alarms, missed = tally(r1, FAILED, number)
         assert f"at {number}: {caught + false_alarms} alerts, {caught} with an incident, {false_alarms} without, {missed} missed" in key("s3_trade").expected_answer
     for step, rule, measure, number in (("s4_groups", R1, ACCOUNTS, 6), ("s8_reasons", R1, ACCOUNTS, 6), ("s8_reasons", R2, MEGABYTES, 180),
-                                        ("s8_reasons", R2, MEGABYTES, 420), ("s8_reasons", R3, NIGHT, 1)):
+                                        ("s8_reasons", R2, MEGABYTES, R2_LOW), ("s8_reasons", R3, NIGHT, 1)):
         caught, false_alarms, missed = tally(tuning(rule)["history"], measure, number)
         assert f"{caught + false_alarms} alerts, {caught} with an incident, {false_alarms} without, {missed} missed" in key(step).expected_answer, (step, rule)
 
@@ -466,6 +518,29 @@ def test_addresses_domains_and_names_follow_the_house_rules():
     assert "riverbend" not in (text + blob).lower() and "organization" not in blob.lower()
     assert not re.search(r"(?<![\d.:/-])62(?![\d.:/-])", blob)  # the textbook's number
     assert "monday" not in blob.lower()
+
+
+def test_the_organisation_shares_no_name_with_another_exercise():
+    for path in MY_FILES:
+        assert "thistledown" not in path.read_text(encoding="utf-8").lower(), path.name
+    assert "Fellgate Buses" in exercise(EX).briefing
+    hosts = {r["host"] for r in rows() if "." in r["host"]}
+    assert hosts == {f"{name}.fellgatebuses.example" for name in ("portal", "timetable", "rota")}
+
+
+def test_outside_addresses_end_in_150_to_199():
+    text = "".join(path.read_text(encoding="utf-8") for path in MY_FILES[1:])
+    addresses = set(re.findall(r"(?<![\d.])\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}(?![\d.])", text))
+    outside = {a for a in addresses if not a.startswith("10.")}
+    assert len(outside) >= 10 and all(150 <= int(a.rsplit(".", 1)[1]) <= 199 for a in outside), sorted(outside)
+
+
+def test_the_print_job_bytes_divided_by_a_million_are_the_megabytes_of_the_history():
+    runs = query(f"search index=timetable user={PRINT_JOB} | table timestamp,bytes")
+    november = sorted(int(r["bytes"]) // 1_000_000 for r in runs if r["timestamp"] < "2026-12-01")
+    history = sorted(e["values"][MEGABYTES] for e in tuning(R2)["history"] if e["entity"] == PRINT_JOB)
+    assert november == history and (november[0], november[-1]) == (104, 136)
+    assert "104 to 136 MB" in key("s5_downloads").expected_answer
 
 
 def _values(name):
@@ -502,8 +577,11 @@ def test_the_generator_gives_the_files_on_disk_every_time():
     module_spec.loader.exec_module(module)
     first, second = module.build(), module.build()
     assert first == second
-    assert (WORLD_DIR / "world.json").read_bytes() == first[0].encode("utf-8")
-    assert (WORLD_DIR / "events.csv").read_bytes() == first[1].encode("utf-8")
+    def lf(data):  # a Windows checkout may hold the files with CRLF line endings
+        return data.replace(b"\r\n", b"\n")
+
+    assert lf((WORLD_DIR / "world.json").read_bytes()) == lf(first[0].encode("utf-8"))
+    assert lf((WORLD_DIR / "events.csv").read_bytes()) == lf(first[1].encode("utf-8"))
     assert "random" not in path.read_text(encoding="utf-8")
 
 
@@ -540,8 +618,8 @@ def test_the_careful_path_meets_both_checks_and_catches_what_can_be_caught(tmp_p
     session, evidence = lab(tmp_path)
     assert evidence == {"rules_set": True, "rules_unchanged": True}
     by_rule, shown = events(session)
-    assert expected_line(R1, ACCOUNTS, 6) in by_rule[R1] and "raised 2 alerts. 2 had an incident opened." in by_rule[R1]
-    assert "did not" not in by_rule[R1] and "raised no alert" not in by_rule[R1]  # both incidents, and no false alarm
+    assert expected_line(R1, ACCOUNTS, 6) in by_rule[R1] and "raised 3 alerts. 2 had an incident opened. 1 did not" in by_rule[R1]
+    assert "raised no alert" not in by_rule[R1]  # both incidents, and one false alarm the history could not show
     assert tally(tuning(R2)["next"], MEGABYTES, 180) == (2, 8, 1)
     assert "raised 10 alerts. 2 had an incident opened. 8 did not" in by_rule[R2] and "1 incident raised no alert" in by_rule[R2]
     assert "under 1 MB an hour" in by_rule[R2]  # the one no number catches is named
@@ -562,8 +640,10 @@ def test_every_number_in_rule_1s_range_catches_both_later_incidents_with_few_fal
     session, evidence = lab(tmp_path, [f"set rule {R1} counting {ACCOUNTS} at {number}", f"set rule {R2} at 180"])
     assert evidence["rules_set"] is True
     caught, false_alarms, missed = tally(tuning(R1)["next"], ACCOUNTS, number)
-    assert (caught, missed) == (2, 0) and false_alarms <= 1
-    assert expected_line(R1, ACCOUNTS, number) in events(session)[0][R1]
+    assert (caught, missed) == (2, 0) and false_alarms == 1  # every setting costs something: one false alarm, and no more
+    line = events(session)[0][R1]
+    assert expected_line(R1, ACCOUNTS, number) in line and "2 had an incident opened. 1 did not" in line
+    assert tuning(R1)["costs"]["false alarm"].rstrip(".") in line
 
 
 @pytest.mark.parametrize("number", [15, 20, 30, 40, 50])
@@ -571,7 +651,7 @@ def test_a_student_who_only_raises_the_number_fails_the_check_for_rule_1_and_sti
     session, evidence = lab(tmp_path, [f"set rule {R1} at {number}", f"set rule {R2} at 180"])
     assert evidence == {"rules_set": False, "rules_unchanged": True}
     queue = session.world.alerts
-    assert queue.check("rules_set", [[R1, ACCOUNTS, 5, 8]]) is False and queue.check("rules_set", [[R2, MEGABYTES, 140, 420]]) is True
+    assert queue.check("rules_set", [[R1, ACCOUNTS, 5, 8]]) is False and queue.check("rules_set", [[R2, MEGABYTES, R2_LOW, R2_HIGH]]) is True
     caught, false_alarms, missed = tally(tuning(R1)["next"], FAILED, number)
     assert missed >= 1 and (false_alarms >= 1 or caught == 0)
     line = events(session)[0][R1]
@@ -608,6 +688,21 @@ def test_changing_rule_3_fails_its_check_and_verify_shows_what_it_cost(tmp_path)
     assert "three weeks later" in shown  # how late the slow one was found without the night alert
 
 
+@pytest.mark.parametrize("download_number", [180, 470, 500])
+def test_the_follow_up_on_a_changed_rule_3_says_nothing_the_other_rules_contradict(download_number, tmp_path):
+    session, evidence = lab(tmp_path, [CAREFUL[0], f"set rule {R2} at {download_number}", f"set rule {R3} at 2"])
+    assert evidence["rules_unchanged"] is False
+    by_rule, shown = events(session)
+    big = next(e for e in tuning(R2)["next"] if e["incident"] and e["values"][MEGABYTES] > 400)  # the 470 MB download of 17 December
+    alerted_on_17th = big["values"][MEGABYTES] >= download_number
+    assert (f"{big['id']}:" not in by_rule[R2]) == alerted_on_17th  # the download rule names it as missed only when it was
+    follow_up = next(line for line in shown.splitlines() if "was changed" in line)
+    for sentence in re.split(r"(?<=\.) ", follow_up):
+        if "nobody" in sentence.lower():
+            assert "17 december" not in sentence.lower() and "either" not in sentence.lower() and "both" not in sentence.lower(), sentence
+            assert "10 December" in sentence, sentence
+
+
 def test_rule_3_changed_and_put_back_before_verify_counts_as_left_alone(tmp_path):
     _, evidence = lab(tmp_path, CAREFUL + [f"set rule {R3} at 3", f"set rule {R3} at 1"])
     assert evidence == {"rules_set": True, "rules_unchanged": True}
@@ -631,10 +726,21 @@ def test_a_rule_2_set_too_high_misses_what_the_world_says_it_costs(number, caugh
     assert f"{missed} incidents raised no alert; each one: {tuning(R2)['costs']['missed incident']}" in line
 
 
-def test_inside_rule_2s_range_the_trade_is_still_visible_at_verify(tmp_path):
-    session, evidence = lab(tmp_path, [CAREFUL[0], f"set rule {R2} at 400"])
-    assert evidence["rules_set"] is True
-    low, high = tally(tuning(R2)["next"], MEGABYTES, 180), tally(tuning(R2)["next"], MEGABYTES, 400)
+@pytest.mark.parametrize("number, passes", [(136, False), (137, True), (160, True), (180, True), (181, False)])
+def test_rule_2_passes_from_137_to_180_and_every_number_in_it_still_costs_something_at_verify(number, passes, tmp_path):
+    session, evidence = lab(tmp_path, [CAREFUL[0], f"set rule {R2} at {number}"])
+    assert evidence == {"rules_set": passes, "rules_unchanged": True}
+    caught, false_alarms, missed = tally(tuning(R2)["next"], MEGABYTES, number)
+    line = events(session)[0][R2]
+    assert expected_line(R2, MEGABYTES, number) in line
+    if passes:
+        assert caught == 2 and false_alarms >= 1 and missed == 1
+        assert f"{false_alarms} did not; each one: {tuning(R2)['costs']['false alarm']}" in line and "1 incident raised no alert" in line
+
+
+def test_above_the_range_rule_2_gives_up_a_caught_incident_at_verify(tmp_path):
+    session, _ = lab(tmp_path, [CAREFUL[0], f"set rule {R2} at 400"])
+    low, high = tally(tuning(R2)["next"], MEGABYTES, R2_HIGH), tally(tuning(R2)["next"], MEGABYTES, 400)
     assert high[1] < low[1] and high[2] == low[2] + 1  # fewer pages, and one more incident with no alert
     assert "2 incidents raised no alert" in events(session)[0][R2]
 
@@ -683,18 +789,21 @@ def test_the_careful_replay_runs_to_the_end_with_every_check_met(tmp_path):
     assert all(e["accepted"] for e in logged if e["type"] == "submission")
     assert any(e["type"] == "tutor_turn" for e in logged)
     by_hand = next(e for e in logged if e["type"] == "submission" and e["step_id"] == "s2_precision")
-    tried = [e["command"] for e in commands if e["command"].startswith("try rule") and e["step_id"] in ("s1_rules", "s2_precision")]
+    assert next(e for e in logged if e["type"] == "submission" and e["step_id"] == "s2_recall")["accepted"]
+    assert [e["step_id"] for e in logged if e["type"] == "submission"] == STEP_IDS[:7] + [SET_STEP] + STEP_IDS[8:]
+    tried = [e["command"] for e in commands if e["command"].startswith("try rule") and e["step_id"] in ("s1_rules", "s2_precision", "s2_recall")]
     assert by_hand["accepted"] and tried == []  # the careful student counts by hand before asking the console
 
 
 # ---- the tutor guard --------------------------------------------------------------------------------
 
 GIVE_AWAYS = {
-    "s2_precision": ["Precision is 4/16 here.", "That comes to 25%.", "Recall is two thirds.", "There are 6 incidents in the history."],
+    "s2_precision": ["Precision is 4/16 here.", "That comes to 25%.", "It is a quarter.", "4 of the 16 alerts had an incident."],
+    "s2_recall": ["Recall is two thirds.", "There are 6 incidents in the history.", "That comes to 67%.", "The rule missed PF-09."],
     "s4_groups": ["Count different accounts tried instead.", "The noisy ones are depot terminals.", "Change what the rule counts."],
     "s6_night": ["Leave that rule alone.", "They are the night-bus controllers.", "Look at the rota index."],
     SET_STEP: ["Set it to count different accounts tried.", "Leave the out-of-hours rule alone.", "Do not change the third rule.",
-               "Pick something between 140 and 420."],
+               "Pick something between 137 and 180."],
     "s10_blind": ["The slow one is under 1 MB an hour.", "Its megabytes value is zero.", "The out-of-hours rule caught it."],
 }
 

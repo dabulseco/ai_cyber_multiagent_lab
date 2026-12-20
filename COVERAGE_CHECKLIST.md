@@ -5,12 +5,12 @@ Gap analysis of the lab against typical IT and Cybersecurity course expectations
 Built from the exercise files, their simulated worlds, the tabletop scenarios, evidence artifacts, and KB documents.
 It is not an official accreditation audit.
 
-**Last refreshed:** 19 December 2026, against the 35 exercises in `data/exercises/` and the 12 tabletop
+**Last refreshed:** 19 December 2026, against the 37 exercises in `data/exercises/` and the 12 tabletop
 scenarios in `data/incidents/`. For the chapter-by-chapter comparison with the companion textbook, see
 `TEXTBOOK_ALIGNMENT.md`.
 
 **Summary:** Students now *operate* simulated tools on both tracks: sixteen consoles, each with a practice
-walk-through and at least one graded exercise. The lab is strong on incident analysis, response and everyday
+walk-through and at least one graded exercise (the alert queue has two of each). The lab is strong on incident analysis, response and everyday
 IT administration. What remains missing is mostly conceptual or needs real infrastructure: cryptography, web
 application security, governance and compliance, scripting, and offensive work.
 
@@ -54,7 +54,7 @@ students by default. A topic covered by tabletop only is marked as such in the n
 | OT/ICS security | CY | ✅ | Hands-on: `ot_exposure_scan_firewall`. Beyond typical course coverage. |
 | AI/LLM security (prompt injection, agentic threats) | CY | ✅ | Hands-on: AI agent activity console, `agent_basics_practice`, `agent_tool_calls_injection` (find the calls a hidden instruction caused, then limit what the agent can reach without stopping its work). Tabletop: two scenarios + KB 03 and 05. The agent is simulated, so no prompt is written or tested. |
 | SIEM use (Splunk, Elastic, Sentinel) | CY | ✅ | Hands-on: SIEM console with `search`, `where`, `stats`, `table`, `sort`, `head`. A simulated query language, not a vendor's. |
-| Alert triage (queues, severity, false positives) | CY | ✅ | Hands-on: alert queue, `alerts_basics_practice`, `alert_queue_morning` (decide 18 alerts, settle two look-alikes in the SIEM, link the intrusion into one case). Severity is the rule's opinion, not a verdict. No tuning of detection rules. |
+| Alert triage (queues, severity, false positives) | CY | ✅ | Hands-on: alert queue, `alerts_basics_practice`, `alert_queue_morning` (decide 18 alerts, settle two look-alikes in the SIEM, link the intrusion into one case). Severity is the rule's opinion, not a verdict. Rule tuning: `alert_tuning_practice`, `alert_rule_tuning` (precision and recall counted by hand, a threshold chosen from the cost of each mistake, what to count as well as how many, and a rule to leave alone). No rule is written from nothing. |
 | Packet analysis (Wireshark, tcpdump) | CY | ✅ | Hands-on: packet viewer with Wireshark-style display filters, `pcap_basics_practice`, `insider_exfil_packets`. |
 | Network scanning (nmap) | CY | ✅ | Hands-on: nmap-style scanner, `network_basics_practice`, `ot_exposure_scan_firewall`. TCP only. |
 | Vulnerability management (Nessus/OpenVAS, CVSS) | CY | ✅ | Hands-on: vulnerability report with CVSS vectors, known exploitation and triage, `vuln_basics_practice`, `supply_chain_vuln_triage`. Students read a scan; they do not run one. |

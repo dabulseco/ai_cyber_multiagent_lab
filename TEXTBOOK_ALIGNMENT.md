@@ -9,9 +9,9 @@ repository at commit `74c1cd5`.
 
 **Updated 16 December 2026 after the alert queue and AI agent console were built, and 19 December 2026 after
 three explanations were added to the practice walk-throughs (RPO and RTO, chain of custody, CSF and SP 800-53)
-and the web-log alert and machine-paced intrusion exercises were built.**
+and the web-log alert, machine-paced intrusion and alert rule tuning exercises were built.**
 
-**Summary:** the lab aligns strongly with 9 chapters, partially with 14 and weakly with 5.
+**Summary:** the lab aligns strongly with 10 chapters, partially with 13 and weakly with 5.
 
 ## How this was done
 
@@ -53,7 +53,7 @@ or tabletop only · Weak = little or nothing.
 | 20 | Espionage, hunting without an alert, dwell time, attribution | SIEM could support it; no such exercise | Weak | No hunt scenario; no multi-week logs; no attribution task |
 | 21 | Denial of service, insiders, physical access, limits of taxonomies | Two insider labs that forbid assuming intent; DDoS tabletop | Partial | DDoS is tabletop only; nothing on physical access |
 | 22 | Seven control layers, prevent or detect, budget choices | No control-selection exercise | Weak | The book's main defense exercise has no lab counterpart |
-| 23 | Alert overload, thresholds, triage, precision and recall | Alert queue: `alerts_basics_practice`, `alert_queue_morning` (18 alerts, severity that is the rule's opinion, look-alikes settled in the SIEM, one case); EDR alerts with false alarms; a false positive in vulnerability triage | Partial | Thresholds can be read but not set; precision and recall are not taught or counted |
+| 23 | Alert overload, thresholds, triage, precision and recall | Alert queue: `alerts_basics_practice`, `alert_queue_morning` (18 alerts, severity that is the rule's opinion, look-alikes settled in the SIEM, one case); rule tuning: `alert_tuning_practice`, `alert_rule_tuning` (a rule's history, precision and recall counted by hand, a setting tried and then changed, and what the next weeks brought); EDR alerts with false alarms; a false positive in vulnerability triage | Strong | Mean time to detect and dwell time are named in the chapter and not calculated in the lab; no rule is written from nothing |
 | 24 | Detect, investigate, defend, verify; containment; evidence; who to tell | Same four phases; checks reward the smallest containment that works | Strong | Notification and chain of custody |
 | 25 | AI for defenders, automation guard rails, reviewing an AI crew | The same four agent roles, built to be critiqued | Strong | Designing an automated response |
 | 26 | Framework map: ATT&CK, CSF 2.0, SP 800-53, NIST guides | ATT&CK mapping board (15 tactics, 68 techniques) | Partial | CSF 2.0 and SP 800-53 are named and explained in the ATT&CK practice; nothing is mapped to them |
@@ -76,7 +76,8 @@ Chapters 11, 12, 13, 15, 16, 17, 18, 21, 23, 24 and 25 point at things the lab a
 the scenario named in the textbook. Chapter 13 is `web_alert_exposed_admin` and Chapter 15 is
 `machine_speed_intrusion`; both recommend `alerts_basics_practice` first. Chapter 16 (an internal AI agent making tool calls that do not fit its task)
 is `agent_tool_calls_injection`, with `agent_basics_practice` first. Chapter 23 (an incident that opens with a
-queue of alerts) is `alert_queue_morning`, with `alerts_basics_practice` first.
+queue of alerts) is `alert_queue_morning`, with `alerts_basics_practice` first; its thresholds, precision and recall
+are in `alert_rule_tuning`, with `alert_tuning_practice` first.
 
 ## In the lab but not in the textbook
 
