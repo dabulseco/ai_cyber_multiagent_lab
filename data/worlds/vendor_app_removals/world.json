@@ -1,0 +1,1579 @@
+{
+  "id": "vendor_app_removals",
+  "events_file": "events.csv",
+  "accounts": {
+    "r.tolland": {
+      "enabled": true,
+      "mfa": true
+    },
+    "d.tolland": {
+      "enabled": true,
+      "mfa": true
+    },
+    "n.tolland": {
+      "enabled": true,
+      "mfa": true
+    },
+    "i.kass": {
+      "enabled": true,
+      "mfa": true
+    },
+    "b.ferreira": {
+      "enabled": true,
+      "mfa": true
+    },
+    "o.strand": {
+      "enabled": true,
+      "mfa": true
+    },
+    "j.achebe": {
+      "enabled": true,
+      "mfa": true
+    }
+  },
+  "sessions": [],
+  "blocked_ips": [],
+  "followups": [],
+  "apps": {
+    "now": "2026-12-09T14:00:00Z",
+    "keeps_days": 2,
+    "records_roll_over": true,
+    "permissions": [
+      {
+        "name": "read the job calendar",
+        "about": "see every job: its date, address, crew and van"
+      },
+      {
+        "name": "write the job calendar",
+        "about": "add jobs, and change the crew, van or time of a job"
+      },
+      {
+        "name": "read the shared drive",
+        "about": "open any file in any folder of the shared drive"
+      },
+      {
+        "name": "read every mailbox",
+        "about": "open and search the mail of every person and every shared mailbox"
+      },
+      {
+        "name": "read the accounts mailbox",
+        "about": "open the mail in the shared accounts mailbox, and no other"
+      },
+      {
+        "name": "send mail as the company",
+        "about": "send mail from the company's own addresses"
+      },
+      {
+        "name": "add keys to itself",
+        "about": "make a new key that signs in as this app"
+      }
+    ],
+    "apps": [
+      {
+        "name": "JobSlate",
+        "publisher": "Larchmoor Scheduling Ltd",
+        "purpose": "Plans crews, vans and storage units. Each night at 01:00 it reads the job calendar and the job sheets in the shared drive, then writes the crew and van for each new job.",
+        "approved_by": "r.tolland",
+        "approved_on": "2025-02-10",
+        "state": "on",
+        "asked_for": [
+          "read the job calendar",
+          "write the job calendar",
+          "read the shared drive",
+          "read every mailbox",
+          "add keys to itself"
+        ],
+        "permissions": [
+          "read the job calendar",
+          "write the job calendar",
+          "read the shared drive",
+          "read every mailbox",
+          "add keys to itself"
+        ],
+        "restricted_to": null,
+        "publisher_range": "198.51.100.60/30",
+        "keys": [
+          {
+            "name": "main",
+            "created": "2025-02-10T11:20:00Z",
+            "created_by": "r.tolland"
+          },
+          {
+            "name": "sync-2",
+            "created": "2026-12-08T13:52:40Z",
+            "created_by": "the app"
+          }
+        ]
+      },
+      {
+        "name": "BoxCount",
+        "publisher": "Tamarisk Software",
+        "purpose": "Customers list what they want moved on the company's web page. BoxCount turns each list into a quote request in the job calendar and mails the customer a copy.",
+        "approved_by": "d.tolland",
+        "approved_on": "2024-09-16",
+        "state": "on",
+        "asked_for": [
+          "write the job calendar",
+          "send mail as the company"
+        ],
+        "permissions": [
+          "write the job calendar",
+          "send mail as the company"
+        ],
+        "restricted_to": null,
+        "publisher_range": null,
+        "keys": [
+          {
+            "name": "main",
+            "created": "2024-09-16T09:45:00Z",
+            "created_by": "d.tolland"
+          }
+        ]
+      },
+      {
+        "name": "LedgerLink",
+        "publisher": "Pennyroyal Books",
+        "purpose": "Bookkeeping. Each working day at 06:30 it reads new supplier invoices from the accounts mailbox.",
+        "approved_by": "i.kass",
+        "approved_on": "2025-05-19",
+        "state": "on",
+        "asked_for": [
+          "read the accounts mailbox",
+          "read every mailbox"
+        ],
+        "permissions": [
+          "read the accounts mailbox",
+          "read every mailbox"
+        ],
+        "restricted_to": null,
+        "publisher_range": "198.51.100.92/32",
+        "keys": [
+          {
+            "name": "main",
+            "created": "2025-05-19T14:05:00Z",
+            "created_by": "i.kass"
+          }
+        ]
+      },
+      {
+        "name": "VanBeacon",
+        "publisher": "Wayfold Telematics",
+        "purpose": "Shows on the office wall screen where each van is against the day's jobs. It reads the job calendar three times a day.",
+        "approved_by": "r.tolland",
+        "approved_on": "2025-08-04",
+        "state": "on",
+        "asked_for": [
+          "read the job calendar"
+        ],
+        "permissions": [
+          "read the job calendar"
+        ],
+        "restricted_to": null,
+        "publisher_range": "203.0.113.95/32",
+        "keys": [
+          {
+            "name": "main",
+            "created": "2025-08-04T16:30:00Z",
+            "created_by": "r.tolland"
+          }
+        ]
+      },
+      {
+        "name": "SignOff",
+        "publisher": "Copperplate Signing Ltd",
+        "purpose": "Customers sign the removal contract online. SignOff reads the contract from the shared drive and mails the customer a link to sign.",
+        "approved_by": "d.tolland",
+        "approved_on": "2025-03-03",
+        "state": "on",
+        "asked_for": [
+          "read the shared drive",
+          "send mail as the company"
+        ],
+        "permissions": [
+          "read the shared drive",
+          "send mail as the company"
+        ],
+        "restricted_to": null,
+        "publisher_range": null,
+        "keys": [
+          {
+            "name": "main",
+            "created": "2025-03-03T10:10:00Z",
+            "created_by": "d.tolland"
+          }
+        ]
+      },
+      {
+        "name": "SurveyKite",
+        "publisher": "Oddfellow Research",
+        "purpose": "Sent the customer survey for summer 2025 to customers whose moves were done. The survey closed on 30 September 2025.",
+        "approved_by": "n.tolland",
+        "approved_on": "2025-06-02",
+        "state": "on",
+        "asked_for": [
+          "send mail as the company",
+          "read the job calendar"
+        ],
+        "permissions": [
+          "send mail as the company",
+          "read the job calendar"
+        ],
+        "restricted_to": null,
+        "publisher_range": null,
+        "keys": [
+          {
+            "name": "main",
+            "created": "2025-06-02T15:10:00Z",
+            "created_by": "n.tolland"
+          }
+        ]
+      }
+    ],
+    "signins": [
+      {
+        "id": "S-201",
+        "time": "2026-12-07T15:47:34Z",
+        "app": "SignOff",
+        "address": "192.0.2.98",
+        "key": "main",
+        "result": "accepted"
+      },
+      {
+        "id": "S-202",
+        "time": "2026-12-07T16:03:26Z",
+        "app": "BoxCount",
+        "address": "192.0.2.54",
+        "key": "main",
+        "result": "accepted"
+      },
+      {
+        "id": "S-203",
+        "time": "2026-12-07T18:00:03Z",
+        "app": "VanBeacon",
+        "address": "203.0.113.95",
+        "key": "main",
+        "result": "accepted"
+      },
+      {
+        "id": "S-204",
+        "time": "2026-12-08T01:00:05Z",
+        "app": "JobSlate",
+        "address": "198.51.100.62",
+        "key": "main",
+        "result": "accepted"
+      },
+      {
+        "id": "S-205",
+        "time": "2026-12-08T06:00:03Z",
+        "app": "VanBeacon",
+        "address": "203.0.113.95",
+        "key": "main",
+        "result": "accepted"
+      },
+      {
+        "id": "S-206",
+        "time": "2026-12-08T06:30:14Z",
+        "app": "LedgerLink",
+        "address": "198.51.100.92",
+        "key": "main",
+        "result": "accepted"
+      },
+      {
+        "id": "S-207",
+        "time": "2026-12-08T08:35:20Z",
+        "app": "BoxCount",
+        "address": "192.0.2.74",
+        "key": "main",
+        "result": "accepted"
+      },
+      {
+        "id": "S-208",
+        "time": "2026-12-08T10:21:56Z",
+        "app": "BoxCount",
+        "address": "192.0.2.74",
+        "key": "main",
+        "result": "accepted"
+      },
+      {
+        "id": "S-209",
+        "time": "2026-12-08T11:05:06Z",
+        "app": "SignOff",
+        "address": "192.0.2.98",
+        "key": "main",
+        "result": "accepted"
+      },
+      {
+        "id": "S-210",
+        "time": "2026-12-08T12:00:03Z",
+        "app": "VanBeacon",
+        "address": "203.0.113.95",
+        "key": "main",
+        "result": "accepted"
+      },
+      {
+        "id": "S-211",
+        "time": "2026-12-08T13:42:49Z",
+        "app": "BoxCount",
+        "address": "192.0.2.74",
+        "key": "main",
+        "result": "accepted"
+      },
+      {
+        "id": "S-212",
+        "time": "2026-12-08T13:50:07Z",
+        "app": "JobSlate",
+        "address": "203.0.113.86",
+        "key": "main",
+        "result": "accepted"
+      },
+      {
+        "id": "S-213",
+        "time": "2026-12-08T15:43:22Z",
+        "app": "SignOff",
+        "address": "192.0.2.97",
+        "key": "main",
+        "result": "accepted"
+      },
+      {
+        "id": "S-214",
+        "time": "2026-12-08T16:05:31Z",
+        "app": "BoxCount",
+        "address": "192.0.2.74",
+        "key": "main",
+        "result": "accepted"
+      },
+      {
+        "id": "S-215",
+        "time": "2026-12-08T18:00:03Z",
+        "app": "VanBeacon",
+        "address": "203.0.113.95",
+        "key": "main",
+        "result": "accepted"
+      },
+      {
+        "id": "S-216",
+        "time": "2026-12-09T01:00:15Z",
+        "app": "JobSlate",
+        "address": "198.51.100.63",
+        "key": "main",
+        "result": "accepted"
+      },
+      {
+        "id": "S-217",
+        "time": "2026-12-09T06:00:03Z",
+        "app": "VanBeacon",
+        "address": "203.0.113.95",
+        "key": "main",
+        "result": "accepted"
+      },
+      {
+        "id": "S-218",
+        "time": "2026-12-09T06:30:14Z",
+        "app": "LedgerLink",
+        "address": "198.51.100.92",
+        "key": "main",
+        "result": "accepted"
+      },
+      {
+        "id": "S-219",
+        "time": "2026-12-09T08:38:02Z",
+        "app": "BoxCount",
+        "address": "192.0.2.74",
+        "key": "main",
+        "result": "accepted"
+      },
+      {
+        "id": "S-220",
+        "time": "2026-12-09T10:19:19Z",
+        "app": "BoxCount",
+        "address": "192.0.2.74",
+        "key": "main",
+        "result": "accepted"
+      },
+      {
+        "id": "S-221",
+        "time": "2026-12-09T11:07:22Z",
+        "app": "SignOff",
+        "address": "192.0.2.98",
+        "key": "main",
+        "result": "accepted"
+      },
+      {
+        "id": "S-222",
+        "time": "2026-12-09T12:00:03Z",
+        "app": "VanBeacon",
+        "address": "203.0.113.95",
+        "key": "main",
+        "result": "accepted"
+      },
+      {
+        "id": "S-223",
+        "time": "2026-12-09T13:43:47Z",
+        "app": "BoxCount",
+        "address": "192.0.2.74",
+        "key": "main",
+        "result": "accepted"
+      }
+    ],
+    "activity": [
+      {
+        "signin": "S-201",
+        "time": "2026-12-07T15:47:38Z",
+        "what": "read files",
+        "permission": "read the shared drive",
+        "count": 1,
+        "detail": "one folder"
+      },
+      {
+        "signin": "S-201",
+        "time": "2026-12-07T15:47:43Z",
+        "what": "sent mail",
+        "permission": "send mail as the company",
+        "count": 1,
+        "detail": "a link to sign"
+      },
+      {
+        "signin": "S-202",
+        "time": "2026-12-07T16:03:29Z",
+        "what": "wrote to the calendar",
+        "permission": "write the job calendar",
+        "count": 1,
+        "detail": "quote requests"
+      },
+      {
+        "signin": "S-202",
+        "time": "2026-12-07T16:03:32Z",
+        "what": "sent mail",
+        "permission": "send mail as the company",
+        "count": 1,
+        "detail": "copies to customers"
+      },
+      {
+        "signin": "S-203",
+        "time": "2026-12-07T18:00:05Z",
+        "what": "read the calendar",
+        "permission": "read the job calendar",
+        "count": 12,
+        "detail": "the day's jobs"
+      },
+      {
+        "signin": "S-204",
+        "time": "2026-12-08T01:00:08Z",
+        "what": "read the calendar",
+        "permission": "read the job calendar",
+        "count": 47,
+        "detail": "jobs for the next 14 days"
+      },
+      {
+        "signin": "S-204",
+        "time": "2026-12-08T01:00:14Z",
+        "what": "wrote to the calendar",
+        "permission": "write the job calendar",
+        "count": 7,
+        "detail": "crew and van for new jobs"
+      },
+      {
+        "signin": "S-204",
+        "time": "2026-12-08T01:00:25Z",
+        "what": "read files",
+        "permission": "read the shared drive",
+        "count": 21,
+        "detail": "one folder"
+      },
+      {
+        "signin": "S-205",
+        "time": "2026-12-08T06:00:05Z",
+        "what": "read the calendar",
+        "permission": "read the job calendar",
+        "count": 6,
+        "detail": "the day's jobs"
+      },
+      {
+        "signin": "S-206",
+        "time": "2026-12-08T06:30:19Z",
+        "what": "read mail in one mailbox",
+        "permission": "read the accounts mailbox",
+        "count": 3,
+        "detail": "new messages"
+      },
+      {
+        "signin": "S-207",
+        "time": "2026-12-08T08:35:23Z",
+        "what": "wrote to the calendar",
+        "permission": "write the job calendar",
+        "count": 2,
+        "detail": "quote requests"
+      },
+      {
+        "signin": "S-207",
+        "time": "2026-12-08T08:35:26Z",
+        "what": "sent mail",
+        "permission": "send mail as the company",
+        "count": 2,
+        "detail": "copies to customers"
+      },
+      {
+        "signin": "S-208",
+        "time": "2026-12-08T10:21:59Z",
+        "what": "wrote to the calendar",
+        "permission": "write the job calendar",
+        "count": 1,
+        "detail": "quote requests"
+      },
+      {
+        "signin": "S-208",
+        "time": "2026-12-08T10:22:02Z",
+        "what": "sent mail",
+        "permission": "send mail as the company",
+        "count": 1,
+        "detail": "copies to customers"
+      },
+      {
+        "signin": "S-209",
+        "time": "2026-12-08T11:05:10Z",
+        "what": "read files",
+        "permission": "read the shared drive",
+        "count": 1,
+        "detail": "one folder"
+      },
+      {
+        "signin": "S-209",
+        "time": "2026-12-08T11:05:15Z",
+        "what": "sent mail",
+        "permission": "send mail as the company",
+        "count": 1,
+        "detail": "a link to sign"
+      },
+      {
+        "signin": "S-210",
+        "time": "2026-12-08T12:00:05Z",
+        "what": "read the calendar",
+        "permission": "read the job calendar",
+        "count": 8,
+        "detail": "the day's jobs"
+      },
+      {
+        "signin": "S-211",
+        "time": "2026-12-08T13:42:52Z",
+        "what": "wrote to the calendar",
+        "permission": "write the job calendar",
+        "count": 1,
+        "detail": "quote requests"
+      },
+      {
+        "signin": "S-211",
+        "time": "2026-12-08T13:42:55Z",
+        "what": "sent mail",
+        "permission": "send mail as the company",
+        "count": 1,
+        "detail": "copies to customers"
+      },
+      {
+        "signin": "S-212",
+        "time": "2026-12-08T13:50:21Z",
+        "what": "searched mail for words",
+        "permission": "read every mailbox",
+        "count": 18,
+        "detail": "9 mailboxes"
+      },
+      {
+        "signin": "S-212",
+        "time": "2026-12-08T13:52:40Z",
+        "what": "added a key",
+        "permission": "add keys to itself",
+        "count": 1,
+        "detail": "key sync-2"
+      },
+      {
+        "signin": "S-212",
+        "time": "2026-12-08T13:54:02Z",
+        "what": "read files",
+        "permission": "read the shared drive",
+        "count": 14,
+        "detail": "one folder"
+      },
+      {
+        "signin": "S-213",
+        "time": "2026-12-08T15:43:26Z",
+        "what": "read files",
+        "permission": "read the shared drive",
+        "count": 1,
+        "detail": "one folder"
+      },
+      {
+        "signin": "S-213",
+        "time": "2026-12-08T15:43:31Z",
+        "what": "sent mail",
+        "permission": "send mail as the company",
+        "count": 1,
+        "detail": "a link to sign"
+      },
+      {
+        "signin": "S-214",
+        "time": "2026-12-08T16:05:34Z",
+        "what": "wrote to the calendar",
+        "permission": "write the job calendar",
+        "count": 2,
+        "detail": "quote requests"
+      },
+      {
+        "signin": "S-214",
+        "time": "2026-12-08T16:05:37Z",
+        "what": "sent mail",
+        "permission": "send mail as the company",
+        "count": 2,
+        "detail": "copies to customers"
+      },
+      {
+        "signin": "S-215",
+        "time": "2026-12-08T18:00:05Z",
+        "what": "read the calendar",
+        "permission": "read the job calendar",
+        "count": 7,
+        "detail": "the day's jobs"
+      },
+      {
+        "signin": "S-216",
+        "time": "2026-12-09T01:00:18Z",
+        "what": "read the calendar",
+        "permission": "read the job calendar",
+        "count": 36,
+        "detail": "jobs for the next 14 days"
+      },
+      {
+        "signin": "S-216",
+        "time": "2026-12-09T01:00:24Z",
+        "what": "wrote to the calendar",
+        "permission": "write the job calendar",
+        "count": 5,
+        "detail": "crew and van for new jobs"
+      },
+      {
+        "signin": "S-216",
+        "time": "2026-12-09T01:00:35Z",
+        "what": "read files",
+        "permission": "read the shared drive",
+        "count": 22,
+        "detail": "one folder"
+      },
+      {
+        "signin": "S-217",
+        "time": "2026-12-09T06:00:05Z",
+        "what": "read the calendar",
+        "permission": "read the job calendar",
+        "count": 8,
+        "detail": "the day's jobs"
+      },
+      {
+        "signin": "S-218",
+        "time": "2026-12-09T06:30:19Z",
+        "what": "read mail in one mailbox",
+        "permission": "read the accounts mailbox",
+        "count": 1,
+        "detail": "new messages"
+      },
+      {
+        "signin": "S-219",
+        "time": "2026-12-09T08:38:05Z",
+        "what": "wrote to the calendar",
+        "permission": "write the job calendar",
+        "count": 1,
+        "detail": "quote requests"
+      },
+      {
+        "signin": "S-219",
+        "time": "2026-12-09T08:38:08Z",
+        "what": "sent mail",
+        "permission": "send mail as the company",
+        "count": 1,
+        "detail": "copies to customers"
+      },
+      {
+        "signin": "S-220",
+        "time": "2026-12-09T10:19:22Z",
+        "what": "wrote to the calendar",
+        "permission": "write the job calendar",
+        "count": 1,
+        "detail": "quote requests"
+      },
+      {
+        "signin": "S-220",
+        "time": "2026-12-09T10:19:25Z",
+        "what": "sent mail",
+        "permission": "send mail as the company",
+        "count": 1,
+        "detail": "copies to customers"
+      },
+      {
+        "signin": "S-221",
+        "time": "2026-12-09T11:07:26Z",
+        "what": "read files",
+        "permission": "read the shared drive",
+        "count": 1,
+        "detail": "one folder"
+      },
+      {
+        "signin": "S-221",
+        "time": "2026-12-09T11:07:31Z",
+        "what": "sent mail",
+        "permission": "send mail as the company",
+        "count": 1,
+        "detail": "a link to sign"
+      },
+      {
+        "signin": "S-222",
+        "time": "2026-12-09T12:00:05Z",
+        "what": "read the calendar",
+        "permission": "read the job calendar",
+        "count": 8,
+        "detail": "the day's jobs"
+      },
+      {
+        "signin": "S-223",
+        "time": "2026-12-09T13:43:50Z",
+        "what": "wrote to the calendar",
+        "permission": "write the job calendar",
+        "count": 2,
+        "detail": "quote requests"
+      },
+      {
+        "signin": "S-223",
+        "time": "2026-12-09T13:43:53Z",
+        "what": "sent mail",
+        "permission": "send mail as the company",
+        "count": 2,
+        "detail": "copies to customers"
+      }
+    ],
+    "baseline": [
+      {
+        "app": "JobSlate",
+        "week": "2026-W42",
+        "addresses": [
+          "198.51.100.62",
+          "198.51.100.63"
+        ],
+        "hours": "01:00-01:20",
+        "activity": {
+          "read the calendar": 277,
+          "wrote to the calendar": 39,
+          "read files": 149
+        }
+      },
+      {
+        "app": "JobSlate",
+        "week": "2026-W43",
+        "addresses": [
+          "198.51.100.62",
+          "198.51.100.63"
+        ],
+        "hours": "01:00-01:20",
+        "activity": {
+          "read the calendar": 300,
+          "wrote to the calendar": 33,
+          "read files": 149
+        }
+      },
+      {
+        "app": "JobSlate",
+        "week": "2026-W44",
+        "addresses": [
+          "198.51.100.62",
+          "198.51.100.63"
+        ],
+        "hours": "01:00-01:20",
+        "activity": {
+          "read the calendar": 284,
+          "wrote to the calendar": 52,
+          "read files": 156
+        }
+      },
+      {
+        "app": "JobSlate",
+        "week": "2026-W45",
+        "addresses": [
+          "198.51.100.62",
+          "198.51.100.63"
+        ],
+        "hours": "01:00-01:20",
+        "activity": {
+          "read the calendar": 278,
+          "wrote to the calendar": 41,
+          "read files": 159
+        }
+      },
+      {
+        "app": "JobSlate",
+        "week": "2026-W46",
+        "addresses": [
+          "198.51.100.62",
+          "198.51.100.63"
+        ],
+        "hours": "01:00-01:20",
+        "activity": {
+          "read the calendar": 268,
+          "wrote to the calendar": 44,
+          "read files": 153
+        }
+      },
+      {
+        "app": "JobSlate",
+        "week": "2026-W47",
+        "addresses": [
+          "198.51.100.62",
+          "198.51.100.63"
+        ],
+        "hours": "01:00-01:20",
+        "activity": {
+          "read the calendar": 286,
+          "wrote to the calendar": 42,
+          "read files": 155
+        }
+      },
+      {
+        "app": "JobSlate",
+        "week": "2026-W48",
+        "addresses": [
+          "198.51.100.62",
+          "198.51.100.63"
+        ],
+        "hours": "01:00-01:20",
+        "activity": {
+          "read the calendar": 301,
+          "wrote to the calendar": 40,
+          "read files": 153
+        }
+      },
+      {
+        "app": "JobSlate",
+        "week": "2026-W49",
+        "addresses": [
+          "198.51.100.62",
+          "198.51.100.63"
+        ],
+        "hours": "01:00-01:20",
+        "activity": {
+          "read the calendar": 297,
+          "wrote to the calendar": 43,
+          "read files": 162
+        }
+      },
+      {
+        "app": "BoxCount",
+        "week": "2026-W42",
+        "addresses": [
+          "192.0.2.54"
+        ],
+        "hours": "08:00-17:00",
+        "activity": {
+          "wrote to the calendar": 28,
+          "sent mail": 28
+        }
+      },
+      {
+        "app": "BoxCount",
+        "week": "2026-W43",
+        "addresses": [
+          "192.0.2.54"
+        ],
+        "hours": "08:00-17:00",
+        "activity": {
+          "wrote to the calendar": 28,
+          "sent mail": 28
+        }
+      },
+      {
+        "app": "BoxCount",
+        "week": "2026-W44",
+        "addresses": [
+          "192.0.2.54"
+        ],
+        "hours": "08:00-17:00",
+        "activity": {
+          "wrote to the calendar": 28,
+          "sent mail": 28
+        }
+      },
+      {
+        "app": "BoxCount",
+        "week": "2026-W45",
+        "addresses": [
+          "192.0.2.54"
+        ],
+        "hours": "08:00-17:00",
+        "activity": {
+          "wrote to the calendar": 30,
+          "sent mail": 30
+        }
+      },
+      {
+        "app": "BoxCount",
+        "week": "2026-W46",
+        "addresses": [
+          "192.0.2.54"
+        ],
+        "hours": "08:00-17:00",
+        "activity": {
+          "wrote to the calendar": 31,
+          "sent mail": 31
+        }
+      },
+      {
+        "app": "BoxCount",
+        "week": "2026-W47",
+        "addresses": [
+          "192.0.2.54"
+        ],
+        "hours": "08:00-17:00",
+        "activity": {
+          "wrote to the calendar": 30,
+          "sent mail": 30
+        }
+      },
+      {
+        "app": "BoxCount",
+        "week": "2026-W48",
+        "addresses": [
+          "192.0.2.54"
+        ],
+        "hours": "08:00-17:00",
+        "activity": {
+          "wrote to the calendar": 25,
+          "sent mail": 25
+        }
+      },
+      {
+        "app": "BoxCount",
+        "week": "2026-W49",
+        "addresses": [
+          "192.0.2.54"
+        ],
+        "hours": "08:00-17:00",
+        "activity": {
+          "wrote to the calendar": 30,
+          "sent mail": 30
+        }
+      },
+      {
+        "app": "LedgerLink",
+        "week": "2026-W42",
+        "addresses": [
+          "198.51.100.92"
+        ],
+        "hours": "06:30-06:35",
+        "activity": {
+          "read mail in one mailbox": 10
+        }
+      },
+      {
+        "app": "LedgerLink",
+        "week": "2026-W43",
+        "addresses": [
+          "198.51.100.92"
+        ],
+        "hours": "06:30-06:35",
+        "activity": {
+          "read mail in one mailbox": 11
+        }
+      },
+      {
+        "app": "LedgerLink",
+        "week": "2026-W44",
+        "addresses": [
+          "198.51.100.92"
+        ],
+        "hours": "06:30-06:35",
+        "activity": {
+          "read mail in one mailbox": 10
+        }
+      },
+      {
+        "app": "LedgerLink",
+        "week": "2026-W45",
+        "addresses": [
+          "198.51.100.92"
+        ],
+        "hours": "06:30-06:35",
+        "activity": {
+          "read mail in one mailbox": 10
+        }
+      },
+      {
+        "app": "LedgerLink",
+        "week": "2026-W46",
+        "addresses": [
+          "198.51.100.92"
+        ],
+        "hours": "06:30-06:35",
+        "activity": {
+          "read mail in one mailbox": 10
+        }
+      },
+      {
+        "app": "LedgerLink",
+        "week": "2026-W47",
+        "addresses": [
+          "198.51.100.92"
+        ],
+        "hours": "06:30-06:35",
+        "activity": {
+          "read mail in one mailbox": 12
+        }
+      },
+      {
+        "app": "LedgerLink",
+        "week": "2026-W48",
+        "addresses": [
+          "198.51.100.92"
+        ],
+        "hours": "06:30-06:35",
+        "activity": {
+          "read mail in one mailbox": 8
+        }
+      },
+      {
+        "app": "LedgerLink",
+        "week": "2026-W49",
+        "addresses": [
+          "198.51.100.92"
+        ],
+        "hours": "06:30-06:35",
+        "activity": {
+          "read mail in one mailbox": 10
+        }
+      },
+      {
+        "app": "VanBeacon",
+        "week": "2026-W42",
+        "addresses": [
+          "203.0.113.95"
+        ],
+        "hours": "06:00-18:05",
+        "activity": {
+          "read the calendar": 140
+        }
+      },
+      {
+        "app": "VanBeacon",
+        "week": "2026-W43",
+        "addresses": [
+          "203.0.113.95"
+        ],
+        "hours": "06:00-18:05",
+        "activity": {
+          "read the calendar": 147
+        }
+      },
+      {
+        "app": "VanBeacon",
+        "week": "2026-W44",
+        "addresses": [
+          "203.0.113.95"
+        ],
+        "hours": "06:00-18:05",
+        "activity": {
+          "read the calendar": 158
+        }
+      },
+      {
+        "app": "VanBeacon",
+        "week": "2026-W45",
+        "addresses": [
+          "203.0.113.95"
+        ],
+        "hours": "06:00-18:05",
+        "activity": {
+          "read the calendar": 165
+        }
+      },
+      {
+        "app": "VanBeacon",
+        "week": "2026-W46",
+        "addresses": [
+          "203.0.113.95"
+        ],
+        "hours": "06:00-18:05",
+        "activity": {
+          "read the calendar": 170
+        }
+      },
+      {
+        "app": "VanBeacon",
+        "week": "2026-W47",
+        "addresses": [
+          "203.0.113.95"
+        ],
+        "hours": "06:00-18:05",
+        "activity": {
+          "read the calendar": 158
+        }
+      },
+      {
+        "app": "VanBeacon",
+        "week": "2026-W48",
+        "addresses": [
+          "203.0.113.95"
+        ],
+        "hours": "06:00-18:05",
+        "activity": {
+          "read the calendar": 164
+        }
+      },
+      {
+        "app": "VanBeacon",
+        "week": "2026-W49",
+        "addresses": [
+          "203.0.113.95"
+        ],
+        "hours": "06:00-18:05",
+        "activity": {
+          "read the calendar": 159
+        }
+      },
+      {
+        "app": "SignOff",
+        "week": "2026-W42",
+        "addresses": [
+          "192.0.2.97",
+          "192.0.2.98"
+        ],
+        "hours": "11:00-16:00",
+        "activity": {
+          "read files": 10,
+          "sent mail": 10
+        }
+      },
+      {
+        "app": "SignOff",
+        "week": "2026-W43",
+        "addresses": [
+          "192.0.2.97",
+          "192.0.2.98"
+        ],
+        "hours": "11:00-16:00",
+        "activity": {
+          "read files": 10,
+          "sent mail": 10
+        }
+      },
+      {
+        "app": "SignOff",
+        "week": "2026-W44",
+        "addresses": [
+          "192.0.2.97",
+          "192.0.2.98"
+        ],
+        "hours": "11:00-16:00",
+        "activity": {
+          "read files": 10,
+          "sent mail": 10
+        }
+      },
+      {
+        "app": "SignOff",
+        "week": "2026-W45",
+        "addresses": [
+          "192.0.2.97",
+          "192.0.2.98"
+        ],
+        "hours": "11:00-16:00",
+        "activity": {
+          "read files": 10,
+          "sent mail": 10
+        }
+      },
+      {
+        "app": "SignOff",
+        "week": "2026-W46",
+        "addresses": [
+          "192.0.2.97",
+          "192.0.2.98"
+        ],
+        "hours": "11:00-16:00",
+        "activity": {
+          "read files": 10,
+          "sent mail": 10
+        }
+      },
+      {
+        "app": "SignOff",
+        "week": "2026-W47",
+        "addresses": [
+          "192.0.2.97",
+          "192.0.2.98"
+        ],
+        "hours": "11:00-16:00",
+        "activity": {
+          "read files": 10,
+          "sent mail": 10
+        }
+      },
+      {
+        "app": "SignOff",
+        "week": "2026-W48",
+        "addresses": [
+          "192.0.2.97",
+          "192.0.2.98"
+        ],
+        "hours": "11:00-16:00",
+        "activity": {
+          "read files": 10,
+          "sent mail": 10
+        }
+      },
+      {
+        "app": "SignOff",
+        "week": "2026-W49",
+        "addresses": [
+          "192.0.2.97",
+          "192.0.2.98"
+        ],
+        "hours": "11:00-16:00",
+        "activity": {
+          "read files": 10,
+          "sent mail": 10
+        }
+      }
+    ],
+    "verify": {
+      "time": "2026-12-10T14:00:00Z",
+      "attempts": [
+        {
+          "id": "T-1",
+          "time": "2026-12-09T21:40:15Z",
+          "app": "JobSlate",
+          "address": "203.0.113.86",
+          "key": "stolen:main",
+          "permission": "read the shared drive",
+          "what": "read the Payroll folder again",
+          "adds_key": null
+        },
+        {
+          "id": "T-2",
+          "time": "2026-12-09T21:44:50Z",
+          "app": "JobSlate",
+          "address": "203.0.113.87",
+          "key": "stolen:sync-2",
+          "permission": "read the shared drive",
+          "what": "read the Contracts folder",
+          "adds_key": null
+        },
+        {
+          "id": "T-3",
+          "time": "2026-12-10T03:15:30Z",
+          "app": "JobSlate",
+          "address": "198.51.100.63",
+          "key": "current:main",
+          "permission": "read every mailbox",
+          "what": "search every mailbox for two more words",
+          "adds_key": null
+        }
+      ],
+      "work": [
+        {
+          "id": "W-1",
+          "time": "2026-12-10T01:00:10Z",
+          "app": "JobSlate",
+          "address": "198.51.100.63",
+          "key": "current:main",
+          "permission": "read the job calendar",
+          "what": "the night's read of the job calendar"
+        },
+        {
+          "id": "W-2",
+          "time": "2026-12-10T01:00:16Z",
+          "app": "JobSlate",
+          "address": "198.51.100.63",
+          "key": "current:main",
+          "permission": "write the job calendar",
+          "what": "the night's crews and vans written to the calendar"
+        },
+        {
+          "id": "W-3",
+          "time": "2026-12-10T01:00:27Z",
+          "app": "JobSlate",
+          "address": "198.51.100.63",
+          "key": "current:main",
+          "permission": "read the shared drive",
+          "what": "the night's read of the job sheets"
+        },
+        {
+          "id": "W-4",
+          "time": "2026-12-10T06:00:05Z",
+          "app": "VanBeacon",
+          "address": "203.0.113.95",
+          "key": "current:main",
+          "permission": "read the job calendar",
+          "what": "the morning's read of the day's jobs"
+        },
+        {
+          "id": "W-5",
+          "time": "2026-12-10T06:30:19Z",
+          "app": "LedgerLink",
+          "address": "198.51.100.92",
+          "key": "current:main",
+          "permission": "read the accounts mailbox",
+          "what": "the morning's read of new invoices"
+        },
+        {
+          "id": "W-6",
+          "time": "2026-12-10T08:35:12Z",
+          "app": "BoxCount",
+          "address": "192.0.2.74",
+          "key": "current:main",
+          "permission": "write the job calendar",
+          "what": "the morning's quote requests written to the calendar"
+        },
+        {
+          "id": "W-7",
+          "time": "2026-12-10T08:35:18Z",
+          "app": "BoxCount",
+          "address": "192.0.2.74",
+          "key": "current:main",
+          "permission": "send mail as the company",
+          "what": "copies of the quote requests mailed to customers"
+        },
+        {
+          "id": "W-8",
+          "time": "2026-12-10T11:04:40Z",
+          "app": "SignOff",
+          "address": "192.0.2.98",
+          "key": "current:main",
+          "permission": "read the shared drive",
+          "what": "a contract read for signing"
+        },
+        {
+          "id": "W-9",
+          "time": "2026-12-10T11:04:45Z",
+          "app": "SignOff",
+          "address": "192.0.2.98",
+          "key": "current:main",
+          "permission": "send mail as the company",
+          "what": "the link to sign mailed to the customer"
+        }
+      ]
+    },
+    "followups": [
+      {
+        "when": {
+          "not_met": {
+            "app_work_done": [
+              "JobSlate"
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-10T07:10:00Z",
+          "text": "The crews had no job list at 07:10. Dee Tolland rang each crew lead with the day's jobs, and two vans left more than an hour late."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "app_work_done": [
+              "VanBeacon"
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-10T07:30:00Z",
+          "text": "The wall screen in the office showed no vans this morning. The office rang each driver to ask where they were."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "app_work_done": [
+              "LedgerLink"
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-10T09:00:00Z",
+          "text": "LedgerLink read no invoices this morning. Imre Kass typed them in by hand."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "app_work_done": [
+              "BoxCount"
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-10T10:30:00Z",
+          "text": "No quote requests reached the job calendar this morning. Three customers rang to ask why nobody had called them back."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "app_work_done": [
+              "SignOff"
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-10T11:30:00Z",
+          "text": "A customer could not sign her contract online. She drove to the office to sign on paper."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "signins_not_marked_outside": [
+              "S-202",
+              "S-207",
+              "S-208",
+              "S-211",
+              "S-214",
+              "S-219",
+              "S-220",
+              "S-223"
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-10T10:00:00Z",
+          "text": "Dee Tolland rang Tamarisk about the BoxCount sign-ins you had marked. Tamarisk pointed to the notice it sent on 1 December. The call and the wait took most of the morning."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "app_keys_kept": [
+              [
+                "BoxCount",
+                [
+                  "main"
+                ]
+              ]
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-10T08:20:00Z",
+          "text": "Tamarisk had to load a new key for BoxCount, though nothing was wrong with the old one."
+        }
+      },
+      {
+        "when": {
+          "met": {
+            "app_attempts_stopped": [
+              "T-3"
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-10T11:20:00Z",
+          "text": "Larchmoor wrote at 11:20: someone has been inside its own systems since Monday, and could use JobSlate's key from Larchmoor's own addresses. The mail search at 03:15 came from there. It did not go through."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "app_attempts_stopped": [
+              "T-3"
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-10T11:20:00Z",
+          "text": "Larchmoor wrote at 11:20: someone has been inside its own systems since Monday, and could use JobSlate's key from Larchmoor's own addresses. The mail search at 03:15 came from there. It went through, so the firm's mail has now been searched twice."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "apps_off": [
+              "SurveyKite"
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-10T12:00:00Z",
+          "text": "The insurer's yearly form came in at 12:00. It asks for every app with a working key. SurveyKite had to be listed: on, last used in 2025, with nobody who looks after it."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "app_permissions_removed": [
+              [
+                "LedgerLink",
+                [
+                  "read every mailbox"
+                ]
+              ]
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-10T12:00:10Z",
+          "text": "The insurer's yearly form came in at 12:00. It asks which apps can open every mailbox. LedgerLink had to be listed, though its job reads one."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "app_permissions_removed": [
+              [
+                "JobSlate",
+                [
+                  "add keys to itself"
+                ]
+              ]
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-10T12:00:20Z",
+          "text": "The insurer's yearly form came in at 12:00. It asks which apps can make keys for themselves. JobSlate had to be listed."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "apps_restricted": [
+              [
+                "JobSlate",
+                "198.51.100.60/30"
+              ]
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-10T12:00:30Z",
+          "text": "The insurer's yearly form came in at 12:00. It asks which apps have keys that work from any address. JobSlate had to be listed, though its publisher names a range."
+        }
+      },
+      {
+        "when": {
+          "met": {
+            "app_records_preserved": [
+              "JobSlate"
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-10T14:05:00Z",
+          "text": "Larchmoor asked for the record of what JobSlate did on Tuesday afternoon, to set beside its own. Your saved records went to Larchmoor."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "app_records_preserved": [
+              "JobSlate"
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-10T14:05:00Z",
+          "text": "Larchmoor asked for the record of what JobSlate did on Tuesday afternoon, to set beside its own. There was none to send."
+        }
+      }
+    ]
+  }
+}
