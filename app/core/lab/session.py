@@ -187,6 +187,8 @@ STATE_CHECK_LABELS = {
     "payees_not_restored": "a payee's bank details were put back when the change should have stood",
     "payees_locked": "a payee's bank details can still be changed",
     "payees_contacted": "a payee was not asked about the change, or was asked through a detail that came with the change",
+    "payees_not_locked": "a payee is locked whose bank details should be left open to change",
+    "payees_reached": "a payee has not yet been asked about the change through a detail that was already on file",
 }
 
 

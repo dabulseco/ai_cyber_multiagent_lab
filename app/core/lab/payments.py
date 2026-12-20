@@ -50,9 +50,10 @@ PHONE, EMAIL, NUMBER = "phone on file", "email on file", "number in the change"
 CONTACT_CHANNELS = (PHONE, EMAIL, NUMBER)
 REFUSED = "refused: payee is locked"
 MADE = "made"
-LIST_CHECKS = ("payments_safe", "payments_paid", "payees_restored", "payees_not_restored", "payees_locked")
+LIST_CHECKS = ("payments_safe", "payments_paid", "payees_restored", "payees_not_restored", "payees_locked", "payees_not_locked")
+PAIR_CHECKS = ("payees_contacted", "payees_reached")  # [[payee, [channels]], ...]
 CHECKS = ("changes_grouped", "payments_safe", "payments_paid", "payees_restored", "payees_not_restored", "payees_locked",
-          "payees_contacted")
+          "payees_contacted", "payees_not_locked", "payees_reached")
 
 HELP_TEXT = (
     "Payments console commands:\n"
@@ -70,6 +71,7 @@ HELP_TEXT = (
     "  note <change> <text>               a note for yourself\n"
     "  hold payment <id>    release payment <id>    a held payment is not sent by the run\n"
     "  restore payee <id>                 put back the bank details from before the payee's last change\n"
+    "  undo restore payee <id>            take back your own restore: the bank details are as they were before it\n"
     "  lock payee <id>    unlock payee <id>    no change to a locked payee's bank details\n"
     "  contact payee <id> by phone on file | email on file | number in the change\n"
     "                                     ask the payee about the last change. A contact cannot be taken back.\n"
@@ -87,7 +89,8 @@ PAYMENT_HINT = "Use an id from 'show payments'."
 LINK_USAGE = "Error: Usage: link <change> <change> [...]   Name at least two different changes."
 CONTACT_USAGE = "Error: Usage: contact payee <id> by phone on file | email on file | number in the change"
 NOTEBOOK = ("link", "unlink", "note")
-CHANGE_VERBS = ("hold", "release", "restore", "lock", "unlock", "contact")
+UNDO_USAGE = "Error: Usage: undo restore payee <id>"
+CHANGE_VERBS = ("hold", "release", "restore", "undo", "lock", "unlock", "contact")
 
 
 class _Mistake(Exception):
@@ -119,6 +122,7 @@ class Payee:
     locked: bool = False
     restored: bool = False
     restored_change: str = ""  # the change whose 'from' the restore put back
+    restored_from: str = ""  # the bank details on file just before the restore, for 'undo restore'
     contacts: List[Tuple[str, str]] = field(default_factory=list)  # (channel, the change asked about), in order
 
     def channels(self) -> List[str]:
@@ -515,7 +519,7 @@ class PaymentsConsole:
     def valid_check(self, name, value) -> bool:
         if not isinstance(name, str) or name not in CHECKS or not isinstance(value, list) or not value:
             return False
-        if name == "payees_contacted":
+        if name in PAIR_CHECKS:
             return self._contact_pairs(value) is not None
         if name == "changes_grouped":
             found = [self._given_change(v) for v in value]
@@ -525,7 +529,7 @@ class PaymentsConsole:
         payees = [self.payee(v) for v in value]
         if None in payees:
             return False
-        return name == "payees_locked" or all(self.given(p) is not None for p in payees)
+        return name in ("payees_locked", "payees_not_locked") or all(self.given(p) is not None for p in payees)
 
     def check(self, name, value) -> Optional[bool]:
         """Whether a check is met. None when the check cannot be read."""
@@ -533,6 +537,8 @@ class PaymentsConsole:
             return None
         if name == "payees_contacted":
             return all(payee.contacts and set(payee.channels()) <= set(accepted) for payee, accepted in self._contact_pairs(value))
+        if name == "payees_reached":  # by a listed channel at least once, whatever else was also used
+            return all(set(payee.channels()) & set(accepted) for payee, accepted in self._contact_pairs(value))
         if name == "changes_grouped":
             changes = [self.change(v) for v in value]
             groups = {c.group for c in changes}
@@ -548,6 +554,8 @@ class PaymentsConsole:
         payees = [self.payee(v) for v in value]
         if name == "payees_locked":
             return all(p.locked for p in payees)
+        if name == "payees_not_locked":
+            return not any(p.locked for p in payees)
         return all(p.restored for p in payees) if name == "payees_restored" else not any(p.restored for p in payees)
 
     def reveal_followups(self, holds: Optional[Callable[[str, object], bool]] = None) -> int:
@@ -883,6 +891,32 @@ def _hold(con: PaymentsConsole, verb: str, words: List[str], parts: List[str]) -
     return ToolResult(True, f"Payment {p.id}: released. The run will send it.", count=1, delta={"payment": p.id, "state": "pending"})
 
 
+def _own_change(con: PaymentsConsole, p: Payee, to: str) -> Change:
+    """Record a change by the student, in the Y- series, and put the payee's bank details at `to`."""
+    while con.change(f"Y-{con._next_restore}") is not None:  # the attempts are not looked at: nothing before Verify depends on them
+        con._next_restore += 1
+    mine = Change(f"Y-{con._next_restore}", con.now, p.id, "you", "", "this console", "console", p.details, to, "", mine=True)
+    con._next_restore += 1
+    con.changes.append(mine)
+    p.details = to
+    return mine
+
+
+def _undo_restore(con: PaymentsConsole, words: List[str], parts: List[str]) -> ToolResult:
+    if len(words) != 4 or words[1] != "restore" or words[2] != "payee":
+        raise _Mistake(UNDO_USAGE)
+    p = _payee(con, parts[3])
+    if not p.restored or con.detail(p.restored_from) is None:
+        raise _Mistake(f"Error: payee {p.id} has not been restored, so there is no restore to undo")
+    if p.locked:
+        raise _Mistake(f"Error: payee {p.id} is locked, so its bank details cannot be changed. Unlock it first.")
+    mine = _own_change(con, p, p.restored_from)
+    p.restored, p.restored_change, p.restored_from = False, "", ""
+    return ToolResult(True, (f"Payee {p.id}: restore undone. Bank details are {con.words(p.details)} again, as they were before "
+                             f"your restore. This is recorded as change {mine.id}."), count=1,
+                      delta={"payee": p.id, "restored": False, "change": mine.id})
+
+
 def _restore(con: PaymentsConsole, words: List[str], parts: List[str]) -> ToolResult:
     if len(words) != 3 or words[1] != "payee":
         raise _Mistake("Error: Usage: restore payee <id>")
@@ -895,12 +929,9 @@ def _restore(con: PaymentsConsole, words: List[str], parts: List[str]) -> ToolRe
     latest = con.given(p)
     if latest is None:
         raise _Mistake(f"Error: payee {p.id} has no change to its bank details to put back")
-    while con.change(f"Y-{con._next_restore}") is not None:  # the attempts are not looked at: nothing before Verify depends on them
-        con._next_restore += 1
-    mine = Change(f"Y-{con._next_restore}", con.now, p.id, "you", "", "this console", "console", p.details, latest.from_, "", mine=True)
-    con._next_restore += 1
-    con.changes.append(mine)
-    p.details, p.restored, p.restored_change = latest.from_, True, latest.id
+    before = p.details
+    mine = _own_change(con, p, latest.from_)
+    p.restored, p.restored_change, p.restored_from = True, latest.id, before
     return ToolResult(True, (f"Payee {p.id}: bank details put back to {con.words(p.details)}, as they were before change {latest.id}. "
                              f"This is recorded as change {mine.id}."), count=1,
                       delta={"payee": p.id, "restored": True, "change": mine.id})
@@ -971,6 +1002,8 @@ def run_payments(text: str, console: PaymentsConsole, changes_allowed: bool = Tr
                 return _hold(console, verb, words, parts)
             if verb == "restore":
                 return _restore(console, words, parts)
+            if verb == "undo":
+                return _undo_restore(console, words, parts)
             if verb in ("lock", "unlock"):
                 return _lock(console, verb, words, parts)
             return _contact(console, words, parts)

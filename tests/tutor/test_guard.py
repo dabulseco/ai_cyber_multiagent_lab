@@ -65,3 +65,10 @@ def test_values_the_student_already_had_accepted_are_not_treated_as_leaks():
     draft = "You found 185.199.111.42. What else belongs in a timeline?"
     assert check_leak(draft, KEY).leaked is True
     assert check_leak(draft, KEY, known_text="my answer was 185.199.111.42").leaked is False
+
+
+def test_a_term_the_key_refuses_is_not_a_leak_and_the_guard_does_not_read_it():
+    key = StepKey("Eight riders.", [["eight"]], ["eight"], None, reject_terms=["eighteen"])
+    assert check_leak("Is it more than seven?", key).leaked is False
+    assert check_leak("It is not eighteen.", key).matched == ["eight"]  # caught by the leak term, as before
+    assert check_leak("It is not eighteen.", StepKey("Eight riders.", [["eight"]], [], None, reject_terms=["eighteen"])).leaked is False

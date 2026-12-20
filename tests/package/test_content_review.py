@@ -22,7 +22,7 @@ def _project(tmp_path, exercise=None, world=None, events="timestamp,user\n2026-0
         "steps": [{"id": "s1", "phase": "setup", "prompt": "Who had it?", "objective": "Read the log.", "teach": "Logs record who did what.",
                    "example_command": "show log", "response_type": "fact"}],
         "answer_key": {"s1": {"expected_answer": "Ana had it.", "feedback": "Look at the last line.", "leak_terms": ["ana"],
-                              "accept_terms": [["ana"]]}},
+                              "accept_terms": [["ana"]], "reject_terms": ["zq-refused"]}},
         "rubric": {"criteria": [{"id": "c", "description": "Reads the log"}]},
     }
     (root / "data" / "exercises" / "ex.json").write_text(json.dumps(ex), encoding="utf-8")
@@ -49,6 +49,7 @@ def test_every_text_a_student_can_be_shown_is_listed_with_where_it_is(tmp_path):
 def test_what_only_the_instructor_sees_is_left_out(tmp_path):
     joined = json.dumps(_texts(_project(tmp_path)))
     assert "Reads the log" not in joined and "leak_terms" not in joined and "accept_terms" not in joined
+    assert "reject_terms" not in joined and "zq-refused" not in joined
 
 
 def test_the_hash_changes_when_any_student_text_changes_in_the_exercise_or_the_world(tmp_path):
@@ -73,6 +74,7 @@ def test_a_change_to_the_rubric_or_the_answer_matching_does_not_ask_for_a_new_re
     data = json.loads(ex.read_text(encoding="utf-8"))
     data["rubric"]["criteria"][0]["description"] = "Reads the whole log"
     data["answer_key"]["s1"]["accept_terms"] = [["ana", "anna"]]
+    data["answer_key"]["s1"]["reject_terms"] = ["hana", "diana"]
     ex.write_text(json.dumps(data), encoding="utf-8")
     assert content_hash(_texts(root)) == first
 
@@ -220,6 +222,7 @@ def test_the_fingerprint_a_sign_off_is_tied_to_changes_with_any_student_text_and
     data = json.loads(ex.read_text(encoding="utf-8"))
     data["rubric"]["criteria"][0]["description"] = "Reads the whole log"
     data["answer_key"]["s1"]["accept_terms"] = [["ana", "anna"]]
+    data["answer_key"]["s1"]["reject_terms"] = ["hana", "diana"]
     ex.write_text(json.dumps(data), encoding="utf-8")
     assert _print(root) in seen  # the instructor's own parts
     for change in ("prompt", "model answer", "world text", "world key", "world number", "events", "another file"):

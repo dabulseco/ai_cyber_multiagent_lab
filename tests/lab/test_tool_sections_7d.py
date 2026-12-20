@@ -78,7 +78,7 @@ def test_the_tool_is_registered_with_every_check_labelled():
     assert "payments" in TOOL_ACTIONS
     for name in CHECKS:
         assert CHECK_TOOLS[name] == "payments" and STATE_CHECK_LABELS[name], name
-    assert len(set(STATE_CHECK_LABELS[name] for name in CHECKS)) == len(CHECKS) == 7
+    assert len(set(STATE_CHECK_LABELS[name] for name in CHECKS)) == len(CHECKS) == 9
     assert {k: STATE_TABLES[k] for k in NEW_KEYS} == {"payment_groups": ("payments", "Groups"), "payment_holds": ("payments", "Payments"),
                                                        "payee_changes": ("payments", "Payees")}
     titles = [title for _, title in STATE_TABLES.values()]
@@ -239,6 +239,70 @@ def test_a_practice_says_what_is_still_open(project):
     for command in CAREFUL:
         s.run_tool("payments", command)
     assert s.submit("done").accepted
+
+
+def test_the_two_newer_checks_have_labels_that_name_no_one(project):
+    not_locked, reached = STATE_CHECK_LABELS["payees_not_locked"], STATE_CHECK_LABELS["payees_reached"]
+    for label in (not_locked, reached):
+        for word in ("honest", "fraud", "genuine", "real", "attack", "stolen", "innocent", "own change"):
+            assert word not in label.lower(), (label, word)
+    fix = {"payees_not_locked": ["R-2", "R-4"], "payees_reached": [["R-2", [PHONE, EMAIL]], ["R-3", [PHONE, EMAIL]]]}
+    s = start(project, _exercise(fix=fix, mode="practice"))
+    assert exercise_fits_world(s.exercise, s.world) is None
+    s.submit("yes")
+    s.submit("yes")
+    for command in ("lock payee R-2", "contact payee R-2 by phone on file", "contact payee R-3 by number in the change"):
+        assert s.run_tool("payments", command).ok, command
+    early = s.submit("done")
+    assert not early.accepted and early.evidence == {"payees_not_locked": False, "payees_reached": False}
+    assert early.message == f"Not finished: {not_locked}; {reached}."
+    assert s.run_tool("payments", "unlock payee R-2").ok
+    half = s.submit("done")
+    assert not half.accepted and half.message == f"Not finished: {reached}."
+    assert s.run_tool("payments", "contact payee R-3 by email on file").ok  # the mistaken call is mended by a right one
+    done = s.submit("done")
+    assert done.accepted and done.evidence == {"payees_not_locked": True, "payees_reached": True}
+
+
+def test_the_two_newer_checks_must_name_what_the_world_has(project):
+    world = World.load(project / "data" / "worlds" / "w")
+    assert world.can_check("payees_not_locked", ["R-4"]) and world.can_check("payees_reached", [["R-1", [PHONE]]])
+    assert not world.can_check("payees_not_locked", ["R-9"]) and not world.can_check("payees_reached", [["R-1", ["number in the change"]]])
+    assert "payees_not_locked" in exercise_fits_world(*load(project, _exercise(fix={"payees_not_locked": ["R-9"]})))
+    assert "payees_reached" in exercise_fits_world(*load(project, _exercise(fix={"payees_reached": [["R-1", []]]})))
+    assert "payees_reached" in exercise_fits_world(*load(project, _exercise(["firewall"], {"payees_reached": [["R-1", [PHONE]]]})))
+
+
+def test_undo_restore_waits_for_defend_and_is_fixed_once_verify_begins(project):
+    s = start(project, _exercise(fix={"payees_not_restored": ["R-2"], "payees_restored": ["R-1"]}, mode="practice"))
+    for phase in ("setup", "detect"):
+        assert s.step.phase == phase
+        refused = s.run_tool("payments", "undo restore payee R-2")
+        assert not refused.ok and refused.text == LOCKED
+        s.submit("yes")
+    assert s.step.phase == "defend"
+    assert s.run_tool("payments", "restore payee R-2").ok and s.run_tool("payments", "restore payee R-1").ok  # R-2 by mistake
+    stuck = s.submit("done")
+    assert not stuck.accepted and stuck.message == f"Not finished: {STATE_CHECK_LABELS['payees_not_restored']}."
+    undone = s.run_tool("payments", "undo restore payee R-2")
+    assert undone.ok and undone.delta == {"payee": "R-2", "restored": False, "change": "Y-3"}
+    assert s.run_tool("payments", "lock payee R-1").ok
+    done = s.submit("done")
+    assert done.accepted and done.evidence == {"payees_not_restored": True, "payees_restored": True}
+    assert s.step.phase == "verify"
+    late = s.run_tool("payments", "undo restore payee R-1")
+    assert not late.ok and late.text == ACTED_ON
+    assert s.world.payments.payee("R-1").restored and s.world.payments.payee("R-1").details == "D-1"
+    events = s.run_tool("payments", "show events").text
+    assert "P-2, 388.00 for R-2 (Bo Lind), was sent to Larchmont Credit Union ending 0387." in events
+    logged = [e for e in read_session(s.log.path) if e["type"] == "tool_command" and e["tool"] == "payments"]
+    assert [e["command"] for e in logged if e["ok"]][:3] == ["restore payee R-2", "restore payee R-1", "undo restore payee R-2"]
+    assert s.world.snapshot()["payee_changes"] == [{"payee": "R-1", "restored": True, "locked": True, "contacted": []}]
+
+
+def test_with_no_defend_phase_undo_restore_is_never_open(project):
+    s = start(project, _exercise(phases=("setup", "detect", "verify")))
+    assert s.run_tool("payments", "undo restore payee R-1").text == MSG_NO_FIX
 
 
 def test_a_follow_up_reads_the_firewall_through_the_world(project):

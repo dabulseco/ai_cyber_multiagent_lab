@@ -3,7 +3,8 @@
 An exercise file holds the steps a student sees, the instructor's rubric, and an
 answer key. The loader keeps them apart on purpose: `Step` carries only what may
 be shown to a student or sent to the tutor model, and `StepKey` carries what must
-never be (expected answers and the terms that would give them away).
+never be (expected answers, the terms that accept or refuse an answer, and the
+terms that would give one away).
 """
 from __future__ import annotations
 
@@ -27,6 +28,8 @@ TOOLS = ("siem", "response", "scan", "firewall", "edr", "mail", "pcap", "vuln", 
 DEFAULT_TOOLS = ("siem", "response")  # exercises written before there was a choice
 NETWORK_TOOLS = ("scan", "firewall")
 FLOW_CHECKS = ("exposure_closed", "needed_connections_kept")
+MAX_REJECT_TERMS = 40  # per step
+MAX_REJECT_TERM_CHARS = 80
 # The part of the world file each tool reads, and the tool that can change what each state check looks at.
 TOOL_SECTIONS = {"scan": "network", "firewall": "network", "edr": "edr", "mail": "mail", "pcap": "capture", "vuln": "vulns",
                  "attack": "attack", "timeline": "timeline", "directory": "directory", "tickets": "tickets",
@@ -66,7 +69,7 @@ CHECK_TOOLS = {
                                  "app_keys_replaced", "app_permissions_removed", "app_permissions_kept", "apps_restricted", "apps_on",
                                  "apps_off", "app_records_preserved", "app_attempts_stopped", "app_work_done")},
     **{name: "payments" for name in ("changes_grouped", "payments_safe", "payments_paid", "payees_restored", "payees_not_restored",
-                                     "payees_locked", "payees_contacted")},
+                                     "payees_locked", "payees_contacted", "payees_not_locked", "payees_reached")},
 }
 
 
@@ -90,6 +93,7 @@ class StepKey:
     state_check: Optional[dict]
     run_terms: List[List[str]] = field(default_factory=list)  # a run step needs a command with one term from every group
     feedback: str = ""  # practice: coaching line shown at once after a wrong answer
+    reject_terms: List[str] = field(default_factory=list)  # an answer that holds any of these is not accepted
 
 
 @dataclass(frozen=True)
@@ -146,6 +150,9 @@ def load_exercise(path: Path) -> Exercise:
                 raise ValueError(f"{path.name}: step '{step_id}' is a run step, which is only allowed in a practice exercise")
             if not raw_key[step_id].get("run_terms"):
                 raise ValueError(f"{path.name}: run step '{step_id}' needs run_terms")
+        if isinstance(raw_key[step_id], dict) and not _reject_terms_ok(raw_key[step_id].get("reject_terms", [])):
+            raise ValueError(f"{path.name}: step '{step_id}' has reject_terms that must be a list of at most {MAX_REJECT_TERMS} "
+                             f"pieces of text, each with something in it and at most {MAX_REJECT_TERM_CHARS} characters long")
         steps.append(Step(
             step_id, raw["phase"], raw["prompt"], raw.get("objective", ""), raw["response_type"], criterion,
             teach=raw.get("teach", ""), example_command=raw.get("example_command", ""),
@@ -170,6 +177,7 @@ def load_exercise(path: Path) -> Exercise:
             state_check=raw_key[step.id].get("state_check"),
             run_terms=[list(group) for group in raw_key[step.id].get("run_terms", [])],
             feedback=raw_key[step.id].get("feedback", ""),
+            reject_terms=list(raw_key[step.id].get("reject_terms", [])),
         )
         for step in steps
     }
@@ -244,10 +252,17 @@ def list_exercises(exercise_dir: Path) -> List[Exercise]:
     return [load_exercise(p) for p in sorted(exercise_dir.glob("*.json"))]
 
 
+def _reject_terms_ok(value) -> bool:
+    return (isinstance(value, list) and len(value) <= MAX_REJECT_TERMS
+            and all(isinstance(term, str) and term.strip() and len(term) <= MAX_REJECT_TERM_CHARS for term in value))
+
+
 def answer_matches(answer: str, key: StepKey) -> bool:
-    """True when the answer contains at least one term from every accept group."""
+    """True when the answer contains at least one term from every accept group, and no term the key refuses."""
     text = (answer or "").lower()
-    return all(any(_term_in(term.lower(), text) for term in group) for group in key.accept_terms)
+    if not all(any(_term_in(term.lower(), text) for term in group) for group in key.accept_terms):
+        return False
+    return not any(_term_in(term.lower(), text) for term in key.reject_terms)
 
 
 def _term_in(term: str, text: str) -> bool:

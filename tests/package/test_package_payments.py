@@ -134,3 +134,30 @@ def test_an_exercise_that_needs_what_its_world_lacks_installs_nothing(instructor
     with pytest.raises(ValueError, match="payments|payees_|changes_grouped"):
         install_package(package, student)
     assert snapshot(student) == before
+
+
+def test_a_key_that_refuses_terms_travels_and_a_malformed_one_installs_nothing(instructor, tmp_path):
+    path = instructor / "data" / "exercises" / f"{EXERCISE}.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["answer_key"]["s1"]["reject_terms"] = ["yesterday"]
+    data["answer_key"]["s2"]["state_check"].update(payees_not_locked=["R-2"], payees_reached=[["R-2", [PHONE, EMAIL]]])
+    path.write_text(json.dumps(data), encoding="utf-8")
+    package = build(instructor, ids=(EXERCISE,))
+    student = tmp_path / "student"
+    install_package(package, student, now=at(1))
+    exercise = load_exercise(student / "data" / "exercises" / f"{EXERCISE}.json")
+    assert exercise.answer_key["s1"].reject_terms == ["yesterday"] and exercise.answer_key["s3"].reject_terms == []
+    assert exercise_fits_world(exercise, World.load(student / "data" / "worlds" / exercise.world)) is None
+    bad = rewrite(build(instructor, ids=(EXERCISE,)), lambda f, m: _json(f, f"exercises/{EXERCISE}.json",
+                                              lambda d: d["answer_key"]["s1"].update(reject_terms="yesterday")), fix_manifest=True)
+    other = tmp_path / "other"
+    other.mkdir()
+    before = snapshot(other)
+    with pytest.raises(ValueError, match="cannot be loaded: .*reject_terms"):
+        install_package(bad, other)
+    assert snapshot(other) == before
+    for check in ({"payees_not_locked": ["R-9"]}, {"payees_reached": [["R-1", ["number in the change"]]]}):
+        bad = rewrite(build(instructor, ids=(EXERCISE,)), _key(lambda c: c.update(check)), fix_manifest=True)
+        with pytest.raises(ValueError, match=f"the check '{next(iter(check))}'"):
+            install_package(bad, other)
+        assert snapshot(other) == before

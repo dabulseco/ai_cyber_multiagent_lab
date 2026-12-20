@@ -82,6 +82,10 @@ CAREFUL = [
     "contact payee R-3 by email on file",
     "contact payee R-2 by phone on file",
 ]
+NEWER = [  # added after the first seven, and kept apart so that what was recorded with those seven still holds
+    ("payees_not_locked", ["R-2", "R-4"]),
+    ("payees_reached", [["R-1", [PHONE, EMAIL]], ["R-2", [PHONE]], ["R-3", [EMAIL]]]),
+]
 MET = [
     ("changes_grouped", ["C-1", "C-3"]),
     ("payments_safe", ["P-1", "P-2", "P-3", "P-4"]),
@@ -161,12 +165,12 @@ def state(con):
 
 def test_the_base_world_loads_and_the_careful_commands_meet_every_check():
     con = careful()
-    assert {name for name, _ in MET} == set(CHECKS)
-    for name, value in MET:
+    assert [name for name, _ in MET + NEWER] == list(CHECKS)
+    for name, value in MET + NEWER:
         assert con.valid_check(name, value), name
         assert con.check(name, value) is True, name
     con.reveal_followups()
-    for name, value in MET:
+    for name, value in MET + NEWER:
         assert con.check(name, value) is True, name
 
 
@@ -363,7 +367,7 @@ def test_help_lists_every_command_and_says_a_contact_cannot_be_undone():
     for word in ("show payees", "show payee <id>", "show changes [<day>]", "show change <id>", "show payments [pending|sent|held]",
                  "show payment <id>", "show run", "show controls", "search <words>", "show groups", "show group <id>", "show events",
                  "link <change> <change> [...]", "unlink <change>", "note <change> <text>", "hold payment <id>",
-                 "release payment <id>", "restore payee <id>", "lock payee <id>", "unlock payee <id>",
+                 "release payment <id>", "restore payee <id>", "undo restore payee <id>", "lock payee <id>", "unlock payee <id>",
                  "contact payee <id> by phone on file | email on file | number in the change"):
         assert word in HELP_TEXT, word
     assert "cannot be taken back" in HELP_TEXT
@@ -608,7 +612,8 @@ def test_the_notebook_is_fixed_once_verify_begins(command):
 
 CHANGE_COMMANDS = ["hold payment P-1", "release payment P-1", "restore payee R-1", "lock payee R-1", "unlock payee R-1",
                    "contact payee R-1 by phone on file", "contact payee R-1 by email on file",
-                   "contact payee R-3 by number in the change", "hold", "restore payee R-99", "contact payee R-1 by carrier pigeon"]
+                   "contact payee R-3 by number in the change", "hold", "restore payee R-99", "contact payee R-1 by carrier pigeon",
+                   "undo restore payee R-1", "undo", "undo restore payee R-99", "undo restore payee R-3"]
 
 
 @pytest.mark.parametrize("command", CHANGE_COMMANDS)
@@ -688,6 +693,76 @@ def test_restore_twice_without_a_change_and_on_a_locked_payee():
     assert [c.id for c in con.changes][-1] == "Y-2" and con.payee("R-3").details == "D-4"
     assert run(con, "restore payee R-9").text == "Error: no payee with id R-9. Use an id from 'show payees'."
     assert run(con, "restore R-1").text == "Error: Usage: restore payee <id>"
+
+
+def test_undo_restore_puts_the_details_back_to_what_they_were_before_the_restore():
+    con = do(console(), "restore payee R-1")
+    assert con.check("payees_restored", ["R-1"]) is True and con.check("payees_not_restored", ["R-1"]) is False
+    result = run(con, "Undo  Restore payee r-1")
+    assert result.ok
+    assert result.text == ("Payee R-1: restore undone. Bank details are Copperline Bank ending 9034 again, as they were before "
+                           "your restore. This is recorded as change Y-2.")
+    assert result.delta == {"payee": "R-1", "restored": False, "change": "Y-2"} and result.count == 1
+    payee = con.payee("R-1")
+    assert (payee.details, payee.restored, payee.restored_change) == ("D-9", False, "")
+    assert con.check("payees_restored", ["R-1"]) is False and con.check("payees_not_restored", ["R-1"]) is True
+    assert [c.id for c in con.changes] == ["C-1", "C-2", "C-3", "Y-1", "Y-2"]
+    history = run(con, "show payee R-1").text
+    assert "    Y-1  2026-12-17T16:00:00Z  console  by you: Copperline Bank ending 9034 -> Harbour Mutual ending 4471" in history
+    assert "    Y-2  2026-12-17T16:00:00Z  console  by you: Harbour Mutual ending 4471 -> Copperline Bank ending 9034" in history
+    assert "  Bank details now: Copperline Bank ending 9034" in history
+    shown = run(con, "show change Y-2").text.splitlines()
+    assert shown[0] == "Change Y-2   payee R-1 (Asha Verma)" and shown[2] == "  Made by:  you"
+    assert run(con, "link C-1 Y-2").text == "Error: change Y-2 is your own restore. A group holds the changes you were given."
+    assert con.snapshot()["payees"] == []  # as if the payee had not been touched: the command log keeps both
+
+
+def test_a_payee_can_be_restored_again_after_an_undo():
+    con = do(console(), "restore payee R-1", "undo restore payee R-1")
+    result = run(con, "restore payee R-1")
+    assert result.ok and result.text == ("Payee R-1: bank details put back to Harbour Mutual ending 4471, as they were before "
+                                         "change C-1. This is recorded as change Y-3.")
+    assert con.payee("R-1").details == "D-1" and con.check("payees_restored", ["R-1"]) is True
+    do(con, "undo restore payee R-1", "restore payee R-1", "lock payee R-1")
+    assert [c.id for c in con.changes][-2:] == ["Y-4", "Y-5"]
+    history = con.changes_of(con.payee("R-1"))
+    assert all(later.from_ == earlier.to for earlier, later in zip(history, history[1:]))
+    assert con.snapshot()["payees"] == [{"payee": "R-1", "restored": True, "locked": True, "contacted": []}]
+
+
+def test_an_undone_restore_leaves_the_run_as_it_was_before_the_restore():
+    plain = console()
+    con = do(console(), "restore payee R-3", "undo restore payee R-3")
+    assert con.read() == plain.read()
+    assert run(con, "show run").text == run(plain, "show run").text
+    assert run(con, "contact payee R-3 by number in the change").ok  # the change the request made is still the latest given
+    con.reveal_followups()
+    assert "P-3, 150.25 for R-3 (Cai Moreno), was sent to Tidewater Bank ending 5512." in run(con, "show events").text
+
+
+def test_undo_restore_is_refused_on_a_payee_that_is_not_restored_or_is_locked():
+    con = do(console(), "restore payee R-1", "lock payee R-1", "lock payee R-2")
+    before = state(con)
+    assert run(con, "undo restore payee R-1").text == (
+        "Error: payee R-1 is locked, so its bank details cannot be changed. Unlock it first.")
+    for payee in ("R-2", "R-3", "R-4"):  # locked and not restored, changed and not restored, never changed
+        assert run(con, f"undo restore payee {payee}").text == f"Error: payee {payee} has not been restored, so there is no restore to undo"
+    assert run(con, "undo restore payee R-9").text == "Error: no payee with id R-9. Use an id from 'show payees'."
+    for command in ("undo", "undo restore", "undo restore payee", "undo restore R-1", "undo payee R-1", "undo restore payee R-1 now",
+                    "undo lock payee R-1", "undo hold payment P-1", "undo contact payee R-1"):
+        result = run(con, command)
+        assert not result.ok and result.text == "Error: Usage: undo restore payee <id>", command
+    assert state(con) == before and [c.id for c in con.changes] == ["C-1", "C-2", "C-3", "Y-1"]
+    do(con, "unlock payee R-1", "undo restore payee R-1")
+    assert con.payee("R-1").details == "D-9"
+    assert run(con, "undo restore payee R-1").text == "Error: payee R-1 has not been restored, so there is no restore to undo"
+
+
+def test_undo_restore_takes_an_unused_id():
+    spec = world()
+    spec["changes"][1]["id"] = "y-2"
+    con = do(PaymentsConsole.from_spec(spec), "restore payee R-1")
+    assert run(con, "undo restore payee R-1").delta["change"] == "Y-3"
 
 
 def test_a_restore_s_own_change_cannot_be_linked_and_takes_an_unused_id():
@@ -862,7 +937,7 @@ def test_show_events_when_nothing_followed():
 
 def test_the_checks_are_named():
     assert CHECKS == ("changes_grouped", "payments_safe", "payments_paid", "payees_restored", "payees_not_restored", "payees_locked",
-                      "payees_contacted")
+                      "payees_contacted", "payees_not_locked", "payees_reached")
 
 
 @pytest.mark.parametrize("name,value", [
@@ -876,6 +951,12 @@ def test_the_checks_are_named():
     ("payees_contacted", ["R-1"]), ("payees_contacted", [["R-1", []]]), ("payees_contacted", [["R-1", ["carrier pigeon"]]]),
     ("payees_contacted", [["R-9", [PHONE]]]), ("payees_contacted", [["R-1", PHONE]]), ("payees_contacted", [["R-1", [PHONE], 1]]),
     ("payees_contacted", [["R-1", [NUMBER]]]), ("payees_contacted", [["R-1", [PHONE]], ["r-1", [EMAIL]]]),
+    ("payees_not_locked", ["C-1"]), ("payees_not_locked", {}), ("payees_not_locked", []), ("payees_not_locked", ["R-9"]),
+    ("payees_not_locked", "R-1"), ("payees_not_locked", [["R-1"]]), ("payees_not_locked", ["A-1"]),
+    ("payees_reached", ["R-1"]), ("payees_reached", [["R-1", []]]), ("payees_reached", [["R-1", ["carrier pigeon"]]]),
+    ("payees_reached", [["R-9", [PHONE]]]), ("payees_reached", [["R-1", PHONE]]), ("payees_reached", [["R-1", [PHONE], 1]]),
+    ("payees_reached", [["R-1", [NUMBER]]]), ("payees_reached", [["R-1", [PHONE]], ["r-1", [EMAIL]]]), ("payees_reached", []),
+    ("payees_reached", "R-1"), ("payees_reached", None),
     ("payments_held", ["P-1"]), ("payments_not_held", ["P-1"]), ("payees_not_contacted", ["R-1"]), ("apps_on", ["R-1"]), (None, ["R-1"]),
     (["payments_safe"], ["P-1"]),
 ])
@@ -1009,6 +1090,52 @@ def test_payees_locked():
     assert con.check("payees_locked", ["R-1", "R-3"]) is False
     do(con, "unlock payee R-1")
     assert con.check("payees_locked", ["R-1"]) is False
+
+
+def test_payees_not_locked():
+    con = console()
+    assert con.check("payees_not_locked", ["R-1", "R-2", "R-3", "R-4"]) is True  # any payee, with a change or without
+    do(con, "lock payee R-1", "lock payee R-4")
+    assert con.check("payees_not_locked", ["R-2", "R-3"]) is True
+    assert con.check("payees_not_locked", ["R-2", "R-4"]) is False and con.check("payees_not_locked", ["r-1"]) is False
+    do(con, "unlock payee R-4")
+    assert con.check("payees_not_locked", ["R-2", "R-4"]) is True
+    assert con.check("payees_not_locked", ["R-1", "R-2"]) is False and con.check("payees_locked", ["R-1", "R-2"]) is False
+    locked = console(payees=[dict(p, locked=True) for p in BASE["payees"]])
+    assert locked.check("payees_not_locked", ["R-2"]) is False
+
+
+def test_payees_reached():
+    con = console()
+    both = [["R-3", [PHONE, EMAIL]]]
+    assert con.valid_check("payees_reached", both) and con.valid_check("payees_reached", [["r-3", ["Phone On File", NUMBER]]])
+    assert con.check("payees_reached", both) is False  # not contacted at all
+    do(con, "contact payee R-3 by number in the change")
+    assert con.check("payees_reached", both) is False  # only by a channel that is not listed
+    do(con, "contact payee R-3 by email on file")
+    assert con.check("payees_reached", both) is True  # a mistaken call is mended by a right one
+    assert con.check("payees_contacted", both) is False  # the strict check is as it was
+    assert con.check("payees_reached", [["R-3", [PHONE]]]) is False
+    assert con.check("payees_reached", [["R-3", [EMAIL]], ["R-1", [PHONE, EMAIL]]]) is False  # every listed payee
+    do(con, "contact payee R-1 by phone on file", "contact payee R-1 by phone on file")
+    assert con.check("payees_reached", [["R-3", [EMAIL]], ["R-1", [PHONE, EMAIL]]]) is True
+    before = con.check("payees_reached", both)
+    con.reveal_followups()
+    assert con.check("payees_reached", both) is before
+
+
+def test_a_followup_may_read_the_two_newer_checks():
+    spec = world()
+    spec["followups"] = [
+        {"when": [{"met": {"payees_reached": [["R-2", [PHONE, EMAIL]]]}}, {"met": {"payees_not_locked": ["R-2"]}}],
+         "event": {"time": "2026-12-18T12:00:00Z", "text": "Bo Lind was asked and her record was left open."}}]
+    con = do(PaymentsConsole.from_spec(spec), "contact payee R-2 by phone on file")
+    con.reveal_followups()
+    assert "Bo Lind was asked" in run(con, "show events").text
+    spec["followups"][0]["when"] = {"met": {"payees_reached": [["R-1", [NUMBER]]]}}
+    refused(spec, "payees_reached")
+    spec["followups"][0]["when"] = {"met": {"payees_not_locked": ["R-9"]}}
+    refused(spec, "payees_not_locked")
 
 
 def test_payees_contacted():
