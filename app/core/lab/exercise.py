@@ -22,14 +22,15 @@ CHANGE_PHASES = ("defend", "verify", "fix")  # when a student may change the org
 RESPONSE_TYPES = ("fact", "explain", "action", "run")
 MODES = ("graded", "practice")
 TOOLS = ("siem", "response", "scan", "firewall", "edr", "mail", "pcap", "vuln", "attack", "timeline",
-         "directory", "tickets", "netconfig", "backup", "patch", "mdm", "alerts", "agent")
+         "directory", "tickets", "netconfig", "backup", "patch", "mdm", "alerts", "agent", "apps")
 DEFAULT_TOOLS = ("siem", "response")  # exercises written before there was a choice
 NETWORK_TOOLS = ("scan", "firewall")
 FLOW_CHECKS = ("exposure_closed", "needed_connections_kept")
 # The part of the world file each tool reads, and the tool that can change what each state check looks at.
 TOOL_SECTIONS = {"scan": "network", "firewall": "network", "edr": "edr", "mail": "mail", "pcap": "capture", "vuln": "vulns",
                  "attack": "attack", "timeline": "timeline", "directory": "directory", "tickets": "tickets",
-                 "netconfig": "netconfig", "backup": "backup", "patch": "patch", "mdm": "mdm", "alerts": "alerts", "agent": "agents"}
+                 "netconfig": "netconfig", "backup": "backup", "patch": "patch", "mdm": "mdm", "alerts": "alerts", "agent": "agents",
+                 "apps": "apps"}
 # The student's own record rather than the organisation's systems: open from the first step, not only from Defend or Fix.
 NOTEBOOK_TOOLS = ("attack", "timeline", "tickets", "alerts")
 CHECK_TOOLS = {
@@ -60,6 +61,9 @@ CHECK_TOOLS = {
     **{name: "agent" for name in ("calls_marked_outside", "calls_not_marked_outside", "agent_tools_revoked", "agent_tools_kept",
                                   "agent_approvals", "keys_rotated", "agent_own_account", "runs_preserved", "injection_contained",
                                   "agent_work_done")},
+    **{name: "apps" for name in ("signins_marked_outside", "signins_not_marked_outside", "app_keys_removed", "app_keys_kept",
+                                 "app_keys_replaced", "app_permissions_removed", "app_permissions_kept", "apps_restricted", "apps_on",
+                                 "apps_off", "app_records_preserved", "app_attempts_stopped", "app_work_done")},
 }
 
 

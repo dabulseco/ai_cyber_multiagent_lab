@@ -26,7 +26,9 @@ STATE_TABLES = {"edr_hosts": ("edr", "Machines"), "mail_state": ("mail", "Mail")
                 "device_changes": ("mdm", "Device changes"), "alert_decisions": ("alerts", "Alert decisions"),
                 "rule_settings": ("alerts", "Rule settings"), "rule_trials": ("alerts", "Settings tried"),
                 "agent_marks": ("agent", "Marked calls"), "agent_settings": ("agent", "Agent settings"),
-                "agent_keys": ("agent", "Keys"), "agent_preserved": ("agent", "Preserved runs")}
+                "agent_keys": ("agent", "Keys"), "agent_preserved": ("agent", "Preserved runs"),
+                "app_marks": ("apps", "Marked sign-ins"), "app_settings": ("apps", "App settings"),
+                "app_preserved": ("apps", "Preserved records")}
 
 
 @dataclass
