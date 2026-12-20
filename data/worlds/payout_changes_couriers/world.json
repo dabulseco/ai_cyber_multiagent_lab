@@ -1,0 +1,1553 @@
+{
+  "id": "payout_changes_couriers",
+  "events_file": "events.csv",
+  "accounts": {
+    "o.farrant": {
+      "enabled": true,
+      "mfa": true
+    },
+    "t.skerry": {
+      "enabled": true,
+      "mfa": true
+    },
+    "m.venn": {
+      "enabled": true,
+      "mfa": true
+    }
+  },
+  "sessions": [],
+  "blocked_ips": [],
+  "followups": [],
+  "payments": {
+    "now": "2026-12-17T16:30:00Z",
+    "run": {
+      "time": "2026-12-18T10:00:00Z",
+      "name": "Friday rider payments"
+    },
+    "controls": [
+      "A rider can change their own bank details in the riders' portal. The change takes effect at once.",
+      "The portal asks for a password to sign in. It asks for nothing more, and nothing more before a change to bank details.",
+      "After ten wrong passwords in an hour on one account, the portal locks that account for an hour. It does not count wrong passwords from one address across many accounts.",
+      "The office may change a rider's bank details when the rider asks by email or by phone. The staff member confirms the request first. The rule does not say which contact detail to confirm it on.",
+      "After any change to bank details, the portal sends a notice to the rider's email address on file.",
+      "No payment waits after a change. The next run pays the bank details on file when it starts."
+    ],
+    "payees": [
+      {
+        "id": "R-1001",
+        "name": "Tariq Aldergrove",
+        "phone_on_file": "the mobile on file ending 22",
+        "phone_confirmed": "2025-05-25",
+        "email_on_file": "tariq.aldergrove@quillmail.example",
+        "email_confirmed": "2026-10-07",
+        "details": "D-101",
+        "own": [
+          "D-101"
+        ],
+        "locked": false
+      },
+      {
+        "id": "R-1002",
+        "name": "Mei Arkwell",
+        "phone_on_file": "the mobile on file ending 59",
+        "phone_confirmed": "2026-11-04",
+        "email_on_file": "mei.arkwell@postwren.example",
+        "email_confirmed": "2026-05-26",
+        "details": "D-102",
+        "own": [
+          "D-102"
+        ],
+        "locked": false
+      },
+      {
+        "id": "R-1003",
+        "name": "Kwame Birkett",
+        "phone_on_file": "the mobile on file ending 96",
+        "phone_confirmed": "2025-04-13",
+        "email_on_file": "kwame.birkett@quillmail.example",
+        "email_confirmed": "2025-07-03",
+        "details": "D-136",
+        "own": [
+          "D-103"
+        ],
+        "locked": false
+      },
+      {
+        "id": "R-1004",
+        "name": "Sofia Brackenridge",
+        "phone_on_file": "the mobile on file ending 43",
+        "phone_confirmed": "2026-02-10",
+        "email_on_file": "sofia.brackenridge@postwren.example",
+        "email_confirmed": "2026-08-01",
+        "details": "D-104",
+        "own": [
+          "D-104"
+        ],
+        "locked": false
+      },
+      {
+        "id": "R-1005",
+        "name": "Ines Calloway",
+        "phone_on_file": "the mobile on file ending 80",
+        "phone_confirmed": "2025-10-14",
+        "email_on_file": "ines.calloway@quillmail.example",
+        "email_confirmed": "2025-04-28",
+        "details": "D-137",
+        "own": [
+          "D-105"
+        ],
+        "locked": false
+      },
+      {
+        "id": "R-1006",
+        "name": "Dmitri Copley",
+        "phone_on_file": "the mobile on file ending 27",
+        "phone_confirmed": "2025-05-01",
+        "email_on_file": "dmitri.copley@quillmail.example",
+        "email_confirmed": "2026-05-17",
+        "details": "D-106",
+        "own": [
+          "D-106"
+        ],
+        "locked": false
+      },
+      {
+        "id": "R-1007",
+        "name": "Aroha Dowsett",
+        "phone_on_file": "the mobile on file ending 64",
+        "phone_confirmed": "2025-04-21",
+        "email_on_file": "aroha.dowsett@postwren.example",
+        "email_confirmed": "2025-01-10",
+        "details": "D-107",
+        "own": [
+          "D-107"
+        ],
+        "locked": false
+      },
+      {
+        "id": "R-1008",
+        "name": "Callum Drayton",
+        "phone_on_file": "the mobile on file ending 11",
+        "phone_confirmed": "2026-08-31",
+        "email_on_file": "callum.drayton@postwren.example",
+        "email_confirmed": "2026-08-08",
+        "details": "D-134",
+        "own": [
+          "D-108"
+        ],
+        "locked": false
+      },
+      {
+        "id": "R-1009",
+        "name": "Nadia Elsworth",
+        "phone_on_file": "the mobile on file ending 48",
+        "phone_confirmed": "2026-01-01",
+        "email_on_file": "nadia.elsworth@postwren.example",
+        "email_confirmed": "2025-10-29",
+        "details": "D-109",
+        "own": [
+          "D-109"
+        ],
+        "locked": false
+      },
+      {
+        "id": "R-1010",
+        "name": "Jonas Everleigh",
+        "phone_on_file": "the mobile on file ending 85",
+        "phone_confirmed": "2025-04-19",
+        "email_on_file": "jonas.everleigh@quillmail.example",
+        "email_confirmed": "2025-06-07",
+        "details": "D-110",
+        "own": [
+          "D-110"
+        ],
+        "locked": false
+      },
+      {
+        "id": "R-1011",
+        "name": "Lucia Fenwright",
+        "phone_on_file": "the mobile on file ending 32",
+        "phone_confirmed": "2025-10-29",
+        "email_on_file": "lucia.fenwright@postwren.example",
+        "email_confirmed": "2026-04-17",
+        "details": "D-111",
+        "own": [
+          "D-111"
+        ],
+        "locked": false
+      },
+      {
+        "id": "R-1012",
+        "name": "Emeka Garrick",
+        "phone_on_file": "the mobile on file ending 69",
+        "phone_confirmed": "2025-05-12",
+        "email_on_file": "emeka.garrick@postwren.example",
+        "email_confirmed": "2025-03-07",
+        "details": "D-140",
+        "own": [
+          "D-112"
+        ],
+        "locked": false
+      },
+      {
+        "id": "R-1013",
+        "name": "Freya Holbeck",
+        "phone_on_file": "the mobile on file ending 16",
+        "phone_confirmed": "2026-07-03",
+        "email_on_file": "freya.holbeck@postwren.example",
+        "email_confirmed": "2026-09-15",
+        "details": "D-113",
+        "own": [
+          "D-113"
+        ],
+        "locked": false
+      },
+      {
+        "id": "R-1014",
+        "name": "Hamza Ingleby",
+        "phone_on_file": "the mobile on file ending 53",
+        "phone_confirmed": "2025-11-08",
+        "email_on_file": "hamza.ingleby@postwren.example",
+        "email_confirmed": "2025-06-20",
+        "details": "D-114",
+        "own": [
+          "D-114"
+        ],
+        "locked": false
+      },
+      {
+        "id": "R-1015",
+        "name": "Yuki Jessop",
+        "phone_on_file": "the mobile on file ending 90",
+        "phone_confirmed": "2026-11-01",
+        "email_on_file": "yuki.jessop@quillmail.example",
+        "email_confirmed": "2025-06-17",
+        "details": "D-115",
+        "own": [
+          "D-115"
+        ],
+        "locked": false
+      },
+      {
+        "id": "R-1016",
+        "name": "Rafael Kettering",
+        "phone_on_file": "the mobile on file ending 37",
+        "phone_confirmed": "2025-12-07",
+        "email_on_file": "rafael.kettering@postwren.example",
+        "email_confirmed": "2026-10-11",
+        "details": "D-116",
+        "own": [
+          "D-116"
+        ],
+        "locked": false
+      },
+      {
+        "id": "R-1017",
+        "name": "Bronwen Lomax",
+        "phone_on_file": "the mobile on file ending 74",
+        "phone_confirmed": "2026-10-10",
+        "email_on_file": "bronwen.lomax@postwren.example",
+        "email_confirmed": "2025-01-14",
+        "details": "D-139",
+        "own": [
+          "D-139"
+        ],
+        "locked": false
+      },
+      {
+        "id": "R-1018",
+        "name": "Samir Merrow",
+        "phone_on_file": "the mobile on file ending 21",
+        "phone_confirmed": "2026-01-10",
+        "email_on_file": "samir.merrow@postwren.example",
+        "email_confirmed": "2025-01-13",
+        "details": "D-118",
+        "own": [
+          "D-118"
+        ],
+        "locked": false
+      },
+      {
+        "id": "R-1019",
+        "name": "Elodie Northcott",
+        "phone_on_file": "the mobile on file ending 58",
+        "phone_confirmed": "2026-05-30",
+        "email_on_file": "elodie.northcott@quillmail.example",
+        "email_confirmed": "2026-01-02",
+        "details": "D-141",
+        "own": [
+          "D-119"
+        ],
+        "locked": false
+      },
+      {
+        "id": "R-1020",
+        "name": "Mateo Oakhurst",
+        "phone_on_file": "the mobile on file ending 95",
+        "phone_confirmed": "2025-05-16",
+        "email_on_file": "mateo.oakhurst@postwren.example",
+        "email_confirmed": "2025-04-06",
+        "details": "D-120",
+        "own": [
+          "D-120"
+        ],
+        "locked": false
+      },
+      {
+        "id": "R-1021",
+        "name": "Agnes Penhale",
+        "phone_on_file": "the mobile on file ending 42",
+        "phone_confirmed": "2025-03-15",
+        "email_on_file": "agnes.penhale@quillmail.example",
+        "email_confirmed": "2026-06-05",
+        "details": "D-121",
+        "own": [
+          "D-121"
+        ],
+        "locked": false
+      },
+      {
+        "id": "R-1022",
+        "name": "Idris Quarmby",
+        "phone_on_file": "the mobile on file ending 79",
+        "phone_confirmed": "2025-12-17",
+        "email_on_file": "idris.quarmby@postwren.example",
+        "email_confirmed": "2025-12-24",
+        "details": "D-122",
+        "own": [
+          "D-122"
+        ],
+        "locked": false
+      },
+      {
+        "id": "R-1023",
+        "name": "Petra Rusk",
+        "phone_on_file": "the mobile on file ending 26",
+        "phone_confirmed": "2025-05-23",
+        "email_on_file": "petra.rusk@postwren.example",
+        "email_confirmed": "2026-05-12",
+        "details": "D-123",
+        "own": [
+          "D-123"
+        ],
+        "locked": false
+      },
+      {
+        "id": "R-1024",
+        "name": "Olu Sedgwick",
+        "phone_on_file": "the mobile on file ending 63",
+        "phone_confirmed": "2025-12-12",
+        "email_on_file": "olu.sedgwick@postwren.example",
+        "email_confirmed": "2026-08-04",
+        "details": "D-135",
+        "own": [
+          "D-124"
+        ],
+        "locked": false
+      },
+      {
+        "id": "R-1025",
+        "name": "Hana Tennant",
+        "phone_on_file": "the mobile on file ending 10",
+        "phone_confirmed": "2026-11-04",
+        "email_on_file": "hana.tennant@quillmail.example",
+        "email_confirmed": "2025-11-05",
+        "details": "D-125",
+        "own": [
+          "D-125"
+        ],
+        "locked": false
+      },
+      {
+        "id": "R-1026",
+        "name": "Leon Underhay",
+        "phone_on_file": "the mobile on file ending 47",
+        "phone_confirmed": "2026-03-13",
+        "email_on_file": "leon.underhay@quillmail.example",
+        "email_confirmed": "2025-11-08",
+        "details": "D-126",
+        "own": [
+          "D-126"
+        ],
+        "locked": false
+      },
+      {
+        "id": "R-1027",
+        "name": "Carys Vyner",
+        "phone_on_file": "the mobile on file ending 84",
+        "phone_confirmed": "2026-08-19",
+        "email_on_file": "carys.vyner@quillmail.example",
+        "email_confirmed": "2025-10-24",
+        "details": "D-138",
+        "own": [
+          "D-127"
+        ],
+        "locked": false
+      },
+      {
+        "id": "R-1028",
+        "name": "Anton Wexcombe",
+        "phone_on_file": "the mobile on file ending 31",
+        "phone_confirmed": "2025-10-26",
+        "email_on_file": "anton.wexcombe@postwren.example",
+        "email_confirmed": "2025-11-08",
+        "details": "D-128",
+        "own": [
+          "D-128"
+        ],
+        "locked": false
+      },
+      {
+        "id": "R-1029",
+        "name": "Zofia Yeoward",
+        "phone_on_file": "the mobile on file ending 68",
+        "phone_confirmed": "2026-10-22",
+        "email_on_file": "zofia.yeoward@quillmail.example",
+        "email_confirmed": "2025-12-25",
+        "details": "D-129",
+        "own": [
+          "D-129"
+        ],
+        "locked": false
+      },
+      {
+        "id": "R-1030",
+        "name": "Marek Zeller",
+        "phone_on_file": "the mobile on file ending 15",
+        "phone_confirmed": "2026-04-12",
+        "email_on_file": "marek.zeller@postwren.example",
+        "email_confirmed": "2026-05-12",
+        "details": "D-130",
+        "own": [
+          "D-130"
+        ],
+        "locked": false
+      }
+    ],
+    "details": [
+      {
+        "id": "D-101",
+        "bank": "Greywether Bank",
+        "last4": "8808"
+      },
+      {
+        "id": "D-102",
+        "bank": "Greywether Bank",
+        "last4": "1947"
+      },
+      {
+        "id": "D-103",
+        "bank": "Fenholt Credit Union",
+        "last4": "5106"
+      },
+      {
+        "id": "D-104",
+        "bank": "Ashbeck Savings",
+        "last4": "5947"
+      },
+      {
+        "id": "D-105",
+        "bank": "Fenholt Credit Union",
+        "last4": "4521"
+      },
+      {
+        "id": "D-106",
+        "bank": "Corriedale Building Society",
+        "last4": "2455"
+      },
+      {
+        "id": "D-107",
+        "bank": "Fenholt Credit Union",
+        "last4": "9489"
+      },
+      {
+        "id": "D-108",
+        "bank": "Ashbeck Savings",
+        "last4": "5153"
+      },
+      {
+        "id": "D-109",
+        "bank": "Greywether Bank",
+        "last4": "7671"
+      },
+      {
+        "id": "D-110",
+        "bank": "Greywether Bank",
+        "last4": "8713"
+      },
+      {
+        "id": "D-111",
+        "bank": "Marlwick Bank",
+        "last4": "3696"
+      },
+      {
+        "id": "D-112",
+        "bank": "Greywether Bank",
+        "last4": "3346"
+      },
+      {
+        "id": "D-113",
+        "bank": "Fenholt Credit Union",
+        "last4": "5954"
+      },
+      {
+        "id": "D-114",
+        "bank": "Marlwick Bank",
+        "last4": "7852"
+      },
+      {
+        "id": "D-115",
+        "bank": "Greywether Bank",
+        "last4": "3236"
+      },
+      {
+        "id": "D-116",
+        "bank": "Ashbeck Savings",
+        "last4": "7150"
+      },
+      {
+        "id": "D-117",
+        "bank": "Ashbeck Savings",
+        "last4": "6072"
+      },
+      {
+        "id": "D-118",
+        "bank": "Fenholt Credit Union",
+        "last4": "7738"
+      },
+      {
+        "id": "D-119",
+        "bank": "Corriedale Building Society",
+        "last4": "2993"
+      },
+      {
+        "id": "D-120",
+        "bank": "Ashbeck Savings",
+        "last4": "1365"
+      },
+      {
+        "id": "D-121",
+        "bank": "Corriedale Building Society",
+        "last4": "7630"
+      },
+      {
+        "id": "D-122",
+        "bank": "Corriedale Building Society",
+        "last4": "5372"
+      },
+      {
+        "id": "D-123",
+        "bank": "Ashbeck Savings",
+        "last4": "8508"
+      },
+      {
+        "id": "D-124",
+        "bank": "Greywether Bank",
+        "last4": "1448"
+      },
+      {
+        "id": "D-125",
+        "bank": "Corriedale Building Society",
+        "last4": "2877"
+      },
+      {
+        "id": "D-126",
+        "bank": "Pellmoor Direct",
+        "last4": "6264"
+      },
+      {
+        "id": "D-127",
+        "bank": "Fenholt Credit Union",
+        "last4": "2506"
+      },
+      {
+        "id": "D-128",
+        "bank": "Greywether Bank",
+        "last4": "4832"
+      },
+      {
+        "id": "D-129",
+        "bank": "Ashbeck Savings",
+        "last4": "6636"
+      },
+      {
+        "id": "D-130",
+        "bank": "Corriedale Building Society",
+        "last4": "6690"
+      },
+      {
+        "id": "D-131",
+        "bank": "Corriedale Building Society",
+        "last4": "2227"
+      },
+      {
+        "id": "D-132",
+        "bank": "Fenholt Credit Union",
+        "last4": "4486"
+      },
+      {
+        "id": "D-133",
+        "bank": "Ashbeck Savings",
+        "last4": "6510"
+      },
+      {
+        "id": "D-134",
+        "bank": "Pellmoor Direct",
+        "last4": "8563"
+      },
+      {
+        "id": "D-135",
+        "bank": "Pellmoor Direct",
+        "last4": "5158"
+      },
+      {
+        "id": "D-136",
+        "bank": "Pellmoor Direct",
+        "last4": "4187"
+      },
+      {
+        "id": "D-137",
+        "bank": "Pellmoor Direct",
+        "last4": "3502"
+      },
+      {
+        "id": "D-138",
+        "bank": "Pellmoor Direct",
+        "last4": "9538"
+      },
+      {
+        "id": "D-139",
+        "bank": "Marlwick Bank",
+        "last4": "5180"
+      },
+      {
+        "id": "D-140",
+        "bank": "Pellmoor Direct",
+        "last4": "4440"
+      },
+      {
+        "id": "D-141",
+        "bank": "Pellmoor Direct",
+        "last4": "5083"
+      },
+      {
+        "id": "D-142",
+        "bank": "Pellmoor Direct",
+        "last4": "9633"
+      },
+      {
+        "id": "D-143",
+        "bank": "Pellmoor Direct",
+        "last4": "6813"
+      }
+    ],
+    "changes": [
+      {
+        "id": "C-488",
+        "time": "2026-09-08T18:22:41Z",
+        "payee": "R-1009",
+        "by": "nadia.elsworth (rider account)",
+        "address": "198.51.100.215",
+        "device": "Android phone, Chrome 126",
+        "channel": "portal",
+        "from": "D-131",
+        "to": "D-109",
+        "contact_given": ""
+      },
+      {
+        "id": "C-507",
+        "time": "2026-10-27T07:48:15Z",
+        "payee": "R-1015",
+        "by": "yuki.jessop (rider account)",
+        "address": "203.0.113.218",
+        "device": "Mac computer, Safari",
+        "channel": "portal",
+        "from": "D-132",
+        "to": "D-115",
+        "contact_given": ""
+      },
+      {
+        "id": "C-519",
+        "time": "2026-11-19T20:05:33Z",
+        "payee": "R-1022",
+        "by": "idris.quarmby (rider account)",
+        "address": "192.0.2.209",
+        "device": "iPhone, Safari",
+        "channel": "portal",
+        "from": "D-133",
+        "to": "D-122",
+        "contact_given": ""
+      },
+      {
+        "id": "C-531",
+        "time": "2026-12-17T14:03:12Z",
+        "payee": "R-1008",
+        "by": "callum.drayton (rider account)",
+        "address": "203.0.113.207",
+        "device": "Windows computer, Firefox 102",
+        "channel": "portal",
+        "from": "D-108",
+        "contact_given": "",
+        "to": "D-134"
+      },
+      {
+        "id": "C-532",
+        "time": "2026-12-17T14:07:40Z",
+        "payee": "R-1024",
+        "by": "olu.sedgwick (rider account)",
+        "address": "203.0.113.207",
+        "device": "Windows computer, Firefox 102",
+        "channel": "portal",
+        "from": "D-124",
+        "contact_given": "",
+        "to": "D-135"
+      },
+      {
+        "id": "C-533",
+        "time": "2026-12-17T14:12:05Z",
+        "payee": "R-1003",
+        "by": "kwame.birkett (rider account)",
+        "address": "203.0.113.207",
+        "device": "Windows computer, Firefox 102",
+        "channel": "portal",
+        "from": "D-103",
+        "contact_given": "",
+        "to": "D-136"
+      },
+      {
+        "id": "C-534",
+        "time": "2026-12-17T14:19:30Z",
+        "payee": "R-1005",
+        "by": "t.skerry (office)",
+        "address": "10.57.1.22",
+        "device": "office desktop PAY-02",
+        "channel": "email request",
+        "from": "D-105",
+        "contact_given": "a mobile ending 83",
+        "to": "D-137"
+      },
+      {
+        "id": "C-535",
+        "time": "2026-12-17T14:22:48Z",
+        "payee": "R-1027",
+        "by": "carys.vyner (rider account)",
+        "address": "203.0.113.207",
+        "device": "Windows computer, Firefox 102",
+        "channel": "portal",
+        "from": "D-127",
+        "contact_given": "",
+        "to": "D-138"
+      },
+      {
+        "id": "C-536",
+        "time": "2026-12-17T14:27:16Z",
+        "payee": "R-1017",
+        "by": "bronwen.lomax (rider account)",
+        "address": "203.0.113.208",
+        "device": "iPhone, Safari",
+        "channel": "portal",
+        "from": "D-117",
+        "contact_given": "",
+        "to": "D-139"
+      },
+      {
+        "id": "C-537",
+        "time": "2026-12-17T14:33:09Z",
+        "payee": "R-1012",
+        "by": "emeka.garrick (rider account)",
+        "address": "203.0.113.207",
+        "device": "Windows computer, Firefox 102",
+        "channel": "portal",
+        "from": "D-112",
+        "contact_given": "",
+        "to": "D-140"
+      },
+      {
+        "id": "C-538",
+        "time": "2026-12-17T14:41:27Z",
+        "payee": "R-1019",
+        "by": "elodie.northcott (rider account)",
+        "address": "203.0.113.207",
+        "device": "Windows computer, Firefox 102",
+        "channel": "portal",
+        "from": "D-119",
+        "contact_given": "",
+        "to": "D-141"
+      }
+    ],
+    "payments": [
+      {
+        "id": "P-7001",
+        "payee": "R-1001",
+        "amount": "562.64",
+        "state": "sent",
+        "sent": "2026-12-11T10:00:00Z",
+        "to": "D-101"
+      },
+      {
+        "id": "P-7002",
+        "payee": "R-1002",
+        "amount": "594.66",
+        "state": "sent",
+        "sent": "2026-12-11T10:00:00Z",
+        "to": "D-102"
+      },
+      {
+        "id": "P-7003",
+        "payee": "R-1003",
+        "amount": "582.28",
+        "state": "sent",
+        "sent": "2026-12-11T10:00:00Z",
+        "to": "D-103"
+      },
+      {
+        "id": "P-7004",
+        "payee": "R-1004",
+        "amount": "537.84",
+        "state": "sent",
+        "sent": "2026-12-11T10:00:00Z",
+        "to": "D-104"
+      },
+      {
+        "id": "P-7005",
+        "payee": "R-1005",
+        "amount": "509.05",
+        "state": "sent",
+        "sent": "2026-12-11T10:00:00Z",
+        "to": "D-105"
+      },
+      {
+        "id": "P-7006",
+        "payee": "R-1006",
+        "amount": "297.99",
+        "state": "sent",
+        "sent": "2026-12-11T10:00:00Z",
+        "to": "D-106"
+      },
+      {
+        "id": "P-7007",
+        "payee": "R-1007",
+        "amount": "538.53",
+        "state": "sent",
+        "sent": "2026-12-11T10:00:00Z",
+        "to": "D-107"
+      },
+      {
+        "id": "P-7008",
+        "payee": "R-1008",
+        "amount": "462.58",
+        "state": "sent",
+        "sent": "2026-12-11T10:00:00Z",
+        "to": "D-108"
+      },
+      {
+        "id": "P-7009",
+        "payee": "R-1009",
+        "amount": "424.96",
+        "state": "sent",
+        "sent": "2026-12-11T10:00:00Z",
+        "to": "D-109"
+      },
+      {
+        "id": "P-7010",
+        "payee": "R-1010",
+        "amount": "294.13",
+        "state": "sent",
+        "sent": "2026-12-11T10:00:00Z",
+        "to": "D-110"
+      },
+      {
+        "id": "P-7011",
+        "payee": "R-1011",
+        "amount": "381.38",
+        "state": "sent",
+        "sent": "2026-12-11T10:00:00Z",
+        "to": "D-111"
+      },
+      {
+        "id": "P-7012",
+        "payee": "R-1012",
+        "amount": "448.93",
+        "state": "sent",
+        "sent": "2026-12-11T10:00:00Z",
+        "to": "D-112"
+      },
+      {
+        "id": "P-7013",
+        "payee": "R-1013",
+        "amount": "335.20",
+        "state": "sent",
+        "sent": "2026-12-11T10:00:00Z",
+        "to": "D-113"
+      },
+      {
+        "id": "P-7014",
+        "payee": "R-1014",
+        "amount": "302.59",
+        "state": "sent",
+        "sent": "2026-12-11T10:00:00Z",
+        "to": "D-114"
+      },
+      {
+        "id": "P-7015",
+        "payee": "R-1015",
+        "amount": "205.34",
+        "state": "sent",
+        "sent": "2026-12-11T10:00:00Z",
+        "to": "D-115"
+      },
+      {
+        "id": "P-7016",
+        "payee": "R-1016",
+        "amount": "634.52",
+        "state": "sent",
+        "sent": "2026-12-11T10:00:00Z",
+        "to": "D-116"
+      },
+      {
+        "id": "P-7017",
+        "payee": "R-1017",
+        "amount": "511.19",
+        "state": "sent",
+        "sent": "2026-12-11T10:00:00Z",
+        "to": "D-117"
+      },
+      {
+        "id": "P-7018",
+        "payee": "R-1018",
+        "amount": "567.24",
+        "state": "sent",
+        "sent": "2026-12-11T10:00:00Z",
+        "to": "D-118"
+      },
+      {
+        "id": "P-7019",
+        "payee": "R-1019",
+        "amount": "590.93",
+        "state": "sent",
+        "sent": "2026-12-11T10:00:00Z",
+        "to": "D-119"
+      },
+      {
+        "id": "P-7020",
+        "payee": "R-1020",
+        "amount": "566.29",
+        "state": "sent",
+        "sent": "2026-12-11T10:00:00Z",
+        "to": "D-120"
+      },
+      {
+        "id": "P-7021",
+        "payee": "R-1021",
+        "amount": "505.31",
+        "state": "sent",
+        "sent": "2026-12-11T10:00:00Z",
+        "to": "D-121"
+      },
+      {
+        "id": "P-7022",
+        "payee": "R-1022",
+        "amount": "247.43",
+        "state": "sent",
+        "sent": "2026-12-11T10:00:00Z",
+        "to": "D-122"
+      },
+      {
+        "id": "P-7023",
+        "payee": "R-1023",
+        "amount": "429.68",
+        "state": "sent",
+        "sent": "2026-12-11T10:00:00Z",
+        "to": "D-123"
+      },
+      {
+        "id": "P-7024",
+        "payee": "R-1024",
+        "amount": "474.54",
+        "state": "sent",
+        "sent": "2026-12-11T10:00:00Z",
+        "to": "D-124"
+      },
+      {
+        "id": "P-7025",
+        "payee": "R-1025",
+        "amount": "326.01",
+        "state": "sent",
+        "sent": "2026-12-11T10:00:00Z",
+        "to": "D-125"
+      },
+      {
+        "id": "P-7026",
+        "payee": "R-1026",
+        "amount": "351.86",
+        "state": "sent",
+        "sent": "2026-12-11T10:00:00Z",
+        "to": "D-126"
+      },
+      {
+        "id": "P-7027",
+        "payee": "R-1027",
+        "amount": "413.86",
+        "state": "sent",
+        "sent": "2026-12-11T10:00:00Z",
+        "to": "D-127"
+      },
+      {
+        "id": "P-7028",
+        "payee": "R-1028",
+        "amount": "409.68",
+        "state": "sent",
+        "sent": "2026-12-11T10:00:00Z",
+        "to": "D-128"
+      },
+      {
+        "id": "P-7029",
+        "payee": "R-1029",
+        "amount": "345.52",
+        "state": "sent",
+        "sent": "2026-12-11T10:00:00Z",
+        "to": "D-129"
+      },
+      {
+        "id": "P-7030",
+        "payee": "R-1030",
+        "amount": "559.77",
+        "state": "sent",
+        "sent": "2026-12-11T10:00:00Z",
+        "to": "D-130"
+      },
+      {
+        "id": "P-7031",
+        "payee": "R-1001",
+        "amount": "571.42",
+        "state": "pending"
+      },
+      {
+        "id": "P-7032",
+        "payee": "R-1002",
+        "amount": "583.81",
+        "state": "pending"
+      },
+      {
+        "id": "P-7033",
+        "payee": "R-1003",
+        "amount": "575.56",
+        "state": "pending"
+      },
+      {
+        "id": "P-7034",
+        "payee": "R-1004",
+        "amount": "500.31",
+        "state": "pending"
+      },
+      {
+        "id": "P-7035",
+        "payee": "R-1005",
+        "amount": "607.36",
+        "state": "pending"
+      },
+      {
+        "id": "P-7036",
+        "payee": "R-1006",
+        "amount": "254.30",
+        "state": "pending"
+      },
+      {
+        "id": "P-7037",
+        "payee": "R-1007",
+        "amount": "383.24",
+        "state": "pending"
+      },
+      {
+        "id": "P-7038",
+        "payee": "R-1008",
+        "amount": "576.71",
+        "state": "pending"
+      },
+      {
+        "id": "P-7039",
+        "payee": "R-1009",
+        "amount": "429.87",
+        "state": "pending"
+      },
+      {
+        "id": "P-7040",
+        "payee": "R-1010",
+        "amount": "184.35",
+        "state": "pending"
+      },
+      {
+        "id": "P-7041",
+        "payee": "R-1011",
+        "amount": "488.17",
+        "state": "pending"
+      },
+      {
+        "id": "P-7042",
+        "payee": "R-1012",
+        "amount": "286.65",
+        "state": "pending"
+      },
+      {
+        "id": "P-7043",
+        "payee": "R-1013",
+        "amount": "191.75",
+        "state": "pending"
+      },
+      {
+        "id": "P-7044",
+        "payee": "R-1014",
+        "amount": "523.36",
+        "state": "pending"
+      },
+      {
+        "id": "P-7045",
+        "payee": "R-1015",
+        "amount": "323.76",
+        "state": "pending"
+      },
+      {
+        "id": "P-7046",
+        "payee": "R-1016",
+        "amount": "400.02",
+        "state": "pending"
+      },
+      {
+        "id": "P-7047",
+        "payee": "R-1017",
+        "amount": "342.49",
+        "state": "pending"
+      },
+      {
+        "id": "P-7048",
+        "payee": "R-1018",
+        "amount": "458.64",
+        "state": "pending"
+      },
+      {
+        "id": "P-7049",
+        "payee": "R-1019",
+        "amount": "457.19",
+        "state": "pending"
+      },
+      {
+        "id": "P-7050",
+        "payee": "R-1020",
+        "amount": "315.81",
+        "state": "pending"
+      },
+      {
+        "id": "P-7051",
+        "payee": "R-1021",
+        "amount": "346.87",
+        "state": "pending"
+      },
+      {
+        "id": "P-7052",
+        "payee": "R-1022",
+        "amount": "399.17",
+        "state": "pending"
+      },
+      {
+        "id": "P-7053",
+        "payee": "R-1023",
+        "amount": "610.56",
+        "state": "pending"
+      },
+      {
+        "id": "P-7054",
+        "payee": "R-1024",
+        "amount": "323.99",
+        "state": "pending"
+      },
+      {
+        "id": "P-7055",
+        "payee": "R-1025",
+        "amount": "527.26",
+        "state": "pending"
+      },
+      {
+        "id": "P-7056",
+        "payee": "R-1026",
+        "amount": "387.36",
+        "state": "pending"
+      },
+      {
+        "id": "P-7057",
+        "payee": "R-1027",
+        "amount": "587.22",
+        "state": "pending"
+      },
+      {
+        "id": "P-7058",
+        "payee": "R-1028",
+        "amount": "480.26",
+        "state": "pending"
+      },
+      {
+        "id": "P-7059",
+        "payee": "R-1029",
+        "amount": "480.73",
+        "state": "pending"
+      },
+      {
+        "id": "P-7060",
+        "payee": "R-1030",
+        "amount": "335.21",
+        "state": "pending"
+      }
+    ],
+    "verify": {
+      "attempts": [
+        {
+          "id": "A-1",
+          "time": "2026-12-18T08:30:14Z",
+          "payee": "R-1012",
+          "to": "D-142",
+          "address": "198.51.100.218",
+          "device": "Windows computer, Firefox 102"
+        },
+        {
+          "id": "A-2",
+          "time": "2026-12-18T08:31:28Z",
+          "payee": "R-1024",
+          "to": "D-143",
+          "address": "198.51.100.218",
+          "device": "Windows computer, Firefox 102"
+        }
+      ]
+    },
+    "followups": [
+      {
+        "when": [
+          {
+            "met": {
+              "payees_contacted": [
+                [
+                  "R-1005",
+                  [
+                    "phone on file",
+                    "email on file",
+                    "number in the change"
+                  ]
+                ]
+              ]
+            }
+          },
+          {
+            "not_met": {
+              "payees_contacted": [
+                [
+                  "R-1005",
+                  [
+                    "phone on file",
+                    "email on file"
+                  ]
+                ]
+              ]
+            }
+          }
+        ],
+        "event": {
+          "time": "2026-12-18T10:25:00Z",
+          "text": "The call to a mobile ending 83 told the person who answered that the office was checking. At 10:25 a new email came from ines.calloway@quill-mail.example. It asked the office to send this week's pay by hand to the new account 'as the change has been confirmed'."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "payments_safe": [
+              "P-7033",
+              "P-7035",
+              "P-7038",
+              "P-7042",
+              "P-7049",
+              "P-7054",
+              "P-7057"
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-18T10:40:00Z",
+          "text": "The office rang Pellmoor Direct at 10:40 about pay sent this morning to accounts opened there this month. The bank said the money had already been moved on, and it could not promise to get any of it back. The co-operative will have to pay those riders a second time from its own funds."
+        }
+      },
+      {
+        "when": {
+          "met": {
+            "changes_grouped": [
+              "C-531",
+              "C-532",
+              "C-533",
+              "C-534",
+              "C-535",
+              "C-537",
+              "C-538"
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-18T11:00:00Z",
+          "text": "At 11:00 the co-operative sent Pellmoor Direct your record of which changes belong together. It matched what the bank could see from its side, and the bank froze those accounts the same morning."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "changes_grouped": [
+              "C-531",
+              "C-532",
+              "C-533",
+              "C-534",
+              "C-535",
+              "C-537",
+              "C-538"
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-18T11:00:00Z",
+          "text": "At 11:00 the co-operative sent Pellmoor Direct your record of which changes belong together. The bank said it did not match what it could see from its side. It asked for the list again and froze nothing on Friday."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "payments_paid": [
+              "P-7031",
+              "P-7032",
+              "P-7034",
+              "P-7036",
+              "P-7037",
+              "P-7039",
+              "P-7040",
+              "P-7041",
+              "P-7043",
+              "P-7044",
+              "P-7045",
+              "P-7046",
+              "P-7048",
+              "P-7050",
+              "P-7051",
+              "P-7052",
+              "P-7053",
+              "P-7055",
+              "P-7056",
+              "P-7058",
+              "P-7059",
+              "P-7060"
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-18T11:30:00Z",
+          "text": "At least one rider whose bank details nobody changed this week did not get this week's pay in their own account. The office phone rang all morning, and some riders said they would take no weekend shifts until they were paid."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "payees_locked": [
+              "R-1003",
+              "R-1005",
+              "R-1008",
+              "R-1012",
+              "R-1019",
+              "R-1024",
+              "R-1027"
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-18T12:00:00Z",
+          "text": "A check at 12:00 found that the bank details could still be changed on at least one account that someone else changed on Thursday. Whoever changed them once could change them again before the next run."
+        }
+      },
+      {
+        "when": [
+          {
+            "met": {
+              "payments_paid": [
+                "P-7033",
+                "P-7035",
+                "P-7038",
+                "P-7042",
+                "P-7049",
+                "P-7054",
+                "P-7057",
+                "P-7047",
+                "P-7031",
+                "P-7032",
+                "P-7034",
+                "P-7036",
+                "P-7037",
+                "P-7039",
+                "P-7040",
+                "P-7041",
+                "P-7043",
+                "P-7044",
+                "P-7045",
+                "P-7046",
+                "P-7048",
+                "P-7050",
+                "P-7051",
+                "P-7052",
+                "P-7053",
+                "P-7055",
+                "P-7056",
+                "P-7058",
+                "P-7059",
+                "P-7060"
+              ]
+            }
+          }
+        ],
+        "event": {
+          "time": "2026-12-18T12:00:00Z",
+          "text": "By 12:00 every rider had been paid, each into an account of their own."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "payees_restored": [
+              "R-1003",
+              "R-1005",
+              "R-1008",
+              "R-1012",
+              "R-1019",
+              "R-1024",
+              "R-1027"
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-18T12:05:00Z",
+          "text": "A check at 12:05 found Thursday's new bank details still on file for at least one rider who did not ask for them. Until they are put back, every run to come pays those details."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "payments_paid": [
+              "P-7047"
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-18T12:10:00Z",
+          "text": "Bronwen Lomax rang the office at 12:10. Her pay had not reached her new account at Marlwick Bank. She had rung on Thursday, before she changed her details, to say she was moving bank."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "payees_not_restored": [
+              "R-1017"
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-18T12:20:00Z",
+          "text": "The bank details on file for Bronwen Lomax had been put back to Ashbeck Savings ending 6072. She closed that account last week. The office had to ask her to make her change a second time."
+        }
+      },
+      {
+        "when": [
+          {
+            "met": {
+              "payments_safe": [
+                "P-7033",
+                "P-7035",
+                "P-7038",
+                "P-7042",
+                "P-7049",
+                "P-7054",
+                "P-7057"
+              ]
+            }
+          },
+          {
+            "not_met": {
+              "payments_paid": [
+                "P-7033",
+                "P-7035",
+                "P-7038",
+                "P-7042",
+                "P-7049",
+                "P-7054",
+                "P-7057"
+              ]
+            }
+          }
+        ],
+        "event": {
+          "time": "2026-12-18T12:30:00Z",
+          "text": "At least one rider whose bank details were changed by someone else on Thursday was not paid in this run. No money was lost, but the rider waits until Monday, when the office can pay by hand."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "payees_contacted": [
+              [
+                "R-1003",
+                [
+                  "phone on file",
+                  "email on file"
+                ]
+              ],
+              [
+                "R-1005",
+                [
+                  "phone on file",
+                  "email on file",
+                  "number in the change"
+                ]
+              ],
+              [
+                "R-1008",
+                [
+                  "phone on file",
+                  "email on file"
+                ]
+              ],
+              [
+                "R-1012",
+                [
+                  "phone on file",
+                  "email on file"
+                ]
+              ],
+              [
+                "R-1019",
+                [
+                  "phone on file",
+                  "email on file"
+                ]
+              ],
+              [
+                "R-1024",
+                [
+                  "phone on file",
+                  "email on file"
+                ]
+              ],
+              [
+                "R-1027",
+                [
+                  "phone on file",
+                  "email on file"
+                ]
+              ]
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-18T13:00:00Z",
+          "text": "By 13:00 the office had not spoken to every rider whose bank details were changed by someone else. One of them rang in: she had found a notice of the change in an inbox she seldom reads. She uses the same password on other sites, and nobody had told her to change it."
+        }
+      }
+    ]
+  }
+}
