@@ -1,0 +1,3684 @@
+{
+ "id": "quiet_hunt_watersports",
+ "events_file": "events.csv",
+ "network": {
+  "scanner": {
+   "name": "analyst-pc",
+   "ip": "10.93.20.50"
+  },
+  "zones": {
+   "servers": "10.93.10.0/24",
+   "staff": "10.93.20.0/24"
+  },
+  "hosts": [
+   {
+    "name": "hq-files01",
+    "ip": "10.93.10.20",
+    "services": [
+     {
+      "port": 445,
+      "service": "microsoft-ds",
+      "version": ""
+     }
+    ]
+   },
+   {
+    "name": "hq-phones01",
+    "ip": "10.93.10.30",
+    "services": [
+     {
+      "port": 5061,
+      "service": "sip-tls",
+      "version": ""
+     }
+    ]
+   },
+   {
+    "name": "hq-pc-14",
+    "ip": "10.93.20.14",
+    "services": []
+   }
+  ],
+  "rules": [
+   {
+    "id": 10,
+    "action": "allow",
+    "proto": "tcp",
+    "src": "10.93.10.30",
+    "dst": "203.0.113.115",
+    "port": "5061",
+    "comment": "Phone system to the telephone provider",
+    "added": "2024-02-14",
+    "added_by": "t.ibbotson",
+    "hits": 148,
+    "last_hit": "2026-12-17T04:00:17Z"
+   },
+   {
+    "id": 20,
+    "action": "allow",
+    "proto": "tcp",
+    "src": "10.93.10.20",
+    "dst": "192.0.2.116",
+    "port": "443",
+    "comment": "Nightly backup to the off-site store",
+    "added": "2024-02-14",
+    "added_by": "t.ibbotson",
+    "hits": 1036,
+    "last_hit": "2026-12-16T23:30:03Z"
+   },
+   {
+    "id": 30,
+    "action": "allow",
+    "proto": "tcp",
+    "src": "10.93.10.0/24",
+    "dst": "any",
+    "port": "443",
+    "comment": "Servers fetch their updates",
+    "added": "2024-02-14",
+    "added_by": "t.ibbotson",
+    "hits": 307,
+    "last_hit": "2026-12-15T04:19:35Z",
+    "top_sources": [
+     {
+      "src": "10.93.10.20",
+      "hits": 159,
+      "first": "2024-02-20T03:15:04Z",
+      "last": "2026-12-15T04:19:35Z"
+     },
+     {
+      "src": "10.93.10.30",
+      "hits": 148,
+      "first": "2024-02-20T03:40:07Z",
+      "last": "2026-12-15T03:40:07Z"
+     }
+    ]
+   },
+   {
+    "id": 40,
+    "action": "allow",
+    "proto": "tcp",
+    "src": "10.93.10.20",
+    "dst": "198.51.100.119",
+    "port": "22",
+    "comment": "Monthly payroll file to Tallyford Payroll (CHG-0415)",
+    "added": "2026-11-12",
+    "added_by": "t.ibbotson (CHG-0415)",
+    "hits": 1,
+    "last_hit": "2026-11-19T10:05:22Z",
+    "top_sources": [
+     {
+      "src": "10.93.10.20",
+      "hits": 1,
+      "first": "2026-11-19T10:05:22Z",
+      "last": "2026-11-19T10:05:22Z"
+     }
+    ]
+   },
+   {
+    "id": 50,
+    "action": "allow",
+    "proto": "tcp",
+    "src": "10.93.20.0/24",
+    "dst": "any",
+    "port": "443",
+    "comment": "Staff reach the web and the office service",
+    "added": "2024-02-14",
+    "added_by": "t.ibbotson",
+    "hits": 918403,
+    "last_hit": "2026-12-17T08:58:41Z"
+   },
+   {
+    "id": 60,
+    "action": "allow",
+    "proto": "tcp",
+    "src": "10.93.20.0/24",
+    "dst": "10.93.10.20",
+    "port": "445",
+    "comment": "Staff open the shared files",
+    "added": "2024-02-14",
+    "added_by": "t.ibbotson",
+    "hits": 20511,
+    "last_hit": "2026-12-17T08:57:03Z"
+   }
+  ]
+ },
+ "apps": {
+  "now": "2026-12-17T09:00:00Z",
+  "keeps_days": 30,
+  "records_roll_over": false,
+  "permissions": [
+   {
+    "name": "read and write the bookings calendar",
+    "about": "see the bookings calendar and add new bookings to it"
+   },
+   {
+    "name": "send mail as one mailbox",
+    "about": "send mail from one named mailbox, chosen when the permission is given"
+   },
+   {
+    "name": "read one mailbox",
+    "about": "open the mail in one named mailbox, chosen when the permission is given"
+   },
+   {
+    "name": "read every mailbox",
+    "about": "open the mail in every person's mailbox and every shared one"
+   },
+   {
+    "name": "write to the gift ledger",
+    "about": "add gifts to the trust's ledger of gifts"
+   },
+   {
+    "name": "read the staff calendar",
+    "about": "see who is working at which centre and when"
+   }
+  ],
+  "apps": [
+   {
+    "name": "PaddleBook",
+    "publisher": "Jettyline Software",
+    "purpose": "shows free places on the website; each morning it adds the new bookings to the calendar and sends each family a confirmation",
+    "approved_by": "t.ibbotson (IT administrator)",
+    "approved_on": "2024-04-09",
+    "state": "on",
+    "asked_for": [
+     "read and write the bookings calendar",
+     "send mail as one mailbox",
+     "read one mailbox"
+    ],
+    "permissions": [
+     "read and write the bookings calendar",
+     "send mail as one mailbox",
+     "read one mailbox"
+    ],
+    "restricted_to": null,
+    "publisher_range": "192.0.2.122/31",
+    "keys": [
+     {
+      "name": "pb-main",
+      "created": "2024-04-09T10:30:00Z",
+      "created_by": "t.ibbotson (IT administrator)"
+     },
+     {
+      "name": "pb-2",
+      "created": "2026-11-06T23:21:40Z",
+      "created_by": "o.drewett (operations manager)"
+     }
+    ]
+   },
+   {
+    "name": "GiftLedger",
+    "publisher": "Brassfern Giving",
+    "purpose": "each night it reads the gift receipts that reach the donations mailbox and adds them to the ledger",
+    "approved_by": "t.ibbotson (IT administrator)",
+    "approved_on": "2023-09-18",
+    "state": "on",
+    "asked_for": [
+     "read one mailbox",
+     "write to the gift ledger"
+    ],
+    "permissions": [
+     "read one mailbox",
+     "write to the gift ledger"
+    ],
+    "restricted_to": null,
+    "publisher_range": "203.0.113.128/31",
+    "keys": [
+     {
+      "name": "gl-2025",
+      "created": "2025-11-27T11:05:00Z",
+      "created_by": "t.ibbotson (IT administrator)"
+     },
+     {
+      "name": "gl-2026",
+      "created": "2026-11-24T10:12:00Z",
+      "created_by": "t.ibbotson (IT administrator)"
+     }
+    ]
+   },
+   {
+    "name": "MailVault",
+    "publisher": "Stonecellar Archive",
+    "purpose": "each Sunday night it keeps a copy of every mailbox, so that lost mail can be brought back",
+    "approved_by": "t.ibbotson (IT administrator)",
+    "approved_on": "2025-01-13",
+    "state": "on",
+    "asked_for": [
+     "read every mailbox"
+    ],
+    "permissions": [
+     "read every mailbox"
+    ],
+    "restricted_to": null,
+    "publisher_range": "198.51.100.134/31",
+    "keys": [
+     {
+      "name": "mv-main",
+      "created": "2025-01-13T14:20:00Z",
+      "created_by": "t.ibbotson (IT administrator)"
+     }
+    ]
+   },
+   {
+    "name": "RotaBoard",
+    "publisher": "Ferrywise",
+    "purpose": "shows each instructor their sessions for the day on a phone",
+    "approved_by": "t.ibbotson (IT administrator)",
+    "approved_on": "2025-03-03",
+    "state": "on",
+    "asked_for": [
+     "read the staff calendar"
+    ],
+    "permissions": [
+     "read the staff calendar"
+    ],
+    "restricted_to": null,
+    "publisher_range": "192.0.2.136/31",
+    "keys": [
+     {
+      "name": "rb-main",
+      "created": "2025-03-03T09:45:00Z",
+      "created_by": "t.ibbotson (IT administrator)"
+     }
+    ]
+   }
+  ],
+  "signins": [
+   {
+    "id": "S-001",
+    "time": "2026-11-18T02:07:22Z",
+    "app": "PaddleBook",
+    "address": "198.51.100.114",
+    "key": "pb-2",
+    "result": "accepted"
+   },
+   {
+    "id": "S-002",
+    "time": "2026-11-18T03:02:17Z",
+    "app": "GiftLedger",
+    "address": "203.0.113.128",
+    "key": "gl-2025",
+    "result": "accepted"
+   },
+   {
+    "id": "S-003",
+    "time": "2026-11-18T06:30:03Z",
+    "app": "PaddleBook",
+    "address": "192.0.2.122",
+    "key": "pb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-004",
+    "time": "2026-11-18T07:00:01Z",
+    "app": "RotaBoard",
+    "address": "192.0.2.136",
+    "key": "rb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-005",
+    "time": "2026-11-19T03:05:59Z",
+    "app": "GiftLedger",
+    "address": "203.0.113.128",
+    "key": "gl-2025",
+    "result": "accepted"
+   },
+   {
+    "id": "S-006",
+    "time": "2026-11-19T06:30:05Z",
+    "app": "PaddleBook",
+    "address": "192.0.2.122",
+    "key": "pb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-007",
+    "time": "2026-11-19T07:00:01Z",
+    "app": "RotaBoard",
+    "address": "192.0.2.136",
+    "key": "rb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-008",
+    "time": "2026-11-20T02:06:52Z",
+    "app": "PaddleBook",
+    "address": "198.51.100.114",
+    "key": "pb-2",
+    "result": "accepted"
+   },
+   {
+    "id": "S-009",
+    "time": "2026-11-20T03:03:10Z",
+    "app": "GiftLedger",
+    "address": "203.0.113.128",
+    "key": "gl-2025",
+    "result": "accepted"
+   },
+   {
+    "id": "S-010",
+    "time": "2026-11-20T06:30:06Z",
+    "app": "PaddleBook",
+    "address": "192.0.2.122",
+    "key": "pb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-011",
+    "time": "2026-11-20T07:00:04Z",
+    "app": "RotaBoard",
+    "address": "192.0.2.136",
+    "key": "rb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-012",
+    "time": "2026-11-21T02:02:49Z",
+    "app": "PaddleBook",
+    "address": "198.51.100.114",
+    "key": "pb-2",
+    "result": "accepted"
+   },
+   {
+    "id": "S-013",
+    "time": "2026-11-21T03:05:51Z",
+    "app": "GiftLedger",
+    "address": "203.0.113.128",
+    "key": "gl-2025",
+    "result": "accepted"
+   },
+   {
+    "id": "S-014",
+    "time": "2026-11-21T06:30:04Z",
+    "app": "PaddleBook",
+    "address": "192.0.2.122",
+    "key": "pb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-015",
+    "time": "2026-11-22T01:00:07Z",
+    "app": "MailVault",
+    "address": "198.51.100.134",
+    "key": "mv-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-016",
+    "time": "2026-11-22T02:05:56Z",
+    "app": "PaddleBook",
+    "address": "198.51.100.114",
+    "key": "pb-2",
+    "result": "accepted"
+   },
+   {
+    "id": "S-017",
+    "time": "2026-11-22T03:02:12Z",
+    "app": "GiftLedger",
+    "address": "203.0.113.128",
+    "key": "gl-2025",
+    "result": "accepted"
+   },
+   {
+    "id": "S-018",
+    "time": "2026-11-22T06:30:06Z",
+    "app": "PaddleBook",
+    "address": "192.0.2.122",
+    "key": "pb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-019",
+    "time": "2026-11-23T02:06:57Z",
+    "app": "PaddleBook",
+    "address": "198.51.100.114",
+    "key": "pb-2",
+    "result": "accepted"
+   },
+   {
+    "id": "S-020",
+    "time": "2026-11-23T03:03:42Z",
+    "app": "GiftLedger",
+    "address": "203.0.113.128",
+    "key": "gl-2025",
+    "result": "accepted"
+   },
+   {
+    "id": "S-021",
+    "time": "2026-11-23T06:30:04Z",
+    "app": "PaddleBook",
+    "address": "192.0.2.122",
+    "key": "pb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-022",
+    "time": "2026-11-23T07:00:03Z",
+    "app": "RotaBoard",
+    "address": "192.0.2.136",
+    "key": "rb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-023",
+    "time": "2026-11-24T02:03:04Z",
+    "app": "PaddleBook",
+    "address": "198.51.100.114",
+    "key": "pb-2",
+    "result": "accepted"
+   },
+   {
+    "id": "S-024",
+    "time": "2026-11-24T03:05:41Z",
+    "app": "GiftLedger",
+    "address": "203.0.113.128",
+    "key": "gl-2025",
+    "result": "accepted"
+   },
+   {
+    "id": "S-025",
+    "time": "2026-11-24T06:30:08Z",
+    "app": "PaddleBook",
+    "address": "192.0.2.122",
+    "key": "pb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-026",
+    "time": "2026-11-24T07:00:01Z",
+    "app": "RotaBoard",
+    "address": "192.0.2.136",
+    "key": "rb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-027",
+    "time": "2026-11-25T02:06:36Z",
+    "app": "PaddleBook",
+    "address": "198.51.100.114",
+    "key": "pb-2",
+    "result": "accepted"
+   },
+   {
+    "id": "S-028",
+    "time": "2026-11-25T03:06:05Z",
+    "app": "GiftLedger",
+    "address": "203.0.113.128",
+    "key": "gl-2025",
+    "result": "accepted"
+   },
+   {
+    "id": "S-029",
+    "time": "2026-11-25T06:30:06Z",
+    "app": "PaddleBook",
+    "address": "192.0.2.122",
+    "key": "pb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-030",
+    "time": "2026-11-25T07:00:02Z",
+    "app": "RotaBoard",
+    "address": "192.0.2.136",
+    "key": "rb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-031",
+    "time": "2026-11-26T03:04:39Z",
+    "app": "GiftLedger",
+    "address": "203.0.113.128",
+    "key": "gl-2025",
+    "result": "accepted"
+   },
+   {
+    "id": "S-032",
+    "time": "2026-11-26T06:30:08Z",
+    "app": "PaddleBook",
+    "address": "192.0.2.122",
+    "key": "pb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-033",
+    "time": "2026-11-26T07:00:02Z",
+    "app": "RotaBoard",
+    "address": "192.0.2.136",
+    "key": "rb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-034",
+    "time": "2026-11-27T02:04:23Z",
+    "app": "PaddleBook",
+    "address": "198.51.100.114",
+    "key": "pb-2",
+    "result": "accepted"
+   },
+   {
+    "id": "S-035",
+    "time": "2026-11-27T03:03:05Z",
+    "app": "GiftLedger",
+    "address": "203.0.113.128",
+    "key": "gl-2025",
+    "result": "accepted"
+   },
+   {
+    "id": "S-036",
+    "time": "2026-11-27T06:30:03Z",
+    "app": "PaddleBook",
+    "address": "192.0.2.122",
+    "key": "pb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-037",
+    "time": "2026-11-27T07:00:02Z",
+    "app": "RotaBoard",
+    "address": "192.0.2.136",
+    "key": "rb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-038",
+    "time": "2026-11-28T02:02:07Z",
+    "app": "PaddleBook",
+    "address": "198.51.100.114",
+    "key": "pb-2",
+    "result": "accepted"
+   },
+   {
+    "id": "S-039",
+    "time": "2026-11-28T03:04:50Z",
+    "app": "GiftLedger",
+    "address": "203.0.113.128",
+    "key": "gl-2026",
+    "result": "accepted"
+   },
+   {
+    "id": "S-040",
+    "time": "2026-11-28T06:30:08Z",
+    "app": "PaddleBook",
+    "address": "192.0.2.122",
+    "key": "pb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-041",
+    "time": "2026-11-29T01:00:05Z",
+    "app": "MailVault",
+    "address": "198.51.100.134",
+    "key": "mv-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-042",
+    "time": "2026-11-29T02:08:41Z",
+    "app": "PaddleBook",
+    "address": "198.51.100.114",
+    "key": "pb-2",
+    "result": "accepted"
+   },
+   {
+    "id": "S-043",
+    "time": "2026-11-29T03:02:43Z",
+    "app": "GiftLedger",
+    "address": "203.0.113.128",
+    "key": "gl-2026",
+    "result": "accepted"
+   },
+   {
+    "id": "S-044",
+    "time": "2026-11-29T06:30:08Z",
+    "app": "PaddleBook",
+    "address": "192.0.2.122",
+    "key": "pb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-045",
+    "time": "2026-11-30T02:06:20Z",
+    "app": "PaddleBook",
+    "address": "198.51.100.114",
+    "key": "pb-2",
+    "result": "accepted"
+   },
+   {
+    "id": "S-046",
+    "time": "2026-11-30T03:05:00Z",
+    "app": "GiftLedger",
+    "address": "203.0.113.128",
+    "key": "gl-2026",
+    "result": "accepted"
+   },
+   {
+    "id": "S-047",
+    "time": "2026-11-30T06:30:03Z",
+    "app": "PaddleBook",
+    "address": "192.0.2.122",
+    "key": "pb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-048",
+    "time": "2026-11-30T07:00:04Z",
+    "app": "RotaBoard",
+    "address": "192.0.2.136",
+    "key": "rb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-049",
+    "time": "2026-12-01T02:01:38Z",
+    "app": "PaddleBook",
+    "address": "198.51.100.114",
+    "key": "pb-2",
+    "result": "accepted"
+   },
+   {
+    "id": "S-050",
+    "time": "2026-12-01T03:02:46Z",
+    "app": "GiftLedger",
+    "address": "203.0.113.128",
+    "key": "gl-2026",
+    "result": "accepted"
+   },
+   {
+    "id": "S-051",
+    "time": "2026-12-01T06:30:08Z",
+    "app": "PaddleBook",
+    "address": "192.0.2.122",
+    "key": "pb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-052",
+    "time": "2026-12-01T07:00:04Z",
+    "app": "RotaBoard",
+    "address": "192.0.2.136",
+    "key": "rb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-053",
+    "time": "2026-12-02T02:04:51Z",
+    "app": "PaddleBook",
+    "address": "198.51.100.114",
+    "key": "pb-2",
+    "result": "accepted"
+   },
+   {
+    "id": "S-054",
+    "time": "2026-12-02T03:02:55Z",
+    "app": "GiftLedger",
+    "address": "203.0.113.128",
+    "key": "gl-2026",
+    "result": "accepted"
+   },
+   {
+    "id": "S-055",
+    "time": "2026-12-02T06:30:08Z",
+    "app": "PaddleBook",
+    "address": "192.0.2.122",
+    "key": "pb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-056",
+    "time": "2026-12-02T07:00:01Z",
+    "app": "RotaBoard",
+    "address": "192.0.2.136",
+    "key": "rb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-057",
+    "time": "2026-12-03T03:03:41Z",
+    "app": "GiftLedger",
+    "address": "203.0.113.128",
+    "key": "gl-2026",
+    "result": "accepted"
+   },
+   {
+    "id": "S-058",
+    "time": "2026-12-03T06:30:07Z",
+    "app": "PaddleBook",
+    "address": "192.0.2.122",
+    "key": "pb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-059",
+    "time": "2026-12-03T07:00:02Z",
+    "app": "RotaBoard",
+    "address": "192.0.2.136",
+    "key": "rb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-060",
+    "time": "2026-12-04T02:06:41Z",
+    "app": "PaddleBook",
+    "address": "198.51.100.114",
+    "key": "pb-2",
+    "result": "accepted"
+   },
+   {
+    "id": "S-061",
+    "time": "2026-12-04T03:04:30Z",
+    "app": "GiftLedger",
+    "address": "203.0.113.128",
+    "key": "gl-2026",
+    "result": "accepted"
+   },
+   {
+    "id": "S-062",
+    "time": "2026-12-04T06:30:06Z",
+    "app": "PaddleBook",
+    "address": "192.0.2.122",
+    "key": "pb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-063",
+    "time": "2026-12-04T07:00:04Z",
+    "app": "RotaBoard",
+    "address": "192.0.2.136",
+    "key": "rb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-064",
+    "time": "2026-12-05T02:08:52Z",
+    "app": "PaddleBook",
+    "address": "198.51.100.114",
+    "key": "pb-2",
+    "result": "accepted"
+   },
+   {
+    "id": "S-065",
+    "time": "2026-12-05T03:01:33Z",
+    "app": "GiftLedger",
+    "address": "203.0.113.128",
+    "key": "gl-2026",
+    "result": "accepted"
+   },
+   {
+    "id": "S-066",
+    "time": "2026-12-05T06:30:07Z",
+    "app": "PaddleBook",
+    "address": "192.0.2.122",
+    "key": "pb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-067",
+    "time": "2026-12-06T01:00:03Z",
+    "app": "MailVault",
+    "address": "198.51.100.134",
+    "key": "mv-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-068",
+    "time": "2026-12-06T02:09:21Z",
+    "app": "PaddleBook",
+    "address": "198.51.100.114",
+    "key": "pb-2",
+    "result": "accepted"
+   },
+   {
+    "id": "S-069",
+    "time": "2026-12-06T03:02:42Z",
+    "app": "GiftLedger",
+    "address": "203.0.113.128",
+    "key": "gl-2026",
+    "result": "accepted"
+   },
+   {
+    "id": "S-070",
+    "time": "2026-12-06T06:30:02Z",
+    "app": "PaddleBook",
+    "address": "192.0.2.122",
+    "key": "pb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-071",
+    "time": "2026-12-07T02:07:16Z",
+    "app": "PaddleBook",
+    "address": "198.51.100.114",
+    "key": "pb-2",
+    "result": "accepted"
+   },
+   {
+    "id": "S-072",
+    "time": "2026-12-07T03:01:28Z",
+    "app": "GiftLedger",
+    "address": "203.0.113.128",
+    "key": "gl-2026",
+    "result": "accepted"
+   },
+   {
+    "id": "S-073",
+    "time": "2026-12-07T06:30:07Z",
+    "app": "PaddleBook",
+    "address": "192.0.2.122",
+    "key": "pb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-074",
+    "time": "2026-12-07T07:00:05Z",
+    "app": "RotaBoard",
+    "address": "192.0.2.136",
+    "key": "rb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-075",
+    "time": "2026-12-08T02:07:38Z",
+    "app": "PaddleBook",
+    "address": "198.51.100.114",
+    "key": "pb-2",
+    "result": "accepted"
+   },
+   {
+    "id": "S-076",
+    "time": "2026-12-08T03:05:58Z",
+    "app": "GiftLedger",
+    "address": "203.0.113.128",
+    "key": "gl-2026",
+    "result": "accepted"
+   },
+   {
+    "id": "S-077",
+    "time": "2026-12-08T06:30:07Z",
+    "app": "PaddleBook",
+    "address": "192.0.2.122",
+    "key": "pb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-078",
+    "time": "2026-12-08T07:00:03Z",
+    "app": "RotaBoard",
+    "address": "192.0.2.136",
+    "key": "rb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-079",
+    "time": "2026-12-09T03:01:09Z",
+    "app": "GiftLedger",
+    "address": "203.0.113.128",
+    "key": "gl-2026",
+    "result": "accepted"
+   },
+   {
+    "id": "S-080",
+    "time": "2026-12-09T06:30:06Z",
+    "app": "PaddleBook",
+    "address": "192.0.2.122",
+    "key": "pb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-081",
+    "time": "2026-12-09T07:00:04Z",
+    "app": "RotaBoard",
+    "address": "192.0.2.136",
+    "key": "rb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-082",
+    "time": "2026-12-10T02:05:09Z",
+    "app": "PaddleBook",
+    "address": "198.51.100.114",
+    "key": "pb-2",
+    "result": "accepted"
+   },
+   {
+    "id": "S-083",
+    "time": "2026-12-10T03:06:09Z",
+    "app": "GiftLedger",
+    "address": "203.0.113.128",
+    "key": "gl-2026",
+    "result": "accepted"
+   },
+   {
+    "id": "S-084",
+    "time": "2026-12-10T06:30:02Z",
+    "app": "PaddleBook",
+    "address": "192.0.2.122",
+    "key": "pb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-085",
+    "time": "2026-12-10T07:00:05Z",
+    "app": "RotaBoard",
+    "address": "192.0.2.136",
+    "key": "rb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-086",
+    "time": "2026-12-11T02:06:35Z",
+    "app": "PaddleBook",
+    "address": "198.51.100.114",
+    "key": "pb-2",
+    "result": "accepted"
+   },
+   {
+    "id": "S-087",
+    "time": "2026-12-11T03:00:23Z",
+    "app": "GiftLedger",
+    "address": "203.0.113.128",
+    "key": "gl-2026",
+    "result": "accepted"
+   },
+   {
+    "id": "S-088",
+    "time": "2026-12-11T06:30:07Z",
+    "app": "PaddleBook",
+    "address": "192.0.2.122",
+    "key": "pb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-089",
+    "time": "2026-12-11T07:00:05Z",
+    "app": "RotaBoard",
+    "address": "192.0.2.136",
+    "key": "rb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-090",
+    "time": "2026-12-12T02:06:45Z",
+    "app": "PaddleBook",
+    "address": "198.51.100.114",
+    "key": "pb-2",
+    "result": "accepted"
+   },
+   {
+    "id": "S-091",
+    "time": "2026-12-12T03:01:06Z",
+    "app": "GiftLedger",
+    "address": "203.0.113.128",
+    "key": "gl-2026",
+    "result": "accepted"
+   },
+   {
+    "id": "S-092",
+    "time": "2026-12-12T06:30:02Z",
+    "app": "PaddleBook",
+    "address": "192.0.2.122",
+    "key": "pb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-093",
+    "time": "2026-12-13T01:00:03Z",
+    "app": "MailVault",
+    "address": "198.51.100.134",
+    "key": "mv-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-094",
+    "time": "2026-12-13T03:01:24Z",
+    "app": "GiftLedger",
+    "address": "203.0.113.128",
+    "key": "gl-2026",
+    "result": "accepted"
+   },
+   {
+    "id": "S-095",
+    "time": "2026-12-13T06:30:04Z",
+    "app": "PaddleBook",
+    "address": "192.0.2.122",
+    "key": "pb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-096",
+    "time": "2026-12-14T02:04:57Z",
+    "app": "PaddleBook",
+    "address": "198.51.100.114",
+    "key": "pb-2",
+    "result": "accepted"
+   },
+   {
+    "id": "S-097",
+    "time": "2026-12-14T03:01:22Z",
+    "app": "GiftLedger",
+    "address": "203.0.113.128",
+    "key": "gl-2026",
+    "result": "accepted"
+   },
+   {
+    "id": "S-098",
+    "time": "2026-12-14T06:30:02Z",
+    "app": "PaddleBook",
+    "address": "192.0.2.122",
+    "key": "pb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-099",
+    "time": "2026-12-14T07:00:05Z",
+    "app": "RotaBoard",
+    "address": "192.0.2.136",
+    "key": "rb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-100",
+    "time": "2026-12-15T02:06:27Z",
+    "app": "PaddleBook",
+    "address": "198.51.100.114",
+    "key": "pb-2",
+    "result": "accepted"
+   },
+   {
+    "id": "S-101",
+    "time": "2026-12-15T03:05:22Z",
+    "app": "GiftLedger",
+    "address": "203.0.113.128",
+    "key": "gl-2026",
+    "result": "accepted"
+   },
+   {
+    "id": "S-102",
+    "time": "2026-12-15T06:30:07Z",
+    "app": "PaddleBook",
+    "address": "192.0.2.122",
+    "key": "pb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-103",
+    "time": "2026-12-15T07:00:02Z",
+    "app": "RotaBoard",
+    "address": "192.0.2.136",
+    "key": "rb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-104",
+    "time": "2026-12-16T02:04:56Z",
+    "app": "PaddleBook",
+    "address": "198.51.100.114",
+    "key": "pb-2",
+    "result": "accepted"
+   },
+   {
+    "id": "S-105",
+    "time": "2026-12-16T03:02:56Z",
+    "app": "GiftLedger",
+    "address": "203.0.113.128",
+    "key": "gl-2026",
+    "result": "accepted"
+   },
+   {
+    "id": "S-106",
+    "time": "2026-12-16T06:30:02Z",
+    "app": "PaddleBook",
+    "address": "192.0.2.122",
+    "key": "pb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-107",
+    "time": "2026-12-16T07:00:03Z",
+    "app": "RotaBoard",
+    "address": "192.0.2.136",
+    "key": "rb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-108",
+    "time": "2026-12-17T02:05:25Z",
+    "app": "PaddleBook",
+    "address": "198.51.100.114",
+    "key": "pb-2",
+    "result": "accepted"
+   },
+   {
+    "id": "S-109",
+    "time": "2026-12-17T03:05:54Z",
+    "app": "GiftLedger",
+    "address": "203.0.113.128",
+    "key": "gl-2026",
+    "result": "accepted"
+   },
+   {
+    "id": "S-110",
+    "time": "2026-12-17T06:30:06Z",
+    "app": "PaddleBook",
+    "address": "192.0.2.122",
+    "key": "pb-main",
+    "result": "accepted"
+   },
+   {
+    "id": "S-111",
+    "time": "2026-12-17T07:00:05Z",
+    "app": "RotaBoard",
+    "address": "192.0.2.136",
+    "key": "rb-main",
+    "result": "accepted"
+   }
+  ],
+  "activity": [
+   {
+    "signin": "S-001",
+    "time": "2026-11-18T02:07:25Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 3,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-002",
+    "time": "2026-11-18T03:02:21Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 9,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-002",
+    "time": "2026-11-18T03:02:36Z",
+    "what": "wrote gifts to the ledger",
+    "permission": "write to the gift ledger",
+    "count": 9,
+    "detail": ""
+   },
+   {
+    "signin": "S-003",
+    "time": "2026-11-18T06:30:08Z",
+    "what": "read the calendar",
+    "permission": "read and write the bookings calendar",
+    "count": 41,
+    "detail": "the next 14 days"
+   },
+   {
+    "signin": "S-004",
+    "time": "2026-11-18T07:00:04Z",
+    "what": "read the staff calendar",
+    "permission": "read the staff calendar",
+    "count": 12,
+    "detail": ""
+   },
+   {
+    "signin": "S-005",
+    "time": "2026-11-19T03:06:03Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 2,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-005",
+    "time": "2026-11-19T03:06:18Z",
+    "what": "wrote gifts to the ledger",
+    "permission": "write to the gift ledger",
+    "count": 2,
+    "detail": ""
+   },
+   {
+    "signin": "S-006",
+    "time": "2026-11-19T06:30:10Z",
+    "what": "read the calendar",
+    "permission": "read and write the bookings calendar",
+    "count": 18,
+    "detail": "the next 14 days"
+   },
+   {
+    "signin": "S-006",
+    "time": "2026-11-19T06:30:17Z",
+    "what": "wrote bookings",
+    "permission": "read and write the bookings calendar",
+    "count": 1,
+    "detail": ""
+   },
+   {
+    "signin": "S-006",
+    "time": "2026-11-19T06:30:26Z",
+    "what": "sent mail",
+    "permission": "send mail as one mailbox",
+    "count": 1,
+    "detail": "confirmations"
+   },
+   {
+    "signin": "S-007",
+    "time": "2026-11-19T07:00:04Z",
+    "what": "read the staff calendar",
+    "permission": "read the staff calendar",
+    "count": 5,
+    "detail": ""
+   },
+   {
+    "signin": "S-008",
+    "time": "2026-11-20T02:06:55Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 14,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-009",
+    "time": "2026-11-20T03:03:14Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 2,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-009",
+    "time": "2026-11-20T03:03:29Z",
+    "what": "wrote gifts to the ledger",
+    "permission": "write to the gift ledger",
+    "count": 2,
+    "detail": ""
+   },
+   {
+    "signin": "S-010",
+    "time": "2026-11-20T06:30:11Z",
+    "what": "read the calendar",
+    "permission": "read and write the bookings calendar",
+    "count": 22,
+    "detail": "the next 14 days"
+   },
+   {
+    "signin": "S-010",
+    "time": "2026-11-20T06:30:18Z",
+    "what": "wrote bookings",
+    "permission": "read and write the bookings calendar",
+    "count": 3,
+    "detail": ""
+   },
+   {
+    "signin": "S-010",
+    "time": "2026-11-20T06:30:27Z",
+    "what": "sent mail",
+    "permission": "send mail as one mailbox",
+    "count": 3,
+    "detail": "confirmations"
+   },
+   {
+    "signin": "S-011",
+    "time": "2026-11-20T07:00:07Z",
+    "what": "read the staff calendar",
+    "permission": "read the staff calendar",
+    "count": 10,
+    "detail": ""
+   },
+   {
+    "signin": "S-012",
+    "time": "2026-11-21T02:02:52Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 19,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-013",
+    "time": "2026-11-21T03:05:55Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 15,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-013",
+    "time": "2026-11-21T03:06:10Z",
+    "what": "wrote gifts to the ledger",
+    "permission": "write to the gift ledger",
+    "count": 15,
+    "detail": ""
+   },
+   {
+    "signin": "S-014",
+    "time": "2026-11-21T06:30:09Z",
+    "what": "read the calendar",
+    "permission": "read and write the bookings calendar",
+    "count": 61,
+    "detail": "the next 14 days"
+   },
+   {
+    "signin": "S-014",
+    "time": "2026-11-21T06:30:16Z",
+    "what": "wrote bookings",
+    "permission": "read and write the bookings calendar",
+    "count": 1,
+    "detail": ""
+   },
+   {
+    "signin": "S-014",
+    "time": "2026-11-21T06:30:25Z",
+    "what": "sent mail",
+    "permission": "send mail as one mailbox",
+    "count": 1,
+    "detail": "confirmations"
+   },
+   {
+    "signin": "S-015",
+    "time": "2026-11-22T01:00:17Z",
+    "what": "read mail",
+    "permission": "read every mailbox",
+    "count": 1165,
+    "detail": "all 14 mailboxes"
+   },
+   {
+    "signin": "S-016",
+    "time": "2026-11-22T02:05:59Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 11,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-017",
+    "time": "2026-11-22T03:02:16Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 8,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-017",
+    "time": "2026-11-22T03:02:31Z",
+    "what": "wrote gifts to the ledger",
+    "permission": "write to the gift ledger",
+    "count": 8,
+    "detail": ""
+   },
+   {
+    "signin": "S-018",
+    "time": "2026-11-22T06:30:11Z",
+    "what": "read the calendar",
+    "permission": "read and write the bookings calendar",
+    "count": 44,
+    "detail": "the next 14 days"
+   },
+   {
+    "signin": "S-018",
+    "time": "2026-11-22T06:30:18Z",
+    "what": "wrote bookings",
+    "permission": "read and write the bookings calendar",
+    "count": 1,
+    "detail": ""
+   },
+   {
+    "signin": "S-018",
+    "time": "2026-11-22T06:30:27Z",
+    "what": "sent mail",
+    "permission": "send mail as one mailbox",
+    "count": 1,
+    "detail": "confirmations"
+   },
+   {
+    "signin": "S-019",
+    "time": "2026-11-23T02:07:00Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 14,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-020",
+    "time": "2026-11-23T03:03:46Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 4,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-020",
+    "time": "2026-11-23T03:04:01Z",
+    "what": "wrote gifts to the ledger",
+    "permission": "write to the gift ledger",
+    "count": 4,
+    "detail": ""
+   },
+   {
+    "signin": "S-021",
+    "time": "2026-11-23T06:30:09Z",
+    "what": "read the calendar",
+    "permission": "read and write the bookings calendar",
+    "count": 31,
+    "detail": "the next 14 days"
+   },
+   {
+    "signin": "S-021",
+    "time": "2026-11-23T06:30:16Z",
+    "what": "wrote bookings",
+    "permission": "read and write the bookings calendar",
+    "count": 1,
+    "detail": ""
+   },
+   {
+    "signin": "S-021",
+    "time": "2026-11-23T06:30:25Z",
+    "what": "sent mail",
+    "permission": "send mail as one mailbox",
+    "count": 1,
+    "detail": "confirmations"
+   },
+   {
+    "signin": "S-022",
+    "time": "2026-11-23T07:00:06Z",
+    "what": "read the staff calendar",
+    "permission": "read the staff calendar",
+    "count": 12,
+    "detail": ""
+   },
+   {
+    "signin": "S-023",
+    "time": "2026-11-24T02:03:07Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 19,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-024",
+    "time": "2026-11-24T03:05:45Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 7,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-024",
+    "time": "2026-11-24T03:06:00Z",
+    "what": "wrote gifts to the ledger",
+    "permission": "write to the gift ledger",
+    "count": 7,
+    "detail": ""
+   },
+   {
+    "signin": "S-025",
+    "time": "2026-11-24T06:30:13Z",
+    "what": "read the calendar",
+    "permission": "read and write the bookings calendar",
+    "count": 60,
+    "detail": "the next 14 days"
+   },
+   {
+    "signin": "S-025",
+    "time": "2026-11-24T06:30:20Z",
+    "what": "wrote bookings",
+    "permission": "read and write the bookings calendar",
+    "count": 2,
+    "detail": ""
+   },
+   {
+    "signin": "S-025",
+    "time": "2026-11-24T06:30:29Z",
+    "what": "sent mail",
+    "permission": "send mail as one mailbox",
+    "count": 2,
+    "detail": "confirmations"
+   },
+   {
+    "signin": "S-026",
+    "time": "2026-11-24T07:00:04Z",
+    "what": "read the staff calendar",
+    "permission": "read the staff calendar",
+    "count": 4,
+    "detail": ""
+   },
+   {
+    "signin": "S-027",
+    "time": "2026-11-25T02:06:39Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 13,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-028",
+    "time": "2026-11-25T03:06:09Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 14,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-028",
+    "time": "2026-11-25T03:06:24Z",
+    "what": "wrote gifts to the ledger",
+    "permission": "write to the gift ledger",
+    "count": 14,
+    "detail": ""
+   },
+   {
+    "signin": "S-029",
+    "time": "2026-11-25T06:30:11Z",
+    "what": "read the calendar",
+    "permission": "read and write the bookings calendar",
+    "count": 24,
+    "detail": "the next 14 days"
+   },
+   {
+    "signin": "S-029",
+    "time": "2026-11-25T06:30:18Z",
+    "what": "wrote bookings",
+    "permission": "read and write the bookings calendar",
+    "count": 1,
+    "detail": ""
+   },
+   {
+    "signin": "S-029",
+    "time": "2026-11-25T06:30:27Z",
+    "what": "sent mail",
+    "permission": "send mail as one mailbox",
+    "count": 1,
+    "detail": "confirmations"
+   },
+   {
+    "signin": "S-030",
+    "time": "2026-11-25T07:00:05Z",
+    "what": "read the staff calendar",
+    "permission": "read the staff calendar",
+    "count": 7,
+    "detail": ""
+   },
+   {
+    "signin": "S-031",
+    "time": "2026-11-26T03:04:43Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 12,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-031",
+    "time": "2026-11-26T03:04:58Z",
+    "what": "wrote gifts to the ledger",
+    "permission": "write to the gift ledger",
+    "count": 12,
+    "detail": ""
+   },
+   {
+    "signin": "S-032",
+    "time": "2026-11-26T06:30:13Z",
+    "what": "read the calendar",
+    "permission": "read and write the bookings calendar",
+    "count": 48,
+    "detail": "the next 14 days"
+   },
+   {
+    "signin": "S-033",
+    "time": "2026-11-26T07:00:05Z",
+    "what": "read the staff calendar",
+    "permission": "read the staff calendar",
+    "count": 4,
+    "detail": ""
+   },
+   {
+    "signin": "S-034",
+    "time": "2026-11-27T02:04:26Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 5,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-035",
+    "time": "2026-11-27T03:03:09Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 13,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-035",
+    "time": "2026-11-27T03:03:24Z",
+    "what": "wrote gifts to the ledger",
+    "permission": "write to the gift ledger",
+    "count": 13,
+    "detail": ""
+   },
+   {
+    "signin": "S-036",
+    "time": "2026-11-27T06:30:08Z",
+    "what": "read the calendar",
+    "permission": "read and write the bookings calendar",
+    "count": 59,
+    "detail": "the next 14 days"
+   },
+   {
+    "signin": "S-037",
+    "time": "2026-11-27T07:00:05Z",
+    "what": "read the staff calendar",
+    "permission": "read the staff calendar",
+    "count": 10,
+    "detail": ""
+   },
+   {
+    "signin": "S-038",
+    "time": "2026-11-28T02:02:10Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 14,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-039",
+    "time": "2026-11-28T03:04:54Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 6,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-039",
+    "time": "2026-11-28T03:05:09Z",
+    "what": "wrote gifts to the ledger",
+    "permission": "write to the gift ledger",
+    "count": 6,
+    "detail": ""
+   },
+   {
+    "signin": "S-040",
+    "time": "2026-11-28T06:30:13Z",
+    "what": "read the calendar",
+    "permission": "read and write the bookings calendar",
+    "count": 31,
+    "detail": "the next 14 days"
+   },
+   {
+    "signin": "S-040",
+    "time": "2026-11-28T06:30:20Z",
+    "what": "wrote bookings",
+    "permission": "read and write the bookings calendar",
+    "count": 1,
+    "detail": ""
+   },
+   {
+    "signin": "S-040",
+    "time": "2026-11-28T06:30:29Z",
+    "what": "sent mail",
+    "permission": "send mail as one mailbox",
+    "count": 1,
+    "detail": "confirmations"
+   },
+   {
+    "signin": "S-041",
+    "time": "2026-11-29T01:00:15Z",
+    "what": "read mail",
+    "permission": "read every mailbox",
+    "count": 962,
+    "detail": "all 14 mailboxes"
+   },
+   {
+    "signin": "S-042",
+    "time": "2026-11-29T02:08:44Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 9,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-043",
+    "time": "2026-11-29T03:02:47Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 7,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-043",
+    "time": "2026-11-29T03:03:02Z",
+    "what": "wrote gifts to the ledger",
+    "permission": "write to the gift ledger",
+    "count": 7,
+    "detail": ""
+   },
+   {
+    "signin": "S-044",
+    "time": "2026-11-29T06:30:13Z",
+    "what": "read the calendar",
+    "permission": "read and write the bookings calendar",
+    "count": 53,
+    "detail": "the next 14 days"
+   },
+   {
+    "signin": "S-044",
+    "time": "2026-11-29T06:30:20Z",
+    "what": "wrote bookings",
+    "permission": "read and write the bookings calendar",
+    "count": 3,
+    "detail": ""
+   },
+   {
+    "signin": "S-044",
+    "time": "2026-11-29T06:30:29Z",
+    "what": "sent mail",
+    "permission": "send mail as one mailbox",
+    "count": 3,
+    "detail": "confirmations"
+   },
+   {
+    "signin": "S-045",
+    "time": "2026-11-30T02:06:23Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 16,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-046",
+    "time": "2026-11-30T03:05:04Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 4,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-046",
+    "time": "2026-11-30T03:05:19Z",
+    "what": "wrote gifts to the ledger",
+    "permission": "write to the gift ledger",
+    "count": 4,
+    "detail": ""
+   },
+   {
+    "signin": "S-047",
+    "time": "2026-11-30T06:30:08Z",
+    "what": "read the calendar",
+    "permission": "read and write the bookings calendar",
+    "count": 26,
+    "detail": "the next 14 days"
+   },
+   {
+    "signin": "S-047",
+    "time": "2026-11-30T06:30:15Z",
+    "what": "wrote bookings",
+    "permission": "read and write the bookings calendar",
+    "count": 3,
+    "detail": ""
+   },
+   {
+    "signin": "S-047",
+    "time": "2026-11-30T06:30:24Z",
+    "what": "sent mail",
+    "permission": "send mail as one mailbox",
+    "count": 3,
+    "detail": "confirmations"
+   },
+   {
+    "signin": "S-048",
+    "time": "2026-11-30T07:00:07Z",
+    "what": "read the staff calendar",
+    "permission": "read the staff calendar",
+    "count": 10,
+    "detail": ""
+   },
+   {
+    "signin": "S-049",
+    "time": "2026-12-01T02:01:41Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 18,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-050",
+    "time": "2026-12-01T03:02:50Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 5,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-050",
+    "time": "2026-12-01T03:03:05Z",
+    "what": "wrote gifts to the ledger",
+    "permission": "write to the gift ledger",
+    "count": 5,
+    "detail": ""
+   },
+   {
+    "signin": "S-051",
+    "time": "2026-12-01T06:30:13Z",
+    "what": "read the calendar",
+    "permission": "read and write the bookings calendar",
+    "count": 46,
+    "detail": "the next 14 days"
+   },
+   {
+    "signin": "S-051",
+    "time": "2026-12-01T06:30:20Z",
+    "what": "wrote bookings",
+    "permission": "read and write the bookings calendar",
+    "count": 1,
+    "detail": ""
+   },
+   {
+    "signin": "S-051",
+    "time": "2026-12-01T06:30:29Z",
+    "what": "sent mail",
+    "permission": "send mail as one mailbox",
+    "count": 1,
+    "detail": "confirmations"
+   },
+   {
+    "signin": "S-052",
+    "time": "2026-12-01T07:00:07Z",
+    "what": "read the staff calendar",
+    "permission": "read the staff calendar",
+    "count": 13,
+    "detail": ""
+   },
+   {
+    "signin": "S-053",
+    "time": "2026-12-02T02:04:54Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 8,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-054",
+    "time": "2026-12-02T03:02:59Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 9,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-054",
+    "time": "2026-12-02T03:03:14Z",
+    "what": "wrote gifts to the ledger",
+    "permission": "write to the gift ledger",
+    "count": 9,
+    "detail": ""
+   },
+   {
+    "signin": "S-055",
+    "time": "2026-12-02T06:30:13Z",
+    "what": "read the calendar",
+    "permission": "read and write the bookings calendar",
+    "count": 62,
+    "detail": "the next 14 days"
+   },
+   {
+    "signin": "S-055",
+    "time": "2026-12-02T06:30:20Z",
+    "what": "wrote bookings",
+    "permission": "read and write the bookings calendar",
+    "count": 1,
+    "detail": ""
+   },
+   {
+    "signin": "S-055",
+    "time": "2026-12-02T06:30:29Z",
+    "what": "sent mail",
+    "permission": "send mail as one mailbox",
+    "count": 1,
+    "detail": "confirmations"
+   },
+   {
+    "signin": "S-056",
+    "time": "2026-12-02T07:00:04Z",
+    "what": "read the staff calendar",
+    "permission": "read the staff calendar",
+    "count": 5,
+    "detail": ""
+   },
+   {
+    "signin": "S-057",
+    "time": "2026-12-03T03:03:45Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 12,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-057",
+    "time": "2026-12-03T03:04:00Z",
+    "what": "wrote gifts to the ledger",
+    "permission": "write to the gift ledger",
+    "count": 12,
+    "detail": ""
+   },
+   {
+    "signin": "S-058",
+    "time": "2026-12-03T06:30:12Z",
+    "what": "read the calendar",
+    "permission": "read and write the bookings calendar",
+    "count": 33,
+    "detail": "the next 14 days"
+   },
+   {
+    "signin": "S-059",
+    "time": "2026-12-03T07:00:05Z",
+    "what": "read the staff calendar",
+    "permission": "read the staff calendar",
+    "count": 4,
+    "detail": ""
+   },
+   {
+    "signin": "S-060",
+    "time": "2026-12-04T02:06:44Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 4,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-061",
+    "time": "2026-12-04T03:04:34Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 6,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-061",
+    "time": "2026-12-04T03:04:49Z",
+    "what": "wrote gifts to the ledger",
+    "permission": "write to the gift ledger",
+    "count": 6,
+    "detail": ""
+   },
+   {
+    "signin": "S-062",
+    "time": "2026-12-04T06:30:11Z",
+    "what": "read the calendar",
+    "permission": "read and write the bookings calendar",
+    "count": 46,
+    "detail": "the next 14 days"
+   },
+   {
+    "signin": "S-062",
+    "time": "2026-12-04T06:30:18Z",
+    "what": "wrote bookings",
+    "permission": "read and write the bookings calendar",
+    "count": 2,
+    "detail": ""
+   },
+   {
+    "signin": "S-062",
+    "time": "2026-12-04T06:30:27Z",
+    "what": "sent mail",
+    "permission": "send mail as one mailbox",
+    "count": 2,
+    "detail": "confirmations"
+   },
+   {
+    "signin": "S-063",
+    "time": "2026-12-04T07:00:07Z",
+    "what": "read the staff calendar",
+    "permission": "read the staff calendar",
+    "count": 9,
+    "detail": ""
+   },
+   {
+    "signin": "S-064",
+    "time": "2026-12-05T02:08:55Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 10,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-065",
+    "time": "2026-12-05T03:01:37Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 14,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-065",
+    "time": "2026-12-05T03:01:52Z",
+    "what": "wrote gifts to the ledger",
+    "permission": "write to the gift ledger",
+    "count": 14,
+    "detail": ""
+   },
+   {
+    "signin": "S-066",
+    "time": "2026-12-05T06:30:12Z",
+    "what": "read the calendar",
+    "permission": "read and write the bookings calendar",
+    "count": 28,
+    "detail": "the next 14 days"
+   },
+   {
+    "signin": "S-066",
+    "time": "2026-12-05T06:30:19Z",
+    "what": "wrote bookings",
+    "permission": "read and write the bookings calendar",
+    "count": 3,
+    "detail": ""
+   },
+   {
+    "signin": "S-066",
+    "time": "2026-12-05T06:30:28Z",
+    "what": "sent mail",
+    "permission": "send mail as one mailbox",
+    "count": 3,
+    "detail": "confirmations"
+   },
+   {
+    "signin": "S-067",
+    "time": "2026-12-06T01:00:13Z",
+    "what": "read mail",
+    "permission": "read every mailbox",
+    "count": 1201,
+    "detail": "all 14 mailboxes"
+   },
+   {
+    "signin": "S-068",
+    "time": "2026-12-06T02:09:24Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 19,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-069",
+    "time": "2026-12-06T03:02:46Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 3,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-069",
+    "time": "2026-12-06T03:03:01Z",
+    "what": "wrote gifts to the ledger",
+    "permission": "write to the gift ledger",
+    "count": 3,
+    "detail": ""
+   },
+   {
+    "signin": "S-070",
+    "time": "2026-12-06T06:30:07Z",
+    "what": "read the calendar",
+    "permission": "read and write the bookings calendar",
+    "count": 33,
+    "detail": "the next 14 days"
+   },
+   {
+    "signin": "S-070",
+    "time": "2026-12-06T06:30:14Z",
+    "what": "wrote bookings",
+    "permission": "read and write the bookings calendar",
+    "count": 1,
+    "detail": ""
+   },
+   {
+    "signin": "S-070",
+    "time": "2026-12-06T06:30:23Z",
+    "what": "sent mail",
+    "permission": "send mail as one mailbox",
+    "count": 1,
+    "detail": "confirmations"
+   },
+   {
+    "signin": "S-071",
+    "time": "2026-12-07T02:07:19Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 14,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-072",
+    "time": "2026-12-07T03:01:32Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 12,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-072",
+    "time": "2026-12-07T03:01:47Z",
+    "what": "wrote gifts to the ledger",
+    "permission": "write to the gift ledger",
+    "count": 12,
+    "detail": ""
+   },
+   {
+    "signin": "S-073",
+    "time": "2026-12-07T06:30:12Z",
+    "what": "read the calendar",
+    "permission": "read and write the bookings calendar",
+    "count": 27,
+    "detail": "the next 14 days"
+   },
+   {
+    "signin": "S-073",
+    "time": "2026-12-07T06:30:19Z",
+    "what": "wrote bookings",
+    "permission": "read and write the bookings calendar",
+    "count": 3,
+    "detail": ""
+   },
+   {
+    "signin": "S-073",
+    "time": "2026-12-07T06:30:28Z",
+    "what": "sent mail",
+    "permission": "send mail as one mailbox",
+    "count": 3,
+    "detail": "confirmations"
+   },
+   {
+    "signin": "S-074",
+    "time": "2026-12-07T07:00:08Z",
+    "what": "read the staff calendar",
+    "permission": "read the staff calendar",
+    "count": 12,
+    "detail": ""
+   },
+   {
+    "signin": "S-075",
+    "time": "2026-12-08T02:07:41Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 11,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-076",
+    "time": "2026-12-08T03:06:02Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 4,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-076",
+    "time": "2026-12-08T03:06:17Z",
+    "what": "wrote gifts to the ledger",
+    "permission": "write to the gift ledger",
+    "count": 4,
+    "detail": ""
+   },
+   {
+    "signin": "S-077",
+    "time": "2026-12-08T06:30:12Z",
+    "what": "read the calendar",
+    "permission": "read and write the bookings calendar",
+    "count": 58,
+    "detail": "the next 14 days"
+   },
+   {
+    "signin": "S-077",
+    "time": "2026-12-08T06:30:19Z",
+    "what": "wrote bookings",
+    "permission": "read and write the bookings calendar",
+    "count": 1,
+    "detail": ""
+   },
+   {
+    "signin": "S-077",
+    "time": "2026-12-08T06:30:28Z",
+    "what": "sent mail",
+    "permission": "send mail as one mailbox",
+    "count": 1,
+    "detail": "confirmations"
+   },
+   {
+    "signin": "S-078",
+    "time": "2026-12-08T07:00:06Z",
+    "what": "read the staff calendar",
+    "permission": "read the staff calendar",
+    "count": 14,
+    "detail": ""
+   },
+   {
+    "signin": "S-079",
+    "time": "2026-12-09T03:01:13Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 15,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-079",
+    "time": "2026-12-09T03:01:28Z",
+    "what": "wrote gifts to the ledger",
+    "permission": "write to the gift ledger",
+    "count": 15,
+    "detail": ""
+   },
+   {
+    "signin": "S-080",
+    "time": "2026-12-09T06:30:11Z",
+    "what": "read the calendar",
+    "permission": "read and write the bookings calendar",
+    "count": 59,
+    "detail": "the next 14 days"
+   },
+   {
+    "signin": "S-080",
+    "time": "2026-12-09T06:30:18Z",
+    "what": "wrote bookings",
+    "permission": "read and write the bookings calendar",
+    "count": 1,
+    "detail": ""
+   },
+   {
+    "signin": "S-080",
+    "time": "2026-12-09T06:30:27Z",
+    "what": "sent mail",
+    "permission": "send mail as one mailbox",
+    "count": 1,
+    "detail": "confirmations"
+   },
+   {
+    "signin": "S-081",
+    "time": "2026-12-09T07:00:07Z",
+    "what": "read the staff calendar",
+    "permission": "read the staff calendar",
+    "count": 11,
+    "detail": ""
+   },
+   {
+    "signin": "S-082",
+    "time": "2026-12-10T02:05:12Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 7,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-083",
+    "time": "2026-12-10T03:06:13Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 12,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-083",
+    "time": "2026-12-10T03:06:28Z",
+    "what": "wrote gifts to the ledger",
+    "permission": "write to the gift ledger",
+    "count": 12,
+    "detail": ""
+   },
+   {
+    "signin": "S-084",
+    "time": "2026-12-10T06:30:07Z",
+    "what": "read the calendar",
+    "permission": "read and write the bookings calendar",
+    "count": 22,
+    "detail": "the next 14 days"
+   },
+   {
+    "signin": "S-084",
+    "time": "2026-12-10T06:30:14Z",
+    "what": "wrote bookings",
+    "permission": "read and write the bookings calendar",
+    "count": 3,
+    "detail": ""
+   },
+   {
+    "signin": "S-084",
+    "time": "2026-12-10T06:30:23Z",
+    "what": "sent mail",
+    "permission": "send mail as one mailbox",
+    "count": 3,
+    "detail": "confirmations"
+   },
+   {
+    "signin": "S-085",
+    "time": "2026-12-10T07:00:08Z",
+    "what": "read the staff calendar",
+    "permission": "read the staff calendar",
+    "count": 10,
+    "detail": ""
+   },
+   {
+    "signin": "S-086",
+    "time": "2026-12-11T02:06:38Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 10,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-087",
+    "time": "2026-12-11T03:00:27Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 16,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-087",
+    "time": "2026-12-11T03:00:42Z",
+    "what": "wrote gifts to the ledger",
+    "permission": "write to the gift ledger",
+    "count": 16,
+    "detail": ""
+   },
+   {
+    "signin": "S-088",
+    "time": "2026-12-11T06:30:12Z",
+    "what": "read the calendar",
+    "permission": "read and write the bookings calendar",
+    "count": 62,
+    "detail": "the next 14 days"
+   },
+   {
+    "signin": "S-088",
+    "time": "2026-12-11T06:30:19Z",
+    "what": "wrote bookings",
+    "permission": "read and write the bookings calendar",
+    "count": 1,
+    "detail": ""
+   },
+   {
+    "signin": "S-088",
+    "time": "2026-12-11T06:30:28Z",
+    "what": "sent mail",
+    "permission": "send mail as one mailbox",
+    "count": 1,
+    "detail": "confirmations"
+   },
+   {
+    "signin": "S-089",
+    "time": "2026-12-11T07:00:08Z",
+    "what": "read the staff calendar",
+    "permission": "read the staff calendar",
+    "count": 6,
+    "detail": ""
+   },
+   {
+    "signin": "S-090",
+    "time": "2026-12-12T02:06:48Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 14,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-091",
+    "time": "2026-12-12T03:01:10Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 6,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-091",
+    "time": "2026-12-12T03:01:25Z",
+    "what": "wrote gifts to the ledger",
+    "permission": "write to the gift ledger",
+    "count": 6,
+    "detail": ""
+   },
+   {
+    "signin": "S-092",
+    "time": "2026-12-12T06:30:07Z",
+    "what": "read the calendar",
+    "permission": "read and write the bookings calendar",
+    "count": 41,
+    "detail": "the next 14 days"
+   },
+   {
+    "signin": "S-092",
+    "time": "2026-12-12T06:30:14Z",
+    "what": "wrote bookings",
+    "permission": "read and write the bookings calendar",
+    "count": 1,
+    "detail": ""
+   },
+   {
+    "signin": "S-092",
+    "time": "2026-12-12T06:30:23Z",
+    "what": "sent mail",
+    "permission": "send mail as one mailbox",
+    "count": 1,
+    "detail": "confirmations"
+   },
+   {
+    "signin": "S-093",
+    "time": "2026-12-13T01:00:13Z",
+    "what": "read mail",
+    "permission": "read every mailbox",
+    "count": 1154,
+    "detail": "all 14 mailboxes"
+   },
+   {
+    "signin": "S-094",
+    "time": "2026-12-13T03:01:28Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 10,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-094",
+    "time": "2026-12-13T03:01:43Z",
+    "what": "wrote gifts to the ledger",
+    "permission": "write to the gift ledger",
+    "count": 10,
+    "detail": ""
+   },
+   {
+    "signin": "S-095",
+    "time": "2026-12-13T06:30:09Z",
+    "what": "read the calendar",
+    "permission": "read and write the bookings calendar",
+    "count": 52,
+    "detail": "the next 14 days"
+   },
+   {
+    "signin": "S-096",
+    "time": "2026-12-14T02:05:00Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 18,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-097",
+    "time": "2026-12-14T03:01:26Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 8,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-097",
+    "time": "2026-12-14T03:01:41Z",
+    "what": "wrote gifts to the ledger",
+    "permission": "write to the gift ledger",
+    "count": 8,
+    "detail": ""
+   },
+   {
+    "signin": "S-098",
+    "time": "2026-12-14T06:30:07Z",
+    "what": "read the calendar",
+    "permission": "read and write the bookings calendar",
+    "count": 26,
+    "detail": "the next 14 days"
+   },
+   {
+    "signin": "S-098",
+    "time": "2026-12-14T06:30:14Z",
+    "what": "wrote bookings",
+    "permission": "read and write the bookings calendar",
+    "count": 1,
+    "detail": ""
+   },
+   {
+    "signin": "S-098",
+    "time": "2026-12-14T06:30:23Z",
+    "what": "sent mail",
+    "permission": "send mail as one mailbox",
+    "count": 1,
+    "detail": "confirmations"
+   },
+   {
+    "signin": "S-099",
+    "time": "2026-12-14T07:00:08Z",
+    "what": "read the staff calendar",
+    "permission": "read the staff calendar",
+    "count": 11,
+    "detail": ""
+   },
+   {
+    "signin": "S-100",
+    "time": "2026-12-15T02:06:30Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 6,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-101",
+    "time": "2026-12-15T03:05:26Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 15,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-101",
+    "time": "2026-12-15T03:05:41Z",
+    "what": "wrote gifts to the ledger",
+    "permission": "write to the gift ledger",
+    "count": 15,
+    "detail": ""
+   },
+   {
+    "signin": "S-102",
+    "time": "2026-12-15T06:30:12Z",
+    "what": "read the calendar",
+    "permission": "read and write the bookings calendar",
+    "count": 45,
+    "detail": "the next 14 days"
+   },
+   {
+    "signin": "S-102",
+    "time": "2026-12-15T06:30:19Z",
+    "what": "wrote bookings",
+    "permission": "read and write the bookings calendar",
+    "count": 3,
+    "detail": ""
+   },
+   {
+    "signin": "S-102",
+    "time": "2026-12-15T06:30:28Z",
+    "what": "sent mail",
+    "permission": "send mail as one mailbox",
+    "count": 3,
+    "detail": "confirmations"
+   },
+   {
+    "signin": "S-103",
+    "time": "2026-12-15T07:00:05Z",
+    "what": "read the staff calendar",
+    "permission": "read the staff calendar",
+    "count": 9,
+    "detail": ""
+   },
+   {
+    "signin": "S-104",
+    "time": "2026-12-16T02:04:59Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 7,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-105",
+    "time": "2026-12-16T03:03:00Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 9,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-105",
+    "time": "2026-12-16T03:03:15Z",
+    "what": "wrote gifts to the ledger",
+    "permission": "write to the gift ledger",
+    "count": 9,
+    "detail": ""
+   },
+   {
+    "signin": "S-106",
+    "time": "2026-12-16T06:30:07Z",
+    "what": "read the calendar",
+    "permission": "read and write the bookings calendar",
+    "count": 41,
+    "detail": "the next 14 days"
+   },
+   {
+    "signin": "S-106",
+    "time": "2026-12-16T06:30:14Z",
+    "what": "wrote bookings",
+    "permission": "read and write the bookings calendar",
+    "count": 2,
+    "detail": ""
+   },
+   {
+    "signin": "S-106",
+    "time": "2026-12-16T06:30:23Z",
+    "what": "sent mail",
+    "permission": "send mail as one mailbox",
+    "count": 2,
+    "detail": "confirmations"
+   },
+   {
+    "signin": "S-107",
+    "time": "2026-12-16T07:00:06Z",
+    "what": "read the staff calendar",
+    "permission": "read the staff calendar",
+    "count": 7,
+    "detail": ""
+   },
+   {
+    "signin": "S-108",
+    "time": "2026-12-17T02:05:28Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 9,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-109",
+    "time": "2026-12-17T03:05:58Z",
+    "what": "read mail",
+    "permission": "read one mailbox",
+    "count": 4,
+    "detail": "new messages since the last read"
+   },
+   {
+    "signin": "S-109",
+    "time": "2026-12-17T03:06:13Z",
+    "what": "wrote gifts to the ledger",
+    "permission": "write to the gift ledger",
+    "count": 4,
+    "detail": ""
+   },
+   {
+    "signin": "S-110",
+    "time": "2026-12-17T06:30:11Z",
+    "what": "read the calendar",
+    "permission": "read and write the bookings calendar",
+    "count": 31,
+    "detail": "the next 14 days"
+   },
+   {
+    "signin": "S-110",
+    "time": "2026-12-17T06:30:18Z",
+    "what": "wrote bookings",
+    "permission": "read and write the bookings calendar",
+    "count": 1,
+    "detail": ""
+   },
+   {
+    "signin": "S-110",
+    "time": "2026-12-17T06:30:27Z",
+    "what": "sent mail",
+    "permission": "send mail as one mailbox",
+    "count": 1,
+    "detail": "confirmations"
+   },
+   {
+    "signin": "S-111",
+    "time": "2026-12-17T07:00:08Z",
+    "what": "read the staff calendar",
+    "permission": "read the staff calendar",
+    "count": 11,
+    "detail": ""
+   }
+  ],
+  "baseline": [
+   {
+    "app": "PaddleBook",
+    "week": "2026-W41",
+    "addresses": [
+     "192.0.2.122"
+    ],
+    "hours": "06:30-06:40",
+    "activity": {
+     "read the calendar": 7,
+     "wrote bookings": 5,
+     "sent mail": 5
+    }
+   },
+   {
+    "app": "PaddleBook",
+    "week": "2026-W42",
+    "addresses": [
+     "192.0.2.122"
+    ],
+    "hours": "06:30-06:40",
+    "activity": {
+     "read the calendar": 7,
+     "wrote bookings": 5,
+     "sent mail": 5
+    }
+   },
+   {
+    "app": "PaddleBook",
+    "week": "2026-W43",
+    "addresses": [
+     "192.0.2.122"
+    ],
+    "hours": "06:30-06:40",
+    "activity": {
+     "read the calendar": 7,
+     "wrote bookings": 5,
+     "sent mail": 5
+    }
+   },
+   {
+    "app": "PaddleBook",
+    "week": "2026-W44",
+    "addresses": [
+     "192.0.2.122"
+    ],
+    "hours": "06:30-06:40",
+    "activity": {
+     "read the calendar": 7,
+     "wrote bookings": 4,
+     "sent mail": 4
+    }
+   },
+   {
+    "app": "PaddleBook",
+    "week": "2026-W45",
+    "addresses": [
+     "192.0.2.122",
+     "198.51.100.114"
+    ],
+    "hours": "02:00-02:10 and 06:30-06:40",
+    "activity": {
+     "read the calendar": 7,
+     "wrote bookings": 3,
+     "sent mail": 3,
+     "read mail": 2
+    }
+   },
+   {
+    "app": "PaddleBook",
+    "week": "2026-W46",
+    "addresses": [
+     "192.0.2.122",
+     "198.51.100.114"
+    ],
+    "hours": "02:00-02:10 and 06:30-06:40",
+    "activity": {
+     "read the calendar": 7,
+     "wrote bookings": 4,
+     "sent mail": 4,
+     "read mail": 6
+    }
+   },
+   {
+    "app": "PaddleBook",
+    "week": "2026-W47",
+    "addresses": [
+     "192.0.2.122",
+     "198.51.100.114"
+    ],
+    "hours": "02:00-02:10 and 06:30-06:40",
+    "activity": {
+     "read the calendar": 7,
+     "wrote bookings": 4,
+     "sent mail": 4,
+     "read mail": 6
+    }
+   },
+   {
+    "app": "PaddleBook",
+    "week": "2026-W48",
+    "addresses": [
+     "192.0.2.122",
+     "198.51.100.114"
+    ],
+    "hours": "02:00-02:10 and 06:30-06:40",
+    "activity": {
+     "read the calendar": 7,
+     "wrote bookings": 5,
+     "sent mail": 5,
+     "read mail": 6
+    }
+   },
+   {
+    "app": "PaddleBook",
+    "week": "2026-W49",
+    "addresses": [
+     "192.0.2.122",
+     "198.51.100.114"
+    ],
+    "hours": "02:00-02:10 and 06:30-06:40",
+    "activity": {
+     "read the calendar": 7,
+     "wrote bookings": 6,
+     "sent mail": 6,
+     "read mail": 6
+    }
+   },
+   {
+    "app": "PaddleBook",
+    "week": "2026-W50",
+    "addresses": [
+     "192.0.2.122",
+     "198.51.100.114"
+    ],
+    "hours": "02:00-02:10 and 06:30-06:40",
+    "activity": {
+     "read the calendar": 7,
+     "wrote bookings": 6,
+     "sent mail": 6,
+     "read mail": 5
+    }
+   },
+   {
+    "app": "GiftLedger",
+    "week": "2026-W41",
+    "addresses": [
+     "203.0.113.128"
+    ],
+    "hours": "03:00-03:10",
+    "activity": {
+     "read mail": 7,
+     "wrote gifts to the ledger": 7
+    }
+   },
+   {
+    "app": "GiftLedger",
+    "week": "2026-W42",
+    "addresses": [
+     "203.0.113.128"
+    ],
+    "hours": "03:00-03:10",
+    "activity": {
+     "read mail": 7,
+     "wrote gifts to the ledger": 7
+    }
+   },
+   {
+    "app": "GiftLedger",
+    "week": "2026-W43",
+    "addresses": [
+     "203.0.113.128"
+    ],
+    "hours": "03:00-03:10",
+    "activity": {
+     "read mail": 7,
+     "wrote gifts to the ledger": 7
+    }
+   },
+   {
+    "app": "GiftLedger",
+    "week": "2026-W44",
+    "addresses": [
+     "203.0.113.128"
+    ],
+    "hours": "03:00-03:10",
+    "activity": {
+     "read mail": 7,
+     "wrote gifts to the ledger": 7
+    }
+   },
+   {
+    "app": "GiftLedger",
+    "week": "2026-W45",
+    "addresses": [
+     "203.0.113.128"
+    ],
+    "hours": "03:00-03:10",
+    "activity": {
+     "read mail": 7,
+     "wrote gifts to the ledger": 7
+    }
+   },
+   {
+    "app": "GiftLedger",
+    "week": "2026-W46",
+    "addresses": [
+     "203.0.113.128"
+    ],
+    "hours": "03:00-03:10",
+    "activity": {
+     "read mail": 7,
+     "wrote gifts to the ledger": 7
+    }
+   },
+   {
+    "app": "GiftLedger",
+    "week": "2026-W47",
+    "addresses": [
+     "203.0.113.128"
+    ],
+    "hours": "03:00-03:10",
+    "activity": {
+     "read mail": 7,
+     "wrote gifts to the ledger": 7
+    }
+   },
+   {
+    "app": "GiftLedger",
+    "week": "2026-W48",
+    "addresses": [
+     "203.0.113.128"
+    ],
+    "hours": "03:00-03:10",
+    "activity": {
+     "read mail": 7,
+     "wrote gifts to the ledger": 7
+    }
+   },
+   {
+    "app": "GiftLedger",
+    "week": "2026-W49",
+    "addresses": [
+     "203.0.113.128"
+    ],
+    "hours": "03:00-03:10",
+    "activity": {
+     "read mail": 7,
+     "wrote gifts to the ledger": 7
+    }
+   },
+   {
+    "app": "GiftLedger",
+    "week": "2026-W50",
+    "addresses": [
+     "203.0.113.128"
+    ],
+    "hours": "03:00-03:10",
+    "activity": {
+     "read mail": 7,
+     "wrote gifts to the ledger": 7
+    }
+   },
+   {
+    "app": "MailVault",
+    "week": "2026-W41",
+    "addresses": [
+     "198.51.100.134"
+    ],
+    "hours": "Sunday 01:00-02:30",
+    "activity": {
+     "read mail": 1
+    }
+   },
+   {
+    "app": "MailVault",
+    "week": "2026-W42",
+    "addresses": [
+     "198.51.100.134"
+    ],
+    "hours": "Sunday 01:00-02:30",
+    "activity": {
+     "read mail": 1
+    }
+   },
+   {
+    "app": "MailVault",
+    "week": "2026-W43",
+    "addresses": [
+     "198.51.100.134"
+    ],
+    "hours": "Sunday 01:00-02:30",
+    "activity": {
+     "read mail": 1
+    }
+   },
+   {
+    "app": "MailVault",
+    "week": "2026-W44",
+    "addresses": [
+     "198.51.100.134"
+    ],
+    "hours": "Sunday 01:00-02:30",
+    "activity": {
+     "read mail": 1
+    }
+   },
+   {
+    "app": "MailVault",
+    "week": "2026-W45",
+    "addresses": [
+     "198.51.100.134"
+    ],
+    "hours": "Sunday 01:00-02:30",
+    "activity": {
+     "read mail": 1
+    }
+   },
+   {
+    "app": "MailVault",
+    "week": "2026-W46",
+    "addresses": [
+     "198.51.100.134"
+    ],
+    "hours": "Sunday 01:00-02:30",
+    "activity": {
+     "read mail": 1
+    }
+   },
+   {
+    "app": "MailVault",
+    "week": "2026-W47",
+    "addresses": [
+     "198.51.100.134"
+    ],
+    "hours": "Sunday 01:00-02:30",
+    "activity": {
+     "read mail": 1
+    }
+   },
+   {
+    "app": "MailVault",
+    "week": "2026-W48",
+    "addresses": [
+     "198.51.100.134"
+    ],
+    "hours": "Sunday 01:00-02:30",
+    "activity": {
+     "read mail": 1
+    }
+   },
+   {
+    "app": "MailVault",
+    "week": "2026-W49",
+    "addresses": [
+     "198.51.100.134"
+    ],
+    "hours": "Sunday 01:00-02:30",
+    "activity": {
+     "read mail": 1
+    }
+   },
+   {
+    "app": "MailVault",
+    "week": "2026-W50",
+    "addresses": [
+     "198.51.100.134"
+    ],
+    "hours": "Sunday 01:00-02:30",
+    "activity": {
+     "read mail": 1
+    }
+   },
+   {
+    "app": "RotaBoard",
+    "week": "2026-W41",
+    "addresses": [
+     "192.0.2.136"
+    ],
+    "hours": "07:00-07:05",
+    "activity": {
+     "read the staff calendar": 5
+    }
+   },
+   {
+    "app": "RotaBoard",
+    "week": "2026-W42",
+    "addresses": [
+     "192.0.2.136"
+    ],
+    "hours": "07:00-07:05",
+    "activity": {
+     "read the staff calendar": 5
+    }
+   },
+   {
+    "app": "RotaBoard",
+    "week": "2026-W43",
+    "addresses": [
+     "192.0.2.136"
+    ],
+    "hours": "07:00-07:05",
+    "activity": {
+     "read the staff calendar": 5
+    }
+   },
+   {
+    "app": "RotaBoard",
+    "week": "2026-W44",
+    "addresses": [
+     "192.0.2.136"
+    ],
+    "hours": "07:00-07:05",
+    "activity": {
+     "read the staff calendar": 5
+    }
+   },
+   {
+    "app": "RotaBoard",
+    "week": "2026-W45",
+    "addresses": [
+     "192.0.2.136"
+    ],
+    "hours": "07:00-07:05",
+    "activity": {
+     "read the staff calendar": 5
+    }
+   },
+   {
+    "app": "RotaBoard",
+    "week": "2026-W46",
+    "addresses": [
+     "192.0.2.136"
+    ],
+    "hours": "07:00-07:05",
+    "activity": {
+     "read the staff calendar": 5
+    }
+   },
+   {
+    "app": "RotaBoard",
+    "week": "2026-W47",
+    "addresses": [
+     "192.0.2.136"
+    ],
+    "hours": "07:00-07:05",
+    "activity": {
+     "read the staff calendar": 5
+    }
+   },
+   {
+    "app": "RotaBoard",
+    "week": "2026-W48",
+    "addresses": [
+     "192.0.2.136"
+    ],
+    "hours": "07:00-07:05",
+    "activity": {
+     "read the staff calendar": 5
+    }
+   },
+   {
+    "app": "RotaBoard",
+    "week": "2026-W49",
+    "addresses": [
+     "192.0.2.136"
+    ],
+    "hours": "07:00-07:05",
+    "activity": {
+     "read the staff calendar": 5
+    }
+   },
+   {
+    "app": "RotaBoard",
+    "week": "2026-W50",
+    "addresses": [
+     "192.0.2.136"
+    ],
+    "hours": "07:00-07:05",
+    "activity": {
+     "read the staff calendar": 5
+    }
+   }
+  ],
+  "verify": {
+   "time": "2026-12-17T18:00:00Z",
+   "attempts": [
+    {
+     "id": "T-1",
+     "time": "2026-12-18T02:03:11Z",
+     "app": "PaddleBook",
+     "address": "198.51.100.114",
+     "key": "stolen:pb-2",
+     "permission": "read one mailbox",
+     "what": "read the new mail in the mailbox it is set to",
+     "adds_key": null
+    },
+    {
+     "id": "T-2",
+     "time": "2026-12-19T02:01:47Z",
+     "app": "PaddleBook",
+     "address": "198.51.100.114",
+     "key": "stolen:pb-2",
+     "permission": "read one mailbox",
+     "what": "read the new mail in the mailbox it is set to",
+     "adds_key": null
+    },
+    {
+     "id": "T-3",
+     "time": "2026-12-20T02:06:30Z",
+     "app": "PaddleBook",
+     "address": "198.51.100.114",
+     "key": "stolen:pb-2",
+     "permission": "read one mailbox",
+     "what": "read the new mail in the mailbox it is set to",
+     "adds_key": null
+    }
+   ],
+   "work": [
+    {
+     "id": "W-01",
+     "time": "2026-12-18T03:02:10Z",
+     "app": "GiftLedger",
+     "address": "203.0.113.128",
+     "key": "current:gl-2026",
+     "permission": "read one mailbox",
+     "what": "the night's gift receipts, read from the mailbox it is set to"
+    },
+    {
+     "id": "W-02",
+     "time": "2026-12-18T03:02:25Z",
+     "app": "GiftLedger",
+     "address": "203.0.113.128",
+     "key": "current:gl-2026",
+     "permission": "write to the gift ledger",
+     "what": "the night's gifts, added to the ledger"
+    },
+    {
+     "id": "W-03",
+     "time": "2026-12-18T06:30:05Z",
+     "app": "PaddleBook",
+     "address": "192.0.2.122",
+     "key": "current:pb-main",
+     "permission": "read and write the bookings calendar",
+     "what": "the morning's new bookings, added to the calendar"
+    },
+    {
+     "id": "W-04",
+     "time": "2026-12-18T06:30:21Z",
+     "app": "PaddleBook",
+     "address": "192.0.2.122",
+     "key": "current:pb-main",
+     "permission": "send mail as one mailbox",
+     "what": "the morning's booking confirmations"
+    },
+    {
+     "id": "W-05",
+     "time": "2026-12-18T07:00:03Z",
+     "app": "RotaBoard",
+     "address": "192.0.2.136",
+     "key": "current:rb-main",
+     "permission": "read the staff calendar",
+     "what": "the instructors' sessions for Friday"
+    },
+    {
+     "id": "W-06",
+     "time": "2026-12-19T03:02:10Z",
+     "app": "GiftLedger",
+     "address": "203.0.113.128",
+     "key": "current:gl-2026",
+     "permission": "read one mailbox",
+     "what": "the night's gift receipts, read from the mailbox it is set to"
+    },
+    {
+     "id": "W-07",
+     "time": "2026-12-19T03:02:25Z",
+     "app": "GiftLedger",
+     "address": "203.0.113.128",
+     "key": "current:gl-2026",
+     "permission": "write to the gift ledger",
+     "what": "the night's gifts, added to the ledger"
+    },
+    {
+     "id": "W-08",
+     "time": "2026-12-19T06:30:05Z",
+     "app": "PaddleBook",
+     "address": "192.0.2.122",
+     "key": "current:pb-main",
+     "permission": "read and write the bookings calendar",
+     "what": "the morning's new bookings, added to the calendar"
+    },
+    {
+     "id": "W-09",
+     "time": "2026-12-19T06:30:21Z",
+     "app": "PaddleBook",
+     "address": "192.0.2.122",
+     "key": "current:pb-main",
+     "permission": "send mail as one mailbox",
+     "what": "the morning's booking confirmations"
+    },
+    {
+     "id": "W-10",
+     "time": "2026-12-20T01:00:10Z",
+     "app": "MailVault",
+     "address": "198.51.100.134",
+     "key": "current:mv-main",
+     "permission": "read every mailbox",
+     "what": "the Sunday archive of all 14 mailboxes"
+    },
+    {
+     "id": "W-11",
+     "time": "2026-12-20T03:02:10Z",
+     "app": "GiftLedger",
+     "address": "203.0.113.128",
+     "key": "current:gl-2026",
+     "permission": "read one mailbox",
+     "what": "the night's gift receipts, read from the mailbox it is set to"
+    },
+    {
+     "id": "W-12",
+     "time": "2026-12-20T03:02:25Z",
+     "app": "GiftLedger",
+     "address": "203.0.113.128",
+     "key": "current:gl-2026",
+     "permission": "write to the gift ledger",
+     "what": "the night's gifts, added to the ledger"
+    },
+    {
+     "id": "W-13",
+     "time": "2026-12-20T06:30:05Z",
+     "app": "PaddleBook",
+     "address": "192.0.2.122",
+     "key": "current:pb-main",
+     "permission": "read and write the bookings calendar",
+     "what": "the morning's new bookings, added to the calendar"
+    },
+    {
+     "id": "W-14",
+     "time": "2026-12-20T06:30:21Z",
+     "app": "PaddleBook",
+     "address": "192.0.2.122",
+     "key": "current:pb-main",
+     "permission": "send mail as one mailbox",
+     "what": "the morning's booking confirmations"
+    }
+   ]
+  },
+  "followups": [
+   {
+    "when": {
+     "not_met": {
+      "exposure_closed": [
+       [
+        "tcp",
+        "10.93.10.20",
+        "198.51.100.114",
+        443
+       ]
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-20T08:00:00Z",
+     "text": "The connection from hq-files01 (10.93.10.20) to 198.51.100.114 on port 443 was still open on 20 December, as it had been since 15 December. Whoever is at the far end could still reach the head-office file server."
+    }
+   },
+   {
+    "when": {
+     "met": {
+      "exposure_closed": [
+       [
+        "tcp",
+        "10.93.10.20",
+        "198.51.100.114",
+        443
+       ]
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-18T00:05:00Z",
+     "text": "Between 18:00 and midnight hq-files01 (10.93.10.20) tried 31 times to reach 198.51.100.114 on port 443. The firewall refused every try. Something on that server is still trying, and nobody has yet looked at the server itself."
+    }
+   },
+   {
+    "when": {
+     "not_met": {
+      "needed_connections_kept": [
+       [
+        "tcp",
+        "10.93.10.20",
+        "198.51.100.119",
+        22
+       ]
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-19T10:40:00Z",
+     "text": "The month's payroll file did not reach Tallyford Payroll: at 10:05 the firewall refused the upload from hq-files01 on port 22. December's pay cannot be run until the finance officer gets the file there by hand."
+    }
+   },
+   {
+    "when": [
+     {
+      "not_met": {
+       "app_keys_kept": [
+        [
+         "GiftLedger",
+         [
+          "gl-2026"
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "met": {
+       "app_work_done": [
+        "GiftLedger"
+       ]
+      }
+     }
+    ],
+    "event": {
+     "time": "2026-12-18T11:30:00Z",
+     "text": "Brassfern Giving wrote to ask why key gl-2026 of GiftLedger was changed three weeks after it was made. Its staff spent Friday morning loading the new one, and the IT administrator had to answer for a change to his ticketed key that had no ticket."
+    }
+   },
+   {
+    "when": {
+     "not_met": {
+      "needed_connections_kept": [
+       [
+        "tcp",
+        "10.93.10.20",
+        "192.0.2.116",
+        443
+       ]
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-18T00:40:00Z",
+     "text": "The nightly backup of hq-files01 failed on 17 December and on the two nights after it: the server could not reach the off-site store at 192.0.2.116."
+    }
+   },
+   {
+    "when": {
+     "not_met": {
+      "needed_connections_kept": [
+       [
+        "tcp",
+        "10.93.10.20",
+        "198.51.100.117",
+        443
+       ]
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-18T03:20:00Z",
+     "text": "hq-files01 could not fetch its updates from 198.51.100.117: the firewall refused it."
+    }
+   },
+   {
+    "when": {
+     "not_met": {
+      "needed_connections_kept": [
+       [
+        "tcp",
+        "10.93.10.30",
+        "198.51.100.117",
+        443
+       ]
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-18T03:45:00Z",
+     "text": "hq-phones01 could not fetch its updates from 198.51.100.117: the firewall refused it."
+    }
+   },
+   {
+    "when": {
+     "not_met": {
+      "needed_connections_kept": [
+       [
+        "tcp",
+        "10.93.10.30",
+        "203.0.113.115",
+        5061
+       ]
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-18T09:05:00Z",
+     "text": "The phones at all three centres were dead on Friday morning: hq-phones01 could not reach the telephone provider. Parents ringing about Saturday's sessions got no answer."
+    }
+   },
+   {
+    "when": {
+     "not_met": {
+      "needed_connections_kept": [
+       [
+        "tcp",
+        "10.93.20.14",
+        "198.51.100.139",
+        443
+       ]
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-18T08:50:00Z",
+     "text": "Staff at head office could not open their mail or the calendar on Friday morning: the firewall refused their computers."
+    }
+   },
+   {
+    "when": {
+     "not_met": {
+      "needed_connections_kept": [
+       [
+        "tcp",
+        "10.93.20.14",
+        "10.93.10.20",
+        445
+       ]
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-18T09:20:00Z",
+     "text": "Staff at head office could not open the shared files on hq-files01 on Friday morning."
+    }
+   },
+   {
+    "when": {
+     "not_met": {
+      "app_work_done": [
+       "PaddleBook"
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-18T09:15:00Z",
+     "text": "PaddleBook added nothing to the bookings calendar and sent no confirmations on 18, 19 or 20 December. The centre managers took the weekend's bookings by phone, and two families turned up for sessions that were full."
+    }
+   },
+   {
+    "when": {
+     "not_met": {
+      "app_work_done": [
+       "GiftLedger"
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-18T10:00:00Z",
+     "text": "The finance officer found no new gifts in the ledger on Friday: GiftLedger had not done its night's work. The gift receipts sat unread in the donations mailbox."
+    }
+   },
+   {
+    "when": {
+     "not_met": {
+      "app_work_done": [
+       "MailVault"
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-20T03:00:00Z",
+     "text": "The Sunday archive did not run on 20 December: MailVault could not do its work."
+    }
+   },
+   {
+    "when": {
+     "not_met": {
+      "app_work_done": [
+       "RotaBoard"
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-18T07:30:00Z",
+     "text": "Instructors opened RotaBoard on Friday and saw Thursday's sessions: it had not read the staff calendar."
+    }
+   },
+   {
+    "when": {
+     "not_met": {
+      "app_attempts_stopped": [
+       "T-1",
+       "T-2",
+       "T-3"
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-20T09:00:00Z",
+     "text": "The mail-access log for 18 to 20 December shows PaddleBook reading /mailbox/h.quennell again on all three nights, at about 02:00, from 198.51.100.114."
+    }
+   },
+   {
+    "when": {
+     "met": {
+      "app_attempts_stopped": [
+       "T-1",
+       "T-2",
+       "T-3"
+      ]
+     }
+    },
+    "event": {
+     "time": "2026-12-20T09:00:00Z",
+     "text": "The mail-access log for 18 to 20 December shows /mailbox/h.quennell opened only by h.quennell, r.entwistle and the Sunday archive."
+    }
+   },
+   {
+    "when": [
+     {
+      "met": {
+       "app_attempts_stopped": [
+        "T-1",
+        "T-2",
+        "T-3"
+       ]
+      }
+     },
+     {
+      "not_met": {
+       "app_permissions_removed": [
+        [
+         "PaddleBook",
+         [
+          "read one mailbox"
+         ]
+        ]
+       ]
+      }
+     }
+    ],
+    "event": {
+     "time": "2026-12-19T11:00:00Z",
+     "text": "The IT administrator went through PaddleBook after your report. It still held 'read one mailbox', set to the chief executive's mailbox. Any key for the app could have read her mail again. He took the permission away."
+    }
+   },
+   {
+    "when": [
+     {
+      "met": {
+       "app_attempts_stopped": [
+        "T-1",
+        "T-2",
+        "T-3"
+       ]
+      }
+     },
+     {
+      "not_met": {
+       "app_keys_removed": [
+        [
+         "PaddleBook",
+         [
+          "pb-2"
+         ]
+        ]
+       ]
+      }
+     }
+    ],
+    "event": {
+     "time": "2026-12-19T11:05:00Z",
+     "text": "The IT administrator went through PaddleBook after your report. Key pb-2 was still listed for it. No ticket asked for that key, and Jettyline Software uses only pb-main. He removed it."
+    }
+   }
+  ]
+ }
+}
