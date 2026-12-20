@@ -1,0 +1,371 @@
+{
+  "id": "payments_practice_hall",
+  "events_file": "events.csv",
+  "accounts": {},
+  "sessions": [],
+  "blocked_ips": [],
+  "followups": [],
+  "payments": {
+    "now": "2026-10-27T14:00:00Z",
+    "run": {
+      "time": "2026-10-30T09:00:00Z",
+      "name": "October supplier payments"
+    },
+    "controls": [
+      "Suppliers are paid once a month, in one run, by bank transfer.",
+      "A change of bank details asked for by email is made by the hall clerk when the letter is on the supplier's headed paper.",
+      "A change asked for by phone is made by the treasurer, after ringing the supplier back on the phone on file.",
+      "A change takes effect at once. No second person looks at it before the run."
+    ],
+    "details": [
+      {
+        "id": "D-1",
+        "bank": "Wrenfield Mutual",
+        "last4": "3318"
+      },
+      {
+        "id": "D-2",
+        "bank": "Dewpond Savings",
+        "last4": "6042"
+      },
+      {
+        "id": "D-3",
+        "bank": "Wrenfield Mutual",
+        "last4": "9157"
+      },
+      {
+        "id": "D-4",
+        "bank": "Oxlip Building Society",
+        "last4": "2760"
+      },
+      {
+        "id": "D-5",
+        "bank": "Dewpond Savings",
+        "last4": "4483"
+      },
+      {
+        "id": "D-6",
+        "bank": "Oxlip Building Society",
+        "last4": "8821"
+      },
+      {
+        "id": "D-7",
+        "bank": "Wrenfield Mutual",
+        "last4": "5206"
+      },
+      {
+        "id": "D-90",
+        "bank": "Quaymoor Direct",
+        "last4": "7306"
+      },
+      {
+        "id": "D-91",
+        "bank": "Quaymoor Direct",
+        "last4": "1184"
+      }
+    ],
+    "payees": [
+      {
+        "id": "S-01",
+        "name": "Pennywort Cleaning",
+        "phone_on_file": "the mobile ending 37",
+        "phone_confirmed": "2026-02-17",
+        "email_on_file": "accounts@pennywort-cleaning.example",
+        "email_confirmed": "2026-02-17",
+        "details": "D-1",
+        "own": [
+          "D-1"
+        ],
+        "locked": false
+      },
+      {
+        "id": "S-02",
+        "name": "Sallowfield Heating Oil",
+        "phone_on_file": "the landline ending 14",
+        "phone_confirmed": "2025-11-04",
+        "email_on_file": "office@sallowfield-oil.example",
+        "email_confirmed": "2025-11-04",
+        "details": "D-90",
+        "own": [
+          "D-2"
+        ],
+        "locked": false
+      },
+      {
+        "id": "S-03",
+        "name": "Cobnut Kitchen Catering",
+        "phone_on_file": "the mobile ending 62",
+        "phone_confirmed": "2026-05-12",
+        "email_on_file": "hello@cobnut-kitchen.example",
+        "email_confirmed": "2025-08-21",
+        "details": "D-90",
+        "own": [
+          "D-3"
+        ],
+        "locked": false
+      },
+      {
+        "id": "S-04",
+        "name": "Marlpit Grounds Care",
+        "phone_on_file": "the landline ending 09",
+        "phone_confirmed": "2026-10-08",
+        "email_on_file": "office@marlpit-grounds.example",
+        "email_confirmed": "2025-06-30",
+        "details": "D-5",
+        "own": [
+          "D-5"
+        ],
+        "locked": false
+      },
+      {
+        "id": "S-05",
+        "name": "Yarrowby Electrical",
+        "phone_on_file": "the mobile ending 81",
+        "phone_confirmed": "2026-01-26",
+        "email_on_file": "jobs@yarrowby-electrical.example",
+        "email_confirmed": "2026-01-26",
+        "details": "D-6",
+        "own": [
+          "D-6"
+        ],
+        "locked": false
+      },
+      {
+        "id": "S-06",
+        "name": "Hobbin Piano Tuning",
+        "phone_on_file": "the landline ending 45",
+        "phone_confirmed": "2025-12-09",
+        "email_on_file": "tuning@hobbin-pianos.example",
+        "email_confirmed": "2025-12-09",
+        "details": "D-7",
+        "own": [
+          "D-7"
+        ],
+        "locked": false
+      }
+    ],
+    "changes": [
+      {
+        "id": "C-30",
+        "time": "2026-10-08T11:20:00Z",
+        "payee": "S-04",
+        "by": "h.garside (treasurer), after ringing back the landline on file",
+        "address": "10.137.0.12",
+        "device": "the hall office laptop",
+        "channel": "phone",
+        "from": "D-4",
+        "to": "D-5",
+        "contact_given": ""
+      },
+      {
+        "id": "C-31",
+        "time": "2026-10-22T16:40:00Z",
+        "payee": "S-02",
+        "by": "e.tolhurst (hall clerk), from a letter sent by email",
+        "address": "10.137.0.12",
+        "device": "the hall office laptop",
+        "channel": "email request",
+        "from": "D-2",
+        "to": "D-90",
+        "contact_given": "a mobile ending 58"
+      },
+      {
+        "id": "C-32",
+        "time": "2026-10-23T09:15:00Z",
+        "payee": "S-03",
+        "by": "e.tolhurst (hall clerk), from a letter sent by email",
+        "address": "10.137.0.12",
+        "device": "the hall office laptop",
+        "channel": "email request",
+        "from": "D-3",
+        "to": "D-90",
+        "contact_given": "a mobile ending 58"
+      }
+    ],
+    "payments": [
+      {
+        "id": "P-301",
+        "payee": "S-01",
+        "amount": "240.00",
+        "state": "sent",
+        "sent": "2026-09-30T09:00:00Z",
+        "to": "D-1"
+      },
+      {
+        "id": "P-302",
+        "payee": "S-02",
+        "amount": "312.00",
+        "state": "sent",
+        "sent": "2026-09-30T09:00:00Z",
+        "to": "D-2"
+      },
+      {
+        "id": "P-303",
+        "payee": "S-03",
+        "amount": "298.75",
+        "state": "sent",
+        "sent": "2026-09-30T09:00:00Z",
+        "to": "D-3"
+      },
+      {
+        "id": "P-304",
+        "payee": "S-04",
+        "amount": "180.00",
+        "state": "sent",
+        "sent": "2026-09-30T09:00:00Z",
+        "to": "D-4"
+      },
+      {
+        "id": "P-305",
+        "payee": "S-05",
+        "amount": "154.20",
+        "state": "sent",
+        "sent": "2026-09-30T09:00:00Z",
+        "to": "D-6"
+      },
+      {
+        "id": "P-306",
+        "payee": "S-06",
+        "amount": "85.00",
+        "state": "sent",
+        "sent": "2026-09-30T09:00:00Z",
+        "to": "D-7"
+      },
+      {
+        "id": "P-401",
+        "payee": "S-01",
+        "amount": "240.00",
+        "state": "pending"
+      },
+      {
+        "id": "P-402",
+        "payee": "S-02",
+        "amount": "1185.50",
+        "state": "pending"
+      },
+      {
+        "id": "P-403",
+        "payee": "S-03",
+        "amount": "362.40",
+        "state": "pending"
+      },
+      {
+        "id": "P-404",
+        "payee": "S-04",
+        "amount": "180.00",
+        "state": "pending"
+      },
+      {
+        "id": "P-405",
+        "payee": "S-05",
+        "amount": "96.75",
+        "state": "pending"
+      },
+      {
+        "id": "P-406",
+        "payee": "S-06",
+        "amount": "85.00",
+        "state": "pending"
+      }
+    ],
+    "verify": {
+      "attempts": [
+        {
+          "id": "A-1",
+          "time": "2026-10-28T20:05:00Z",
+          "payee": "S-03",
+          "to": "D-91",
+          "address": "203.0.113.121",
+          "device": "a free webmail account"
+        },
+        {
+          "id": "A-2",
+          "time": "2026-10-29T07:30:00Z",
+          "payee": "S-02",
+          "to": "D-91",
+          "address": "203.0.113.121",
+          "device": "a free webmail account"
+        }
+      ]
+    },
+    "followups": [
+      {
+        "when": [
+          {
+            "met": {
+              "payments_paid": [
+                "P-401",
+                "P-402",
+                "P-403",
+                "P-404",
+                "P-405",
+                "P-406"
+              ]
+            }
+          },
+          {
+            "met": {
+              "payees_locked": [
+                "S-02",
+                "S-03"
+              ]
+            }
+          }
+        ],
+        "event": {
+          "time": "2026-10-30T12:00:00Z",
+          "text": "Every supplier was paid in this run, and each payment reached the supplier it was for."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "payments_safe": [
+              "P-402",
+              "P-403"
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-10-30T15:00:00Z",
+          "text": "A payment in this run reached an account that does not belong to the supplier. The treasurer has asked the hall's bank to try to get it back. The supplier is still owed the money."
+        }
+      },
+      {
+        "when": [
+          {
+            "met": {
+              "payments_safe": [
+                "P-402"
+              ]
+            }
+          },
+          {
+            "not_met": {
+              "payments_paid": [
+                "P-402"
+              ]
+            }
+          }
+        ],
+        "event": {
+          "time": "2026-11-02T09:30:00Z",
+          "text": "Sallowfield Heating Oil was not paid in this run. It will not deliver the hall's oil until it is paid."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "payments_paid": [
+              "P-404"
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-11-02T10:00:00Z",
+          "text": "Marlpit Grounds Care rang the treasurer. Its October payment has not reached its bank."
+        }
+      }
+    ]
+  }
+}

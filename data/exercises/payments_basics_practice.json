@@ -1,0 +1,340 @@
+{
+  "id": "payments_basics_practice",
+  "title": "Practice: Payments Console Basics",
+  "mode": "practice",
+  "track": "cyber",
+  "tool": "payments",
+  "tools": [
+    "payments"
+  ],
+  "scenario_id": "payments_practice_hall",
+  "world": "payments_practice_hall",
+  "briefing": "This is a practice walk-through. It is not graded. It is 14:00 on Tuesday 27 October at Nettlewick Village Hall. The hall committee pays six suppliers once a month by bank transfer. The next payment run is on Friday morning. In the last week two letters came by email. Each said that one of the hall's suppliers had moved to a new bank. The treasurer wants you to look before any money moves. You will learn to read the payments console, see which changes belong together, and make sure each supplier is paid at its own bank. Go one command at a time, and type every command yourself.",
+  "steps": [
+    {
+      "id": "p01_payees",
+      "phase": "setup",
+      "response_type": "run",
+      "objective": "List the payees.",
+      "teach": "Watch first. A payee is someone the hall pays. Here the payees are the hall's six suppliers. For each one the console holds bank details: the name of a bank and the last four digits. It never shows more than that. The CHANGES column counts how many times those bank details have been changed. Start with the list of payees.",
+      "example_command": "show payees",
+      "prompt": "Type the command below into the payments console and run it.",
+      "criterion_id": null
+    },
+    {
+      "id": "p02_payee",
+      "phase": "setup",
+      "response_type": "run",
+      "objective": "Read one payee's page.",
+      "teach": "One payee's page shows the details on file. These are what the hall already knew about the supplier before any new request came: a phone and an email, each with the date it was last confirmed. The page also shows the bank details now, every change to them, and every payment. The details on file matter. You can trust them more than anything a new letter tells you.",
+      "example_command": "show payee S-02",
+      "prompt": "Open the heating oil supplier's page with the command below. Read every line.",
+      "criterion_id": null
+    },
+    {
+      "id": "p03_on_file",
+      "phase": "setup",
+      "response_type": "fact",
+      "objective": "Read the bank details now and a detail on file.",
+      "prompt": "Which bank is S-02 paid at now, and what are the last four digits? On what date was its phone on file last confirmed?",
+      "criterion_id": null
+    },
+    {
+      "id": "p04_changes",
+      "phase": "detect",
+      "response_type": "run",
+      "objective": "Read the change history.",
+      "teach": "Now the change history. This list holds every change to any supplier's bank details, oldest first. Each row gives the time, the payee, the channel, and the old and new bank details. The channel is how the request reached the hall. At this hall that is by phone or by an email request. Count the rows. See which ones are close together in time.",
+      "example_command": "show changes",
+      "prompt": "List the changes with the command below.",
+      "criterion_id": null
+    },
+    {
+      "id": "p05_change",
+      "phase": "detect",
+      "response_type": "run",
+      "objective": "Read one change.",
+      "teach": "One change has its own page. Read it as three questions. Who made it? That is the 'Made by' line. From where? That is the Address line and the Device line. By which channel did the request come? Take care with the second question. When a member of staff types in a change from a letter, the address and the device are the hall's own. They tell you about the person who typed. They tell you nothing about the person who wrote the letter. The last line is the contact number that the request itself gave.",
+      "example_command": "show change C-31",
+      "prompt": "Open the change to the oil supplier's bank details with the command below.",
+      "criterion_id": null
+    },
+    {
+      "id": "p06_read",
+      "phase": "detect",
+      "response_type": "fact",
+      "objective": "Say who made a change, by which channel, and what number it gave.",
+      "prompt": "Who made change C-31? By which channel did the request come? What contact number did the request give?",
+      "criterion_id": null
+    },
+    {
+      "id": "p07_run",
+      "phase": "detect",
+      "response_type": "run",
+      "objective": "Read the pending payments and the run.",
+      "teach": "Now we do one together. Money moves only in a payment run. Until then each payment is pending, which means it is waiting. When the run starts, each pending payment goes to the bank details on file at that moment. So a change made before the run decides where the money goes. A person who sends a false request wants the next payment, so the request comes shortly before a run. This is the change-then-pay pattern. A supplier may also move bank just before a run. So the pattern is a reason to look closer. It is not proof.",
+      "example_command": "show run",
+      "prompt": "Run the command below. Hold the ON FILE NOW column against the list you saw in show changes.",
+      "criterion_id": null
+    },
+    {
+      "id": "p08_pattern",
+      "phase": "detect",
+      "response_type": "fact",
+      "objective": "Spot the change-then-pay pattern.",
+      "prompt": "Which two payments in this run would go to bank details that were changed in the last seven days? Give the payment ids.",
+      "criterion_id": null
+    },
+    {
+      "id": "p09_second",
+      "phase": "investigate",
+      "response_type": "run",
+      "objective": "Compare two changes.",
+      "teach": "Now compare. Two changes can share things that tie them together: the same new bank details, the same contact number, the same channel, the same address or device. One shared thing can be chance. But two suppliers that have nothing to do with each other should not share a bank account or a phone. Open the second change and hold it against the first.",
+      "example_command": "show change C-32",
+      "prompt": "Open the change to the caterer's bank details with the command below. Compare it line by line with C-31.",
+      "criterion_id": null
+    },
+    {
+      "id": "p10_share",
+      "phase": "investigate",
+      "response_type": "fact",
+      "objective": "Say what two changes share.",
+      "prompt": "Changes C-31 and C-32 are for two different suppliers. What new bank details do both move to? What contact number do both requests give?",
+      "criterion_id": null
+    },
+    {
+      "id": "p11_link",
+      "phase": "investigate",
+      "response_type": "action",
+      "objective": "Link the changes that belong together.",
+      "teach": "Your turn. A group is your own record that some changes belong together. It changes nothing at the hall, so you can make one at any time. The command is `link <change> <change>`. If you put a wrong change in, `unlink <change>` takes it out again.",
+      "prompt": "Link the two changes that share bank details and a contact number. Leave the third change out. Then press the button.",
+      "criterion_id": null
+    },
+    {
+      "id": "p12_own",
+      "phase": "investigate",
+      "response_type": "fact",
+      "objective": "Read the change that stands apart.",
+      "prompt": "Read the third change yourself with `show change C-30`. By which channel did that request come? What did the treasurer do before she made the change?",
+      "criterion_id": null
+    },
+    {
+      "id": "p13_hold",
+      "phase": "defend",
+      "response_type": "action",
+      "objective": "Hold the payments that would go to the new account.",
+      "teach": "Watch first. From now on you can change the hall's payment system. The run is on Friday, so stop the money first. The run does not send a held payment:\n\n`hold payment P-402`\n\nA hold has a cost. A held payment is not paid, so the supplier waits for its money. Think of a supplier that asked for its own change. A hold on its payment does harm and no good. So hold only what you must. If you hold the wrong payment, `release payment <id>` lets it go again.",
+      "prompt": "Hold P-402. Then hold the other payment that would go to the bank details in your group. Leave the other four pending. Then press the button.",
+      "criterion_id": null
+    },
+    {
+      "id": "p14_restore",
+      "phase": "defend",
+      "response_type": "action",
+      "objective": "Put back the bank details from before the change.",
+      "teach": "Now we do one together. A hold stops the money, but the letter's bank details are still on file. Put back the details from before the change with `restore payee <id>`. The console records your restore as a new change, so the history stays whole. Take care with the id. A restore cannot be taken back from this console. If you restore a supplier that asked for its own change, its next payment goes to an account it has closed.",
+      "prompt": "Restore the two payees whose changes are in your group. Do not restore S-04. Then press the button.",
+      "criterion_id": null
+    },
+    {
+      "id": "p15_lock",
+      "phase": "defend",
+      "response_type": "action",
+      "objective": "Lock the payees so that nobody can change them again.",
+      "teach": "Your turn. Whoever sent the two letters can send another one. Nobody can change a locked payee's bank details until it is unlocked. That gives the hall time to ask the supplier. The command is `lock payee <id>`. If you lock the wrong one, `unlock payee <id>` opens it again.",
+      "prompt": "Lock the two payees you restored. Then press the button.",
+      "criterion_id": null
+    },
+    {
+      "id": "p16_release",
+      "phase": "defend",
+      "response_type": "action",
+      "objective": "Release the holds that are no longer needed.",
+      "teach": "Your turn again. Both payees have their old bank details back, and nobody can change them. So the two holds now do harm and no good. The oil supplier and the caterer did the work, and they are owed the money. Run `show run` and check the ON FILE NOW column. Then let the two payments go with `release payment <id>`.",
+      "prompt": "Release the two payments you held. Then press the button.",
+      "criterion_id": null
+    },
+    {
+      "id": "p17_contact",
+      "phase": "defend",
+      "response_type": "action",
+      "objective": "Ask each supplier by a detail on file.",
+      "teach": "Last, ask the suppliers. Use a detail on file, such as the phone the hall has had for years. Do not use the number in the request. Whoever wrote the letter chose that number. So whoever wrote the letter will answer it and say the change is fine. That is why you never confirm a request by a detail the request itself gave. A contact is a real call or email, so it cannot be taken back. Check the command before you run it:\n\n`contact payee S-02 by phone on file`\n\nYou can end the command with `email on file` in place of `phone on file`. Ask S-04 too. You think its change was its own, and asking is how the hall finds out. The answers come in the Verify phase.",
+      "prompt": "Contact S-02, S-03 and S-04, each by the phone on file or the email on file. Then press the button.",
+      "criterion_id": null
+    },
+    {
+      "id": "p18_events",
+      "phase": "verify",
+      "response_type": "run",
+      "objective": "See what followed.",
+      "teach": "Time has passed. It is now Friday afternoon and the run is over. show events lists what followed, in time order. A line with an id that starts with A is a later try to change a supplier's bank details. Each of those lines ends with a result. Next comes one line for each payment in the run, with the bank it went to. Last come the answers to your contacts.",
+      "example_command": "show events",
+      "prompt": "Run the command below and read every line.",
+      "criterion_id": null
+    },
+    {
+      "id": "p19_held",
+      "phase": "verify",
+      "response_type": "fact",
+      "objective": "Say whether your changes held.",
+      "prompt": "What was the result of tries A-1 and A-2? Which bank was P-402 sent to? What did S-04 say about its change?",
+      "criterion_id": null
+    }
+  ],
+  "rubric": {
+    "criteria": []
+  },
+  "answer_key": {
+    "p01_payees": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showpayees"]],
+      "feedback": "Type show payees into the payments console as shown and run it."
+    },
+    "p02_payee": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showpayee"], ["s-02"]],
+      "feedback": "Type show payee S-02 into the payments console as shown and run it."
+    },
+    "p03_on_file": {
+      "expected_answer": "Quaymoor Direct ending 7306. The phone on file, the landline ending 14, was last confirmed on 2025-11-04.",
+      "accept_terms": [["quaymoor"], ["7306"], ["2025-11-04", "4 nov", "04 nov", "4th nov", "4th of nov", "4 of nov", "nov 4", "nov 04", "nov. 4", "november 4", "november 04", "november the 4", "04/11/2025", "4/11/2025", "04/11/25", "4/11/25", "11/04/2025", "11/4/2025", "04-11-2025", "4-11-2025", "04.11.2025", "4.11.2025", "2025/11/04", "fourth of nov", "nov fourth", "november fourth"]],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read two lines of show payee S-02: 'Bank details now' and 'Phone on file'."
+    },
+    "p04_changes": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showchanges"]],
+      "feedback": "Type show changes into the payments console as shown and run it."
+    },
+    "p05_change": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showchange"], ["c-31"]],
+      "feedback": "Type show change C-31 into the payments console as shown and run it."
+    },
+    "p06_read": {
+      "expected_answer": "e.tolhurst, the hall clerk, made it from a letter sent by email. The channel was email request. The request gave a mobile ending 58.",
+      "accept_terms": [["tolhurst", "clerk"], ["email", "e-mail", "letter"], ["58", "fifty-eight", "fifty eight", "five eight"]],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read three lines of show change C-31: 'Made by', 'Channel' and 'Contact number the request gave'."
+    },
+    "p07_run": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showrun"]],
+      "feedback": "Type show run into the payments console as shown and run it."
+    },
+    "p08_pattern": {
+      "expected_answer": "P-402 and P-403. P-402 is for S-02, whose bank details changed on 22 October (C-31). P-403 is for S-03, whose bank details changed on 23 October (C-32). P-404 is for S-04, but that change was on 8 October, nineteen days ago.",
+      "accept_terms": [["P-402"], ["P-403"]],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "In show changes, find the rows dated 21 October or later and note the payee of each. Then find those payees in show run."
+    },
+    "p09_second": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showchange"], ["c-32"]],
+      "feedback": "Type show change C-32 into the payments console as shown and run it."
+    },
+    "p10_share": {
+      "expected_answer": "Both move to Quaymoor Direct ending 7306. Both requests give a mobile ending 58. Both also came as an email request, one day apart.",
+      "accept_terms": [["7306", "quaymoor"], ["58", "fifty-eight", "fifty eight", "five eight"]],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the 'To' line and the 'Contact number the request gave' line of each change."
+    },
+    "p11_link": {
+      "expected_answer": "link C-31 C-32. They move two different suppliers to one account and give one contact number. C-30 stays out: it came by phone, gave no number and moves to a different bank.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "changes_grouped": ["C-31", "C-32"]
+      },
+      "feedback": "Run show groups. The group should hold C-31 and C-32 and nothing else."
+    },
+    "p12_own": {
+      "expected_answer": "It came by phone. h.garside, the treasurer, rang the supplier back on the landline on file before she made the change. The request gave no contact number, and the new bank is not the one in the two letters.",
+      "accept_terms": [["phone", "call", "rang", "ring", "telephone"], ["landline", "on file", "rang back", "ringing back", "rang the supplier back", "called back", "call back", "called the supplier back", "ring back"]],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the 'Channel' line of show change C-30, then the end of its 'Made by' line."
+    },
+    "p13_hold": {
+      "expected_answer": "hold payment P-402, then hold payment P-403. Those two would go to Quaymoor Direct ending 7306. P-404 stays pending: a hold on it would only keep S-04 waiting.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "payments_safe": ["P-402", "P-403"],
+        "payments_paid": ["P-401", "P-404", "P-405", "P-406"]
+      }
+    },
+    "p14_restore": {
+      "expected_answer": "restore payee S-02, then restore payee S-03. S-02 goes back to Dewpond Savings ending 6042 and S-03 to Wrenfield Mutual ending 9157. S-04 is left as it is.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "payees_restored": ["S-02", "S-03"]
+      }
+    },
+    "p15_lock": {
+      "expected_answer": "lock payee S-02, then lock payee S-03.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "payees_locked": ["S-02", "S-03"]
+      }
+    },
+    "p16_release": {
+      "expected_answer": "release payment P-402, then release payment P-403. show run now has both going to the suppliers' old bank details, so both suppliers are paid on Friday.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "payments_paid": ["P-402", "P-403"]
+      }
+    },
+    "p17_contact": {
+      "expected_answer": "contact payee S-02 by phone on file, contact payee S-03 by phone on file, and contact payee S-04 by phone on file. The email on file is as good. The number in the two letters is not.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "payees_contacted": [["S-02", ["phone on file", "email on file"]], ["S-03", ["phone on file", "email on file"]], ["S-04", ["phone on file", "email on file"]]]
+      }
+    },
+    "p18_events": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showevents"]],
+      "feedback": "Type show events into the payments console as shown and run it."
+    },
+    "p19_held": {
+      "expected_answer": "A-1 and A-2 both ended 'refused: payee is locked', so the locks held. P-402 was sent to Dewpond Savings ending 6042, the oil supplier's old bank details. S-04 said they asked for change C-30, so that change was its own. S-02 and S-03 said they did not ask for theirs.",
+      "accept_terms": [["refused", "locked", "failed", "turned away", "turned down", "blocked", "stopped"], ["6042", "dewpond"], ["asked for", "they asked", "it asked", "did ask", "had asked", "their own", "its own", "requested", "made the change", "made it"]],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the end of the A-1 and A-2 lines in show events, then the P-402 line, then the 'Contact with S-04' line."
+    }
+  }
+}
