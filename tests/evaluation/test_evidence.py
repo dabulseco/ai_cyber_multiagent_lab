@@ -1,6 +1,6 @@
 from eval_helpers import load
 
-from core.evaluation.evidence import MAX_ANSWER_CHARS, MAX_COMMANDS, criterion_evidence
+from core.evaluation.evidence import MAX_ANSWER_CHARS, MAX_COMMANDS, criterion_evidence, step_evidence
 from core.lab.session_log import read_bundle
 
 
@@ -69,3 +69,31 @@ def test_reveal_and_outage_turns_are_told_apart():
     ]
     s1 = by_step(criterion_evidence(events, load()))["s1_orient"]
     assert (s1.help_requests, s1.highest_level, s1.revealed) == (2, 5, True)
+
+
+def _snapshot_events(step_id, snapshot):
+    return [{"seq": 1, "ts": "2026-12-19T10:00:00", "type": "prompt_posed", "step_id": step_id},
+            {"seq": 2, "ts": "2026-12-19T10:01:00", "type": "submission", "step_id": step_id, "answer": "done", "accepted": True,
+             "evidence": {}, "world_snapshot": snapshot}]
+
+
+def test_rule_settings_and_settings_tried_are_shown_for_an_alert_queue_exercise():
+    trial = {"rule": "Many failed sign-ins", "measure": "failed sign-ins", "number": 12, "raised": 4, "incidents": 2,
+             "no_incident": 2, "missed": 1}
+    snapshot = {
+        "alert_decisions": [],
+        "rule_settings": [{"rule": "Many failed sign-ins", "started": "counting failed sign-ins at 10",
+                           "now": "counting different accounts tried at 5"}],
+        "rule_trials": [dict(trial, number=n) for n in range(1, 201)],
+    }
+    exercise = load("alert_queue_morning")
+    first = exercise.steps[0].id
+    tables = step_evidence(_snapshot_events(first, snapshot), exercise)[first].state_tables
+    assert list(tables) == ["Rule settings", "Settings tried"]  # no decisions yet, so that table is left out
+    assert tables["Rule settings"] == snapshot["rule_settings"]
+    assert len(tables["Settings tried"]) == 200 and tables["Settings tried"][11] == trial  # every trial, in order
+    # A session file written before rule tuning has neither key, and an exercise without the alert queue shows neither table.
+    old = step_evidence(_snapshot_events(first, {"alert_decisions": [{"alert": "A-106", "decision": "escalated"}]}), exercise)
+    assert list(old[first].state_tables) == ["Alert decisions"]
+    assert step_evidence(_snapshot_events("s1_orient", snapshot), load())["s1_orient"].state_tables == {}
+    assert step_evidence(_snapshot_events(first, {"rule_trials": "x", "rule_settings": [5, None]}), exercise)[first].state_tables == {}

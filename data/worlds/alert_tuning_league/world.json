@@ -1,0 +1,542 @@
+{
+  "id": "alert_tuning_league",
+  "events_file": "events.csv",
+  "alerts": {
+    "rules": [
+      {
+        "name": "Wrong passwords from one address",
+        "about": "Wrong passwords typed into the registration site",
+        "counts": "Wrong passwords sent from one address",
+        "window": "10 minutes",
+        "threshold": "8 or more"
+      },
+      {
+        "name": "Sign-up form sent many times",
+        "about": "The sign-up form sent again and again",
+        "counts": "Sign-up forms sent from one address",
+        "window": "1 hour",
+        "threshold": "6 or more"
+      }
+    ],
+    "alerts": [
+      {
+        "id": "FL-01",
+        "time": "2026-12-01T18:10:00Z",
+        "rule": "Wrong passwords from one address",
+        "severity": "low",
+        "entity": "10.70.1.22",
+        "summary": "9 wrong passwords from 10.70.1.22",
+        "fields": {
+          "wrong passwords": "9",
+          "accounts tried": "4",
+          "first": "18:01:10",
+          "last": "18:09:30",
+          "website": "register.tarnbrook-league.example"
+        }
+      },
+      {
+        "id": "FL-02",
+        "time": "2026-12-01T18:52:00Z",
+        "rule": "Sign-up form sent many times",
+        "severity": "medium",
+        "entity": "203.0.113.40",
+        "summary": "7 sign-up forms from 203.0.113.40",
+        "fields": {
+          "forms sent": "7",
+          "first": "18:05:20",
+          "last": "18:51:40",
+          "website": "register.tarnbrook-league.example"
+        }
+      },
+      {
+        "id": "FL-03",
+        "time": "2026-12-01T19:05:00Z",
+        "rule": "Wrong passwords from one address",
+        "severity": "low",
+        "entity": "198.51.100.71",
+        "summary": "8 wrong passwords from 198.51.100.71",
+        "fields": {
+          "wrong passwords": "8",
+          "accounts tried": "1",
+          "first": "18:57:45",
+          "last": "19:04:50",
+          "website": "register.tarnbrook-league.example"
+        }
+      }
+    ],
+    "tuning": [
+      {
+        "rule": "Wrong passwords from one address",
+        "measures": [
+          "wrong passwords",
+          "accounts tried"
+        ],
+        "setting": {
+          "measure": "wrong passwords",
+          "number": 8
+        },
+        "costs": {
+          "false alarm": "A volunteer rings the account holder to check. That takes about ten minutes.",
+          "missed incident": "A stranger can read a family's contact details until someone notices."
+        },
+        "review_time": "2026-12-29T09:00:00Z",
+        "review_period": "the next four weeks",
+        "history": [
+          {
+            "id": "LG-01",
+            "time": "2026-11-01T19:12:00Z",
+            "entity": "192.0.2.14",
+            "values": {
+              "wrong passwords": 3,
+              "accounts tried": 1
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "LG-02",
+            "time": "2026-11-02T08:40:00Z",
+            "entity": "198.51.100.83",
+            "values": {
+              "wrong passwords": 9,
+              "accounts tried": 1
+            },
+            "incident": false,
+            "closed": "Closed: a parent forgot a new password and reset it the same evening."
+          },
+          {
+            "id": "LG-03",
+            "time": "2026-11-03T20:05:00Z",
+            "entity": "203.0.113.52",
+            "values": {
+              "wrong passwords": 4,
+              "accounts tried": 1
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "LG-04",
+            "time": "2026-11-04T21:30:00Z",
+            "entity": "192.0.2.118",
+            "values": {
+              "wrong passwords": 6,
+              "accounts tried": 1
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "LG-05",
+            "time": "2026-11-05T18:20:00Z",
+            "entity": "10.70.1.21",
+            "values": {
+              "wrong passwords": 13,
+              "accounts tried": 6
+            },
+            "incident": false,
+            "closed": "Closed: the clubhouse tablet on a registration evening. Volunteers signed many parents in."
+          },
+          {
+            "id": "LG-06",
+            "time": "2026-11-05T18:55:00Z",
+            "entity": "10.70.1.22",
+            "values": {
+              "wrong passwords": 6,
+              "accounts tried": 4
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "LG-07",
+            "time": "2026-11-06T07:15:00Z",
+            "entity": "198.51.100.139",
+            "values": {
+              "wrong passwords": 26,
+              "accounts tried": 12
+            },
+            "incident": true,
+            "closed": "Incident opened: one outside address tried a list of passwords on 12 accounts. It got into two of them."
+          },
+          {
+            "id": "LG-08",
+            "time": "2026-11-07T10:02:00Z",
+            "entity": "203.0.113.171",
+            "values": {
+              "wrong passwords": 3,
+              "accounts tried": 1
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "LG-09",
+            "time": "2026-11-08T16:44:00Z",
+            "entity": "192.0.2.57",
+            "values": {
+              "wrong passwords": 18,
+              "accounts tried": 1
+            },
+            "incident": false,
+            "closed": "Closed: a parent's phone app kept sending an old saved password."
+          },
+          {
+            "id": "LG-10",
+            "time": "2026-11-09T19:31:00Z",
+            "entity": "198.51.100.210",
+            "values": {
+              "wrong passwords": 4,
+              "accounts tried": 2
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "LG-11",
+            "time": "2026-11-10T12:10:00Z",
+            "entity": "203.0.113.96",
+            "values": {
+              "wrong passwords": 8,
+              "accounts tried": 1
+            },
+            "incident": false,
+            "closed": "Closed: a parent mistyped a new password and then got in."
+          },
+          {
+            "id": "LG-12",
+            "time": "2026-11-11T22:48:00Z",
+            "entity": "192.0.2.243",
+            "values": {
+              "wrong passwords": 6,
+              "accounts tried": 4
+            },
+            "incident": true,
+            "closed": "No alert. Found four days later, when a parent rang to say the email address on the account had been changed."
+          },
+          {
+            "id": "LG-13",
+            "time": "2026-11-12T18:05:00Z",
+            "entity": "10.70.1.22",
+            "values": {
+              "wrong passwords": 10,
+              "accounts tried": 5
+            },
+            "incident": false,
+            "closed": "Closed: the clubhouse tablet on a registration evening. Volunteers signed many parents in."
+          },
+          {
+            "id": "LG-14",
+            "time": "2026-11-13T09:20:00Z",
+            "entity": "198.51.100.5",
+            "values": {
+              "wrong passwords": 3,
+              "accounts tried": 1
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "LG-15",
+            "time": "2026-11-14T11:35:00Z",
+            "entity": "203.0.113.33",
+            "values": {
+              "wrong passwords": 7,
+              "accounts tried": 2
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "LG-16",
+            "time": "2026-11-15T20:50:00Z",
+            "entity": "192.0.2.160",
+            "values": {
+              "wrong passwords": 4,
+              "accounts tried": 1
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "LG-17",
+            "time": "2026-11-16T06:58:00Z",
+            "entity": "198.51.100.178",
+            "values": {
+              "wrong passwords": 15,
+              "accounts tried": 9
+            },
+            "incident": true,
+            "closed": "Incident opened: passwords were tried on 9 accounts early in the morning. It got into one of them."
+          },
+          {
+            "id": "LG-18",
+            "time": "2026-11-17T17:25:00Z",
+            "entity": "203.0.113.118",
+            "values": {
+              "wrong passwords": 3,
+              "accounts tried": 2
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "LG-19",
+            "time": "2026-11-18T13:40:00Z",
+            "entity": "192.0.2.91",
+            "values": {
+              "wrong passwords": 11,
+              "accounts tried": 2
+            },
+            "incident": false,
+            "closed": "Closed: a parent tried an old password on both of the family's accounts."
+          },
+          {
+            "id": "LG-20",
+            "time": "2026-11-19T18:30:00Z",
+            "entity": "10.70.1.21",
+            "values": {
+              "wrong passwords": 8,
+              "accounts tried": 4
+            },
+            "incident": false,
+            "closed": "Closed: the clubhouse tablet on a registration evening. Volunteers signed many parents in."
+          },
+          {
+            "id": "LG-21",
+            "time": "2026-11-20T21:15:00Z",
+            "entity": "198.51.100.61",
+            "values": {
+              "wrong passwords": 6,
+              "accounts tried": 1
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "LG-22",
+            "time": "2026-11-21T08:05:00Z",
+            "entity": "203.0.113.227",
+            "values": {
+              "wrong passwords": 4,
+              "accounts tried": 3
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "LG-23",
+            "time": "2026-11-22T15:22:00Z",
+            "entity": "192.0.2.200",
+            "values": {
+              "wrong passwords": 3,
+              "accounts tried": 1
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "LG-24",
+            "time": "2026-11-23T23:40:00Z",
+            "entity": "198.51.100.152",
+            "values": {
+              "wrong passwords": 9,
+              "accounts tried": 7
+            },
+            "incident": true,
+            "closed": "Incident opened: passwords were tried on 7 accounts late at night. It got into none of them."
+          },
+          {
+            "id": "LG-25",
+            "time": "2026-11-24T19:05:00Z",
+            "entity": "203.0.113.64",
+            "values": {
+              "wrong passwords": 4,
+              "accounts tried": 1
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "LG-26",
+            "time": "2026-11-25T12:30:00Z",
+            "entity": "192.0.2.29",
+            "values": {
+              "wrong passwords": 4,
+              "accounts tried": 1
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "LG-27",
+            "time": "2026-11-26T18:45:00Z",
+            "entity": "198.51.100.94",
+            "values": {
+              "wrong passwords": 3,
+              "accounts tried": 1
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "LG-28",
+            "time": "2026-11-27T20:20:00Z",
+            "entity": "203.0.113.189",
+            "values": {
+              "wrong passwords": 7,
+              "accounts tried": 1
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "LG-29",
+            "time": "2026-11-28T10:10:00Z",
+            "entity": "192.0.2.132",
+            "values": {
+              "wrong passwords": 4,
+              "accounts tried": 2
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "LG-30",
+            "time": "2026-11-29T17:50:00Z",
+            "entity": "198.51.100.230",
+            "values": {
+              "wrong passwords": 3,
+              "accounts tried": 1
+            },
+            "incident": false,
+            "closed": "No alert."
+          }
+        ],
+        "next": [
+          {
+            "id": "NX-01",
+            "time": "2026-12-02T19:40:00Z",
+            "entity": "192.0.2.76",
+            "values": {
+              "wrong passwords": 4,
+              "accounts tried": 1
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "NX-02",
+            "time": "2026-12-03T18:25:00Z",
+            "entity": "10.70.1.21",
+            "values": {
+              "wrong passwords": 9,
+              "accounts tried": 4
+            },
+            "incident": false,
+            "closed": "Closed: the clubhouse tablet on a registration evening. Volunteers signed many parents in."
+          },
+          {
+            "id": "NX-03",
+            "time": "2026-12-05T09:10:00Z",
+            "entity": "198.51.100.117",
+            "values": {
+              "wrong passwords": 10,
+              "accounts tried": 1
+            },
+            "incident": false,
+            "closed": "Closed: a parent forgot a password."
+          },
+          {
+            "id": "NX-04",
+            "time": "2026-12-07T21:05:00Z",
+            "entity": "203.0.113.143",
+            "values": {
+              "wrong passwords": 3,
+              "accounts tried": 1
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "NX-05",
+            "time": "2026-12-09T06:30:00Z",
+            "entity": "198.51.100.196",
+            "values": {
+              "wrong passwords": 20,
+              "accounts tried": 8
+            },
+            "incident": true,
+            "closed": "Found three days later, when two parents rang about emails they had not asked for."
+          },
+          {
+            "id": "NX-06",
+            "time": "2026-12-11T13:15:00Z",
+            "entity": "192.0.2.185",
+            "values": {
+              "wrong passwords": 8,
+              "accounts tried": 1
+            },
+            "incident": false,
+            "closed": "Closed: a parent mistyped a new password."
+          },
+          {
+            "id": "NX-07",
+            "time": "2026-12-14T20:45:00Z",
+            "entity": "203.0.113.80",
+            "values": {
+              "wrong passwords": 4,
+              "accounts tried": 2
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "NX-08",
+            "time": "2026-12-16T22:10:00Z",
+            "entity": "192.0.2.221",
+            "values": {
+              "wrong passwords": 6,
+              "accounts tried": 5
+            },
+            "incident": true,
+            "closed": "Found six days later, when a parent rang to say the password no longer worked."
+          },
+          {
+            "id": "NX-09",
+            "time": "2026-12-19T11:20:00Z",
+            "entity": "198.51.100.44",
+            "values": {
+              "wrong passwords": 12,
+              "accounts tried": 2
+            },
+            "incident": false,
+            "closed": "Closed: a volunteer tried an old password on two accounts."
+          },
+          {
+            "id": "NX-10",
+            "time": "2026-12-22T17:35:00Z",
+            "entity": "203.0.113.215",
+            "values": {
+              "wrong passwords": 3,
+              "accounts tried": 1
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "NX-11",
+            "time": "2026-12-26T10:50:00Z",
+            "entity": "192.0.2.108",
+            "values": {
+              "wrong passwords": 4,
+              "accounts tried": 1
+            },
+            "incident": false,
+            "closed": "No alert."
+          }
+        ]
+      }
+    ]
+  }
+}

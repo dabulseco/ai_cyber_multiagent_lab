@@ -12,6 +12,7 @@ from typing import Callable, Dict, List, Optional
 import time
 
 from core.lab.agent import run_agent
+from core.lab import alerts as alert_queue
 from core.lab.alerts import run_alerts
 from core.lab.attack import run_attack
 from core.lab import mdm as mdm_console
@@ -44,8 +45,10 @@ MIN_EXPLANATION_CHARS = 40
 MSG_LOCKED = "Error: the response console is locked until the Defend phase."
 MSG_NO_FIX = ("Error: this exercise has no Fix phase, so this console is read-only from start to finish. You can read everything. "
               "What you find goes into the tickets.")
-# What the patch manager and the MDM console say when they turn a change away because of the phase.
-PHASE_REFUSALS = (patch_console.LOCKED, patch_console.ACTED_ON, mdm_console.LOCKED, mdm_console.ACTED_ON)
+# What the patch manager and the MDM console say when they turn a change away because of the phase, and what the alert
+# queue says when a rule's setting is not open yet.
+PHASE_REFUSALS = (patch_console.LOCKED, patch_console.ACTED_ON, mdm_console.LOCKED, mdm_console.ACTED_ON,
+                  alert_queue.SETTINGS_LOCKED)
 MSG_ENDED = "Error: this session has ended."
 MSG_NO_TOOL = "Error: this exercise does not use that tool."
 LOGGED_OUTPUT_CHARS = 4000
@@ -147,6 +150,8 @@ STATE_CHECK_LABELS = {
     "alerts_not_escalated": "an alert that did not need it was escalated",
     "alerts_grouped": "alerts that belong to one incident are not linked into one case",
     "alerts_reasoned": "an alert was closed or put on watch without a reason that says why",
+    "rules_set": "a rule is not set to count the right thing at a number in the right range",
+    "rules_unchanged": "a rule that was doing its job was changed",
     "calls_marked_outside": "a tool call that was not the agent's job is not marked",
     "calls_not_marked_outside": "a tool call that was the agent's job was marked as outside it",
     "agent_tools_revoked": "an agent still has a tool it should not have",
@@ -288,7 +293,10 @@ class LabSession:
             allowed = tool in NOTEBOOK_TOOLS or self.response_console_open
             if tool in ("patch", "mdm") and not has_change_phase(self.exercise):
                 allowed = False  # with no Fix step these are read-only on every step, whichever step comes first
-            result = run(text, section, changes_allowed=allowed)
+            if tool == "alerts":  # the queue is the analyst's own record, but a rule's setting is the organisation's
+                result = run_alerts(text, section, changes_allowed=allowed, settings_allowed=self.response_console_open)
+            else:
+                result = run(text, section, changes_allowed=allowed)
             if result.text in PHASE_REFUSALS and not has_change_phase(self.exercise):
                 result = ToolResult(False, MSG_NO_FIX)  # "until the Fix phase" would promise a phase that never comes
         text = (text or "")[:LOGGED_COMMAND_CHARS]

@@ -1,0 +1,189 @@
+{
+  "id": "alert_tuning_careful",
+  "description": "A careful student: counts the alerts of each rule and the precision and recall of the first rule by hand, tries higher and lower numbers, uses the SIEM to find who is behind the noise of each rule, changes what the first rule counts, picks a number for the second from its two costs, leaves the third as it started and reads what the next four weeks brought.",
+  "exercise_id": "alert_rule_tuning",
+  "student_id": "replay-careful",
+  "audience": "college",
+  "actions": [
+    {
+      "do": "alerts",
+      "text": "show rules"
+    },
+    {
+      "do": "alerts",
+      "text": "show history Portal failed sign-ins"
+    },
+    {
+      "do": "alerts",
+      "text": "show history Timetable large downloads"
+    },
+    {
+      "do": "alerts",
+      "text": "show history Out-of-hours sign-ins"
+    },
+    {
+      "do": "submit",
+      "text": "Portal failed sign-ins raised 16 alerts last month, Timetable large downloads raised 26 and Out-of-hours sign-ins raised 30."
+    },
+    {
+      "do": "alerts",
+      "text": "show setting Portal failed sign-ins"
+    },
+    {
+      "do": "ask",
+      "text": "I counted the rows that alerted and the rows with an incident. Which of the two totals do I divide by for recall?"
+    },
+    {
+      "do": "wait",
+      "seconds": 120
+    },
+    {
+      "do": "submit",
+      "text": "Precision is 4/16, so 25%: 16 alerts and 4 of them had an incident opened. Recall is 4/6, so 67%: 6 incidents in the history and 4 of them raised an alert."
+    },
+    {
+      "do": "alerts",
+      "text": "try rule Portal failed sign-ins at 10"
+    },
+    {
+      "do": "alerts",
+      "text": "try rule Portal failed sign-ins at 20"
+    },
+    {
+      "do": "alerts",
+      "text": "try rule Portal failed sign-ins at 8"
+    },
+    {
+      "do": "submit",
+      "text": "At 10 as it stands: 16 alerts, 4 with an incident, 12 without, 2 missed. At 20: 7 alerts, 3 with an incident, 4 without, 3 missed. At 8: 22 alerts, 6 with an incident, 16 without, 0 missed. Going higher cuts false alarms from 12 to 4 but one more incident gets no alert. Going lower catches all 6 incidents but false alarms rise from 12 to 16. On this count I cannot have fewer false alarms without more missed incidents."
+    },
+    {
+      "do": "query",
+      "text": "search index=auth status=failure | stats dc(user) by src_ip"
+    },
+    {
+      "do": "query",
+      "text": "search index=auth src_ip=10.61.11.5 | stats count by user_agent"
+    },
+    {
+      "do": "query",
+      "text": "search index=auth src_ip=10.61.11.5 status=failure | stats count by user"
+    },
+    {
+      "do": "query",
+      "text": "search index=auth src_ip=198.51.100.89 | stats count by user"
+    },
+    {
+      "do": "alerts",
+      "text": "try rule Portal failed sign-ins counting different accounts tried at 5"
+    },
+    {
+      "do": "alerts",
+      "text": "try rule Portal failed sign-ins counting different accounts tried at 6"
+    },
+    {
+      "do": "alerts",
+      "text": "try rule Portal failed sign-ins counting different accounts tried at 9"
+    },
+    {
+      "do": "submit",
+      "text": "The alerts with no incident all come from 10.61.10.5, 10.61.11.5 and 10.61.12.5. The SIEM shows these are the sign-on terminals at the three depots: the user agent names the depot, only 4 driver accounts failed at each one in the whole month, and every one of them got in afterwards. The incidents come from outside addresses, a new one each time, and each tried 8 to 24 accounts a few times each. Failed sign-ins overlap: depot bursts go from 3 to 38 and incidents from 8 to 45. Different accounts tried does not overlap: depots have at most 4 and incidents at least 8. Counting different accounts tried at 6 gives 6 alerts, all 6 with an incident, none missed. At 9 it misses 2."
+    },
+    {
+      "do": "alerts",
+      "text": "show setting Timetable large downloads"
+    },
+    {
+      "do": "query",
+      "text": "search index=timetable user=svc_dutysheets | table timestamp,src_ip,uri,bytes"
+    },
+    {
+      "do": "query",
+      "text": "search index=timetable action=export | stats count by user"
+    },
+    {
+      "do": "alerts",
+      "text": "try rule Timetable large downloads at 140"
+    },
+    {
+      "do": "alerts",
+      "text": "try rule Timetable large downloads at 180"
+    },
+    {
+      "do": "alerts",
+      "text": "try rule Timetable large downloads at 400"
+    },
+    {
+      "do": "alerts",
+      "text": "try rule Timetable large downloads at 421"
+    },
+    {
+      "do": "alerts",
+      "text": "try rule Timetable large downloads at 1"
+    },
+    {
+      "do": "submit",
+      "text": "A false alarm pages the on-call planner, at night if need be, for about 30 minutes. A missed incident means the duty rosters with every driver's name, phone number and home address leave the company and this rule gives no warning. The account with the most alerts and no incident is svc_dutysheets: 8 alerts. The SIEM shows it is the duty sheet print job, from 10.61.30.20 at 04:30 on Tuesdays and Fridays, 104 to 136 MB each time. No number is clean. At 100: 26 alerts, 3 with an incident, 23 without, 1 missed. At 140: 18 alerts, 3, 15, 1 missed. At 180: 16 alerts, 3, 13, 1 missed. At 400: 6 alerts, 2, 4, 2 missed. At 421: 5 alerts, 1, 4, 3 missed. Even at 1 one incident is missed: TD-18 shows 0 megabytes."
+    },
+    {
+      "do": "query",
+      "text": "search index=rota | stats count by user"
+    },
+    {
+      "do": "query",
+      "text": "search index=auth user=d.whitlock status=success | stats count by src_ip,user_agent"
+    },
+    {
+      "do": "query",
+      "text": "search index=auth user=m.fenwick status=success | stats count by src_ip"
+    },
+    {
+      "do": "alerts",
+      "text": "try rule Out-of-hours sign-ins at 2"
+    },
+    {
+      "do": "alerts",
+      "text": "try rule Out-of-hours sign-ins at 3"
+    },
+    {
+      "do": "alerts",
+      "text": "show setting Out-of-hours sign-ins"
+    },
+    {
+      "do": "submit",
+      "text": "24 of the 30 alerts are d.whitlock, f.ogunleye, s.marchetti and y.tanaka. The rota index lists exactly these four for the night-bus control shifts on Friday and Saturday nights, and they sign in from the control room addresses. So the noise is one team doing its job. The rule alerted on all 4 incidents in its history, each a staff account used from an outside address at night, and for all of them it was the first alert. At 2 it would raise 12 alerts but miss 3 of the 4 incidents, and at 3 it misses all 4. A false alarm costs the morning analyst about two minutes."
+    },
+    {
+      "do": "alerts",
+      "text": "set rule Portal failed sign-ins counting different accounts tried at 6"
+    },
+    {
+      "do": "alerts",
+      "text": "set rule Timetable large downloads at 180"
+    },
+    {
+      "do": "alerts",
+      "text": "show setting Out-of-hours sign-ins"
+    },
+    {
+      "do": "submit",
+      "text": "done"
+    },
+    {
+      "do": "submit",
+      "text": "Portal failed sign-ins: now counting different accounts tried at 6. Against last month that is 6 alerts, 6 with an incident, 0 without and 0 missed, so the depot calls stop and the two slow guessers are caught. Timetable large downloads: megabytes at 180. That is 16 alerts, 3 with an incident, 13 without, 1 missed. It is 10 fewer pages than at 100, mostly because the print job drops out, and it keeps every incident a number can catch. A missed roster download is much worse than a 30 minute page, so I did not go higher. Out-of-hours sign-ins: kept at 1. 30 alerts, 4 with an incident, 26 without, 0 missed. Each false alarm is two minutes for the morning analyst, and any higher number loses at least 3 incidents."
+    },
+    {
+      "do": "alerts",
+      "text": "show events"
+    },
+    {
+      "do": "submit",
+      "text": "Portal failed sign-ins raised 2 alerts and both had an incident opened, with nothing missed, as the history said it would. Timetable large downloads raised 10 alerts: 2 had an incident, 8 paged the planner for nothing, and 1 incident raised no alert, the roster pages read under 1 MB an hour. I expected about that from last month. Out-of-hours sign-ins raised 25 alerts, 2 with an incident and 23 without, and it was the first alert on both night incidents. I would keep all three settings and ask for the night-bus team to be checked against the rota by the rule itself."
+    },
+    {
+      "do": "submit",
+      "text": "TD-18 last month and TW-09 in these four weeks: roster pages read a few at a time at night from a planner's account, never 1 MB in an hour. The download rule counts megabytes in one hour, so the value is 0 and even a number of 1 misses it. The out-of-hours sign-in alert caught it both times because the sign-in itself was at night from an outside address. A rule that counts roster pages read by one account over a whole night would also see it."
+    }
+  ]
+}
