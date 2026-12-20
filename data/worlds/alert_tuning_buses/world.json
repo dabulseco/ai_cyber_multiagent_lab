@@ -1,0 +1,1790 @@
+{
+  "id": "alert_tuning_buses",
+  "events_file": "events.csv",
+  "accounts": {},
+  "sessions": [],
+  "blocked_ips": [],
+  "followups": [],
+  "alerts": {
+    "rules": [
+      {
+        "name": "Portal failed sign-ins",
+        "about": "Wrong passwords at the staff portal",
+        "counts": "Failed sign-ins to the staff portal from one address",
+        "window": "15 minutes",
+        "threshold": "10 or more"
+      },
+      {
+        "name": "Timetable large downloads",
+        "about": "Downloads from the timetable and roster system",
+        "counts": "Megabytes downloaded from the timetable system by one account",
+        "window": "1 hour",
+        "threshold": "100 or more"
+      },
+      {
+        "name": "Out-of-hours sign-ins",
+        "about": "Staff sign-ins at night",
+        "counts": "Sign-ins by one staff account between 20:00 and 05:00",
+        "window": "One night",
+        "threshold": "1 or more"
+      },
+      {
+        "name": "Ticket machine offline",
+        "about": "A ticket machine that has stopped checking in",
+        "counts": "Missed check-ins by one ticket machine",
+        "window": "10 minutes",
+        "threshold": "3 or more"
+      },
+      {
+        "name": "Certificate close to expiry",
+        "about": "A website certificate that runs out soon",
+        "counts": "Days left on a certificate",
+        "window": "Checked once a day",
+        "threshold": "14 or fewer"
+      }
+    ],
+    "alerts": [
+      {
+        "id": "BX-01",
+        "time": "2026-12-01T02:10:20Z",
+        "rule": "Out-of-hours sign-ins",
+        "severity": "low",
+        "entity": "i.petrakis",
+        "summary": "Sign-in at 02:10 by i.petrakis",
+        "fields": {
+          "address": "10.61.50.9",
+          "sign-ins in one night": "1",
+          "result": "success"
+        }
+      },
+      {
+        "id": "BX-02",
+        "time": "2026-12-01T04:31:10Z",
+        "rule": "Timetable large downloads",
+        "severity": "high",
+        "entity": "svc_dutysheets",
+        "summary": "109 MB downloaded in one hour by svc_dutysheets",
+        "fields": {
+          "megabytes downloaded": "109",
+          "from": "10.61.30.20",
+          "system": "timetable.thistledownbuses.example"
+        }
+      },
+      {
+        "id": "BX-03",
+        "time": "2026-12-01T05:24:40Z",
+        "rule": "Portal failed sign-ins",
+        "severity": "medium",
+        "entity": "10.61.11.5",
+        "summary": "13 failed sign-ins in 15 minutes from 10.61.11.5",
+        "fields": {
+          "failed sign-ins": "13",
+          "different accounts tried": "2",
+          "first": "05:11:00",
+          "last": "05:23:48",
+          "system": "portal.thistledownbuses.example"
+        }
+      },
+      {
+        "id": "BX-04",
+        "time": "2026-12-01T06:42:00Z",
+        "rule": "Ticket machine offline",
+        "severity": "low",
+        "entity": "TM-QL-03",
+        "summary": "3 missed check-ins by ticket machine TM-QL-03",
+        "fields": {
+          "machine": "TM-QL-03",
+          "place": "Quarry Lane depot",
+          "missed check-ins": "3"
+        }
+      }
+    ],
+    "followups": [
+      {
+        "when": {
+          "met": {
+            "rules_unchanged": [
+              "Out-of-hours sign-ins"
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-29T09:15:00Z",
+          "text": "'Out-of-hours sign-ins' was the first alert on both night incidents: the sign-ins of 10 December at 01:26 and 17 December at 23:52. The morning analyst locked each account before 09:00. On 10 December it was the only alert there could be: the pages read that night were too small for any number on 'Timetable large downloads'."
+        }
+      },
+      {
+        "when": {
+          "not_met": {
+            "rules_unchanged": [
+              "Out-of-hours sign-ins"
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-12-29T09:15:00Z",
+          "text": "'Out-of-hours sign-ins' was changed, so the single sign-ins of 10 December at 01:26 and 17 December at 23:52 raised no alert. Nobody looked at either account. The roster pages read on 10 December were found three weeks later, when drivers began to get calls from strangers who knew their shifts."
+        }
+      }
+    ],
+    "tuning": [
+      {
+        "rule": "Portal failed sign-ins",
+        "measures": [
+          "failed sign-ins",
+          "different accounts tried"
+        ],
+        "setting": {
+          "measure": "failed sign-ins",
+          "number": 10
+        },
+        "costs": {
+          "false alarm": "An analyst rings the depot to ask who was at the terminal. About 15 minutes.",
+          "missed incident": "Someone guessing passwords carries on unseen, and may get into a driver's or a supervisor's account."
+        },
+        "review_time": "2026-12-29T09:00:00Z",
+        "review_period": "the next four weeks",
+        "history": [
+          {
+            "id": "PF-01",
+            "time": "2026-11-01T06:10:00Z",
+            "entity": "10.61.10.5",
+            "values": {
+              "failed sign-ins": 3,
+              "different accounts tried": 1
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "PF-02",
+            "time": "2026-11-03T05:12:00Z",
+            "entity": "10.61.10.5",
+            "values": {
+              "failed sign-ins": 14,
+              "different accounts tried": 1
+            },
+            "incident": false,
+            "closed": "Closed: a driver with a new PIN at the Ashby Road depot terminal at shift change. Signed in after."
+          },
+          {
+            "id": "PF-03",
+            "time": "2026-11-03T13:35:00Z",
+            "entity": "10.61.12.5",
+            "values": {
+              "failed sign-ins": 4,
+              "different accounts tried": 2
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "PF-04",
+            "time": "2026-11-04T05:18:00Z",
+            "entity": "10.61.10.5",
+            "values": {
+              "failed sign-ins": 5,
+              "different accounts tried": 1
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "PF-05",
+            "time": "2026-11-04T13:41:00Z",
+            "entity": "10.61.11.5",
+            "values": {
+              "failed sign-ins": 22,
+              "different accounts tried": 3
+            },
+            "incident": false,
+            "closed": "Closed: 3 drivers at the Quarry Lane depot terminal at shift change. Signed in after."
+          },
+          {
+            "id": "PF-06",
+            "time": "2026-11-05T05:20:00Z",
+            "entity": "10.61.12.5",
+            "values": {
+              "failed sign-ins": 11,
+              "different accounts tried": 2
+            },
+            "incident": false,
+            "closed": "Closed: 2 drivers at the Northmoor depot terminal at shift change. Signed in after."
+          },
+          {
+            "id": "PF-07",
+            "time": "2026-11-05T19:42:00Z",
+            "entity": "198.51.100.89",
+            "values": {
+              "failed sign-ins": 36,
+              "different accounts tried": 12
+            },
+            "incident": true,
+            "closed": "Incident opened: an outside address tried 12 accounts, 3 passwords each. Address blocked."
+          },
+          {
+            "id": "PF-08",
+            "time": "2026-11-06T05:25:00Z",
+            "entity": "10.61.11.5",
+            "values": {
+              "failed sign-ins": 6,
+              "different accounts tried": 2
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "PF-09",
+            "time": "2026-11-06T23:05:00Z",
+            "entity": "203.0.113.131",
+            "values": {
+              "failed sign-ins": 9,
+              "different accounts tried": 9
+            },
+            "incident": true,
+            "closed": "No alert: 9 failures is under the number. The address got into a supervisor's account 36 minutes later. Found from the out-of-hours alert."
+          },
+          {
+            "id": "PF-10",
+            "time": "2026-11-07T05:05:00Z",
+            "entity": "10.61.11.5",
+            "values": {
+              "failed sign-ins": 38,
+              "different accounts tried": 4
+            },
+            "incident": false,
+            "closed": "Closed: a stuck key on the Quarry Lane depot terminal. 4 drivers kept trying. Keypad replaced."
+          },
+          {
+            "id": "PF-11",
+            "time": "2026-11-08T06:20:00Z",
+            "entity": "10.61.12.5",
+            "values": {
+              "failed sign-ins": 7,
+              "different accounts tried": 3
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "PF-12",
+            "time": "2026-11-10T05:10:00Z",
+            "entity": "10.61.11.5",
+            "values": {
+              "failed sign-ins": 8,
+              "different accounts tried": 2
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "PF-13",
+            "time": "2026-11-10T13:52:00Z",
+            "entity": "10.61.10.5",
+            "values": {
+              "failed sign-ins": 17,
+              "different accounts tried": 2
+            },
+            "incident": false,
+            "closed": "Closed: 2 drivers at the Ashby Road depot terminal at shift change. Signed in after."
+          },
+          {
+            "id": "PF-14",
+            "time": "2026-11-11T03:17:00Z",
+            "entity": "192.0.2.173",
+            "values": {
+              "failed sign-ins": 24,
+              "different accounts tried": 24
+            },
+            "incident": true,
+            "closed": "Incident opened: an outside address tried 24 accounts, one password each. Address blocked."
+          },
+          {
+            "id": "PF-15",
+            "time": "2026-11-11T13:44:00Z",
+            "entity": "10.61.10.5",
+            "values": {
+              "failed sign-ins": 9,
+              "different accounts tried": 3
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "PF-16",
+            "time": "2026-11-12T05:31:00Z",
+            "entity": "10.61.12.5",
+            "values": {
+              "failed sign-ins": 12,
+              "different accounts tried": 1
+            },
+            "incident": false,
+            "closed": "Closed: a driver with a new PIN at the Northmoor depot terminal at shift change. Signed in after."
+          },
+          {
+            "id": "PF-17",
+            "time": "2026-11-13T05:14:00Z",
+            "entity": "10.61.12.5",
+            "values": {
+              "failed sign-ins": 4,
+              "different accounts tried": 1
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "PF-18",
+            "time": "2026-11-14T13:36:00Z",
+            "entity": "10.61.11.5",
+            "values": {
+              "failed sign-ins": 26,
+              "different accounts tried": 3
+            },
+            "incident": false,
+            "closed": "Closed: 3 drivers at the Quarry Lane depot terminal at shift change. Signed in after."
+          },
+          {
+            "id": "PF-19",
+            "time": "2026-11-15T06:05:00Z",
+            "entity": "10.61.11.5",
+            "values": {
+              "failed sign-ins": 6,
+              "different accounts tried": 1
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "PF-20",
+            "time": "2026-11-17T05:08:00Z",
+            "entity": "10.61.10.5",
+            "values": {
+              "failed sign-ins": 10,
+              "different accounts tried": 1
+            },
+            "incident": false,
+            "closed": "Closed: a driver with a new PIN at the Ashby Road depot terminal at shift change. Signed in after."
+          },
+          {
+            "id": "PF-21",
+            "time": "2026-11-18T05:22:00Z",
+            "entity": "10.61.12.5",
+            "values": {
+              "failed sign-ins": 5,
+              "different accounts tried": 2
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "PF-22",
+            "time": "2026-11-18T22:30:00Z",
+            "entity": "203.0.113.218",
+            "values": {
+              "failed sign-ins": 8,
+              "different accounts tried": 8
+            },
+            "incident": true,
+            "closed": "No alert: 8 failures is under the number. Incident opened two days later, after the weekly log review."
+          },
+          {
+            "id": "PF-23",
+            "time": "2026-11-19T13:47:00Z",
+            "entity": "10.61.12.5",
+            "values": {
+              "failed sign-ins": 19,
+              "different accounts tried": 2
+            },
+            "incident": false,
+            "closed": "Closed: 2 drivers at the Northmoor depot terminal at shift change. Signed in after."
+          },
+          {
+            "id": "PF-24",
+            "time": "2026-11-20T13:39:00Z",
+            "entity": "10.61.10.5",
+            "values": {
+              "failed sign-ins": 3,
+              "different accounts tried": 2
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "PF-25",
+            "time": "2026-11-21T05:15:00Z",
+            "entity": "10.61.10.5",
+            "values": {
+              "failed sign-ins": 31,
+              "different accounts tried": 4
+            },
+            "incident": false,
+            "closed": "Closed: 4 drivers at the Ashby Road depot terminal at shift change. Signed in after."
+          },
+          {
+            "id": "PF-26",
+            "time": "2026-11-22T06:15:00Z",
+            "entity": "10.61.11.5",
+            "values": {
+              "failed sign-ins": 7,
+              "different accounts tried": 1
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "PF-27",
+            "time": "2026-11-22T16:08:00Z",
+            "entity": "198.51.100.134",
+            "values": {
+              "failed sign-ins": 45,
+              "different accounts tried": 15
+            },
+            "incident": true,
+            "closed": "Incident opened: an outside address tried 15 accounts, 3 passwords each. Address blocked."
+          },
+          {
+            "id": "PF-28",
+            "time": "2026-11-24T05:19:00Z",
+            "entity": "10.61.12.5",
+            "values": {
+              "failed sign-ins": 8,
+              "different accounts tried": 4
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "PF-29",
+            "time": "2026-11-25T05:26:00Z",
+            "entity": "10.61.11.5",
+            "values": {
+              "failed sign-ins": 13,
+              "different accounts tried": 2
+            },
+            "incident": false,
+            "closed": "Closed: 2 drivers at the Quarry Lane depot terminal at shift change. Signed in after."
+          },
+          {
+            "id": "PF-30",
+            "time": "2026-11-26T13:50:00Z",
+            "entity": "10.61.10.5",
+            "values": {
+              "failed sign-ins": 9,
+              "different accounts tried": 2
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "PF-31",
+            "time": "2026-11-26T20:14:00Z",
+            "entity": "192.0.2.47",
+            "values": {
+              "failed sign-ins": 16,
+              "different accounts tried": 8
+            },
+            "incident": true,
+            "closed": "Incident opened: an outside address tried 8 accounts, 2 passwords each. Address blocked."
+          },
+          {
+            "id": "PF-32",
+            "time": "2026-11-27T05:11:00Z",
+            "entity": "10.61.11.5",
+            "values": {
+              "failed sign-ins": 6,
+              "different accounts tried": 3
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "PF-33",
+            "time": "2026-11-28T13:58:00Z",
+            "entity": "10.61.12.5",
+            "values": {
+              "failed sign-ins": 15,
+              "different accounts tried": 3
+            },
+            "incident": false,
+            "closed": "Closed: 3 drivers at the Northmoor depot terminal at shift change. Signed in after."
+          },
+          {
+            "id": "PF-34",
+            "time": "2026-11-29T06:25:00Z",
+            "entity": "10.61.10.5",
+            "values": {
+              "failed sign-ins": 4,
+              "different accounts tried": 3
+            },
+            "incident": false,
+            "closed": "No alert."
+          }
+        ],
+        "next": [
+          {
+            "id": "PW-01",
+            "time": "2026-12-02T05:14:00Z",
+            "entity": "10.61.10.5",
+            "values": {
+              "failed sign-ins": 12,
+              "different accounts tried": 1
+            },
+            "incident": false,
+            "closed": "Closed: a driver with a new PIN at the Ashby Road depot terminal at shift change. Signed in after."
+          },
+          {
+            "id": "PW-02",
+            "time": "2026-12-03T13:40:00Z",
+            "entity": "10.61.11.5",
+            "values": {
+              "failed sign-ins": 7,
+              "different accounts tried": 2
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "PW-03",
+            "time": "2026-12-05T05:09:00Z",
+            "entity": "10.61.12.5",
+            "values": {
+              "failed sign-ins": 25,
+              "different accounts tried": 3
+            },
+            "incident": false,
+            "closed": "Closed: 3 drivers at the Northmoor depot terminal at shift change. Signed in after."
+          },
+          {
+            "id": "PW-04",
+            "time": "2026-12-08T19:20:00Z",
+            "entity": "198.51.100.158",
+            "values": {
+              "failed sign-ins": 9,
+              "different accounts tried": 9
+            },
+            "incident": true,
+            "closed": "An outside address tried 9 driver accounts once each. Found 6 days later, when one driver's shifts had been swapped."
+          },
+          {
+            "id": "PW-05",
+            "time": "2026-12-09T09:30:00Z",
+            "entity": "10.61.10.5",
+            "values": {
+              "failed sign-ins": 11,
+              "different accounts tried": 5
+            },
+            "incident": false,
+            "closed": "Closed: five new drivers at the Ashby Road depot terminal on their first day, with new PINs."
+          },
+          {
+            "id": "PW-06",
+            "time": "2026-12-10T05:22:00Z",
+            "entity": "10.61.11.5",
+            "values": {
+              "failed sign-ins": 31,
+              "different accounts tried": 2
+            },
+            "incident": false,
+            "closed": "Closed: 2 drivers at the Quarry Lane depot terminal at shift change. Signed in after."
+          },
+          {
+            "id": "PW-07",
+            "time": "2026-12-12T13:51:00Z",
+            "entity": "10.61.12.5",
+            "values": {
+              "failed sign-ins": 5,
+              "different accounts tried": 1
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "PW-08",
+            "time": "2026-12-15T05:17:00Z",
+            "entity": "10.61.10.5",
+            "values": {
+              "failed sign-ins": 40,
+              "different accounts tried": 4
+            },
+            "incident": false,
+            "closed": "Closed: 4 drivers at the Ashby Road depot terminal at shift change. Signed in after."
+          },
+          {
+            "id": "PW-09",
+            "time": "2026-12-17T21:05:00Z",
+            "entity": "192.0.2.249",
+            "values": {
+              "failed sign-ins": 30,
+              "different accounts tried": 15
+            },
+            "incident": true,
+            "closed": "An outside address tried 15 accounts, 2 passwords each, late in the evening."
+          },
+          {
+            "id": "PW-10",
+            "time": "2026-12-19T05:28:00Z",
+            "entity": "10.61.11.5",
+            "values": {
+              "failed sign-ins": 18,
+              "different accounts tried": 2
+            },
+            "incident": false,
+            "closed": "Closed: 2 drivers at the Quarry Lane depot terminal at shift change. Signed in after."
+          },
+          {
+            "id": "PW-11",
+            "time": "2026-12-22T13:45:00Z",
+            "entity": "10.61.12.5",
+            "values": {
+              "failed sign-ins": 9,
+              "different accounts tried": 3
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "PW-12",
+            "time": "2026-12-23T05:11:00Z",
+            "entity": "10.61.10.5",
+            "values": {
+              "failed sign-ins": 14,
+              "different accounts tried": 2
+            },
+            "incident": false,
+            "closed": "Closed: 2 drivers at the Ashby Road depot terminal at shift change. Signed in after."
+          }
+        ]
+      },
+      {
+        "rule": "Timetable large downloads",
+        "measures": [
+          "megabytes downloaded"
+        ],
+        "setting": {
+          "measure": "megabytes downloaded",
+          "number": 100
+        },
+        "costs": {
+          "false alarm": "The on-call planner is paged, at night if need be, and checks the download by hand. About 30 minutes.",
+          "missed incident": "This rule gives no warning. Unless something else sees it, the duty rosters leave the company unseen. They hold every driver's name, phone number and home address."
+        },
+        "review_time": "2026-12-29T09:05:00Z",
+        "review_period": "the next four weeks",
+        "history": [
+          {
+            "id": "TD-01",
+            "time": "2026-11-02T10:15:00Z",
+            "entity": "h.varley",
+            "values": {
+              "megabytes downloaded": 38
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "TD-02",
+            "time": "2026-11-03T04:30:00Z",
+            "entity": "svc_dutysheets",
+            "values": {
+              "megabytes downloaded": 104
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner paged at 04:31. The duty sheet print job."
+          },
+          {
+            "id": "TD-03",
+            "time": "2026-11-03T09:12:00Z",
+            "entity": "c.oyelaran",
+            "values": {
+              "megabytes downloaded": 152
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner checked. The timetable pack for the printers."
+          },
+          {
+            "id": "TD-04",
+            "time": "2026-11-04T11:30:00Z",
+            "entity": "r.dunleavy",
+            "values": {
+              "megabytes downloaded": 214
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner checked. School service timetables for the council."
+          },
+          {
+            "id": "TD-05",
+            "time": "2026-11-05T15:45:00Z",
+            "entity": "h.varley",
+            "values": {
+              "megabytes downloaded": 166
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner checked. Data for the stop displays."
+          },
+          {
+            "id": "TD-06",
+            "time": "2026-11-06T04:30:00Z",
+            "entity": "svc_dutysheets",
+            "values": {
+              "megabytes downloaded": 112
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner paged at 04:31. The duty sheet print job."
+          },
+          {
+            "id": "TD-07",
+            "time": "2026-11-06T14:10:00Z",
+            "entity": "e.thackeray",
+            "values": {
+              "megabytes downloaded": 455
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner checked. The timetable pack for the printers."
+          },
+          {
+            "id": "TD-08",
+            "time": "2026-11-09T10:05:00Z",
+            "entity": "e.thackeray",
+            "values": {
+              "megabytes downloaded": 305
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner checked. School service timetables for the council."
+          },
+          {
+            "id": "TD-09",
+            "time": "2026-11-09T14:20:00Z",
+            "entity": "p.lindqvist",
+            "values": {
+              "megabytes downloaded": 52
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "TD-10",
+            "time": "2026-11-10T04:30:00Z",
+            "entity": "svc_dutysheets",
+            "values": {
+              "megabytes downloaded": 108
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner paged at 04:31. The duty sheet print job."
+          },
+          {
+            "id": "TD-11",
+            "time": "2026-11-10T14:38:00Z",
+            "entity": "a.dragomir",
+            "values": {
+              "megabytes downloaded": 195
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner checked. The timetable pack for the printers."
+          },
+          {
+            "id": "TD-12",
+            "time": "2026-11-11T10:20:00Z",
+            "entity": "p.lindqvist",
+            "values": {
+              "megabytes downloaded": 615
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner checked. The timetable pack for the printers."
+          },
+          {
+            "id": "TD-13",
+            "time": "2026-11-12T09:40:00Z",
+            "entity": "a.dragomir",
+            "values": {
+              "megabytes downloaded": 64
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "TD-14",
+            "time": "2026-11-12T16:22:00Z",
+            "entity": "p.lindqvist",
+            "values": {
+              "megabytes downloaded": 262
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner checked. School service timetables for the council."
+          },
+          {
+            "id": "TD-15",
+            "time": "2026-11-13T02:50:00Z",
+            "entity": "c.oyelaran",
+            "values": {
+              "megabytes downloaded": 760
+            },
+            "incident": true,
+            "closed": "Incident opened: used from an outside address at night. The full duty roster was downloaded."
+          },
+          {
+            "id": "TD-16",
+            "time": "2026-11-13T04:30:00Z",
+            "entity": "svc_dutysheets",
+            "values": {
+              "megabytes downloaded": 121
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner paged at 04:31. The duty sheet print job."
+          },
+          {
+            "id": "TD-17",
+            "time": "2026-11-16T09:50:00Z",
+            "entity": "m.fenwick",
+            "values": {
+              "megabytes downloaded": 348
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner checked. The timetable pack for the printers."
+          },
+          {
+            "id": "TD-18",
+            "time": "2026-11-17T01:20:00Z",
+            "entity": "m.fenwick",
+            "values": {
+              "megabytes downloaded": 0
+            },
+            "incident": true,
+            "closed": "No alert. Roster pages read one by one for five hours, under 1 MB an hour. Found from the out-of-hours sign-in alert."
+          },
+          {
+            "id": "TD-19",
+            "time": "2026-11-17T04:30:00Z",
+            "entity": "svc_dutysheets",
+            "values": {
+              "megabytes downloaded": 117
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner paged at 04:31. The duty sheet print job."
+          },
+          {
+            "id": "TD-20",
+            "time": "2026-11-18T13:15:00Z",
+            "entity": "h.varley",
+            "values": {
+              "megabytes downloaded": 236
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner checked. Data for the stop displays."
+          },
+          {
+            "id": "TD-21",
+            "time": "2026-11-19T11:05:00Z",
+            "entity": "c.oyelaran",
+            "values": {
+              "megabytes downloaded": 77
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "TD-22",
+            "time": "2026-11-19T14:55:00Z",
+            "entity": "h.varley",
+            "values": {
+              "megabytes downloaded": 940
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner checked. The yearly filing for the transport regulator."
+          },
+          {
+            "id": "TD-23",
+            "time": "2026-11-20T04:30:00Z",
+            "entity": "svc_dutysheets",
+            "values": {
+              "megabytes downloaded": 131
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner paged at 04:31. The duty sheet print job."
+          },
+          {
+            "id": "TD-24",
+            "time": "2026-11-20T10:44:00Z",
+            "entity": "r.dunleavy",
+            "values": {
+              "megabytes downloaded": 396
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner checked. The timetable pack for the printers."
+          },
+          {
+            "id": "TD-25",
+            "time": "2026-11-23T15:08:00Z",
+            "entity": "a.dragomir",
+            "values": {
+              "megabytes downloaded": 288
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner checked. School service timetables for the council."
+          },
+          {
+            "id": "TD-26",
+            "time": "2026-11-24T04:30:00Z",
+            "entity": "svc_dutysheets",
+            "values": {
+              "megabytes downloaded": 124
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner paged at 04:31. The duty sheet print job."
+          },
+          {
+            "id": "TD-27",
+            "time": "2026-11-24T23:40:00Z",
+            "entity": "r.dunleavy",
+            "values": {
+              "megabytes downloaded": 420
+            },
+            "incident": true,
+            "closed": "Incident opened: used from an outside address at night. Driver contact lists were downloaded."
+          },
+          {
+            "id": "TD-28",
+            "time": "2026-11-25T16:10:00Z",
+            "entity": "m.fenwick",
+            "values": {
+              "megabytes downloaded": 91
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "TD-29",
+            "time": "2026-11-26T11:52:00Z",
+            "entity": "p.lindqvist",
+            "values": {
+              "megabytes downloaded": 372
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner checked. The timetable pack for the printers."
+          },
+          {
+            "id": "TD-30",
+            "time": "2026-11-27T04:30:00Z",
+            "entity": "svc_dutysheets",
+            "values": {
+              "megabytes downloaded": 136
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner paged at 04:31. The duty sheet print job."
+          },
+          {
+            "id": "TD-31",
+            "time": "2026-11-27T15:20:00Z",
+            "entity": "e.thackeray",
+            "values": {
+              "megabytes downloaded": 180
+            },
+            "incident": true,
+            "closed": "Incident opened: a planner working out notice copied the duty roster to a private drive."
+          },
+          {
+            "id": "TD-32",
+            "time": "2026-11-30T11:25:00Z",
+            "entity": "c.oyelaran",
+            "values": {
+              "megabytes downloaded": 530
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner checked. The timetable pack for the printers."
+          }
+        ],
+        "next": [
+          {
+            "id": "TW-01",
+            "time": "2026-12-02T10:10:00Z",
+            "entity": "h.varley",
+            "values": {
+              "megabytes downloaded": 45
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "TW-02",
+            "time": "2026-12-03T14:30:00Z",
+            "entity": "a.dragomir",
+            "values": {
+              "megabytes downloaded": 150
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner checked. Planning work."
+          },
+          {
+            "id": "TW-03",
+            "time": "2026-12-04T04:30:00Z",
+            "entity": "svc_dutysheets",
+            "values": {
+              "megabytes downloaded": 103
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner paged at 04:31. The duty sheet print job."
+          },
+          {
+            "id": "TW-04",
+            "time": "2026-12-07T09:45:00Z",
+            "entity": "c.oyelaran",
+            "values": {
+              "megabytes downloaded": 240
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner checked. Planning work."
+          },
+          {
+            "id": "TW-05",
+            "time": "2026-12-08T04:30:00Z",
+            "entity": "svc_dutysheets",
+            "values": {
+              "megabytes downloaded": 118
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner paged at 04:31. The duty sheet print job."
+          },
+          {
+            "id": "TW-06",
+            "time": "2026-12-08T15:20:00Z",
+            "entity": "m.fenwick",
+            "values": {
+              "megabytes downloaded": 88
+            },
+            "incident": false,
+            "closed": "No alert."
+          },
+          {
+            "id": "TW-07",
+            "time": "2026-12-09T11:15:00Z",
+            "entity": "r.dunleavy",
+            "values": {
+              "megabytes downloaded": 330
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner checked. Planning work."
+          },
+          {
+            "id": "TW-08",
+            "time": "2026-12-09T16:05:00Z",
+            "entity": "a.dragomir",
+            "values": {
+              "megabytes downloaded": 205
+            },
+            "incident": true,
+            "closed": "A planner about to leave copied 205 MB of duty rosters in the afternoon, from a desk, in working hours."
+          },
+          {
+            "id": "TW-09",
+            "time": "2026-12-10T01:35:00Z",
+            "entity": "p.lindqvist",
+            "values": {
+              "megabytes downloaded": 0
+            },
+            "incident": true,
+            "closed": "Roster pages read a few at a time for six hours at night, under 1 MB an hour. No number on this rule can alert on that."
+          },
+          {
+            "id": "TW-10",
+            "time": "2026-12-11T04:30:00Z",
+            "entity": "svc_dutysheets",
+            "values": {
+              "megabytes downloaded": 109
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner paged at 04:31. The duty sheet print job."
+          },
+          {
+            "id": "TW-11",
+            "time": "2026-12-11T13:50:00Z",
+            "entity": "c.oyelaran",
+            "values": {
+              "megabytes downloaded": 175
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner checked. Planning work."
+          },
+          {
+            "id": "TW-12",
+            "time": "2026-12-14T10:30:00Z",
+            "entity": "m.fenwick",
+            "values": {
+              "megabytes downloaded": 440
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner checked. Planning work."
+          },
+          {
+            "id": "TW-13",
+            "time": "2026-12-15T04:30:00Z",
+            "entity": "svc_dutysheets",
+            "values": {
+              "megabytes downloaded": 127
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner paged at 04:31. The duty sheet print job."
+          },
+          {
+            "id": "TW-14",
+            "time": "2026-12-15T14:12:00Z",
+            "entity": "r.dunleavy",
+            "values": {
+              "megabytes downloaded": 198
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner checked. Planning work."
+          },
+          {
+            "id": "TW-15",
+            "time": "2026-12-16T09:20:00Z",
+            "entity": "h.varley",
+            "values": {
+              "megabytes downloaded": 610
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner checked. Planning work."
+          },
+          {
+            "id": "TW-16",
+            "time": "2026-12-18T00:20:00Z",
+            "entity": "h.varley",
+            "values": {
+              "megabytes downloaded": 470
+            },
+            "incident": true,
+            "closed": "A planner's account, used from an outside address at night, downloaded 470 MB of duty rosters in one go."
+          },
+          {
+            "id": "TW-17",
+            "time": "2026-12-18T04:30:00Z",
+            "entity": "svc_dutysheets",
+            "values": {
+              "megabytes downloaded": 134
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner paged at 04:31. The duty sheet print job."
+          },
+          {
+            "id": "TW-18",
+            "time": "2026-12-21T11:40:00Z",
+            "entity": "c.oyelaran",
+            "values": {
+              "megabytes downloaded": 275
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner checked. Planning work."
+          },
+          {
+            "id": "TW-19",
+            "time": "2026-12-22T04:30:00Z",
+            "entity": "svc_dutysheets",
+            "values": {
+              "megabytes downloaded": 115
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner paged at 04:31. The duty sheet print job."
+          },
+          {
+            "id": "TW-20",
+            "time": "2026-12-22T15:33:00Z",
+            "entity": "m.fenwick",
+            "values": {
+              "megabytes downloaded": 365
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner checked. Planning work."
+          },
+          {
+            "id": "TW-21",
+            "time": "2026-12-23T10:02:00Z",
+            "entity": "r.dunleavy",
+            "values": {
+              "megabytes downloaded": 890
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner checked. Planning work."
+          },
+          {
+            "id": "TW-22",
+            "time": "2026-12-25T04:30:00Z",
+            "entity": "svc_dutysheets",
+            "values": {
+              "megabytes downloaded": 122
+            },
+            "incident": false,
+            "closed": "Closed: on-call planner paged at 04:31. The duty sheet print job."
+          }
+        ]
+      },
+      {
+        "rule": "Out-of-hours sign-ins",
+        "measures": [
+          "sign-ins in one night"
+        ],
+        "setting": {
+          "measure": "sign-ins in one night",
+          "number": 1
+        },
+        "costs": {
+          "false alarm": "The morning analyst checks the name against the night rota. About two minutes, and nobody is woken.",
+          "missed incident": "Someone is inside a staff account at night and nobody looks until the harm shows."
+        },
+        "review_time": "2026-12-29T09:10:00Z",
+        "review_period": "the next four weeks",
+        "history": [
+          {
+            "id": "OH-01",
+            "time": "2026-11-06T21:30:00Z",
+            "entity": "f.ogunleye",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OH-02",
+            "time": "2026-11-06T21:36:00Z",
+            "entity": "s.marchetti",
+            "values": {
+              "sign-ins in one night": 2
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OH-03",
+            "time": "2026-11-06T21:42:00Z",
+            "entity": "y.tanaka",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OH-04",
+            "time": "2026-11-06T23:41:10Z",
+            "entity": "t.brannigan",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": true,
+            "closed": "Incident opened: a supervisor's account from an outside address. The only alert on password guessing that began 36 minutes before."
+          },
+          {
+            "id": "OH-05",
+            "time": "2026-11-07T21:31:35Z",
+            "entity": "d.whitlock",
+            "values": {
+              "sign-ins in one night": 3
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OH-06",
+            "time": "2026-11-07T21:37:35Z",
+            "entity": "s.marchetti",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OH-07",
+            "time": "2026-11-07T21:43:35Z",
+            "entity": "y.tanaka",
+            "values": {
+              "sign-ins in one night": 2
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OH-08",
+            "time": "2026-11-11T23:02:30Z",
+            "entity": "i.petrakis",
+            "values": {
+              "sign-ins in one night": 2
+            },
+            "incident": false,
+            "closed": "Closed: the IT engineer, patching the portal in the agreed window."
+          },
+          {
+            "id": "OH-09",
+            "time": "2026-11-13T02:15:20Z",
+            "entity": "c.oyelaran",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": true,
+            "closed": "Incident opened: a planner's account from an outside address. This alert came 35 minutes before the large download alert."
+          },
+          {
+            "id": "OH-10",
+            "time": "2026-11-13T21:33:10Z",
+            "entity": "d.whitlock",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OH-11",
+            "time": "2026-11-13T21:39:10Z",
+            "entity": "f.ogunleye",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OH-12",
+            "time": "2026-11-13T21:45:10Z",
+            "entity": "y.tanaka",
+            "values": {
+              "sign-ins in one night": 2
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OH-13",
+            "time": "2026-11-14T21:34:45Z",
+            "entity": "d.whitlock",
+            "values": {
+              "sign-ins in one night": 2
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OH-14",
+            "time": "2026-11-14T21:40:45Z",
+            "entity": "f.ogunleye",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OH-15",
+            "time": "2026-11-14T21:46:45Z",
+            "entity": "s.marchetti",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OH-16",
+            "time": "2026-11-17T01:12:40Z",
+            "entity": "m.fenwick",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": true,
+            "closed": "Incident opened: a planner's account from an outside address. The only alert: roster pages were then read too slowly for any other rule."
+          },
+          {
+            "id": "OH-17",
+            "time": "2026-11-19T20:35:15Z",
+            "entity": "g.abernethy",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": false,
+            "closed": "Closed: the Ashby Road depot manager, working late on the winter rota."
+          },
+          {
+            "id": "OH-18",
+            "time": "2026-11-20T21:36:20Z",
+            "entity": "f.ogunleye",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OH-19",
+            "time": "2026-11-20T21:42:20Z",
+            "entity": "s.marchetti",
+            "values": {
+              "sign-ins in one night": 3
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OH-20",
+            "time": "2026-11-20T21:48:20Z",
+            "entity": "y.tanaka",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OH-21",
+            "time": "2026-11-21T21:37:55Z",
+            "entity": "d.whitlock",
+            "values": {
+              "sign-ins in one night": 2
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OH-22",
+            "time": "2026-11-21T21:43:55Z",
+            "entity": "s.marchetti",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OH-23",
+            "time": "2026-11-21T21:49:55Z",
+            "entity": "y.tanaka",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OH-24",
+            "time": "2026-11-24T23:10:05Z",
+            "entity": "r.dunleavy",
+            "values": {
+              "sign-ins in one night": 2
+            },
+            "incident": true,
+            "closed": "Incident opened: a planner's account from an outside address. This alert came 30 minutes before the large download alert."
+          },
+          {
+            "id": "OH-25",
+            "time": "2026-11-27T21:39:30Z",
+            "entity": "d.whitlock",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OH-26",
+            "time": "2026-11-27T21:45:30Z",
+            "entity": "f.ogunleye",
+            "values": {
+              "sign-ins in one night": 2
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OH-27",
+            "time": "2026-11-27T21:51:30Z",
+            "entity": "y.tanaka",
+            "values": {
+              "sign-ins in one night": 3
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OH-28",
+            "time": "2026-11-28T21:41:05Z",
+            "entity": "d.whitlock",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OH-29",
+            "time": "2026-11-28T21:47:05Z",
+            "entity": "f.ogunleye",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OH-30",
+            "time": "2026-11-28T21:53:05Z",
+            "entity": "s.marchetti",
+            "values": {
+              "sign-ins in one night": 2
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          }
+        ],
+        "next": [
+          {
+            "id": "OW-01",
+            "time": "2026-12-04T21:30:00Z",
+            "entity": "f.ogunleye",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OW-02",
+            "time": "2026-12-04T21:36:00Z",
+            "entity": "s.marchetti",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OW-03",
+            "time": "2026-12-04T21:42:00Z",
+            "entity": "y.tanaka",
+            "values": {
+              "sign-ins in one night": 2
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OW-04",
+            "time": "2026-12-05T21:31:35Z",
+            "entity": "d.whitlock",
+            "values": {
+              "sign-ins in one night": 2
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OW-05",
+            "time": "2026-12-05T21:37:35Z",
+            "entity": "s.marchetti",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OW-06",
+            "time": "2026-12-05T21:43:35Z",
+            "entity": "y.tanaka",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OW-07",
+            "time": "2026-12-09T23:05:00Z",
+            "entity": "i.petrakis",
+            "values": {
+              "sign-ins in one night": 2
+            },
+            "incident": false,
+            "closed": "Closed: the IT engineer, patching in the agreed window."
+          },
+          {
+            "id": "OW-08",
+            "time": "2026-12-10T01:26:00Z",
+            "entity": "p.lindqvist",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": true,
+            "closed": "A planner's account was used from an outside address at 01:26. Roster pages were then read for six hours, a few at a time."
+          },
+          {
+            "id": "OW-09",
+            "time": "2026-12-11T21:33:10Z",
+            "entity": "d.whitlock",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OW-10",
+            "time": "2026-12-11T21:39:10Z",
+            "entity": "f.ogunleye",
+            "values": {
+              "sign-ins in one night": 3
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OW-11",
+            "time": "2026-12-11T21:45:10Z",
+            "entity": "y.tanaka",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OW-12",
+            "time": "2026-12-12T21:34:45Z",
+            "entity": "d.whitlock",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OW-13",
+            "time": "2026-12-12T21:40:45Z",
+            "entity": "f.ogunleye",
+            "values": {
+              "sign-ins in one night": 2
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OW-14",
+            "time": "2026-12-12T21:46:45Z",
+            "entity": "s.marchetti",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OW-15",
+            "time": "2026-12-17T23:52:00Z",
+            "entity": "h.varley",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": true,
+            "closed": "A planner's account was used from an outside address at 23:52. It downloaded 470 MB of duty rosters 28 minutes later."
+          },
+          {
+            "id": "OW-16",
+            "time": "2026-12-18T21:36:20Z",
+            "entity": "f.ogunleye",
+            "values": {
+              "sign-ins in one night": 2
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OW-17",
+            "time": "2026-12-18T21:42:20Z",
+            "entity": "s.marchetti",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OW-18",
+            "time": "2026-12-18T21:48:20Z",
+            "entity": "y.tanaka",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OW-19",
+            "time": "2026-12-19T21:37:55Z",
+            "entity": "d.whitlock",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OW-20",
+            "time": "2026-12-19T21:43:55Z",
+            "entity": "s.marchetti",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OW-21",
+            "time": "2026-12-19T21:49:55Z",
+            "entity": "y.tanaka",
+            "values": {
+              "sign-ins in one night": 3
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OW-22",
+            "time": "2026-12-22T20:40:00Z",
+            "entity": "g.abernethy",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": false,
+            "closed": "Closed: a depot manager, working late."
+          },
+          {
+            "id": "OW-23",
+            "time": "2026-12-26T21:39:30Z",
+            "entity": "d.whitlock",
+            "values": {
+              "sign-ins in one night": 2
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OW-24",
+            "time": "2026-12-26T21:45:30Z",
+            "entity": "f.ogunleye",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          },
+          {
+            "id": "OW-25",
+            "time": "2026-12-26T21:51:30Z",
+            "entity": "y.tanaka",
+            "values": {
+              "sign-ins in one night": 1
+            },
+            "incident": false,
+            "closed": "Closed: night-bus controller, on the night rota."
+          }
+        ]
+      }
+    ]
+  }
+}
