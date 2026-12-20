@@ -1,0 +1,361 @@
+{
+  "id": "apps_basics_practice",
+  "title": "Practice: Connected Apps Basics",
+  "mode": "practice",
+  "track": "cyber",
+  "tool": "apps",
+  "tools": [
+    "apps"
+  ],
+  "scenario_id": "apps_practice_radio",
+  "world": "apps_practice_radio",
+  "briefing": "This is a practice walk-through. It is not graded. It is 10:00 on Wednesday 16 December at Gorsebank Community Radio. The station lets a few outside apps into its cloud office service. One of them sends the weekly listener survey. This morning a volunteer told the station manager that a help page she put on the public website, gorsebank-radio.example, a week ago showed two of that app's keys. The page is down now. You will learn to read the connected apps console, find out whether anyone used those keys, see what they reached, and close the way in without stopping the survey. Go one command at a time, and type every command yourself.",
+  "steps": [
+    {
+      "id": "p01_apps",
+      "phase": "setup",
+      "response_type": "run",
+      "objective": "List the connected apps.",
+      "teach": "Watch first. A connected app is a program run by another company that the station has let into its cloud office service. Someone at the station said yes to each one. That person is in the APPROVED BY column. An app does not type a password. It signs in with a key. Start with the list of apps.",
+      "example_command": "show apps",
+      "prompt": "Type the command below into the connected apps console and run it.",
+      "criterion_id": null
+    },
+    {
+      "id": "p02_app",
+      "phase": "setup",
+      "response_type": "run",
+      "objective": "Read one app's page.",
+      "teach": "One app's page shows what it is for, who publishes it, and who approved it. Then it lists the app's permissions. A permission is one thing the app may do, such as open a list or send email. The app can do no more than its permissions allow. The same is true of anyone else who holds one of its keys.",
+      "example_command": "show app ListenerPoll",
+      "prompt": "Open the survey app's page with the command below. Read every line.",
+      "criterion_id": null
+    },
+    {
+      "id": "p03_let_in",
+      "phase": "setup",
+      "response_type": "fact",
+      "objective": "Read who let the app in and what it may do.",
+      "prompt": "Who approved ListenerPoll, and on what date? How many permissions does it hold now?",
+      "criterion_id": null
+    },
+    {
+      "id": "p04_keys",
+      "phase": "setup",
+      "response_type": "run",
+      "objective": "List an app's keys.",
+      "teach": "A key is like a password for a program. Whoever holds a copy can sign in as the app. The list shows who made each key and when. It also shows when each key was last used, and from where. Always ask who made a key, and what it is for.",
+      "example_command": "show keys ListenerPoll",
+      "prompt": "List the survey app's keys with the command below.",
+      "criterion_id": null
+    },
+    {
+      "id": "p05_made",
+      "phase": "setup",
+      "response_type": "fact",
+      "objective": "Read who made a key.",
+      "prompt": "Who made spare-key? Where was it last used from?",
+      "criterion_id": null
+    },
+    {
+      "id": "p06_baseline",
+      "phase": "detect",
+      "response_type": "run",
+      "objective": "Read the app's earlier weeks.",
+      "teach": "Now find out whether anyone used the keys from the help page. First learn what the app does in a plain week. The baseline has one row for each earlier week: the hours it signed in, where from, and how much it did. It gives counts only. It does not judge. Look for what stays the same from row to row.",
+      "example_command": "show baseline ListenerPoll",
+      "prompt": "Read the baseline with the command below.",
+      "criterion_id": null
+    },
+    {
+      "id": "p07_signins",
+      "phase": "detect",
+      "response_type": "run",
+      "objective": "Read the sign-ins.",
+      "teach": "Now we do one together. This list is every sign-in the console still holds. It keeps 30 days. Hold each row against the baseline. Check the day and the hour, the ADDRESS, and the KEY. A sign-in that matches the earlier weeks is in character for the app. One that does not match is out of character.",
+      "example_command": "show signins ListenerPoll",
+      "prompt": "List the survey app's sign-ins with the command below.",
+      "criterion_id": null
+    },
+    {
+      "id": "p08_odd",
+      "phase": "detect",
+      "response_type": "fact",
+      "objective": "Spot the sign-ins that do not fit.",
+      "prompt": "Which two sign-ins do not fit the earlier weeks? Give their ids.",
+      "criterion_id": null
+    },
+    {
+      "id": "p09_mark",
+      "phase": "detect",
+      "response_type": "action",
+      "objective": "Mark the sign-ins that were out of character.",
+      "teach": "Your turn. A mark is your own note. It changes nothing at the station, so you can make one at any time. A mark needs a reason, so that the next person can see why you made it. For example:\n\n`mark R-105 outside 03:12 from an address no earlier week has`\n\nIf you mark the wrong one, `unmark <signin>` takes the mark away.",
+      "prompt": "Mark the two sign-ins that were out of character as outside, each with a reason. Leave the others unmarked. Then press the button.",
+      "criterion_id": null
+    },
+    {
+      "id": "p10_activity",
+      "phase": "investigate",
+      "response_type": "run",
+      "objective": "See what the sign-ins reached.",
+      "teach": "Now work out what those two sign-ins reached. The activity list says what the app did after each sign-in, how much, and which permission it used. A day at the end of the command shows that day only. Write the day as year, month, day.",
+      "example_command": "show activity ListenerPoll 2026-12-15",
+      "prompt": "Read that night's activity with the command below.",
+      "criterion_id": null
+    },
+    {
+      "id": "p11_reached",
+      "phase": "investigate",
+      "response_type": "fact",
+      "objective": "Say what was read, and what let it be read.",
+      "prompt": "What did sign-in R-106 read, how many rows, and which permission let it?",
+      "criterion_id": null
+    },
+    {
+      "id": "p12_unknown",
+      "phase": "investigate",
+      "response_type": "explain",
+      "objective": "Say what the console cannot tell you.",
+      "teach": "Be as clear about what you do not know as about what you do. The console records each sign-in and what the app did inside the station's service. It does not record who was at the other end, or what happened to a list after it was read.",
+      "prompt": "Name two things you cannot know from this console, and say why.",
+      "criterion_id": null
+    },
+    {
+      "id": "p13_preserve",
+      "phase": "defend",
+      "response_type": "action",
+      "objective": "Keep the records before they are lost.",
+      "teach": "Watch first. From now on you can change the station's settings. Before you change anything, keep the evidence. The service keeps sign-ins and activity for 30 days and then drops them. A copy you preserve is kept:\n\n`preserve records ListenerPoll`",
+      "prompt": "Preserve the survey app's records. Then press the button.",
+      "criterion_id": null
+    },
+    {
+      "id": "p14_remove_key",
+      "phase": "defend",
+      "response_type": "action",
+      "objective": "Remove a key that nothing needs.",
+      "teach": "Both keys were on a public page, so treat both as known to strangers. Take spare-key first. Look at the sign-ins again: the weekly survey never used it. Nothing will miss it, so remove it. A removed key stops working for everyone:\n\n`remove key ListenerPoll spare-key`",
+      "prompt": "Remove spare-key. Then press the button.",
+      "criterion_id": null
+    },
+    {
+      "id": "p15_replace_key",
+      "phase": "defend",
+      "response_type": "action",
+      "objective": "Replace a key the job still needs.",
+      "teach": "Now we do one together. The publisher signs in with survey-key every Thursday. If you remove that key, the survey stops. Replace it instead. The publisher is given a new key under the same name, and every old copy stops working. The command is `replace key <app> <key>`.",
+      "prompt": "Replace the key the survey needs. Then press the button.",
+      "criterion_id": null
+    },
+    {
+      "id": "p16_permission",
+      "phase": "defend",
+      "response_type": "action",
+      "objective": "Remove a permission the job never used.",
+      "teach": "Your turn. Keys can leak again. What a leaked key can reach depends on the app's permissions. Read the baseline once more with `show baseline ListenerPoll`. It lists every kind of work the weekly job does. One of the app's permissions is for something the job has never done. Remove it with `remove permission <app> <permission>`. Keep the ones the job uses. If you take one of those away, the survey fails.",
+      "prompt": "Remove the one permission the survey job never used. Keep the other two. Then press the button.",
+      "criterion_id": null
+    },
+    {
+      "id": "p17_restrict",
+      "phase": "defend",
+      "response_type": "action",
+      "objective": "Tie the app to its publisher's addresses.",
+      "teach": "Your turn again. The app's page says where the publisher signs in from. It also says the app's keys work from any address. That is why a key copied from a web page worked from a stranger's computer. Tie the app to the publisher's range with `restrict app <app> to <address range>`. After that, a key works only from that range, even if someone copies it.",
+      "prompt": "Restrict the survey app to the range its publisher signs in from. The range is on the app's page. Then press the button.",
+      "criterion_id": null
+    },
+    {
+      "id": "p18_off",
+      "phase": "defend",
+      "response_type": "action",
+      "objective": "Turn off an app nobody uses, and keep the ones that work.",
+      "teach": "One more choice. Turning an app off stops everything it does: a stranger's tries, and its real job too. That is the cost. If you turned ListenerPoll off, no survey would go out on Thursday. So an app that does real work is narrowed, not turned off. An app that nobody uses is different. It costs nothing to turn off. While it is on, its key is a way in that nobody watches. Run `show apps` and look for an app with no sign-in on record. The command is `turn off app <app>`.",
+      "prompt": "Turn off the app that has no sign-in on record. Leave the other two on. Then press the button.",
+      "criterion_id": null
+    },
+    {
+      "id": "p19_events",
+      "phase": "verify",
+      "response_type": "run",
+      "objective": "See what followed.",
+      "teach": "Time has passed. It is now 20 January. show events lists what followed from your changes, in time order. Lines with an id that starts with T are later tries to use the survey app's keys. Lines with an id that starts with W are the apps' real work. Each of those lines ends with a result. The service's log has rolled over too: records older than 30 days are gone unless a copy was kept.",
+      "example_command": "show events",
+      "prompt": "Run the command below and read every line.",
+      "criterion_id": null
+    },
+    {
+      "id": "p20_held",
+      "phase": "verify",
+      "response_type": "fact",
+      "objective": "Say whether your changes held.",
+      "prompt": "What did the tries with the old keys come to? What stopped T-4, which had a copy of the new key? What became of Thursday's survey?",
+      "criterion_id": null
+    }
+  ],
+  "rubric": {
+    "criteria": []
+  },
+  "answer_key": {
+    "p01_apps": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showapps"]],
+      "feedback": "Type show apps into the connected apps console as shown and run it."
+    },
+    "p02_app": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showapp"], ["listenerpoll"]],
+      "feedback": "Type show app ListenerPoll into the connected apps console as shown and run it."
+    },
+    "p03_let_in": {
+      "expected_answer": "t.kerslake approved it on 2025-09-08. It holds 3 permissions now: read the listener list, send mail as the station, and read the donor list.",
+      "accept_terms": [["t.kerslake", "kerslake"], ["2025-09-08", "8 september", "september 8", "8 sept", "sept 8", "8th of september", "8th september", "september 8th"], ["3", "three"]],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the 'Approved by' line on the app's page. Then count the lines under 'Permissions it holds now'."
+    },
+    "p04_keys": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showkeys"], ["listenerpoll"]],
+      "feedback": "Type show keys ListenerPoll into the connected apps console as shown and run it."
+    },
+    "p05_made": {
+      "expected_answer": "g.pellow made spare-key on 2026-03-12. It was last used on 2026-12-15 at 03:20, from 203.0.113.41.",
+      "accept_terms": [["g.pellow", "pellow"], ["203.0.113.41"]],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the spare-key row: the CREATED BY column and the FROM column."
+    },
+    "p06_baseline": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showbaseline"], ["listenerpoll"]],
+      "feedback": "Type show baseline ListenerPoll into the connected apps console as shown and run it."
+    },
+    "p07_signins": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showsignins"], ["listenerpoll"]],
+      "feedback": "Type show signins ListenerPoll into the connected apps console as shown and run it."
+    },
+    "p08_odd": {
+      "expected_answer": "R-105 and R-106. Both came at about 03:00 on a Tuesday from 203.0.113.41. Every earlier sign-in was on a Thursday at 09:00 from 198.51.100.37. R-106 also used spare-key, which the weekly job never uses.",
+      "accept_terms": [["R-105"], ["R-106"]],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Look for the rows whose hour and ADDRESS are not in any row of the baseline."
+    },
+    "p09_mark": {
+      "expected_answer": "mark R-105 outside 03:12 from 203.0.113.41, an address and an hour no earlier week has. mark R-106 outside it used spare-key, which the job never uses, from the same new address. Leave R-101 to R-104 and every AirLog sign-in unmarked.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "signins_marked_outside": ["R-105", "R-106"],
+        "signins_not_marked_outside": ["R-101", "R-102", "R-103", "R-104", "R-201", "R-202", "R-203", "R-204"]
+      },
+      "feedback": "Run show signins ListenerPoll again. Two rows have an ADDRESS and an hour that the baseline does not."
+    },
+    "p10_activity": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showactivity"], ["listenerpoll"], ["2026-12-15"]],
+      "feedback": "Type show activity ListenerPoll 2026-12-15 into the connected apps console as shown and run it."
+    },
+    "p11_reached": {
+      "expected_answer": "R-106 read the donor list: 412 rows, with names, home towns and the size of each gift. The permission 'read the donor list' let it. R-105 read 1838 rows of the listener list.",
+      "accept_terms": [["donor"], ["412"]],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the R-106 row: the COUNT, WHAT and PERMISSION USED columns."
+    },
+    "p12_unknown": {
+      "expected_answer": "For example: who used the keys (the console shows 203.0.113.41, not a person); how many people copied the keys while the help page was up; and what was done with the two lists after they were read. The console only records sign-ins and what the app did inside the station's service.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null
+    },
+    "p13_preserve": {
+      "expected_answer": "preserve records ListenerPoll",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "app_records_preserved": ["ListenerPoll"]
+      }
+    },
+    "p14_remove_key": {
+      "expected_answer": "remove key ListenerPoll spare-key",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "app_keys_removed": [["ListenerPoll", ["spare-key"]]]
+      }
+    },
+    "p15_replace_key": {
+      "expected_answer": "replace key ListenerPoll survey-key. The publisher gets the new key, so Thursday's survey still runs. The copy from the help page stops working.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "app_keys_replaced": [["ListenerPoll", ["survey-key"]]]
+      }
+    },
+    "p16_permission": {
+      "expected_answer": "remove permission ListenerPoll read the donor list. The baseline shows only 'read the listener list' and 'sent mail', so the other two permissions stay.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "app_permissions_removed": [["ListenerPoll", ["read the donor list"]]],
+        "app_permissions_kept": [["ListenerPoll", ["read the listener list", "send mail as the station"]]]
+      }
+    },
+    "p17_restrict": {
+      "expected_answer": "restrict app ListenerPoll to 198.51.100.36/30. The range is on the line 'The publisher says it signs in from' of show app ListenerPoll.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "apps_restricted": [["ListenerPoll", "198.51.100.36/30"]]
+      }
+    },
+    "p18_off": {
+      "expected_answer": "turn off app RaffleDraw. It was approved in 2024 for one raffle and has no sign-in on record, but it still has a key and may read the listener list. ListenerPoll and AirLog stay on, so the survey and the track lists still go out.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": {
+        "apps_off": ["RaffleDraw"],
+        "apps_on": ["ListenerPoll", "AirLog"],
+        "app_attempts_stopped": ["T-1", "T-2", "T-3", "T-4"],
+        "app_work_done": ["ListenerPoll", "AirLog"]
+      }
+    },
+    "p19_events": {
+      "expected_answer": "The command is on screen.",
+      "accept_terms": [],
+      "leak_terms": [],
+      "state_check": null,
+      "run_terms": [["showevents"]],
+      "feedback": "Type show events into the connected apps console as shown and run it."
+    },
+    "p20_held": {
+      "expected_answer": "T-1, T-2 and T-3 were denied (key): the old copies no longer work. T-4 was denied (address): the new key had leaked too, but it was tried from outside the publisher's range. W-1 and W-2 were done, so Thursday's survey went out. AirLog's old records are gone because no copy was kept. ListenerPoll's were preserved.",
+      "accept_terms": [["denied"], ["address"], ["done"]],
+      "leak_terms": [],
+      "state_check": null,
+      "feedback": "Read the end of each line in show events. The words in brackets say which rule stopped a try."
+    }
+  }
+}
