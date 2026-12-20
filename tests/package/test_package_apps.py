@@ -74,7 +74,7 @@ def _key(change):
 
 BAD_SECTION = {
     "the section is not a set of parts": lambda f, m: _json(f, WORLD, lambda s: s.update(apps=["LoadPlan"])),
-    "an app holds a permission it never asked for": _apps(lambda a: a["apps"][1]["permissions"].append(MAILBOXES)),
+    "an app holds a permission the service does not have": _apps(lambda a: a["apps"][1]["permissions"].append("launch the vans")),
     "a sign-in uses a key its app does not have": _apps(lambda a: a["signins"][1].update(key="main")),
     "a sign-in comes from no address": _apps(lambda a: a["signins"][1].update(address="the depot")),
     "an activity line follows a sign-in that is not there": _apps(lambda a: a["activity"][1].update(signin="S-999")),

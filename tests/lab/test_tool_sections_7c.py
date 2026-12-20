@@ -178,7 +178,7 @@ def test_a_graded_lab_accepts_a_poor_fix_and_verify_shows_what_it_cost(project):
     assert done.evidence["app_attempts_stopped"] is True and done.evidence["app_work_done"] is False and done.evidence["apps_on"] is False
     events = s.run_tool("apps", "show events").text
     assert "The crews had no job list this morning." in events and "Result: not run (app is off)." in events
-    assert "Sign-ins and activity from before 2026-12-10T12:00:00Z are gone for: LoadPlan, FormFiller." in events
+    assert "rolled over" not in events and "are gone" not in events  # the service keeps 30 days and nothing here is that old
 
 
 def test_a_practice_says_what_is_still_open(project):
