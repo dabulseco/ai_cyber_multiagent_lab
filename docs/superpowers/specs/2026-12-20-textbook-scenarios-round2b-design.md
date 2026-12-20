@@ -1,6 +1,6 @@
 # Textbook-Promised Scenarios, Round 2b: Connected Apps, Payouts and a Hunt — Design
 
-Status: DRAFT, waiting for the instructor's approval. Written 2026-12-20.
+Status: APPROVED by the instructor on 2026-12-20, including its [my call] items. Written 2026-12-20.
 Items marked **[my call]** are assumptions made by the author, not decisions made by the instructor.
 
 Parent designs: `2026-11-26-hands-on-tutor-lab-design.md`, `2026-12-16-textbook-scenarios-design.md` (round 1) and
@@ -297,6 +297,50 @@ organisation and incident; named as the recommended prerequisite of the graded e
   loader: as each earlier tool plan did.
 - `README.md`, `COVERAGE_CHECKLIST.md` (supply chain, threat hunting, BEC rows), `TEXTBOOK_ALIGNMENT.md`
   (Chapters 14, 19 and 20; the promised-scenarios table empties).
+
+## 9a. Settled after the reviewer's read (all **[my call]**)
+
+A reviewer read this design against the code after it was approved. Its six questions are settled here. Where
+this section and an earlier one differ, this section holds.
+
+**Apps console**
+1. **Removing an app** is `turn off app`. A new check `apps_off` (names) reads it. There is no separate remove
+   verb.
+2. **A stolen key can be replaced.** New verb `replace key <app> <key>`: the publisher issues a new key under the
+   same name, the old copy stops working, and the app's ordinary work goes on with the new one. New check
+   `app_keys_replaced` (`[[app, [keys]], ...]`). An attempt in the world names its key as either `stolen:<key>`
+   (a copy taken before the student acted: it fails once the key is replaced or removed) or `current:<key>` (the
+   attacker is inside the publisher and has whatever key is current: replacing does not stop it). So in Chapter 14
+   replacing the usual key stops the outside attempts, and only narrowing the permissions stops the attempt from
+   inside the supplier.
+3. **Attempts at Verify run in time order and change state.** An attempt whose activity is adding a key, if it
+   succeeds, adds the key the world names for it, and a later attempt may use that key.
+4. **Follow-ups.** The `apps` section may hold follow-ups in the alert queue's form (`when` met or not met, an
+   event with a time and text), and they may read any check the world can read, including the firewall's. That is
+   how Chapter 20 tells what became of the long connection.
+5. **How far back the console's own record goes.** The world gives the number of days the console keeps sign-ins
+   and activity (`keeps_days`); older ones are not shown by any command. A key's record (created when, by whom)
+   and an app's approval are kept for good. In Chapter 20 the console keeps 30 days, as the identity log does, and
+   its activity lines say that mail was read and how much, not whose: the mailbox is in the SIEM's mail index.
+
+**Payments console**
+6. **Order at Verify.** First the fraudster's later attempts, in time order: a locked payee refuses the change;
+   otherwise the payee's bank details become the attempt's. Then the payment run: every pending payment that is not
+   held is sent to the details on file at that moment.
+7. **Outcome checks replace the hold checks.** Each payee has, in the world and never shown, the bank details that
+   are really theirs. `payments_safe` (ids): each listed payment was not sent, or was sent to details that are the
+   payee's own. `payments_paid` (ids): each listed payment was sent to the payee's own details. So restoring and
+   locking without holding passes; restoring without locking fails for a payee the fraudster changes again;
+   holding the honest rider's payment fails `payments_paid`. `payments_held` and `payments_not_held` are dropped.
+8. **Contact.** A payee may be contacted more than once and a contact cannot be taken back, as a call cannot.
+   `payees_contacted` (`[[payee, [accepted channels]], ...]`) is met when the payee was contacted by an accepted
+   channel and by no channel outside the list. `payees_not_contacted` is dropped. The riders whose sign-ins failed
+   in the burst and were not taken over are covered in writing only.
+
+**Chapter 20**
+9. Firewall records in the SIEM put the destination in `host` and the length of the connection in `uri`, since the
+   event columns are fixed. The content review's 200,000-character limit is per file, and going over is reported,
+   not refused; the builder still keeps each file under it.
 
 ## 10. Left to the builder
 
