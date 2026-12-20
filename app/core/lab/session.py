@@ -26,6 +26,8 @@ from core.lab.exercise import (CHANGE_PHASES, NOTEBOOK_TOOLS, TOOL_SECTIONS, Exe
                                has_change_phase)
 from core.lab.mdm import run_mdm
 from core.lab.patch import run_patch
+from core.lab import payments as payments_console
+from core.lab.payments import run_payments
 from core.lab.mail import run_mail
 from core.lab.netconfig import run_netconfig
 from core.lab.pcap import run_pcap
@@ -48,9 +50,10 @@ MSG_LOCKED = "Error: the response console is locked until the Defend phase."
 MSG_NO_FIX = ("Error: this exercise has no Fix phase, so this console is read-only from start to finish. You can read everything. "
               "What you find goes into the tickets.")
 # What the patch manager and the MDM console say when they turn a change away because of the phase, and what the alert
-# queue says when a rule's setting is not open yet, and the connected apps console when a change is not open yet.
+# queue says when a rule's setting is not open yet, and the connected apps console and the payments console when a
+# change is not open yet.
 PHASE_REFUSALS = (patch_console.LOCKED, patch_console.ACTED_ON, mdm_console.LOCKED, mdm_console.ACTED_ON,
-                  alert_queue.SETTINGS_LOCKED, apps_console.LOCKED)
+                  alert_queue.SETTINGS_LOCKED, apps_console.LOCKED, payments_console.LOCKED)
 MSG_ENDED = "Error: this session has ended."
 MSG_NO_TOOL = "Error: this exercise does not use that tool."
 LOGGED_OUTPUT_CHARS = 4000
@@ -177,6 +180,13 @@ STATE_CHECK_LABELS = {
     "app_records_preserved": "an app's records were not copied before the log rolled over",
     "app_attempts_stopped": "a later attempt through an app would still go through",
     "app_work_done": "an app's ordinary work no longer gets done",
+    "changes_grouped": "the changes that belong together are not in one group of their own",
+    "payments_safe": "a payment would go to bank details that are not the payee's own",
+    "payments_paid": "a payee who is owed a payment in this run would not get it at their own bank details",
+    "payees_restored": "a payee's bank details have not been put back to what they were before the change",
+    "payees_not_restored": "a payee's bank details were put back when the change should have stood",
+    "payees_locked": "a payee's bank details can still be changed",
+    "payees_contacted": "a payee was not asked about the change, or was asked through a detail that came with the change",
 }
 
 
@@ -305,7 +315,7 @@ class LabSession:
             run = {"firewall": run_firewall, "edr": run_edr, "mail": run_mail, "pcap": run_pcap, "vuln": run_vuln,
                    "attack": run_attack, "timeline": run_timeline, "directory": run_directory, "tickets": run_tickets,
                    "netconfig": run_netconfig, "backup": run_backup, "patch": run_patch, "mdm": run_mdm, "alerts": run_alerts, "agent": run_agent,
-                   "apps": run_apps}[tool]
+                   "apps": run_apps, "payments": run_payments}[tool]
             allowed = tool in NOTEBOOK_TOOLS or self.response_console_open
             if tool in ("patch", "mdm") and not has_change_phase(self.exercise):
                 allowed = False  # with no Fix step these are read-only on every step, whichever step comes first

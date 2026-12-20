@@ -22,7 +22,8 @@ CHANGE_PHASES = ("defend", "verify", "fix")  # when a student may change the org
 RESPONSE_TYPES = ("fact", "explain", "action", "run")
 MODES = ("graded", "practice")
 TOOLS = ("siem", "response", "scan", "firewall", "edr", "mail", "pcap", "vuln", "attack", "timeline",
-         "directory", "tickets", "netconfig", "backup", "patch", "mdm", "alerts", "agent", "apps")
+         "directory", "tickets", "netconfig", "backup", "patch", "mdm", "alerts", "agent", "apps",
+         "payments")
 DEFAULT_TOOLS = ("siem", "response")  # exercises written before there was a choice
 NETWORK_TOOLS = ("scan", "firewall")
 FLOW_CHECKS = ("exposure_closed", "needed_connections_kept")
@@ -30,7 +31,7 @@ FLOW_CHECKS = ("exposure_closed", "needed_connections_kept")
 TOOL_SECTIONS = {"scan": "network", "firewall": "network", "edr": "edr", "mail": "mail", "pcap": "capture", "vuln": "vulns",
                  "attack": "attack", "timeline": "timeline", "directory": "directory", "tickets": "tickets",
                  "netconfig": "netconfig", "backup": "backup", "patch": "patch", "mdm": "mdm", "alerts": "alerts", "agent": "agents",
-                 "apps": "apps"}
+                 "apps": "apps", "payments": "payments"}
 # The student's own record rather than the organisation's systems: open from the first step, not only from Defend or Fix.
 NOTEBOOK_TOOLS = ("attack", "timeline", "tickets", "alerts")
 CHECK_TOOLS = {
@@ -64,6 +65,8 @@ CHECK_TOOLS = {
     **{name: "apps" for name in ("signins_marked_outside", "signins_not_marked_outside", "app_keys_removed", "app_keys_kept",
                                  "app_keys_replaced", "app_permissions_removed", "app_permissions_kept", "apps_restricted", "apps_on",
                                  "apps_off", "app_records_preserved", "app_attempts_stopped", "app_work_done")},
+    **{name: "payments" for name in ("changes_grouped", "payments_safe", "payments_paid", "payees_restored", "payees_not_restored",
+                                     "payees_locked", "payees_contacted")},
 }
 
 

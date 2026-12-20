@@ -135,3 +135,36 @@ def test_marked_sign_ins_app_settings_and_preserved_records_are_shown_for_a_conn
     assert step_evidence(_snapshot_events("s1_orient", snapshot), load())["s1_orient"].state_tables == {}
     assert step_evidence(_snapshot_events("a1", {"app_marks": "x", "app_settings": [5, None], "app_preserved": None}),
                          exercise)["a1"].state_tables == {}
+
+
+def test_groups_payments_and_payees_are_shown_for_a_payments_console_exercise(tmp_path):
+    import json
+
+    from core.lab.exercise import load_exercise
+    key = {"expected_answer": "yes", "accept_terms": [["yes"]], "leak_terms": []}
+    data = {"id": "pay_ex", "title": "Payments", "track": "cyber", "tool": "payments", "scenario_id": "x", "world": "w",
+            "tools": ["payments", "siem"],
+            "steps": [{"id": "p1", "phase": "defend", "prompt": "What?", "response_type": "fact", "criterion_id": None}],
+            "rubric": {"criteria": []}, "answer_key": {"p1": key}}
+    path = tmp_path / "pay_ex.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    exercise = load_exercise(path)
+    snapshot = {
+        "payment_groups": [{"group": "G-1", "changes": ["C-1", "C-3"]}],
+        "payment_holds": [{"payment": "P-2", "payee": "R-2", "state": "held"}, {"payment": "P-4", "payee": "R-4", "state": "released"}],
+        "payee_changes": [{"payee": "R-1", "restored": True, "locked": True, "contacted": ["phone on file", "email on file"]},
+                          {"payee": "R-2", "restored": False, "locked": False, "contacted": ["phone on file"]}],
+    }
+    tables = step_evidence(_snapshot_events("p1", snapshot), exercise)["p1"].state_tables
+    assert list(tables) == ["Groups", "Payments", "Payees"]
+    assert tables["Groups"] == [{"group": "G-1", "changes": "['C-1', 'C-3']"}] and tables["Payments"] == snapshot["payment_holds"]
+    assert tables["Payees"][0] == {"payee": "R-1", "restored": True, "locked": True, "contacted": "['phone on file', 'email on file']"}
+    assert len(tables["Payees"]) == 2
+    # Before anything is held and before any payee is touched only the groups are shown.
+    early = step_evidence(_snapshot_events("p1", dict(snapshot, payment_holds=[], payee_changes=[])), exercise)["p1"].state_tables
+    assert list(early) == ["Groups"]
+    # A session file written before the console has none of the keys, and an exercise without the console shows none of the tables.
+    assert step_evidence(_snapshot_events("p1", {"blocked_ips": []}), exercise)["p1"].state_tables == {}
+    assert step_evidence(_snapshot_events("s1_orient", snapshot), load())["s1_orient"].state_tables == {}
+    assert step_evidence(_snapshot_events("p1", {"payment_groups": "x", "payment_holds": [5, None], "payee_changes": None}),
+                         exercise)["p1"].state_tables == {}
