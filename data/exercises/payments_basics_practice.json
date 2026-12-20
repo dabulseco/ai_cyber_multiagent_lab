@@ -82,7 +82,7 @@
       "phase": "detect",
       "response_type": "fact",
       "objective": "Spot the change-then-pay pattern.",
-      "prompt": "Which two payments in this run would go to bank details that were changed in the last seven days? Give the payment ids.",
+      "prompt": "Which two payments in this run would go to bank details that were changed in the last seven days? Give the two payment ids and no others.",
       "criterion_id": null
     },
     {
@@ -125,7 +125,7 @@
       "phase": "defend",
       "response_type": "action",
       "objective": "Hold the payments that would go to the new account.",
-      "teach": "Watch first. From now on you can change the hall's payment system. The run is on Friday, so stop the money first. The run does not send a held payment:\n\n`hold payment P-402`\n\nA hold has a cost. A held payment is not paid, so the supplier waits for its money. Think of a supplier that asked for its own change. A hold on its payment does harm and no good. So hold only what you must. If you hold the wrong payment, `release payment <id>` lets it go again.",
+      "teach": "Watch first. From now on you can change the hall's payment system. The run is on Friday, so stop the money first. The run does not send a held payment:\n\n`hold payment P-402`\n\nA hold works whatever bank details are on file. That matters, because bank details can be changed again before the run. Whoever sent the two letters can send another. So what `show run` shows today may not be what is on file on Friday.\n\nA hold has a cost. A held payment is not paid, so the supplier waits for its money. Think of a supplier that asked for its own change. A hold on its payment does harm and no good. So hold only what you must. If you hold the wrong payment, `release payment <id>` lets it go again. Make no other change in this step. If you make one by mistake, `help` lists the command that takes it back.",
       "prompt": "Hold P-402. Then hold the other payment that would go to the bank details in your group. Leave the other four pending. Then press the button.",
       "criterion_id": null
     },
@@ -134,8 +134,8 @@
       "phase": "defend",
       "response_type": "action",
       "objective": "Put back the bank details from before the change.",
-      "teach": "Now we do one together. A hold stops the money, but the letter's bank details are still on file. Put back the details from before the change with `restore payee <id>`. The console records your restore as a new change, so the history stays whole. Take care with the id. A restore cannot be taken back from this console. If you restore a supplier that asked for its own change, its next payment goes to an account it has closed.",
-      "prompt": "Restore the two payees whose changes are in your group. Do not restore S-04. Then press the button.",
+      "teach": "Now we do one together. A hold stops the money, but the letter's bank details are still on file. Put back the details from before the change with `restore payee <id>`. The console records your restore as a new change, so the history stays whole. Take care with the id. If you restore a supplier that asked for its own change, its next payment goes to an account it has closed. If you restore the wrong payee, take it back with `undo restore payee <id>`. That puts the bank details back as they were just before your restore.",
+      "prompt": "Restore the two payees whose changes are in your group. Do not restore S-04. If you restored it by mistake, undo that restore. Then press the button.",
       "criterion_id": null
     },
     {
@@ -143,7 +143,7 @@
       "phase": "defend",
       "response_type": "action",
       "objective": "Lock the payees so that nobody can change them again.",
-      "teach": "Your turn. Whoever sent the two letters can send another one. Nobody can change a locked payee's bank details until it is unlocked. That gives the hall time to ask the supplier. The command is `lock payee <id>`. If you lock the wrong one, `unlock payee <id>` opens it again.",
+      "teach": "Your turn. Whoever sent the two letters can send another one. A restore alone does not stop that. The next letter would undo your restore. Nobody can change a locked payee's bank details until it is unlocked. That gives the hall time to ask the supplier. The command is `lock payee <id>`. If you lock the wrong one, `unlock payee <id>` opens it again.",
       "prompt": "Lock the two payees you restored. Then press the button.",
       "criterion_id": null
     },
@@ -152,7 +152,7 @@
       "phase": "defend",
       "response_type": "action",
       "objective": "Release the holds that are no longer needed.",
-      "teach": "Your turn again. Both payees have their old bank details back, and nobody can change them. So the two holds now do harm and no good. The oil supplier and the caterer did the work, and they are owed the money. Run `show run` and check the ON FILE NOW column. Then let the two payments go with `release payment <id>`.",
+      "teach": "Your turn again. Both payees have their old bank details back, and nobody can change them. So the two holds now do harm and no good. The oil supplier and the caterer did the work, and they are owed the money. Run `show run` and check the ON FILE NOW column. Then let the two payments go with `release payment <id>`. When you press the button, the console checks that every supplier would now be paid at its own bank.",
       "prompt": "Release the two payments you held. Then press the button.",
       "criterion_id": null
     },
@@ -161,7 +161,7 @@
       "phase": "defend",
       "response_type": "action",
       "objective": "Ask each supplier by a detail on file.",
-      "teach": "Last, ask the suppliers. Use a detail on file, such as the phone the hall has had for years. Do not use the number in the request. Whoever wrote the letter chose that number. So whoever wrote the letter will answer it and say the change is fine. That is why you never confirm a request by a detail the request itself gave. A contact is a real call or email, so it cannot be taken back. Check the command before you run it:\n\n`contact payee S-02 by phone on file`\n\nYou can end the command with `email on file` in place of `phone on file`. Ask S-04 too. You think its change was its own, and asking is how the hall finds out. The answers come in the Verify phase.",
+      "teach": "Last, ask the suppliers. Use a detail on file, such as the phone the hall has had for years. Do not use the number in the request. Whoever wrote the letter chose that number. So whoever wrote the letter will answer it and say the change is fine. That is why you never confirm a request by a detail the request itself gave. A contact is a real call or email, so it cannot be taken back. If you use the wrong number by mistake, ring again on a detail on file. The first call still happened, and the Verify phase shows what it cost. Check the command before you run it:\n\n`contact payee S-02 by phone on file`\n\nYou can end the command with `email on file` in place of `phone on file`. Ask S-04 too. You think its change was its own, and asking is how the hall finds out. The answers come in the Verify phase. This is the last step before the run. So the console checks once more that every supplier would be paid at its own bank.",
       "prompt": "Contact S-02, S-03 and S-04, each by the phone on file or the email on file. Then press the button.",
       "criterion_id": null
     },
@@ -170,7 +170,7 @@
       "phase": "verify",
       "response_type": "run",
       "objective": "See what followed.",
-      "teach": "Time has passed. It is now Friday afternoon and the run is over. show events lists what followed, in time order. A line with an id that starts with A is a later try to change a supplier's bank details. Each of those lines ends with a result. Next comes one line for each payment in the run, with the bank it went to. Last come the answers to your contacts.",
+      "teach": "Time has passed. It is now Friday afternoon and the run is over. show events lists what followed, in time order. A line with an id that starts with A is a later try to change a supplier's bank details. Each of those lines ends with a result. Next comes one line for each payment in the run, with the bank it went to. Then come the answers to your contacts. Last come any lines about what your changes and your calls led to.",
       "example_command": "show events",
       "prompt": "Run the command below and read every line.",
       "criterion_id": null
@@ -205,11 +205,11 @@
       "feedback": "Type show payee S-02 into the payments console as shown and run it."
     },
     "p03_on_file": {
-      "expected_answer": "Quaymoor Direct ending 7306. The phone on file, the landline ending 14, was last confirmed on 2025-11-04.",
-      "accept_terms": [["quaymoor"], ["7306"], ["2025-11-04", "4 nov", "04 nov", "4th nov", "4th of nov", "4 of nov", "nov 4", "nov 04", "nov. 4", "november 4", "november 04", "november the 4", "04/11/2025", "4/11/2025", "04/11/25", "4/11/25", "11/04/2025", "11/4/2025", "04-11-2025", "4-11-2025", "04.11.2025", "4.11.2025", "2025/11/04", "fourth of nov", "nov fourth", "november fourth"]],
+      "expected_answer": "Quaymoor Direct ending 7306. The phone on file, the landline ending 14, was last confirmed on 2025-11-04. The email on file has a later date of its own.",
+      "accept_terms": [["quaymoor"], ["7306"], ["2025-11-04", "2025/11/04", "2025.11.04", "04/11/2025", "4/11/2025", "04/11/25", "4/11/25", "04-11-2025", "4-11-2025", "04-11-25", "4-11-25", "04.11.2025", "4.11.2025", "04.11.25", "4.11.25", "11/04/2025", "11/4/2025", "11/04/25", "11/4/25", "4 nov", "04 nov", "4th nov", "4th of nov", "4 of nov", "4-nov", "04-nov", "4th-nov", "4nov", "4thnov", "nov 4", "nov 04", "nov. 4", "nov. 04", "nov-4", "nov-04", "november 4", "november 04", "november the 4", "nov the 4", "fourth of nov", "fourth nov", "nov fourth", "nov. fourth", "nov the fourth", "november fourth", "november the fourth"]],
       "leak_terms": [],
       "state_check": null,
-      "feedback": "Read two lines of show payee S-02: 'Bank details now' and 'Phone on file'."
+      "feedback": "Read two lines of show payee S-02: 'Bank details now' and 'Phone on file'. The email line has a date of its own, and it is not the one asked for."
     },
     "p04_changes": {
       "expected_answer": "The command is on screen.",
@@ -229,7 +229,8 @@
     },
     "p06_read": {
       "expected_answer": "e.tolhurst, the hall clerk, made it from a letter sent by email. The channel was email request. The request gave a mobile ending 58.",
-      "accept_terms": [["tolhurst", "clerk"], ["email", "e-mail", "letter"], ["58", "fifty-eight", "fifty eight", "five eight"]],
+      "accept_terms": [["tolhurst", "clerk"], ["email", "e-mail", "letter"], ["58", "fifty-eight", "fifty eight", "five eight", "five-eight"]],
+      "reject_terms": ["garside", "treasurer", "landline", "portal", "by phone", "ending 14", "ending 62"],
       "leak_terms": [],
       "state_check": null,
       "feedback": "Read three lines of show change C-31: 'Made by', 'Channel' and 'Contact number the request gave'."
@@ -243,11 +244,12 @@
       "feedback": "Type show run into the payments console as shown and run it."
     },
     "p08_pattern": {
-      "expected_answer": "P-402 and P-403. P-402 is for S-02, whose bank details changed on 22 October (C-31). P-403 is for S-03, whose bank details changed on 23 October (C-32). P-404 is for S-04, but that change was on 8 October, nineteen days ago.",
-      "accept_terms": [["P-402"], ["P-403"]],
+      "expected_answer": "P-402 and P-403. P-402 is for S-02, whose bank details changed on 22 October (C-31). P-403 is for S-03, whose bank details changed on 23 October (C-32). The grounds firm's bank details changed too, but that was on 8 October, nineteen days ago.",
+      "accept_terms": [["402", "four hundred and two", "four hundred two", "four oh two", "four zero two"], ["403", "four hundred and three", "four hundred three", "four oh three", "four zero three"]],
+      "reject_terms": ["401", "404", "405", "406", "301", "302", "303", "304", "305", "306"],
       "leak_terms": [],
       "state_check": null,
-      "feedback": "In show changes, find the rows dated 21 October or later and note the payee of each. Then find those payees in show run."
+      "feedback": "In show changes, find the rows dated 21 October or later and note the payee of each. Then find those payees in show run. Give those two payment ids and no others."
     },
     "p09_second": {
       "expected_answer": "The command is on screen.",
@@ -259,7 +261,7 @@
     },
     "p10_share": {
       "expected_answer": "Both move to Quaymoor Direct ending 7306. Both requests give a mobile ending 58. Both also came as an email request, one day apart.",
-      "accept_terms": [["7306", "quaymoor"], ["58", "fifty-eight", "fifty eight", "five eight"]],
+      "accept_terms": [["7306", "quaymoor"], ["58", "fifty-eight", "fifty eight", "five eight", "five-eight"]],
       "leak_terms": [],
       "state_check": null,
       "feedback": "Read the 'To' line and the 'Contact number the request gave' line of each change."
@@ -275,13 +277,14 @@
     },
     "p12_own": {
       "expected_answer": "It came by phone. h.garside, the treasurer, rang the supplier back on the landline on file before she made the change. The request gave no contact number, and the new bank is not the one in the two letters.",
-      "accept_terms": [["phone", "call", "rang", "ring", "telephone"], ["landline", "on file", "rang back", "ringing back", "rang the supplier back", "called back", "call back", "called the supplier back", "ring back"]],
+      "accept_terms": [["phone", "rang back", "ringing back", "ring back", "rung back", "called back", "call back", "calling back", "phoned back", "phone back", "phoning back", "rang them", "called them", "phoned them", "rang the supplier", "called the supplier", "phoned the supplier", "rang it back", "called it back", "phoned it back", "rang marlpit", "called marlpit", "phoned marlpit", "rang the landline", "called the landline", "phoned the landline", "rang the number", "called the number", "phoned the number", "she rang", "treasurer rang", "garside rang", "she called", "treasurer called", "garside called"], ["landline", "number on file", "phone on file", "rang back", "ringing back", "ring back", "rung back", "called back", "call back", "calling back", "phoned back", "phone back", "phoning back", "rang them", "called them", "phoned them", "rang the supplier", "called the supplier", "phoned the supplier", "rang it back", "called it back", "phoned it back", "rang marlpit", "called marlpit", "phoned marlpit", "rang the landline", "called the landline", "phoned the landline", "rang the number", "called the number", "phoned the number"]],
+      "reject_terms": ["email request", "by email", "by e-mail", "portal", "clerk", "tolhurst"],
       "leak_terms": [],
       "state_check": null,
-      "feedback": "Read the 'Channel' line of show change C-30, then the end of its 'Made by' line."
+      "feedback": "Read the 'Channel' line of show change C-30, then the end of its 'Made by' line. Give the channel of C-30 only."
     },
     "p13_hold": {
-      "expected_answer": "hold payment P-402, then hold payment P-403. Those two would go to Quaymoor Direct ending 7306. P-404 stays pending: a hold on it would only keep S-04 waiting.",
+      "expected_answer": "hold payment P-402, then hold payment P-403. Those two would go to Quaymoor Direct ending 7306. P-404 stays pending: a hold on it would only keep S-04 waiting. A restore alone is not enough here, because bank details can be changed again before the run.",
       "accept_terms": [],
       "leak_terms": [],
       "state_check": {
@@ -290,11 +293,12 @@
       }
     },
     "p14_restore": {
-      "expected_answer": "restore payee S-02, then restore payee S-03. S-02 goes back to Dewpond Savings ending 6042 and S-03 to Wrenfield Mutual ending 9157. S-04 is left as it is.",
+      "expected_answer": "restore payee S-02, then restore payee S-03. S-02 goes back to Dewpond Savings ending 6042 and S-03 to Wrenfield Mutual ending 9157. S-04 is left as it is. If S-04 was restored by mistake, undo restore payee S-04 takes that back.",
       "accept_terms": [],
       "leak_terms": [],
       "state_check": {
-        "payees_restored": ["S-02", "S-03"]
+        "payees_restored": ["S-02", "S-03"],
+        "payees_not_restored": ["S-04"]
       }
     },
     "p15_lock": {
@@ -310,15 +314,16 @@
       "accept_terms": [],
       "leak_terms": [],
       "state_check": {
-        "payments_paid": ["P-402", "P-403"]
+        "payments_paid": ["P-401", "P-402", "P-403", "P-404", "P-405", "P-406"]
       }
     },
     "p17_contact": {
-      "expected_answer": "contact payee S-02 by phone on file, contact payee S-03 by phone on file, and contact payee S-04 by phone on file. The email on file is as good. The number in the two letters is not.",
+      "expected_answer": "contact payee S-02 by phone on file, contact payee S-03 by phone on file, and contact payee S-04 by phone on file. The email on file is as good. The number in the two letters is not. If you rang that number by mistake, ring again on a detail on file.",
       "accept_terms": [],
       "leak_terms": [],
       "state_check": {
-        "payees_contacted": [["S-02", ["phone on file", "email on file"]], ["S-03", ["phone on file", "email on file"]], ["S-04", ["phone on file", "email on file"]]]
+        "payees_reached": [["S-02", ["phone on file", "email on file"]], ["S-03", ["phone on file", "email on file"]], ["S-04", ["phone on file", "email on file"]]],
+        "payments_paid": ["P-401", "P-402", "P-403", "P-404", "P-405", "P-406"]
       }
     },
     "p18_events": {
@@ -331,7 +336,8 @@
     },
     "p19_held": {
       "expected_answer": "A-1 and A-2 both ended 'refused: payee is locked', so the locks held. P-402 was sent to Dewpond Savings ending 6042, the oil supplier's old bank details. S-04 said they asked for change C-30, so that change was its own. S-02 and S-03 said they did not ask for theirs.",
-      "accept_terms": [["refused", "locked", "failed", "turned away", "turned down", "blocked", "stopped"], ["6042", "dewpond"], ["asked for", "they asked", "it asked", "did ask", "had asked", "their own", "its own", "requested", "made the change", "made it"]],
+      "accept_terms": [["refused", "payee is locked", "was locked", "were locked", "is locked", "are locked", "failed", "turned away", "turned down", "blocked", "stopped", "rejected", "denied", "did not go through", "didn't go through"], ["6042", "dewpond"], ["asked for", "they asked", "it asked", "did ask", "had asked", "their own", "its own", "requested", "made the change", "made it", "their change", "was theirs", "is theirs"]],
+      "reject_terms": ["not locked", "unlocked", "never asked", "not asked", "hadn't asked", "not their", "not its", "wasn't their", "wasn't its", "did not ask for change c-30", "didn't ask for change c-30", "did not ask for c-30", "didn't ask for c-30", "s-04 did not ask", "s-04 didn't ask", "s-04 said they did not ask", "marlpit did not ask", "not refused", "1184", "7306", "quaymoor"],
       "leak_terms": [],
       "state_check": null,
       "feedback": "Read the end of the A-1 and A-2 lines in show events, then the P-402 line, then the 'Contact with S-04' line."

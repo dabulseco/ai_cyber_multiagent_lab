@@ -10,7 +10,10 @@ teaches:
   C-30 (the phoned change) was made by the treasurer after ringing back the landline on file
   P-402 and P-403 would go to the letters' account; a hold stops them and keeps two suppliers waiting
   a restore without a lock is undone by the later tries A-1 and A-2; a locked payee refuses them
-  a contact by a detail on file reaches the supplier; one by the number in a letter reaches the letter's writer
+  a contact by a detail on file reaches the supplier; one by the number in a letter reaches the letter's writer,
+    and Verify then says what that call cost
+  the oil supplier's phone and email on file were confirmed on two different dates, so a date names one line
+  no phone label in a change is a label on file for any supplier, and none ends as a bank detail does
 
 A bank detail is an invented bank's name and four digits. No account number is held in full, and a phone is named
 in words. The practice uses the payments console only, so events.csv holds its header row and nothing else.
@@ -49,7 +52,7 @@ DETAILS = [
 PAYEES = [
     ("S-01", "Pennywort Cleaning", "the mobile ending 37", "2026-02-17", "accounts@pennywort-cleaning.example", "2026-02-17",
      "D-1", "D-1", "240.00", "240.00", "D-1"),
-    ("S-02", "Sallowfield Heating Oil", "the landline ending 14", "2025-11-04", "office@sallowfield-oil.example", "2025-11-04",
+    ("S-02", "Sallowfield Heating Oil", "the landline ending 14", "2025-11-04", "office@sallowfield-oil.example", "2026-03-19",
      "D-90", "D-2", "1185.50", "312.00", "D-2"),
     ("S-03", "Cobnut Kitchen Catering", "the mobile ending 62", "2026-05-12", "hello@cobnut-kitchen.example", "2025-08-21",
      "D-90", "D-3", "362.40", "298.75", "D-3"),
@@ -74,6 +77,15 @@ def changes() -> list:
          "address": HALL_ADDRESS, "device": HALL_DEVICE, "channel": "email request", "from": "D-3", "to": "D-90",
          "contact_given": LETTER_NUMBER},
     ]
+
+
+def wrong_number(payee_id: str, name: str, hour: int) -> dict:
+    """What a call to the number in a letter cost. It follows when that payee was rung on it, whatever else was done."""
+    return {"when": {"met": {"payees_reached": [[payee_id, ["number in the change"]]]}},
+            "event": {"time": f"2026-10-30T{hour}:30:00Z",
+                      "text": f"{name} says nobody there took a call from the hall on {LETTER_NUMBER}. That number came with the "
+                              "letter, so whoever wrote the letter answered it. The 'yes' the hall heard on that call tells it "
+                              "nothing, and that person now knows the hall is checking."}}
 
 
 def payments() -> list:
@@ -130,6 +142,8 @@ def world() -> dict:
                 {"when": {"not_met": {"payments_paid": ["P-404"]}},
                  "event": {"time": "2026-11-02T10:00:00Z",
                            "text": "Marlpit Grounds Care rang the treasurer. Its October payment has not reached its bank."}},
+                wrong_number("S-02", "Sallowfield Heating Oil", 16),
+                wrong_number("S-03", "Cobnut Kitchen Catering", 17),
             ],
         },
     }

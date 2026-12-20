@@ -15,6 +15,7 @@ from test_it_content import ROOT, answer, exercise, start
 
 from core.lab.exercise import answer_matches, command_matches, exercise_fits_world, phases_used
 from core.lab.payments import ACTED_ON, LOCKED, PaymentsConsole, run_payments
+from core.lab.session import STATE_CHECK_LABELS
 from core.lab.session_log import read_session
 from core.lab.world import World
 
@@ -58,6 +59,12 @@ REAL_BANK_WORDS = ("barclays", "lloyds", "hsbc", "natwest", "santander", "halifa
                    "chase", "wells fargo", "citibank", "tsb", "co-operative", "metro bank", "first direct", "virgin money",
                    "bank of", "royal bank", "capital one", "td bank", "pnc", "us bank", "ing", "rabobank", "wise")
 # Every name this world invents. None may turn up in another world or another exercise.
+UNDO = f"undo restore payee {GROUNDS}"
+ON_FILE = [PHONE, EMAIL]
+REACHED = [[OIL, ON_FILE], [CATERER, ON_FILE], [GROUNDS, ON_FILE]]
+CAN_CHANGE = "can be changed again before the run"  # said in the first step whose check reads what comes later
+COST = ("says nobody there took a call from the hall on a mobile ending 58. That number came with the letter, so whoever wrote "
+        "the letter answered it.")
 OWN_NAMES = ("nettlewick", "pennywort", "sallowfield", "cobnut", "marlpit", "yarrowby", "hobbin", "wrenfield", "dewpond", "oxlip",
              "quaymoor", "garside", "tolhurst")
 
@@ -190,11 +197,12 @@ def test_each_change_is_shown_first_then_shared_then_left_to_the_student():
 def test_the_action_checks_are_the_ones_the_commands_meet():
     assert key("p11_link").state_check == {"changes_grouped": LETTERS}
     assert key("p13_hold").state_check == {"payments_safe": AT_RISK, "payments_paid": ["P-401", GROUNDS_PAYMENT, "P-405", "P-406"]}
-    assert key("p14_restore").state_check == {"payees_restored": [OIL, CATERER]}
+    assert key("p14_restore").state_check == {"payees_restored": [OIL, CATERER], "payees_not_restored": [GROUNDS]}
     assert key("p15_lock").state_check == {"payees_locked": [OIL, CATERER]}
-    assert key("p16_release").state_check == {"payments_paid": AT_RISK}
-    assert key("p17_contact").state_check == {"payees_contacted": [[OIL, [PHONE, EMAIL]], [CATERER, [PHONE, EMAIL]],
-                                                                   [GROUNDS, [PHONE, EMAIL]]]}
+    assert key("p16_release").state_check == {"payments_paid": EVERY_PAYMENT}
+    # A right call mends a wrong one, so the contact step asks that each was reached, not that no other channel was used.
+    assert key("p17_contact").state_check == {"payees_reached": REACHED, "payments_paid": EVERY_PAYMENT}
+    assert "payees_contacted" not in exercise_text()
     con = after(LINK, *CHANGES)
     for step_id in ACTIONS:
         for name, value in key(step_id).state_check.items():
@@ -204,44 +212,102 @@ def test_the_action_checks_are_the_ones_the_commands_meet():
     assert con.check("payees_not_restored", [GROUNDS]) is True
 
 
+def test_no_check_reads_what_comes_later_until_the_student_has_been_told_details_can_change_again():
+    ex = exercise(PRACTICE)
+    order = [s.id for s in ex.steps]
+    told = None
+    for step in ex.steps:
+        if told is None and CAN_CHANGE in step.teach:
+            told = step.id
+        outcome = [n for n in (ex.answer_key[step.id].state_check or {}) if n in ("payments_safe", "payments_paid")]
+        if outcome:  # these two are worked out with the later tries, which no screen shows before Verify
+            assert told is not None and order.index(told) <= order.index(step.id), step.id
+    assert told == "p13_hold"
+    hold = steps()["p13_hold"].teach
+    assert "Whoever sent the two letters can send another" in hold and "may not be what is on file on Friday" in hold
+    assert hold.index(HOLDS[0]) < hold.index(CAN_CHANGE)
+    # The step that teaches restoring reads only what the student did: nothing in it depends on the later tries.
+    assert set(key("p14_restore").state_check) == {"payees_restored", "payees_not_restored"}
+    assert "A restore alone does not stop" in steps()["p15_lock"].teach
+
+
 FACTS = {
     "p03_on_file": (["Quaymoor Direct ending 7306, and the phone was confirmed on 2025-11-04",
                      "it is paid at quaymoor direct, 7306. phone last confirmed 4 Nov 2025",
                      "last confirmed 04/11/2025; the bank now is Quaymoor (7306)",
                      "4th of November 2025. Bank: quaymoor direct ending 7306",
-                     "November 4, 2025 - Quaymoor 7306"],
-                    ["Dewpond Savings ending 6042, confirmed 2025-11-04", "Quaymoor Direct ending 7306, confirmed 2026-02-17",
-                     "Quaymoor Direct 7306, confirmed 14 Nov 2025"]),
+                     "November 4, 2025 - Quaymoor 7306",
+                     "Quaymoor Direct 7306, 4.11.25",
+                     "Quaymoor Direct 7306, 04-11-25",
+                     "quaymoor direct ending 7306; 4-Nov-2025",
+                     "Quaymoor 7306. November the fourth",
+                     "7306 at Quaymoor Direct, confirmed on the fourth of November 2025",
+                     "Quaymoor Direct ending 7306. Phone 2025-11-04, email 2026-03-19."],
+                    ["Dewpond Savings ending 6042, confirmed 2025-11-04",
+                     "Quaymoor Direct ending 7306, confirmed 2026-03-19",  # the date on the email line, not the phone line
+                     "Quaymoor Direct ending 7306, confirmed 19 March 2026",
+                     "Quaymoor Direct 7306, confirmed 14 Nov 2025",
+                     "Quaymoor Direct 7306, 24/11/2025",
+                     "Quaymoor Direct ending 6042, 4 Nov 2025",
+                     "Quaymoor Direct ending 7306"]),
     "p06_read": (["e.tolhurst made it, by email request, and the request gave a mobile ending 58",
                   "The hall clerk. It came as an emailed letter. A mobile ending fifty-eight.",
                   "channel: email request; contact: mobile ending 58; made by E.Tolhurst",
-                  "Tolhurst, e-mail, 58"],
-                 ["h.garside by phone, no number", "e.tolhurst by email request, a mobile ending 14", "the clerk, by email"]),
-    "p08_pattern": (["P-402 and P-403", "p-403, p-402", "payments P-403 and P-402", "P-402 (S-02) and P-403 (S-03)"],
-                    ["P-402", "P-404 and P-403", "S-02 and S-03", "P-4020 and P-4030"]),
+                  "Tolhurst, e-mail, 58",
+                  "the clerk typed it in from a letter, and the number given was a mobile ending in 58",
+                  "E TOLHURST / EMAIL REQUEST / A MOBILE ENDING FIVE EIGHT"],
+                 ["h.garside by phone, no number", "e.tolhurst by email request, a mobile ending 14", "the clerk, by email",
+                  "the treasurer h.garside, by email request, a mobile ending 58",
+                  "the clerk, by phone, a mobile ending 58",
+                  "e.tolhurst, by email request, the landline ending 14, not 58"]),
+    "p08_pattern": (["P-402 and P-403", "p-403, p-402", "payments P-403 and P-402", "P-402 (S-02) and P-403 (S-03)",
+                     "P402 and P403", "402 and 403", "p403 & p402", "four hundred and two and four hundred and three"],
+                    ["P-402", "P-404 and P-403", "S-02 and S-03", "P-4020 and P-4030", "P-402, P-403 and P-404",
+                     "all six: P-401, P-402, P-403, P-404, P-405 and P-406", "P-302, P-402 and P-403"]),
     "p10_share": (["both go to Quaymoor Direct ending 7306 and both gave a mobile ending 58",
                    "the same contact number, a mobile ending 58, and the same new account, 7306",
                    "a mobile ending fifty-eight; quaymoor direct",
-                   "QUAYMOOR DIRECT ENDING 7306 / MOBILE ENDING 58"],
-                  ["both came by email request", "Quaymoor Direct ending 7306", "a mobile ending 58", "7306 and a mobile ending 14"]),
+                   "QUAYMOOR DIRECT ENDING 7306 / MOBILE ENDING 58",
+                   "58 and 7306",
+                   "Quaymoor, and the mobile that ends in five eight"],
+                  ["both came by email request", "Quaymoor Direct ending 7306", "a mobile ending 58", "7306 and a mobile ending 14",
+                   "Dewpond Savings ending 6042 and a mobile ending 58"]),
     "p12_own": (["by phone, and the treasurer rang back the landline on file first",
                  "Phone. h.garside rang the supplier back on the landline on file.",
                  "the treasurer called back on the number on file; channel phone",
-                 "it was a phone request and she rang the landline on file"],
-                ["by email request, from a letter", "phone", "the clerk made it from a letter"]),
+                 "it was a phone request and she rang the landline on file",
+                 "she called them back",
+                 "she phoned back",
+                 "By telephone. She rang them back first."],
+                ["by email request, from a letter", "phone", "the clerk made it from a letter",
+                 "It came by email request. During the week the treasurer checked the details on file.",
+                 "By portal. She called back on the landline.",
+                 "By phone. The clerk typed it in from a letter and looked at the details on file.",
+                 "By phone. During the week she looked at what was on file.",
+                 "During the week she did nothing"]),
     "p19_held": (["both were refused because the payee is locked. P-402 went to Dewpond Savings ending 6042. S-04 said they asked for change C-30",
                   "A-1 and A-2: refused. P-402: dewpond savings 6042. S-04 said it asked for the change",
                   "The payees were locked so both tries failed; sent to Dewpond 6042; Marlpit said they asked for it",
-                  "refused: payee is locked / 6042 / they asked for change C-30"],
+                  "refused: payee is locked / 6042 / they asked for change C-30",
+                  "Both refused. Dewpond Savings 6042. S-04 said it was their change",
+                  "both turned down, P-402 to Dewpond, and S-04 said the change was its own"],
                  ["they all went through", "both were made and P-402 went to Quaymoor Direct ending 1184",
-                  "refused, and P-402 went to Dewpond 6042"]),
+                  "refused, and P-402 went to Dewpond 6042",
+                  "The payees were not locked, so both were made. Dewpond 6042. S-04 never asked for it",
+                  "Both refused. P-402 went to Dewpond 6042. S-04 never asked for it",
+                  "Both refused. Dewpond 6042. S-04 said it was not their change",
+                  "Both refused. P-402 went to Quaymoor Direct ending 7306. S-04 asked for it."]),
 }
+# Words a student may well type that hold a short word inside them. No accept term may be found in one.
+TRAPS = ("during", "bring", "bringing", "spring", "string", "arrange", "arranged", "strange", "orange", "recall", "recalled",
+         "typically", "basically", "locally", "unlocked", "unasked", "task", "basked", "remade", "homemade")
 
 
 @pytest.mark.parametrize("step_id", sorted(FACTS))
 def test_a_fact_step_takes_the_ways_a_student_would_write_its_answer_and_no_wrong_one(step_id):
     accepted, refused = FACTS[step_id]
     assert steps()[step_id].response_type == "fact"
+    assert len(accepted) >= 5 and len(refused) >= 4, step_id
     for text in accepted:
         assert answer_matches(text, key(step_id)), text
         assert answer_matches(text.upper(), key(step_id)) and answer_matches(text.lower(), key(step_id)), text
@@ -249,11 +315,55 @@ def test_a_fact_step_takes_the_ways_a_student_would_write_its_answer_and_no_wron
         assert not answer_matches(text, key(step_id)), text
 
 
+def test_no_accept_term_is_a_short_word_that_sits_inside_a_common_one():
+    ex = exercise(PRACTICE)
+    for step in ex.steps:
+        k = ex.answer_key[step.id]
+        for term in (t.lower() for group in k.accept_terms for t in group):
+            assert not any(term in trap for trap in TRAPS), (step.id, term)
+            if term.isalpha():  # one bare word: long enough to be meant
+                assert len(term) >= 5, (step.id, term)
+        assert all(term == term.lower() for term in k.reject_terms), step.id
+    assert key("p08_pattern").reject_terms and key("p12_own").reject_terms and key("p19_held").reject_terms
+    assert "no others" in steps()["p08_pattern"].prompt  # the prompt says why a third id is refused
+
+
+def test_the_date_the_first_fact_step_asks_for_is_on_one_line_only():
+    oil = next(p for p in payments()["payees"] if p["id"] == OIL)
+    assert oil["phone_confirmed"] == "2025-11-04" and oil["email_confirmed"] == "2026-03-19"
+    page = run_payments(f"show payee {OIL}", console()).text
+    assert page.count("2025-11-04") == 1 and "the landline ending 14 (last confirmed 2025-11-04)" in page
+    assert "office@sallowfield-oil.example (last confirmed 2026-03-19)" in page
+    assert "phone" in steps()["p03_on_file"].prompt and "email" not in steps()["p03_on_file"].prompt
+
+
+def test_no_number_in_a_request_is_a_number_on_file_for_anyone():
+    data = payments()
+    on_file = {p["id"]: re.search(r"ending (\d\d)$", p["phone_on_file"]).group(1) for p in data["payees"]}
+    assert len(set(on_file.values())) == 6
+    for change in data["changes"]:
+        for ending in re.findall(r"ending (\d\d)(?!\d)", f"{change['contact_given']} {change['by']} {change['device']}"):
+            assert ending not in on_file.values(), (change["id"], ending)  # a label in a change is nobody's label on file
+    assert {c["contact_given"] for c in data["changes"]} == {"", "a mobile ending 58"}
+    # A phone's two digits are never the end of a bank detail's four, so one cannot be read for the other.
+    phones = set(on_file.values()) | {"58"}
+    assert not phones & {d["last4"][2:] for d in data["details"]}
+    # The phoned change names the kind of phone the payee has on file, and no digits.
+    own = next(c for c in data["changes"] if c["id"] == OWN_CHANGE)
+    grounds = next(p for p in data["payees"] if p["id"] == GROUNDS)
+    assert "the landline on file" in own["by"] and grounds["phone_on_file"].startswith("the landline") and not re.search(r"\d", own["by"])
+    for followup in data["followups"]:  # what follows names the letters' number and no other
+        assert set(re.findall(r"ending (\d\d)(?!\d)", followup["event"]["text"])) <= {"58"}
+    lines = events(after(f"contact payee {OIL} by number in the change", LINK, *CHANGES))
+    assert set(re.findall(r"(?:mobile|landline) ending (\d\d)(?!\d)", lines)) == {"58"}
+
+
 def test_every_fact_step_has_other_phrasings_tested_and_its_answer_is_what_the_console_shows():
     assert sorted(FACTS) == sorted(s.id for s in exercise(PRACTICE).steps if s.response_type == "fact")
     con = console()
     page = run_payments(f"show payee {OIL}", con).text
     assert "Bank details now: Quaymoor Direct ending 7306" in page and "the landline ending 14 (last confirmed 2025-11-04)" in page
+    assert sum(len(good) for good, _ in FACTS.values()) >= 30 and sum(len(bad) for _, bad in FACTS.values()) >= 24
     change = run_payments("show change C-31", con).text
     assert "Made by:  e.tolhurst (hall clerk)" in change and "Channel:  email request" in change
     assert "Contact number the request gave: a mobile ending 58" in change
@@ -311,6 +421,11 @@ def test_a_bank_detail_is_an_invented_bank_and_four_digits_and_a_phone_is_named_
         assert re.fullmatch(r"[a-z]+@[a-z-]+\.example", payee["email_on_file"]), payee["email_on_file"]
     assert len({p["phone_on_file"] for p in data["payees"]}) == 6 and len({p["email_on_file"] for p in data["payees"]}) == 6
     text = all_text()
+    # One accept term of the first fact step is a short date a student may type for 4 November 2025. It is the only text
+    # shaped like a sort code, it is in that step's answer key once, and it is read here as the date it is.
+    short_date = '"04-11-25"'
+    assert text.count(short_date) == 1 and "04-11-25" in [t for group in key("p03_on_file").accept_terms for t in group]
+    text = text.replace(short_date, '""')
     assert not re.search(r"\d{5,}", text)  # no run of digits long enough to be an account, a card or a phone number
     assert not re.search(r"\d{2}-\d{2}-\d{2}(?!T)(?!\d)", re.sub(r"\d{4}-\d{2}-\d{2}", "", text))  # nothing shaped like a sort code
     assert not re.search(r"\d{3,4}[ -]\d{3,4}[ -]\d{3,4}", text)
@@ -373,17 +488,32 @@ def test_restoring_the_supplier_that_moved_bank_itself_sends_its_pay_to_the_acco
     assert con.check("payments_paid", [GROUNDS_PAYMENT]) is False and con.check("payees_not_restored", [GROUNDS]) is False
     assert "Its October payment has not reached its bank" in events(con)
     again = run_payments(f"restore payee {GROUNDS}", after(f"restore payee {GROUNDS}"))
-    assert not again.ok and "already been restored" in again.text  # the engine has no way back from a restore
+    assert not again.ok and "already been restored" in again.text
+    back = after(f"restore payee {GROUNDS}", UNDO)  # the way back from a restore
+    assert went_to(back, GROUNDS_PAYMENT) == ("sent", "Dewpond Savings ending 4483")
+    assert back.check("payees_not_restored", [GROUNDS]) is True and back.check("payments_paid", [GROUNDS_PAYMENT]) is True
+    assert after(f"restore payee {GROUNDS}", UNDO, LINK, *CHANGES).check("payments_paid", EVERY_PAYMENT) is True
 
 
 def test_a_contact_by_the_number_in_the_letter_is_answered_by_whoever_wrote_the_letter():
     con = after(f"contact payee {OIL} by number in the change")
-    assert con.check("payees_contacted", [[OIL, [PHONE, EMAIL]]]) is False
-    assert f"Contact with {OIL} (Sallowfield Heating Oil) by the number given in change C-31: the person who answered confirmed the change." in events(con)
+    assert con.check("payees_contacted", [[OIL, ON_FILE]]) is False and con.check("payees_reached", [[OIL, ON_FILE]]) is False
+    shown = events(con)
+    assert f"Contact with {OIL} (Sallowfield Heating Oil) by the number given in change C-31: the person who answered confirmed the change." in shown
+    assert f"Sallowfield Heating Oil {COST}" in shown and "that person now knows the hall is checking" in shown
+    assert "Cobnut Kitchen Catering says nobody" not in shown
+    # A right call afterwards reaches the supplier. The first call still happened, and Verify still shows what it cost.
+    mended = after(f"contact payee {OIL} by number in the change", f"contact payee {OIL} by phone on file")
+    assert mended.check("payees_reached", [[OIL, ON_FILE]]) is True and mended.check("payees_contacted", [[OIL, ON_FILE]]) is False
+    assert f"Sallowfield Heating Oil {COST}" in events(mended)
+    both = events(after(f"contact payee {CATERER} by number in the change", LINK, *CHANGES))
+    assert f"Cobnut Kitchen Catering {COST}" in both and "Sallowfield Heating Oil says nobody" not in both
+    assert "says nobody there took a call" not in events(after(LINK, *CHANGES))
     refused = run_payments(f"contact payee {GROUNDS} by number in the change", console())
     assert not refused.ok and "gave no contact number" in refused.text
     teach = steps()["p17_contact"].teach
     assert "Do not use the number in the request" in teach and "whoever wrote the letter" in teach.lower()
+    assert "never confirm a request by a detail the request itself gave" in teach
 
 
 def test_what_follows_at_verify_is_what_the_last_step_asks_about():
@@ -471,7 +601,7 @@ def test_the_practice_runs_from_start_to_finish_on_the_commands_it_teaches(tmp_p
     con = session.world.payments
     for name, value in (("changes_grouped", LETTERS), ("payments_safe", EVERY_PAYMENT), ("payments_paid", EVERY_PAYMENT),
                         ("payees_restored", [OIL, CATERER]), ("payees_not_restored", [GROUNDS]), ("payees_locked", [OIL, CATERER]),
-                        ("payees_contacted", [[OIL, [PHONE, EMAIL]], [CATERER, [PHONE, EMAIL]], [GROUNDS, [PHONE, EMAIL]]])):
+                        ("payees_contacted", REACHED), ("payees_reached", REACHED)):
         assert con.check(name, value) is True, name
     ex = exercise(PRACTICE)
     for step in ex.steps:
@@ -496,50 +626,199 @@ def test_a_group_is_open_before_defend_and_a_wrong_one_is_named_as_still_open(tm
     assert session.run_tool("payments", "unlink C-30").ok and session.submit("done").accepted
 
 
-def test_holding_the_wrong_payment_is_named_and_can_be_put_right(tmp_path):
+def tolerant(session, until=None):
+    """Play on as a student who types every taught command. One the console refuses, because it is already done, is left."""
+    while not session.finished and session.step.id != until:
+        step = session.step
+        if step.response_type == "run":
+            assert session.run_tool("payments", step.example_command).ok, step.id
+            assert session.submit("").accepted, step.id
+        elif step.response_type == "action":
+            for command in ACTIONS[step.id]:
+                session.run_tool("payments", command)
+            result = session.submit("done")
+            assert result.accepted, (step.id, result.message)
+        else:
+            answer(session)
+
+
+def reads_true(session, name, value):
+    """Whether a 'Not finished' label is true of what the student can see, or of what a teach has already told them."""
+    con, own = session.world.payments, {p["id"]: p["own"] for p in payments()["payees"]}
+    told = CAN_CHANGE in " ".join(s.teach for s in session.exercise.steps[:session.step_index + 1])
+    if name in ("payments_safe", "payments_paid"):
+        for payment in (con.payment(v) for v in value):
+            payee = con.payee(payment.payee)
+            if payment.state == "held":
+                if name == "payments_paid":
+                    return True  # show run has it as held
+            elif payee.details not in own[payee.id]:
+                return True  # show run has it going to the letters' account, or to one the payee left
+            elif not payee.locked and told and payee.id in (OIL, CATERER):
+                return True  # the student was told: until a lock, whoever wrote the letters can change these again
+        return False
+    payees = [con.payee(v[0] if isinstance(v, list) else v) for v in value]
+    if name == "payees_restored":
+        return any(not p.restored for p in payees)
+    if name == "payees_not_restored":
+        return any(p.restored for p in payees)
+    if name == "payees_locked":
+        return any(not p.locked for p in payees)
+    if name == "payees_reached":
+        return any(not set(p.channels()) & set(ON_FILE) for p in payees)
+    raise AssertionError(name)
+
+
+BY_NUMBER = f"contact payee {OIL} by number in the change"
+# (the slip, the step it is made in, every command typed in that step, the step that names it, the checks named as open,
+#  the commands that mend it). A slip no step names has None for both: it does no harm, or Verify shows what it cost.
+SLIPS = [
+    ("the wrong payment held", "p13_hold", [HOLDS[0], f"hold payment {GROUNDS_PAYMENT}"], "p13_hold",
+     ["payments_safe", "payments_paid"], [f"release payment {GROUNDS_PAYMENT}", HOLDS[1]]),
+    ("a payment held that is at no risk", "p13_hold", HOLDS + ["hold payment P-401"], "p13_hold", ["payments_paid"],
+     ["release payment P-401"]),
+    ("the payee that moved bank itself restored in the hold step", "p13_hold", [f"restore payee {GROUNDS}"] + HOLDS, "p13_hold",
+     ["payments_paid"], [UNDO]),
+    ("that payee restored and then locked", "p13_hold", [f"restore payee {GROUNDS}", f"lock payee {GROUNDS}"] + HOLDS, "p13_hold",
+     ["payments_paid"], [f"unlock payee {GROUNDS}", UNDO]),
+    ("a restore in place of a hold", "p13_hold", RESTORES, "p13_hold", ["payments_safe"], HOLDS),
+    ("a restore and a lock in place of a hold", "p13_hold", RESTORES + LOCKS, None, None, []),
+    ("a lock before the restore", "p13_hold", HOLDS + [LOCKS[0]], "p14_restore", ["payees_restored"],
+     [f"unlock payee {OIL}", RESTORES[0]]),
+    ("the number in the letter rung in the hold step", "p13_hold", HOLDS + [BY_NUMBER], None, None, []),
+    ("the payee that moved bank itself restored as well", "p14_restore", RESTORES + [f"restore payee {GROUNDS}"], "p14_restore",
+     ["payees_not_restored"], [UNDO]),
+    ("that payee restored in place of one of the two", "p14_restore", [RESTORES[0], f"restore payee {GROUNDS}"], "p14_restore",
+     ["payees_restored", "payees_not_restored"], [UNDO, RESTORES[1]]),
+    ("that payee restored, then locked", "p14_restore", RESTORES + [f"restore payee {GROUNDS}", f"lock payee {GROUNDS}"],
+     "p14_restore", ["payees_not_restored"], [f"unlock payee {GROUNDS}", UNDO]),
+    ("a restore undone that was right", "p14_restore", RESTORES + [f"undo restore payee {OIL}"], "p14_restore", ["payees_restored"],
+     [RESTORES[0]]),
+    ("a payment held in the restore step", "p14_restore", RESTORES + [f"hold payment {GROUNDS_PAYMENT}"], "p16_release",
+     ["payments_paid"], [f"release payment {GROUNDS_PAYMENT}"]),
+    ("the wrong payee locked", "p15_lock", [LOCKS[0], f"lock payee {GROUNDS}"], "p15_lock", ["payees_locked"],
+     [f"unlock payee {GROUNDS}", LOCKS[1]]),
+    ("one payee too many locked", "p15_lock", LOCKS + [f"lock payee {GROUNDS}", "lock payee S-01"], None, None, []),
+    ("the payee that moved bank itself restored in the lock step", "p15_lock", LOCKS + [f"restore payee {GROUNDS}"], "p16_release",
+     ["payments_paid"], [UNDO]),
+    ("a payment held in the release step", "p16_release", RELEASES + [f"hold payment {GROUNDS_PAYMENT}"], "p16_release",
+     ["payments_paid"], [f"release payment {GROUNDS_PAYMENT}"]),
+    ("a lock taken off in the release step", "p16_release", RELEASES + [f"unlock payee {OIL}"], "p16_release", ["payments_paid"],
+     [LOCKS[0]]),
+    ("the payee that moved bank itself restored in the release step", "p16_release", RELEASES + [f"restore payee {GROUNDS}"],
+     "p16_release", ["payments_paid"], [UNDO]),
+    ("the number in the letter, then the right calls", "p17_contact", [BY_NUMBER] + CONTACTS, None, None, []),
+    ("the number in the letter in place of a right call", "p17_contact", [BY_NUMBER] + CONTACTS[1:], "p17_contact",
+     ["payees_reached"], [CONTACTS[0]]),
+    ("both letters' numbers rung", "p17_contact", [BY_NUMBER, f"contact payee {CATERER} by number in the change", CONTACTS[2]],
+     "p17_contact", ["payees_reached"], [f"contact payee {OIL} by email on file", f"contact payee {CATERER} by email on file"]),
+    ("a supplier rung that nobody meant to ring", "p17_contact", CONTACTS + ["contact payee S-05 by phone on file"], None, None, []),
+    ("a payment held in the last step", "p17_contact", CONTACTS + ["hold payment P-401"], "p17_contact", ["payments_paid"],
+     ["release payment P-401"]),
+    ("a lock taken off in the last step", "p17_contact", CONTACTS + [f"unlock payee {CATERER}"], "p17_contact", ["payments_paid"],
+     [LOCKS[1]]),
+    ("a lock taken off and a restore undone in the last step", "p17_contact",
+     CONTACTS + [f"unlock payee {CATERER}", f"undo restore payee {CATERER}"], "p17_contact", ["payments_paid"], [RESTORES[1], LOCKS[1]]),
+    ("the payee that moved bank itself restored in the last step", "p17_contact", CONTACTS + [f"restore payee {GROUNDS}"],
+     "p17_contact", ["payments_paid"], [UNDO]),
+]
+
+
+@pytest.mark.parametrize("slip", SLIPS, ids=[s[0] for s in SLIPS])
+def test_a_slip_in_a_defend_step_is_named_truly_can_be_mended_and_the_practice_still_finishes(slip, tmp_path):
+    _, made_in, commands, named_in, open_checks, mend = slip
     session = start(PRACTICE, tmp_path)
-    play(session, until="p13_hold")
-    assert session.run_tool("payments", HOLDS[0]).ok and session.run_tool("payments", f"hold payment {GROUNDS_PAYMENT}").ok  # P-404 for P-403
-    refused = session.submit("done")
-    assert not refused.accepted and "a payment would go to bank details that are not the payee's own" in refused.message
-    assert "a payee who is owed a payment in this run would not get it" in refused.message
-    assert session.run_tool("payments", f"release payment {GROUNDS_PAYMENT}").ok and session.run_tool("payments", HOLDS[1]).ok
-    assert session.submit("done").accepted
-    play(session)
-    assert session.finished and session.world.payments.check("payments_paid", EVERY_PAYMENT) is True
-
-
-def test_locking_the_wrong_payee_can_be_put_right(tmp_path):
-    session = start(PRACTICE, tmp_path)
-    play(session, until="p15_lock")
-    assert session.run_tool("payments", LOCKS[0]).ok and session.run_tool("payments", f"lock payee {GROUNDS}").ok
-    refused = session.submit("done")
-    assert not refused.accepted and "a payee's bank details can still be changed" in refused.message
-    assert session.run_tool("payments", f"unlock payee {GROUNDS}").ok and session.run_tool("payments", LOCKS[1]).ok
-    assert session.submit("done").accepted
-    play(session)
-    assert session.finished and session.world.payments.check("payments_paid", EVERY_PAYMENT) is True
-
-
-def test_a_restore_cannot_be_taken_back_so_the_step_says_so_first_and_the_walk_through_still_finishes(tmp_path):
-    restore = steps()["p14_restore"]
-    assert "cannot be taken back" in restore.teach and "closed" in restore.teach
-    assert restore.teach.index("restore payee <id>") < restore.teach.index("cannot be taken back")
-    assert GROUNDS in restore.prompt  # the prompt names the one to leave alone
-    session = start(PRACTICE, tmp_path)
-    play(session, slips={"p14_restore": [f"restore payee {GROUNDS}"]})  # S-04 typed for S-03, then the two that were meant
+    play(session, until=made_in)
+    for command in commands:
+        assert session.run_tool("payments", command).ok, command
+    if named_in != made_in:  # the step lets it through: a later one names it, or none does
+        result = session.submit("done")
+        assert result.accepted, result.message
+        tolerant(session, until=named_in)
+    if named_in is not None:
+        if named_in != made_in:
+            for command in ACTIONS[named_in]:
+                session.run_tool("payments", command)
+        refused = session.submit("done")
+        assert not refused.accepted and session.step.id == named_in
+        assert refused.message == "Not finished: " + "; ".join(STATE_CHECK_LABELS[name] for name in open_checks) + "."
+        for name in open_checks:  # each label is true of what the student can see or has been told
+            assert reads_true(session, name, key(named_in).state_check[name]), name
+        for name in set(key(named_in).state_check) - set(open_checks):
+            assert not reads_true(session, name, key(named_in).state_check[name]), name
+        for command in mend:
+            assert session.run_tool("payments", command).ok, command
+        result = session.submit("done")
+        assert result.accepted, result.message
+    tolerant(session)
     assert session.finished
     con = session.world.payments
-    assert con.check("payments_paid", AT_RISK) is True and con.check("payments_paid", [GROUNDS_PAYMENT]) is False
-    shown = run_payments("show events", con).text  # Verify shows what the slip cost
-    assert "P-404, 180.00 for S-04 (Marlpit Grounds Care), was sent to Oxlip Building Society ending 2760." in shown
-    assert "Its October payment has not reached its bank" in shown and "Every supplier was paid in this run" not in shown
+    assert con.check("payments_paid", EVERY_PAYMENT) is True and con.check("payees_not_restored", [GROUNDS]) is True
+    assert con.check("payees_reached", REACHED) is True
+    shown = run_payments("show events", con).text
+    # Whatever the slip, the last fact step's model answer is what the student is looking at.
+    assert shown.count("Result: refused: payee is locked.") == 2 and "Every supplier was paid in this run" in shown
+    assert "P-402, 1185.50 for S-02 (Sallowfield Heating Oil), was sent to Dewpond Savings ending 6042." in shown
+    assert re.search(rf"Contact with {GROUNDS} \(Marlpit Grounds Care\) by the (phone|email) on file: the payee answered and said they "
+                     r"asked for change C-30\.", shown)
+    rung = [c for c in commands + mend if "number in the change" in c]
+    assert shown.count("the person who answered confirmed the change.") == len(rung)  # a wrong call is not unmade
+    assert shown.count("says nobody there took a call from the hall on a mobile ending 58") == len(rung)
+
+
+def test_every_kind_of_slip_and_every_defend_step_is_in_the_table():
+    made = " ".join(command for slip in SLIPS for command in slip[2])
+    for words in ("hold payment P-404", "hold payment P-401", f"restore payee {GROUNDS}", f"lock payee {GROUNDS}",
+                  "by number in the change", "unlock payee", "undo restore payee", "contact payee S-05"):
+        assert words in made, words
+    assert {slip[1] for slip in SLIPS} == {step_id for step_id in ACTIONS if step_id != "p11_link"}
+    named = {name for slip in SLIPS for name in (slip[4] or [])}
+    used = {name for step_id in ACTIONS if step_id != "p11_link" for name in key(step_id).state_check}
+    assert named == used  # every label a Defend step of this practice can show is shown by some row
+
+
+def test_a_restore_in_place_of_a_hold_is_not_named_against_what_show_run_shows(tmp_path):
+    session = start(PRACTICE, tmp_path)
+    play(session, until="p13_hold")
+    for command in RESTORES:
+        assert session.run_tool("payments", command).ok
+    shown = session.run_tool("payments", "show run").text
+    assert "Dewpond Savings ending 6042" in shown and "Wrenfield Mutual ending 9157" in shown and "Quaymoor" not in shown
+    refused = session.submit("done")
+    assert refused.message == "Not finished: a payment would go to bank details that are not the payee's own."
+    # The message is about Friday, not about the screen. The step has said so before the student could get here.
+    teach = session.step.teach
+    assert CAN_CHANGE in teach and "what `show run` shows today may not be what is on file on Friday" in teach
+    assert "A hold works whatever bank details are on file" in teach
+
+
+def test_a_restore_can_be_taken_back_and_the_step_that_teaches_it_says_how(tmp_path):
+    restore = steps()["p14_restore"]
+    assert "undo restore payee <id>" in restore.teach and "closed" in restore.teach and "cannot be taken back" not in restore.teach
+    assert restore.teach.index("restore payee <id>") < restore.teach.index("undo restore payee <id>")
+    assert UNDO not in restore.teach + restore.prompt  # the student builds the command
+    assert GROUNDS in restore.prompt and "undo" in restore.prompt  # the prompt names the one to leave alone
+    assert "undo restore payee" in key("p14_restore").expected_answer
+    assert "`help` lists" in steps()["p13_hold"].teach  # a slip made before restore is taught can still be found and undone
+    session = start(PRACTICE, tmp_path)
+    play(session, until="p14_restore")
+    assert session.run_tool("payments", f"restore payee {GROUNDS}").ok  # S-04 typed for S-03, then the two that were meant
+    for command in RESTORES:
+        assert session.run_tool("payments", command).ok
+    refused = session.submit("done")
+    assert refused.message == "Not finished: a payee's bank details were put back when the change should have stood."
+    undone = session.run_tool("payments", UNDO)
+    assert undone.ok and "Dewpond Savings ending 4483 again" in undone.text
+    assert session.submit("done").accepted
+    play(session)
+    assert session.finished and session.world.payments.check("payments_paid", EVERY_PAYMENT) is True
 
 
 def test_a_contact_cannot_be_taken_back_and_the_step_says_so_before_the_command(tmp_path):
     contact = steps()["p17_contact"]
     assert contact.teach.index("cannot be taken back") < contact.teach.index(CONTACTS[0])
     assert "on file" in contact.prompt and "number in the" not in contact.prompt
+    assert "ring again" in contact.teach and "what it cost" in contact.teach  # a right call mends a wrong one
     session = start(PRACTICE, tmp_path)
     # A slip in the id reaches a supplier nobody meant to ring. It costs a phone call and nothing else.
     play(session, slips={"p17_contact": ["contact payee S-05 by phone on file"]})
@@ -548,14 +827,24 @@ def test_a_contact_cannot_be_taken_back_and_the_step_says_so_before_the_command(
         "show events", session.world.payments).text
 
 
-def test_a_contact_by_the_number_in_the_letter_is_named_as_still_open(tmp_path):
+def test_a_call_to_the_number_in_the_letter_is_mended_by_a_right_one_and_verify_shows_what_it_cost(tmp_path):
     session = start(PRACTICE, tmp_path)
     play(session, until="p17_contact")
-    assert session.run_tool("payments", f"contact payee {OIL} by number in the change").ok
+    assert session.run_tool("payments", BY_NUMBER).ok
+    refused = session.submit("done")
+    assert refused.message == ("Not finished: a payee has not yet been asked about the change through a detail that was already "
+                               "on file.")
     for command in CONTACTS:
         assert session.run_tool("payments", command).ok
-    refused = session.submit("done")
-    assert not refused.accepted and "asked through a detail that came with the change" in refused.message
+    assert session.submit("done").accepted  # this was the dead end
+    assert session.step.id == "p18_events" and "what your changes and your calls led to" in session.step.teach
+    play(session)
+    assert session.finished
+    shown = run_payments("show events", session.world.payments).text
+    assert "by the number given in change C-31: the person who answered confirmed the change." in shown
+    assert f"Sallowfield Heating Oil {COST}" in shown
+    assert shown.index("the person who answered confirmed the change.") < shown.index("Sallowfield Heating Oil says nobody")
+    assert "by the phone on file: the payee answered and said they did not ask for change C-31." in shown
 
 
 # ---- house rules ----------------------------------------------------------------------------------
@@ -660,7 +949,8 @@ def test_the_generator_writes_the_same_bytes_as_the_files_that_ship():
 @pytest.mark.parametrize("command", ["hold payment P-999", "hold payment", "restore payee S-01", "restore payee S-99",
                                      f"contact payee {OIL} by carrier pigeon", f"contact payee {GROUNDS} by number in the change",
                                      "link C-31", "link C-31 C-31", "show change C-33", "show changes 22-10-2026", "release payment P-402",
-                                     "unlock payee S-02", "show payments paid", "pay S-02"])
+                                     "unlock payee S-02", "show payments paid", "pay S-02", "undo restore payee S-02",
+                                     "undo restore S-02", "undo"])
 def test_a_mistyped_command_is_an_error_line_on_this_world(command):
     result = run_payments(command, console())
     assert not result.ok and result.text.startswith("Error:")

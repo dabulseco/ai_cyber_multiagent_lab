@@ -84,7 +84,7 @@
         "phone_on_file": "the landline ending 14",
         "phone_confirmed": "2025-11-04",
         "email_on_file": "office@sallowfield-oil.example",
-        "email_confirmed": "2025-11-04",
+        "email_confirmed": "2026-03-19",
         "details": "D-90",
         "own": [
           "D-2"
@@ -364,6 +364,42 @@
         "event": {
           "time": "2026-11-02T10:00:00Z",
           "text": "Marlpit Grounds Care rang the treasurer. Its October payment has not reached its bank."
+        }
+      },
+      {
+        "when": {
+          "met": {
+            "payees_reached": [
+              [
+                "S-02",
+                [
+                  "number in the change"
+                ]
+              ]
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-10-30T16:30:00Z",
+          "text": "Sallowfield Heating Oil says nobody there took a call from the hall on a mobile ending 58. That number came with the letter, so whoever wrote the letter answered it. The 'yes' the hall heard on that call tells it nothing, and that person now knows the hall is checking."
+        }
+      },
+      {
+        "when": {
+          "met": {
+            "payees_reached": [
+              [
+                "S-03",
+                [
+                  "number in the change"
+                ]
+              ]
+            ]
+          }
+        },
+        "event": {
+          "time": "2026-10-30T17:30:00Z",
+          "text": "Cobnut Kitchen Catering says nobody there took a call from the hall on a mobile ending 58. That number came with the letter, so whoever wrote the letter answered it. The 'yes' the hall heard on that call tells it nothing, and that person now knows the hall is checking."
         }
       }
     ]
