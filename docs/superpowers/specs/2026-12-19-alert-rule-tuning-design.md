@@ -1,6 +1,6 @@
 # Alert Rule Tuning: Thresholds, Precision and Recall (Chapter 23) — Design
 
-Status: DRAFT, waiting for the instructor's approval. Written 2026-12-19.
+Status: APPROVED by the instructor on 2026-12-19, including its three [my call] items. Plan: `docs/superpowers/plans/2026-12-19-alert-rule-tuning.md`.
 Items marked **[my call]** are assumptions made by the author, not decisions made by the instructor.
 
 Parent designs: `2026-11-26-hands-on-tutor-lab-design.md` and `2026-12-16-textbook-scenarios-design.md` (the
