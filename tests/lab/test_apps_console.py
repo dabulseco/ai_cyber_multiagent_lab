@@ -576,7 +576,7 @@ def test_verify_shows_every_attempt_and_every_piece_of_work_in_time_order():
     # Eight outcomes and the one follow-up that is due. Nothing is older than the thirty days kept, so nothing rolls over.
     assert console.reveal_followups(lambda name, value: console.check(name, value) is True) == 9
     events = run("show events")
-    assert events.ok and events.count == 9 and "rolled over" not in events.text
+    assert events.ok and events.count == 9 and "no longer listed" not in events.text and "The service keeps" not in events.text
     lines = events.text.splitlines()
     assert [line.split()[1] for line in lines[:8]] == ["T-1", "T-2", "T-3", "T-4", "T-5", "W-3", "W-1", "W-2"]
     assert lines[0] == ("2026-12-10T13:00:00Z  T-1  LoadPlan from 203.0.113.77 with key k1: search the mail again. "
@@ -625,17 +625,19 @@ def test_records_that_were_not_preserved_roll_over_at_verify():
     assert left.ok and left.count == 1 and "S-104" in left.text and "S-103" not in left.text  # only what is older than two days went
     gone = run("show signins LoadPlan 2026-12-08")
     assert gone.ok and gone.count == 0 and gone.text == (
-        "The records of LoadPlan from before 2026-12-09T00:00:00Z are gone: the service keeps 2 days, its log rolled over "
-        "and no copy had been kept.")
+        "The records of LoadPlan from before 2026-12-09T00:00:00Z are no longer listed: the service keeps 2 days.")
     assert run("show activity LoadPlan").count == 0 and "Payroll" not in run("show activity LoadPlan").text
-    assert "rolled over" in run("show activity LoadPlan").text
-    assert run("search payroll").count == 0 and "sign-in S-104" in run("show key LoadPlan k1").text
+    assert "no longer listed" in run("show activity LoadPlan").text
+    assert run("search payroll").count == 0
     assert run("show signins FormFiller").count == 1 and run("show activity FormFiller").count == 1  # a copy was kept
     events = run("show events")
-    assert events.text.count("rolled over") == 1
+    assert events.text.count("The service keeps") == 1
     assert events.text.splitlines()[6] == (  # in time order: this world's five attempts and one piece of work come before Verify
-        "2026-12-11T00:00:00Z  The service's log rolled over: it keeps sign-ins and activity for 2 days. Those from before "
-        "2026-12-09T00:00:00Z are gone for: LoadPlan. No copy of them had been kept.")
+        "2026-12-11T00:00:00Z  The service keeps sign-ins and activity for 2 days, counted back from now, so the oldest it lists "
+        "is 2026-12-09T00:00:00Z. Older ones are no longer listed for: LoadPlan. Older ones are still listed, because a copy "
+        "was preserved, for: FormFiller.")
+    for blame in ("rolled over", "are gone", "o copy", "had been kept", "lost"):  # ordinary retention, not a cost
+        assert blame not in events.text and blame not in gone.text, blame
     assert "S-103" in run("show marks").text  # the analyst's own record stays
     assert console.check("signins_marked_outside", ["S-103"]) is True
 
@@ -645,13 +647,30 @@ def test_the_roll_over_names_only_the_apps_that_lost_records():
     run("preserve records LoadPlan")
     console.reveal_followups(lambda name, value: False)
     assert run("show signins LoadPlan").count == 2 and run("show activity LoadPlan").count == 3
-    assert "are gone for: FormFiller. No copy" in run("show events").text  # not OldPoll, which had no records to lose
-    assert run("show signins FormFiller").count == 0 and "rolled over" in run("show signins FormFiller").text
+    shown = run("show events").text  # OldPoll had no records, so it is in neither list
+    assert ("Older ones are no longer listed for: FormFiller. Older ones are still listed, because a copy was preserved, "
+            "for: LoadPlan.") in shown and "OldPoll" not in shown
+    assert run("show signins FormFiller").count == 0 and "no longer listed" in run("show signins FormFiller").text
     console, run = make(edit=_two_days)
     for app in ("LoadPlan", "FormFiller"):
         run(f"preserve records {app}")
     console.reveal_followups(lambda name, value: False)
-    assert "rolled over" not in run("show events").text and run("show signins FormFiller").count == 1
+    shown = run("show events").text
+    assert "no longer listed" not in shown and run("show signins FormFiller").count == 1
+    assert ("so the oldest it lists is 2026-12-09T00:00:00Z. Older ones are still listed, because a copy was preserved, "
+            "for: LoadPlan, FormFiller.") in shown
+
+
+def test_a_copy_of_records_that_are_all_recent_enough_is_not_named():
+    def edit(raw):
+        _two_days(raw)
+        raw["verify"].update(time="2026-12-10T12:00:00Z")  # kept from 12-08T12:00: nothing of LoadPlan's is older
+
+    console, run = make(edit=edit)
+    run("preserve records LoadPlan")
+    console.reveal_followups(lambda name, value: False)
+    shown = run("show events").text
+    assert "Older ones are no longer listed for: FormFiller." in shown and "still listed" not in shown
 
 
 def test_an_app_with_nothing_older_than_the_days_kept_loses_nothing():
@@ -663,7 +682,8 @@ def test_an_app_with_nothing_older_than_the_days_kept_loses_nothing():
     console.reveal_followups(lambda name, value: False)
     assert run("show signins LoadPlan").count == 2 and run("show activity LoadPlan").count == 3
     assert "No sign-ins are recorded for LoadPlan on 2026-12-07." == run("show signins LoadPlan 2026-12-07").text
-    assert "Those from before 2026-12-08T12:00:00Z are gone for: FormFiller." in run("show events").text
+    assert ("so the oldest it lists is 2026-12-08T12:00:00Z. Older ones are no longer listed for: FormFiller."
+            in run("show events").text)
 
 
 def test_an_activity_line_older_than_the_days_kept_goes_even_when_nothing_else_does():
@@ -675,7 +695,7 @@ def test_an_activity_line_older_than_the_days_kept_goes_even_when_nothing_else_d
     run("preserve records FormFiller")
     console.reveal_followups(lambda name, value: False)
     assert run("show signins LoadPlan").count == 1 and run("show activity LoadPlan").count == 0
-    assert "are gone for: LoadPlan." in run("show events").text
+    assert "no longer listed for: LoadPlan." in run("show events").text
 
 
 def test_show_apps_reads_as_of_verify_once_verify_has_begun():
@@ -685,6 +705,59 @@ def test_show_apps_reads_as_of_verify_once_verify_has_begun():
     assert "2026-12-11" not in before and "2026-12-10T16:00:00Z" not in before
     console.reveal_followups(lambda name, value: False)
     assert run("show apps").text.startswith("As of 2026-12-11T00:00:00Z. Sign-ins and activity are kept for 2 days.\n")
+
+
+def test_the_first_line_of_show_apps_is_true_of_the_lists_after_verify():
+    # Where a copy was preserved, older records are still listed, and the first line says so.
+    console, run = make(edit=_two_days)
+    run("preserve records LoadPlan")
+    plain = "As of 2026-12-10T09:00:00Z. Sign-ins and activity are kept for 2 days.\n"
+    assert run("show apps").text.startswith(plain)  # nothing about a copy before Verify
+    console.reveal_followups(lambda name, value: False)
+    assert run("show apps").text.startswith("As of 2026-12-11T00:00:00Z. Sign-ins and activity are kept for 2 days. Older ones are "
+                                            "listed only for an app with a preserved copy.\n")
+    assert "S-103" in run("show signins LoadPlan").text and run("show signins FormFiller").count == 0
+    # Where the world's records do not roll over, the lists stay as they were at the start, and the first line says that.
+    console, run = make(edit=lambda raw: (_two_days(raw), raw.update(records_roll_over=False)))
+    assert run("show apps").text.startswith(plain)
+    console.reveal_followups(lambda name, value: False)
+    assert run("show apps").text.startswith(
+        "As of 2026-12-11T00:00:00Z. Sign-ins and activity are kept for 2 days. The lists here are as they stood at "
+        "2026-12-10T09:00:00Z: nothing has been taken out of them since.\n")
+    assert "S-103" in run("show signins LoadPlan").text and run("show signins FormFiller").count == 1
+    assert "The service keeps" not in run("show events").text
+
+
+def _last_used(run, app):
+    return {line.split()[0]: tuple(line.split()[-2:]) for line in run(f"show keys {app}").text.splitlines()[1:]}
+
+
+def test_a_key_s_last_use_after_verify_agrees_with_the_app_s_last_sign_in():
+    console, run = make(edit=_two_days)
+    assert _last_used(run, "LoadPlan") == {"k1": ("2026-12-09T01:00:00Z", "198.51.100.4"), "k2": ("-", "-")}
+    assert run("show key LoadPlan k1").text.splitlines()[3] == "  Last used:  2026-12-09T01:00:00Z from 198.51.100.4 (sign-in S-104)"
+    assert "2026-12-10" not in run("show keys FormFiller").text  # nothing from Verify before Verify
+    console.reveal_followups(lambda name, value: False)
+    # k1's last use is the night's work W-2, k2's the one attempt that ran with it, and k3 was made and used at Verify.
+    assert _last_used(run, "LoadPlan") == {"k1": ("2026-12-11T01:01:00Z", "198.51.100.4"), "k2": ("2026-12-10T13:05:00Z", "203.0.113.77"),
+                                           "k3": ("2026-12-10T14:20:00Z", "203.0.113.80")}
+    assert _last_signins(run)["LoadPlan"] == "2026-12-11T01:01:00Z"
+    assert run("show key LoadPlan k1").text.splitlines()[3] == "  Last used:  2026-12-11T01:01:00Z from 198.51.100.4 (W-2 in show events)"
+    # FormFiller's one record is no longer listed, but its key worked for the afternoon's forms.
+    assert run("show signins FormFiller").count == 0
+    assert _last_used(run, "FormFiller") == {"main": ("2026-12-10T16:00:00Z", "192.0.2.10")}
+    assert _last_signins(run)["FormFiller"] == "2026-12-10T16:00:00Z"
+
+
+def test_a_key_s_last_use_after_verify_does_not_count_what_did_not_run():
+    console, run = make(edit=_two_days)
+    run("turn off app FormFiller")
+    run("remove key LoadPlan k1")
+    run("remove key LoadPlan k2")
+    console.reveal_followups(lambda name, value: False)
+    assert _last_used(run, "LoadPlan") == {"k1": ("2026-12-09T01:00:00Z", "198.51.100.4"), "k2": ("-", "-")}
+    assert _last_used(run, "FormFiller") == {"main": ("-", "-")}
+    assert "(no sign-in on record)" in run("show key FormFiller main").text
 
 
 def _last_signins(run):
@@ -712,7 +785,7 @@ def test_the_last_sign_in_after_verify_does_not_count_what_did_not_run():
 def test_records_stay_when_the_world_does_not_roll_over():
     console, run = make(edit=lambda raw: raw.update(records_roll_over=False))
     console.reveal_followups(lambda name, value: False)
-    assert run("show signins LoadPlan").count == 4 and "rolled over" not in run("show events").text
+    assert run("show signins LoadPlan").count == 4 and "The service keeps" not in run("show events").text
 
 
 def test_a_follow_up_may_read_a_check_that_belongs_to_another_console():

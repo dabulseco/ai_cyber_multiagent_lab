@@ -254,8 +254,11 @@ def test_what_follows_at_verify_is_what_the_last_step_asks_about():
     for attempt in ("T-1", "T-2", "T-3"):
         assert re.search(rf"{attempt}  {POLL} from \S+ with key \S+: .*Result: denied \(key\)\.", shown), attempt
     assert re.search(r"T-4  .*Result: denied \(address\)\.", shown) and shown.count("Result: done.") == 3
-    assert f"are gone for: {LOG}." in shown  # nobody kept a copy of the other app's records
-    assert POLL not in shown.split("are gone for:")[1].splitlines()[0]
+    # One neutral line: the app with no copy is in one list, the app with a copy in the other.
+    assert (f"Older ones are no longer listed for: {LOG}. Older ones are still listed, because a copy was preserved, "
+            f"for: {POLL}.") in shown
+    for blame in ("rolled over", "are gone", "o copy", "had been kept"):
+        assert blame not in shown, blame
     assert run_apps(f"show signins {POLL}", con).count == 6 and run_apps(f"show signins {LOG}", con).count == 0
     assert "Nothing more was read" in shown
     held = key("p20_held")
@@ -271,7 +274,7 @@ def test_with_nothing_changed_the_events_say_so_and_the_good_news_line_is_absent
     con.reveal_followups()
     shown = run_apps("show events", con).text
     assert shown.count("Result: done.") == 7 and "Nothing more was read" not in shown
-    assert f"are gone for: {POLL}, {LOG}." in shown
+    assert f"Older ones are no longer listed for: {POLL}, {LOG}." in shown and "still listed" not in shown
 
 
 def test_nothing_from_verify_is_shown_before_verify():
@@ -489,6 +492,27 @@ WRONG = {
                  "they all went through"],
 }
 
+# p08 asks for two ids. An answer that lists others beside them is refused, so listing every id does not pass.
+MIXED = {"p08_odd": ["R-101, R-102, R-103, R-104, R-105, R-106", "R-104, R-105 and R-106", "105, 106 and 201", "R105 R106 R204",
+                     "all of them: r101 r102 r103 r104 r105 r106"]}
+LONG = {"p08_odd": ["R-105 and R-106 do not fit: both came just after 03:00 from 203.0.113.41, and every earlier week shows only 09:00 "
+                    "from 198.51.100.37.",
+                    "The two sign-ins are R-105, at 03:12, and R-106, at 03:20 with spare-key, because the baseline has no night hour and "
+                    "no such address in any week."]}
+
+
+def test_the_step_that_asks_for_two_ids_refuses_every_other_id():
+    keys = exercise(PRACTICE).answer_key
+    assert {s for s in keys if keys[s].reject_terms} == set(MIXED) == set(LONG)
+    others = [s["id"] for s in apps()["signins"] if s["id"] not in ("R-105", "R-106")]
+    assert len(others) == 8 and sorted(keys["p08_odd"].reject_terms) == sorted(i.split("-")[1] for i in others)
+    for sid in others:  # however the id is typed
+        for typed in (sid, sid.replace("-", ""), sid.replace("-", " "), sid.split("-")[1]):
+            assert not answer_matches(f"R-105, R-106 and {typed.lower()}", keys["p08_odd"]), typed
+    assert len(MIXED["p08_odd"]) >= 3 and all(not answer_matches(text, keys["p08_odd"]) for text in MIXED["p08_odd"])
+    assert len(LONG["p08_odd"]) >= 2 and all(answer_matches(text, keys["p08_odd"]) for text in LONG["p08_odd"])
+    assert "only" in steps()["p08_odd"].prompt.lower()
+
 
 def test_every_fact_step_has_good_and_wrong_answers_to_try():
     facts = {s.id for s in exercise(PRACTICE).steps if s.response_type == "fact"}
@@ -695,17 +719,24 @@ def test_at_verify_a_kept_copy_is_the_visible_difference_between_two_apps():
     assert all(s["time"] < oldest for s in data["signins"]) and all(a["time"] < oldest for a in data["activity"])  # all of it is older
     con.reveal_followups()
     events = run_apps("show events", con).text
-    assert f"keeps sign-ins and activity for 30 days. Those from before {oldest} are gone for: {LOG}. No copy" in events
+    assert (f"The service keeps sign-ins and activity for 30 days, counted back from now, so the oldest it lists is {oldest}. "
+            f"Older ones are no longer listed for: {LOG}. Older ones are still listed, because a copy was preserved, for: {POLL}.") in events
     kept, gone = run_apps(f"show signins {POLL}", con), run_apps(f"show signins {LOG}", con)
-    assert kept.count == 6 and "R-106" in kept.text and gone.count == 0 and "are gone" in gone.text and "no copy had been kept" in gone.text
+    assert kept.count == 6 and "R-106" in kept.text and gone.count == 0
+    assert gone.text == f"The records of {LOG} from before {oldest} are no longer listed: the service keeps 30 days."
+    assert "preserved copy" in run_apps("show apps", con).text.splitlines()[0]
     assert run_apps(f"show activity {POLL} 2026-12-15", con).count == 2 and run_apps(f"show activity {LOG}", con).count == 0
     by = steps()
     assert "30 days" in by["p13_preserve"].teach and "15 December" in by["p13_preserve"].teach
     for command in (f"`show signins {LOG}`", f"`show signins {POLL}`"):  # the step that shows what the copy saved
         assert command in by["p19_events"].teach, command
+    for words in ("no longer listed", "still listed", "30 days"):  # the step reads the line as the console prints it
+        assert words in by["p19_events"].teach, words
     told = key("p20_held").expected_answer
     assert LOG in told and POLL in told and "copy" in told
+    for text in (by["p19_events"].teach, told):
+        assert "rolled over" not in text and "are gone" not in text
     # A student who kept no copy sees both apps named, and the night of 15 December is gone.
     bare = after(*[c for c in CHANGES if c != PRESERVE])
     bare.reveal_followups()
-    assert f"are gone for: {POLL}, {LOG}." in run_apps("show events", bare).text and run_apps(f"show signins {POLL}", bare).count == 0
+    assert f"no longer listed for: {POLL}, {LOG}." in run_apps("show events", bare).text and run_apps(f"show signins {POLL}", bare).count == 0

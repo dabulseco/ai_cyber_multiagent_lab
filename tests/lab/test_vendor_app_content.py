@@ -223,6 +223,65 @@ WRONG = {
     "s4_folder": ["read 9 payroll files", "Payroll", "JobSheets, 14 files", "Payroll, 18 files", "14"],
 }
 
+# A wrong value beside the right one: another app, or a count given to the wrong noun. The key refuses these by name.
+MIXED = {
+    "s1_setup": ["JobSlate or BoxCount, by Larchmoor", "LedgerLink and JobSlate; Larchmoor and Pennyroyal",
+                 "JobSlate, published by Tamarisk Software, not Larchmoor", "SurveyKite, though JobSlate from Larchmoor is close",
+                 "jobslate boxcount ledgerlink vanbeacon signoff surveykite larchmoor"],
+    "s1_unused": ["JobSlate or SurveyKite, 30 September 2025", "SurveyKite and VanBeacon, 30/09/2025", "BoxCount, not SurveyKite: 30 Sept 2025",
+                  "Sign Off and SurveyKite 2025-09-30", "LedgerLink; SurveyKite; 30 September 2025"],
+    "s4_mailboxes": ["18 mailboxes, 9 words", "9 or 18", "14 mailboxes and 9 searches", "seven mailboxes, with 9 searches in each",
+                     "eighteen or nine"],
+    "s4_folder": ["JobSheets and Payroll, 14 files", "9 payroll files and 14 job sheets", "Payroll: 18 files, in 14 mailboxes",
+                  "the JobSheets folder, 14 files, not Payroll", "Payroll, nine files, 14 searches"],
+}
+# A careful answer in full sentences, with the context a good analyst gives, is still accepted.
+LONG = {
+    "s1_setup": ["JobSlate holds the most, with five permissions and two keys, and it is published by Larchmoor Scheduling Ltd, which "
+                 "says it signs in from 198.51.100.60/30.",
+                 "The app with the most permissions is JobSlate: it can read and write the job calendar, read the shared drive, read "
+                 "every mailbox and add keys to itself, and its publisher is Larchmoor."],
+    "s1_unused": ["SurveyKite has no sign-in on record: show apps gives a dash for its last sign-in, and its purpose names 30 September "
+                  "2025, the day its survey closed.",
+                  "The app is SurveyKite, which is still on with a working key although its survey closed on 30 September 2025 and it "
+                  "has not signed in during the seven days the service keeps."],
+    "s4_mailboxes": ["It looked in 9 mailboxes: the seven staff, accounts and quotes, and each of the two words was looked for in every "
+                     "one, which makes the 18 searches.",
+                     "Nine mailboxes, because search index=mailaudit user=JobSlate | stats count by uri gives nine lines of two searches "
+                     "each, and 9 times 2 is the 18 the console counts."],
+    "s4_folder": ["It read the Payroll folder, 14 files between 13:54:02 and 13:56:25, among them the payslips and staff-bank-details.xlsx.",
+                  "Fourteen files, all in /shared/Payroll/, which is not where its nightly work reads: every other file it read is a job "
+                  "sheet in /shared/JobSheets/ at about 01:00."],
+}
+
+
+def test_every_step_that_refuses_terms_is_tried_with_mixed_answers_and_with_long_correct_ones():
+    keys = exercise(EX).answer_key
+    assert {s for s in keys if keys[s].reject_terms} == set(MIXED) == set(LONG)
+    assert all(len(MIXED[s]) >= 3 and len(LONG[s]) >= 2 and all(len(t.split()) >= 15 for t in LONG[s]) for s in MIXED)
+    # Where the answer is one app, every other app the console lists is refused by name, and so is every other publisher.
+    for step, answer in (("s1_setup", VENDOR), ("s1_unused", UNUSED)):
+        assert {a.lower() for a in APPS} - {answer.lower()} <= set(keys[step].reject_terms), step
+    assert {a["publisher"].split()[0].lower() for a in apps()["apps"] if a["name"] != VENDOR} <= set(keys["s1_setup"].reject_terms)
+    # A count is refused beside the wrong noun, not on its own: the searches may be given beside the mailboxes.
+    assert f"{MAILBOX_COUNT * len(WORDS)} mailboxes" in keys["s4_mailboxes"].reject_terms
+    assert str(MAILBOX_COUNT * len(WORDS)) not in keys["s4_mailboxes"].reject_terms
+    assert f"{MAILBOX_COUNT * len(WORDS)} files" in keys["s4_folder"].reject_terms and f"{MAILBOX_COUNT} files" in keys["s4_folder"].reject_terms
+    for step in MIXED:
+        assert not any(answer_matches(term, keys[step]) for term in keys[step].reject_terms), step
+
+
+@pytest.mark.parametrize("step, text", [(step, text) for step in MIXED for text in MIXED[step]])
+def test_a_wrong_value_beside_the_right_one_is_refused(step, text):
+    k = key(step)
+    assert all(any(term in text.lower() for term in group) for group in k.accept_terms), "the right answer is in it"
+    assert not answer_matches(text, k)
+
+
+@pytest.mark.parametrize("step, text", [(step, text) for step in LONG for text in LONG[step]])
+def test_a_long_correct_answer_in_full_sentences_is_accepted(step, text):
+    assert answer_matches(text, key(step))
+
 
 def test_every_fact_step_has_its_good_and_wrong_answers_listed():
     facts = [s.id for s in exercise(EX).steps if s.response_type == "fact"]
@@ -862,9 +921,14 @@ def test_the_careful_fix_meets_every_check_and_every_app_keeps_working(tmp_path)
     lines = shown.splitlines()
     assert len(lines) == len(ATTEMPTS) + len(apps()["verify"]["work"]) + 3
     assert sum("Result: denied" in ln for ln in lines) == len(ATTEMPTS) and sum("Result: done." in ln for ln in lines) == len(apps()["verify"]["work"])
-    rolled = next(ln for ln in lines if "rolled over" in ln)
-    assert f"keeps sign-ins and activity for {KEEPS_DAYS} days" in rolled and KEPT_FROM_AT_VERIFY in rolled
-    assert VENDOR not in rolled.split("are gone for: ")[1].split(".")[0]  # its records were copied
+    rolled = next(ln for ln in lines if "The service keeps" in ln)
+    assert f"keeps sign-ins and activity for {KEEPS_DAYS} days" in rolled and f"the oldest it lists is {KEPT_FROM_AT_VERIFY}." in rolled
+    # Ordinary retention, with no blame: the four working apps are in one list, and the app whose records were copied in the other.
+    assert rolled.split("no longer listed for: ")[1].split(".")[0] == ", ".join(
+        a["name"] for a in apps()["apps"] if a["name"] in (LOOKALIKE, WIDE, SCREEN, SIGNING))
+    assert rolled.endswith(f"Older ones are still listed, because a copy was preserved, for: {VENDOR}.")
+    for blame in ("rolled over", "are gone", "o copy", "had been kept"):
+        assert blame not in shown, blame
     assert HOSTILE in say(session, f"show signins {VENDOR}") and "searched mail for words" in say(session, f"show activity {VENDOR}")
     for name in (LOOKALIKE, WIDE, SCREEN, SIGNING):  # a week was held, so each still shows most of it
         assert "SIGN-IN" in say(session, f"show signins {name}") and "gone" not in say(session, f"show signins {name}"), name
@@ -1015,7 +1079,7 @@ def test_records_that_were_not_copied_are_gone_at_verify(tmp_path):
     assert "searched mail" not in say(session, f"show activity {VENDOR}") and HOSTILE not in say(session, "search 203.0.113.86")
     shown = events(session)
     assert "There was none to send" in shown and "There was none to send" not in careful_events(tmp_path)
-    assert VENDOR in shown.split("are gone for: ")[1].split(".")[0]
+    assert VENDOR in shown.split("no longer listed for: ")[1].split(".")[0] and "still listed" not in shown
     assert ADDED_KEY in say(session, f"show keys {VENDOR}")  # a key's own record is kept for good
     assert HOSTILE in printed(f"show signins {VENDOR}")  # before Verify the same sign-in is there to be read
 

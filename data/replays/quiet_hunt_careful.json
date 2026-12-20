@@ -25,7 +25,7 @@
     {"do": "apps", "text": "show app PaddleBook"},
     {"do": "apps", "text": "show app GiftLedger"},
     {"do": "apps", "text": "show app MailVault"},
-    {"do": "submit", "text": "PaddleBook. Its purpose is bookings and confirmations, which needs nobody's mail, and the console lists its 'read one mailbox' apart, as given after it was approved. GiftLedger reads donations at about 03:00, which is its job; MailVault reads every mailbox on Sunday nights, which is the archive; r.entwistle reads the chief executive's by day as her assistant."},
+    {"do": "submit", "text": "PaddleBook. Its purpose is bookings and confirmations, which needs nobody's mail, and the console lists its 'read one mailbox' apart, as given after it was approved. The gifts app reads donations at about 03:00, which is its job; the archive app reads every mailbox on Sunday nights; r.entwistle reads the chief executive's by day as her assistant."},
     {"do": "query", "text": "search index=mail user=PaddleBook action=read | table timestamp,src_ip,bytes"},
     {"do": "apps", "text": "show baseline PaddleBook"},
     {"do": "apps", "text": "show activity PaddleBook 2026-12-16"},

@@ -362,8 +362,8 @@ def test_a_replay_can_drive_the_tool(project, tmp_path):
 # and every tool command's outcome and output. A deliberate change to one of those exercises means recording its line again.
 BEFORE = {
     "alert_tuning_careful": "6d52a205363a5ddf3dbcc4bc47adac1bc84b97dfeee1ac3c49fc1d07efadd63b",
-    "quiet_hunt_careful": "4107c37c9b557bb271d551946d74aca1f039d1d1f7982d163e2e40367203b287",
-    "vendor_app_careful": "499b30ef7e7e8f35f2a6c6f3f54b752c764f418d75a74c0719f3ac2ba9023904",
+    "quiet_hunt_careful": "062cca88aa527f3b513e3935d0aeb4e0a22dd0f4669200525c31a28f9055352d",
+    "vendor_app_careful": "5d0b032a35be1337b39fce747a3590f4ecf68836c4348cbad49e991a0bff8a52",
 }
 
 

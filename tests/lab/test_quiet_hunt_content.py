@@ -943,6 +943,61 @@ def test_a_value_given_for_the_wrong_source_or_app_is_refused_at_its_own_step():
     assert not answer_matches("gl-2026 was created on 24 November by t.ibbotson", key["s5_key"])
 
 
+# A wrong value beside the right one. Each step below asks for one thing, and its key refuses the other candidates by name.
+MIXED = {
+    "s1_signin": ["sign-in 5 Nov, mail 17 Nov", "2026-11-05 or 2026-11-17", "Either the 17th of November or the 5th of November",
+                  "17/11/2026 for the firewall and 05/11/2026 for the sign-ins"],
+    "s1_mail": ["sign-in 5 Nov, mail 17 Nov", "5 Nov or 17 Nov", "17/11/2026 for mail and 05/11/2026 for the firewall",
+                "November 17 for the mail, November 5 for the sign-ins"],
+    "s1_console": ["42 days (30 for SIEM)", "six weeks, or 30 days", "30 for the sign-in records and forty-two for the console",
+                   "42 days, about a month and a half"],
+    "s3_find": ["GiftLedger, not PaddleBook, reads quennell at 02:00", "PaddleBook or MailVault", "RotaBoard and PaddleBook",
+                "Mail Vault, and maybe Paddle Book", "paddlebook giftledger mailvault rotaboard"],
+}
+# A careful answer in full sentences, with the context a good analyst gives, is still accepted.
+LONG = {
+    "s1_signin": ["The oldest sign-in record is dated 17 November 2026, which is thirty days before today, so the identity log keeps "
+                  "thirty days and no more.",
+                  "search index=signin | sort timestamp | head 1 gives 2026-11-17T09:02:00Z, so nothing a person did before that morning "
+                  "is in these records."],
+    "s1_mail": ["Both the mail records and the firewall records begin on 5 November 2026, which is 42 days, or six weeks, before today.",
+                "The oldest mail line is 2026-11-05T03:05:52Z and the oldest firewall line is 2026-11-05T04:00:17Z, so each starts on the "
+                "fifth of November."],
+    "s1_console": ["The console keeps an app's sign-ins and activity for 30 days: show apps says so on its first line, and the oldest "
+                   "sign-in it holds is from 18 November.",
+                   "Thirty days, which is why the first night's sign-in is not in it, though a key's own record is kept for good."],
+    "s3_find": ["PaddleBook is the one with no reason: its purpose is free places, the bookings calendar and confirmations, and nothing "
+                "in that needs anyone's mail.",
+                "It is PaddleBook, because it reads the chief executive's mailbox at about 02:00 from 198.51.100.114, while its own work "
+                "is sending from the bookings mailbox at 06:30."],
+}
+
+
+def test_every_step_that_refuses_terms_is_tried_with_mixed_answers_and_with_long_correct_ones():
+    key = exercise(GRADED).answer_key
+    assert {s for s in key if key[s].reject_terms} == set(MIXED) == set(LONG)
+    assert all(len(MIXED[s]) >= 3 and len(LONG[s]) >= 2 and all(len(t.split()) >= 15 for t in LONG[s]) for s in MIXED)
+    # Where the answer is one app, every other app the console lists is refused by name; the two dates refuse each other.
+    assert {a["name"].lower() for a in apps()["apps"]} - {BOOKING.lower()} <= set(key["s3_find"].reject_terms)
+    assert set(key["s1_signin"].reject_terms) == {t for g in key["s1_mail"].accept_terms for t in g}
+    assert set(key["s1_mail"].reject_terms) == {t for g in key["s1_signin"].accept_terms for t in g}
+    for step in MIXED:  # nothing a refused term names is the answer itself, and the step says to give one thing
+        assert not any(answer_matches(term, key[step]) for term in key[step].reject_terms), step
+        assert "only" in next(s for s in exercise(GRADED).steps if s.id == step).prompt.lower(), step
+
+
+@pytest.mark.parametrize("step, text", [(step, text) for step in MIXED for text in MIXED[step]])
+def test_a_wrong_value_beside_the_right_one_is_refused(step, text):
+    key = exercise(GRADED).answer_key[step]
+    assert all(any(term in text.lower() for term in group) for group in key.accept_terms), "the right answer is in it"
+    assert not answer_matches(text, key)
+
+
+@pytest.mark.parametrize("step, text", [(step, text) for step in LONG for text in LONG[step]])
+def test_a_long_correct_answer_in_full_sentences_is_accepted(step, text):
+    assert answer_matches(text, exercise(GRADED).answer_key[step])
+
+
 # ---- scripted runs ----------------------------------------------------------------------------------
 
 def tool_for(command):
@@ -1074,7 +1129,11 @@ def test_what_verify_shows_is_dated_the_sunday_the_prompt_names_and_no_record_le
         assert "rolled over" not in shown and "are gone" not in shown, name
         lines = shown.splitlines()
         assert lines == sorted(lines, key=lambda line: line[:20]) and lines[-1][:20] <= section["verify"]["time"], name
-        assert f"As of {section['verify']['time']}" in run_apps("show apps", console).text, name
+        # The first line of show apps is true of those lists: they are older than thirty days by now, and it says why they stay.
+        first = run_apps("show apps", console).text.splitlines()[0]
+        assert first == (f"As of {section['verify']['time']}. Sign-ins and activity are kept for {KEEPS} days. The lists here are as "
+                         f"they stood at {NOW.strftime(STAMP)}: nothing has been taken out of them since."), name
+        assert min(s.time for s in console.visible_signins()) < console.kept_from(), name
         assert show(console, f"show signins {BOOKING}").splitlines()[1].split()[0] == held[0], name
     # The careful path reads as: three refused reads, the work done, the mailbox quiet, the server still trying.
     careful, _ = lab(tmp_path / "again")

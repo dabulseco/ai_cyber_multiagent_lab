@@ -9,8 +9,9 @@ in time order, to the attempts and the ordinary work the world lists, over the s
 The console never says which sign-in is out of character, the baseline is counts only, and nothing from
 `verify` or `followups` is shown before Verify. Sign-ins and activity older than `keeps_days` are not in
 the console at all, and where `records_roll_over` is true the same number of days is counted back from
-`verify.time` at Verify, for each app whose records were not preserved. Everything is deterministic, and
-student input never raises.
+`verify.time` at Verify, for each app whose records were not preserved: that is ordinary retention, and the
+console says which apps it reached and which kept their older records in a preserved copy. Everything is
+deterministic, and student input never raises.
 
 An app's `permissions` are what it holds at the start. Any of them that is not in `asked_for` was given to
 the app after it was approved, and the console says so without saying by whom.
@@ -149,7 +150,7 @@ class Signin:
     address: str
     key: str
     result: str
-    gone: bool = False  # rolled over at Verify without a copy
+    gone: bool = False  # older than the days kept at Verify, with no preserved copy
 
 
 @dataclass
@@ -161,7 +162,7 @@ class Activity:
     permission: str
     count: int
     detail: str
-    gone: bool = False  # rolled over at Verify without a copy
+    gone: bool = False  # older than the days kept at Verify, with no preserved copy
 
 
 def _squeezed(text: str) -> str:
@@ -482,6 +483,36 @@ class AppsConsole:
     def records_gone(self, app: App) -> bool:
         return any(r.gone for r in self.signins + self.activity if r.app == app.name)
 
+    def older_kept(self, app: App) -> bool:
+        """Whether the app still lists a record older than the service keeps at Verify, as a preserved copy does."""
+        oldest = self.kept_from()
+        return any(not r.gone and r.time < oldest for r in self.signins + self.activity if r.app == app.name)
+
+    def retention(self) -> str:
+        """The first line of `show apps`: the time the console reads at, the days kept, and how the lists stand against them."""
+        text = f"As of {self.as_of()}. Sign-ins and activity are kept for {self.keeps_days} days."
+        if not self.followups_revealed:
+            return text
+        if not self.rolls:
+            return f"{text} The lists here are as they stood at {self.now}: nothing has been taken out of them since."
+        if any(self.older_kept(a) for a in self.apps):
+            return f"{text} Older ones are listed only for an app with a preserved copy."
+        return text
+
+    def uses(self, app: App, key: Optional[Key] = None) -> List[Tuple[str, str, str]]:
+        """Each use of the app's keys, or of one key, in time order, as (time, address, where to read it).
+
+        The records still kept and, once Verify has begun, the attempts and the work that ran, as `last_signin` counts them.
+        """
+        def wanted(name: str) -> bool:
+            return key is None or name.lower() == key.name.lower()
+
+        found = [(s.time, s.address, f"sign-in {s.id}") for s in self.visible_signins(app) if wanted(s.key)]
+        if self.followups_revealed:
+            found += [(i["time"], i["address"], f"{i['id']} in show events") for i in self._ordered()
+                      if i["app"] == app.name and wanted(i["key"]) and self._outcomes.get(i["id"]) == DONE]
+        return sorted(found, key=lambda use: use[0])
+
     def kept_from(self) -> str:
         """The oldest time the service still keeps at Verify: `keeps_days` before `verify.time`."""
         return (datetime.strptime(self.verify_time, TIME_FORMAT) - timedelta(days=self.keeps_days)).strftime(TIME_FORMAT)
@@ -492,10 +523,7 @@ class AppsConsole:
 
     def last_signin(self, app: App) -> str:
         """When the app last signed in: the latest record still kept and, once Verify has begun, the latest item that ran."""
-        times = [s.time for s in self.visible_signins(app)]
-        if self.followups_revealed:
-            times += [i["time"] for i in self._items if i["app"] == app.name and self._outcomes.get(i["id"]) == DONE]
-        return max(times, default="")
+        return max((time for time, _, _ in self.uses(app)), default="")
 
     # ---- the rule ---------------------------------------------------------------------
 
@@ -635,9 +663,11 @@ class AppsConsole:
         before = len(self.events)
         if self.rolls:
             # The service keeps the same number of days at Verify as at the start. A copy the student kept loses nothing.
-            oldest, lost = self.kept_from(), []
+            oldest, lost, copied = self.kept_from(), [], []
             for app in self.apps:
                 if app.preserved:
+                    if self.older_kept(app):
+                        copied.append(app.name)
                     continue
                 old = {s.id for s in self.signins if s.app == app.name and s.time < oldest}
                 for signin in self.signins:
@@ -646,10 +676,14 @@ class AppsConsole:
                     line.gone = line.gone or (line.app == app.name and (line.signin in old or line.time < oldest))
                 if self.records_gone(app):
                     lost.append(app.name)
-            if lost:
-                self.events.append({"time": self.verify_time, "text": (
-                    f"The service's log rolled over: it keeps sign-ins and activity for {self.keeps_days} days. Those from before "
-                    f"{oldest} are gone for: {', '.join(lost)}. No copy of them had been kept.")})
+            if lost or copied:
+                text = (f"The service keeps sign-ins and activity for {self.keeps_days} days, counted back from now, so the oldest "
+                        f"it lists is {oldest}.")
+                if lost:
+                    text += f" Older ones are no longer listed for: {', '.join(lost)}."
+                if copied:
+                    text += f" Older ones are still listed, because a copy was preserved, for: {', '.join(copied)}."
+                self.events.append({"time": self.verify_time, "text": text})
         for item, result in results:
             text = f"{item['id']}  {item['app']} from {item['address']} with key {item['key']}: {item['what']}. Result: {result}."
             if result == DONE and item["adds_key"]:
@@ -699,14 +733,13 @@ def _signin(con: AppsConsole, text: str) -> Signin:
     return found
 
 
-def _last_use(con: AppsConsole, app: App, key: Optional[Key] = None) -> Optional[Signin]:
-    used = [s for s in con.visible_signins(app) if key is None or s.key == key.name]
+def _last_use(con: AppsConsole, app: App, key: Key) -> Optional[Tuple[str, str, str]]:
+    used = con.uses(app, key)
     return used[-1] if used else None
 
 
 def _gone_text(con: AppsConsole, app: App) -> str:
-    return (f"The records of {app.name} from before {con.kept_from()} are gone: the service keeps {con.keeps_days} days, its log "
-            "rolled over and no copy had been kept.")
+    return f"The records of {app.name} from before {con.kept_from()} are no longer listed: the service keeps {con.keeps_days} days."
 
 
 def _apps_table(con: AppsConsole) -> ToolResult:
@@ -715,7 +748,7 @@ def _apps_table(con: AppsConsole) -> ToolResult:
         rows.append((a.name, "on" if a.on else "off", a.approved_by, a.approved_on, con.last_signin(a) or "-",
                      str(len(a.permissions)), str(sum(1 for k in a.keys if not k.removed)), a.publisher))
     header = ("APP", "STATE", "APPROVED BY", "APPROVED ON", "LAST SIGN-IN", "PERMISSIONS", "KEYS", "PUBLISHER")
-    return ToolResult(True, clip(f"As of {con.as_of()}. Sign-ins and activity are kept for {con.keeps_days} days.\n" + _table(header, rows)),
+    return ToolResult(True, clip(con.retention() + "\n" + _table(header, rows)),
                       count=len(rows))
 
 
@@ -746,14 +779,14 @@ def _keys_table(con: AppsConsole, a: App) -> ToolResult:
     rows = []
     for k in a.keys:
         last = _last_use(con, a, k)
-        rows.append((k.name, k.state, k.created, k.created_by, last.time if last else "-", last.address if last else "-"))
+        rows.append((k.name, k.state, k.created, k.created_by, last[0] if last else "-", last[1] if last else "-"))
     return ToolResult(True, clip(_table(("KEY", "STATE", "CREATED", "CREATED BY", "LAST USED", "FROM"), rows)), count=len(rows))
 
 
 def _key_detail(con: AppsConsole, a: App, k: Key) -> ToolResult:
     last = _last_use(con, a, k)
     lines = [f"Key {k.name} of {a.name}   {k.state}", f"  Created:    {k.created}", f"  Created by: {k.created_by}",
-             f"  Last used:  {f'{last.time} from {last.address} (sign-in {last.id})' if last else '(no sign-in on record)'}"]
+             f"  Last used:  {f'{last[0]} from {last[1]} ({last[2]})' if last else '(no sign-in on record)'}"]
     return ToolResult(True, "\n".join(lines), count=1)
 
 

@@ -19,7 +19,7 @@
       "phase": "setup",
       "response_type": "fact",
       "objective": "Know how far back the sign-in records go, before you trust what they do not show.",
-      "prompt": "Look at each source before you hunt. Start with the sign-in records (index=signin). What is the date of the oldest record they hold?",
+      "prompt": "Look at each source before you hunt. Start with the sign-in records (index=signin). What is the date of the oldest record they hold? Give only that date.",
       "criterion_id": "c_sources"
     },
     {
@@ -27,7 +27,7 @@
       "phase": "setup",
       "response_type": "fact",
       "objective": "Know how far back the mail records and the firewall records go.",
-      "prompt": "Now the mail records (index=mail) and the firewall records (index=firewall). They start on the same day. What is the date of the oldest record in each?",
+      "prompt": "Now the mail records (index=mail) and the firewall records (index=firewall). They start on the same day. What is the date of the oldest record in each? Give only that date.",
       "criterion_id": "c_sources"
     },
     {
@@ -35,7 +35,7 @@
       "phase": "setup",
       "response_type": "fact",
       "objective": "Know what the connected apps console keeps, and for how long.",
-      "prompt": "Now the connected apps console. For how many days does it keep an app's sign-ins and activity?",
+      "prompt": "Now the connected apps console. For how many days does it keep an app's sign-ins and activity? Give only that number.",
       "criterion_id": "c_sources"
     },
     {
@@ -51,7 +51,7 @@
       "phase": "detect",
       "response_type": "fact",
       "objective": "Search for the behaviour, and tell it apart from the things that only look like it.",
-      "prompt": "Now search. Several apps and people read mail that is not their own, and some do it at night. Which one has no reason to? Name it.",
+      "prompt": "Now search. Several apps and people read mail that is not their own, and some do it at night. Which one has no reason to? Name only that one.",
       "criterion_id": "c_hunt"
     },
     {
@@ -285,6 +285,30 @@
           "november the seventeenth"
         ]
       ],
+      "reject_terms": [
+        "5 nov",
+        "5th nov",
+        "5th of nov",
+        "5 of nov",
+        "05 nov",
+        "nov 5",
+        "nov. 5",
+        "november 5",
+        "november the 5",
+        "2026-11-05",
+        "11-05",
+        "05/11",
+        "5/11",
+        "05-11",
+        "5-11",
+        "05.11",
+        "5.11",
+        "11/05",
+        "11/5",
+        "fifth of nov",
+        "fifth nov",
+        "november the fifth"
+      ],
       "leak_terms": [
         "17 november",
         "17 nov",
@@ -305,7 +329,7 @@
       "state_check": null
     },
     "s1_mail": {
-      "expected_answer": "5 November for both. search index=mail | sort timestamp | head 1 gives 2026-11-05T03:05:52Z, and the same search on index=firewall gives 2026-11-05T04:00:17Z. That is 42 days before today, six weeks. The change tickets (index=changes) start on 2026-11-05 as well. So something that happened between 5 and 17 November can be in the mail and firewall records and missing from the sign-in records.",
+      "expected_answer": "5 November for both. search index=mail | sort timestamp | head 1 gives 2026-11-05T03:05:52Z, and the same search on index=firewall gives 2026-11-05T04:00:17Z. That is 42 days before today, six weeks. The change tickets (index=changes) start on 2026-11-05 as well. So something that happened in the days before the sign-in records begin can be in the mail and firewall records and missing from the sign-in records.",
       "accept_terms": [
         [
           "5 nov",
@@ -331,6 +355,25 @@
           "fifth nov",
           "november the fifth"
         ]
+      ],
+      "reject_terms": [
+        "17 nov",
+        "17th nov",
+        "17th of nov",
+        "17 of nov",
+        "nov 17",
+        "nov. 17",
+        "november 17",
+        "november the 17",
+        "2026-11-17",
+        "11-17",
+        "17/11",
+        "17-11",
+        "17.11",
+        "11/17",
+        "seventeenth of nov",
+        "seventeenth nov",
+        "november the seventeenth"
       ],
       "leak_terms": [
         "5 november",
@@ -365,6 +408,15 @@
           "a month",
           "1 month"
         ]
+      ],
+      "reject_terms": [
+        "42",
+        "forty-two",
+        "forty two",
+        "six weeks",
+        "6 weeks",
+        "six-week",
+        "6-week"
       ],
       "leak_terms": [
         [
@@ -414,13 +466,24 @@
       "state_check": null
     },
     "s3_find": {
-      "expected_answer": "PaddleBook. search index=mail action=read | stats count by user,uri shows it reading a mailbox that its job gives it no reason to read. Its purpose (show app PaddleBook) is free places on the website, the bookings calendar and confirmations. Nothing in that needs anyone's mail. Its own work looks different: it sends from /mailbox/bookings at about 06:30 from 192.0.2.122. show app PaddleBook also lists 'read one mailbox' apart from the two permissions it asked for, under 'Given after it was approved, held now'. The look-alikes each have a reason. GiftLedger reads /mailbox/donations every night at about 03:00, which is its stated job. MailVault reads all 14 mailboxes on Sunday nights from 01:00, which is the archive. r.entwistle opens the chief executive's mailbox by day as her assistant.",
+      "expected_answer": "PaddleBook. search index=mail action=read | stats count by user,uri shows it reading a mailbox that its job gives it no reason to read. Its purpose (show app PaddleBook) is free places on the website, the bookings calendar and confirmations. Nothing in that needs anyone's mail. Its own work looks different: it sends from /mailbox/bookings at about 06:30 from 192.0.2.122. show app PaddleBook also lists 'read one mailbox' apart from the two permissions it asked for, under 'Given after it was approved, held now'. The look-alikes each have a reason. The gifts app reads /mailbox/donations every night at about 03:00, which is its stated job. The archive app reads all 14 mailboxes on Sunday nights from 01:00, which is the archive. r.entwistle opens the chief executive's mailbox by day as her assistant.",
       "accept_terms": [
         [
           "paddlebook",
           "paddle book",
           "paddle-book"
         ]
+      ],
+      "reject_terms": [
+        "giftledger",
+        "gift ledger",
+        "gift-ledger",
+        "mailvault",
+        "mail vault",
+        "mail-vault",
+        "rotaboard",
+        "rota board",
+        "rota-board"
       ],
       "leak_terms": [
         "paddlebook",

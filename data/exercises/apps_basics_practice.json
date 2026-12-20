@@ -82,7 +82,7 @@
       "phase": "detect",
       "response_type": "fact",
       "objective": "Spot the sign-ins that do not fit.",
-      "prompt": "Which two sign-ins do not fit the earlier weeks? Give their ids.",
+      "prompt": "Which two sign-ins do not fit the earlier weeks? Give only those two ids.",
       "criterion_id": null
     },
     {
@@ -180,7 +180,7 @@
       "phase": "verify",
       "response_type": "run",
       "objective": "See what followed.",
-      "teach": "Time has passed. It is now 20 January. `show events` lists what followed from your changes, in time order. Lines with an id that starts with T are later tries to use the survey app's keys. Lines with an id that starts with W are the apps' real work. Each of those lines ends with a result. The last line is about the service's log. It has rolled over: records older than 30 days are gone unless a copy was kept. To see what your copy saved, run `show signins ListenerPoll` next, and then `show signins AirLog`.",
+      "teach": "Time has passed. It is now 20 January. `show events` lists what followed from your changes, in time order. Lines with an id that starts with T are later tries to use the survey app's keys. Lines with an id that starts with W are the apps' real work. Each of those lines ends with a result. One line is about how long the service keeps records: 30 days, counted back from now. It names the apps whose older sign-ins are no longer listed, and the apps whose older ones are still listed because a copy was preserved. That is how the service always works, not something that went wrong. To see what your copy saved, run `show signins ListenerPoll` next, and then `show signins AirLog`.",
       "example_command": "show events",
       "prompt": "Run the command below and read every line. Then run the two sign-in lists.",
       "criterion_id": null
@@ -255,6 +255,7 @@
     "p08_odd": {
       "expected_answer": "R-105 and R-106. R-105 came at 03:12 and R-106 at 03:20, both from 203.0.113.41. Every other sign-in was at 09:00 from 198.51.100.37, as in each week of the baseline. R-106 also used spare-key. Every other sign-in used survey-key.",
       "accept_terms": [["r-105", "r105", "r 105", "105"], ["r-106", "r106", "r 106", "106"]],
+      "reject_terms": ["101", "102", "103", "104", "201", "202", "203", "204"],
       "leak_terms": [],
       "state_check": null,
       "feedback": "Look for the two rows whose hour and ADDRESS are not in any row of the baseline. Give both ids, such as R-101."
@@ -351,7 +352,7 @@
       "feedback": "Type show events into the connected apps console as shown and run it."
     },
     "p20_held": {
-      "expected_answer": "denied (address). T-4 had a copy of the new key, but it came from outside the publisher's range, so the restriction stopped it. T-1, T-2 and T-3 were denied (key): the old copies no longer work. W-1 and W-2 were done, so Thursday's survey went out. The copy you kept means ListenerPoll's sign-ins can still be read. With no copy kept, AirLog's are gone.",
+      "expected_answer": "denied (address). T-4 had a copy of the new key, but it came from outside the publisher's range, so the restriction stopped it. T-1, T-2 and T-3 were denied (key): the old copies no longer work. W-1 and W-2 were done, so Thursday's survey went out. The copy you kept means ListenerPoll's sign-ins can still be read. AirLog's are older than the 30 days the service keeps, so they are no longer listed.",
       "accept_terms": [["denied (address)", "denied(address)", "(address)", "denied address", "denied: address", "denied, address", "denied - address", "denied by address", "denied by the address", "denied by its address", "denied for address", "denied for the address", "denied because of the address", "denied because of its address", "denied on address", "denied on the address", "address denied"]],
       "leak_terms": [],
       "state_check": null,
