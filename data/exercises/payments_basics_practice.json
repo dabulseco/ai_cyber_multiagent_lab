@@ -161,7 +161,7 @@
       "phase": "defend",
       "response_type": "action",
       "objective": "Ask each supplier by a detail on file.",
-      "teach": "Last, ask the suppliers. Use a detail on file, such as the phone the hall has had for years. Do not use the number in the request. Whoever wrote the letter chose that number. So whoever wrote the letter will answer it and say the change is fine. That is why you never confirm a request by a detail the request itself gave. A contact is a real call or email, so it cannot be taken back. If you use the wrong number by mistake, ring again on a detail on file. The first call still happened, and the Verify phase shows what it cost. Check the command before you run it:\n\n`contact payee S-02 by phone on file`\n\nYou can end the command with `email on file` in place of `phone on file`. Ask S-04 too. You think its change was its own, and asking is how the hall finds out. The answers come in the Verify phase. This is the last step before the run. So the console checks once more that every supplier would be paid at its own bank.",
+      "teach": "Last, ask the suppliers. Use a detail on file, such as the phone the hall has had for years. Do not use the number in the request. Whoever wrote the letter chose that number. So whoever wrote the letter will answer it and say the change is fine. That is why you never confirm a request by a detail the request itself gave. A contact is a real call or email, so it cannot be taken back. If you use the wrong number by mistake, ring again on a detail on file. The first call still happened, and the Verify phase shows what it cost. Check the command before you run it:\n\n`contact payee S-02 by phone on file`\n\nYou can end the command with `email on file` in place of `phone on file`. Ask S-04 too. You think its change was its own, and asking is how the hall finds out. The hall makes the calls this afternoon, and the answers come in the Verify phase. This is the last step before the run. So the console checks once more that every supplier would be paid at its own bank.",
       "prompt": "Contact S-02, S-03 and S-04, each by the phone on file or the email on file. Then press the button.",
       "criterion_id": null
     },
@@ -170,7 +170,7 @@
       "phase": "verify",
       "response_type": "run",
       "objective": "See what followed.",
-      "teach": "Time has passed. It is now Friday afternoon and the run is over. show events lists what followed, in time order. A line with an id that starts with A is a later try to change a supplier's bank details. Each of those lines ends with a result. Next comes one line for each payment in the run, with the bank it went to. Then come the answers to your contacts. Last come any lines about what your changes and your calls led to.",
+      "teach": "Time has passed. It is now Friday afternoon and the run is over. show events lists what followed, in time order. First come the answers to your contacts, from Tuesday afternoon, when the hall made its calls. A line with an id that starts with A is a later try to change a supplier's bank details. Each of those lines ends with a result. Next comes one line for each payment in the run, with the bank it went to. Last come any lines about what your changes and your calls led to.",
       "example_command": "show events",
       "prompt": "Run the command below and read every line.",
       "criterion_id": null

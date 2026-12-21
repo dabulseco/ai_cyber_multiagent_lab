@@ -521,12 +521,12 @@ def test_what_follows_at_verify_is_what_the_last_step_asks_about():
     shown = events(con)
     for attempt, payee in (("A-1", CATERER), ("A-2", OIL)):
         assert re.search(rf"{attempt}  A change to the bank details of {payee} .* Result: refused: payee is locked\.", shown), attempt
-    assert shown.index("A-1  ") < shown.index("A-2  ") < shown.index("October supplier payments: P-401")
+    assert shown.index("Contact with") < shown.index("A-1  ") < shown.index("A-2  ") < shown.index("October supplier payments: P-401")
     assert shown.count("October supplier payments: P-4") == 6 and "held and not sent" not in shown
     assert "P-402, 1185.50 for S-02 (Sallowfield Heating Oil), was sent to Dewpond Savings ending 6042." in shown
     assert f"Contact with {OIL} (Sallowfield Heating Oil) by the phone on file: the payee answered and said they did not ask for change C-31." in shown
     assert f"Contact with {CATERER} (Cobnut Kitchen Catering) by the phone on file: the payee answered and said they did not ask for change C-32." in shown
-    assert f"Contact with {GROUNDS} (Marlpit Grounds Care) by the email on file: the payee answered and said they asked for change C-30." in shown
+    assert f"Contact with {GROUNDS} (Marlpit Grounds Care) by the email on file: the payee replied and said they asked for change C-30." in shown
     assert "Every supplier was paid in this run" in shown
     held = key("p19_held")
     for words in ("refused: payee is locked", "Dewpond Savings ending 6042", "asked for change C-30"):
@@ -759,7 +759,7 @@ def test_a_slip_in_a_defend_step_is_named_truly_can_be_mended_and_the_practice_s
     # Whatever the slip, the last fact step's model answer is what the student is looking at.
     assert shown.count("Result: refused: payee is locked.") == 2 and "Every supplier was paid in this run" in shown
     assert "P-402, 1185.50 for S-02 (Sallowfield Heating Oil), was sent to Dewpond Savings ending 6042." in shown
-    assert re.search(rf"Contact with {GROUNDS} \(Marlpit Grounds Care\) by the (phone|email) on file: the payee answered and said they "
+    assert re.search(rf"Contact with {GROUNDS} \(Marlpit Grounds Care\) by the (phone|email) on file: the payee (answered|replied) and said they "
                      r"asked for change C-30\.", shown)
     rung = [c for c in commands + mend if "number in the change" in c]
     assert shown.count("the person who answered confirmed the change.") == len(rung)  # a wrong call is not unmade

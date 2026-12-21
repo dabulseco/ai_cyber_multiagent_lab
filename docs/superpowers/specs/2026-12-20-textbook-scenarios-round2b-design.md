@@ -353,9 +353,14 @@ this section and an earlier one differ, this section holds.
   the other riders unlocked, and accepts only the phone on file for riders whose portal accounts were entered.
 - **Answer keys.** A step may carry `reject_terms`: an answer that matches the accepted terms is refused if it
   contains one of them. Existing exercises are unchanged. How accepted terms match was left alone.
-- **Known limits.** An answer giving two bare numbers in the wrong order can still pass where a correct
-  phrasing has the same shape. A payee can be contacted at most ten times. Contact answers are stamped at the
-  time of the payment run.
+- **Known limits, closed after the merge.**
+  - **Contacts:** contacting a payee again by the same route about the same change is answered once and
+    records nothing new, so the old ten-contact cap, and the dead end it caused, is gone.
+  - **Contact time:** a world may give `run.contacts_time`. Contact answers carry that time; without it they
+    carry the run's time. The attempts, the run and the contacts are told in time order.
+  - **Event wording:** an email contact now reads "replied" in place of "answered".
+  - **Chapter 14:** the keys refuse bare mixed counts such as "18, 9" or "Payroll, 18, 14".
+  - **Still open:** bare numbers in other forms not listed may pass.
 
 ## 10. Left to the builder
 

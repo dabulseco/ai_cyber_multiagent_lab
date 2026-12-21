@@ -216,14 +216,14 @@
     "s4_mailboxes": {
       "expected_answer": "9 mailboxes: the seven staff, accounts and quotes. Each of the two words was looked for in every one of them, which makes the 18 searches (search index=mailaudit user=JobSlate | stats count by uri).",
       "accept_terms": [["9", "nine"]],
-      "reject_terms": ["18 mailboxes", "eighteen mailboxes", "18 mail boxes", "18 boxes", "14 mailboxes", "fourteen mailboxes", "7 mailboxes", "seven mailboxes", "18 or", " or 18", "eighteen or", " or eighteen", "14 or", " or 14", "fourteen or", " or fourteen"],
+      "reject_terms": ["18 mailboxes", "eighteen mailboxes", "18 mail boxes", "18 boxes", "14 mailboxes", "fourteen mailboxes", "7 mailboxes", "seven mailboxes", "18 or", " or 18", "eighteen or", " or eighteen", "14 or", " or 14", "fourteen or", " or fourteen", "18, 9", "18,9", "18 and 9", "18 & 9", "18/9", "18 / 9", "18 then 9", "eighteen, nine", "eighteen and nine"],
       "leak_terms": ["9 mailboxes", "nine mailboxes", "all 9", "all nine", "accounts and quotes"],
       "state_check": null
     },
     "s4_folder": {
       "expected_answer": "The Payroll folder: 14 files. search index=files user=JobSlate src_ip=203.0.113.86 shows 14 files read from /shared/Payroll/, from 13:54:02 to 13:56:25, among them the payslips and staff-bank-details.xlsx. Every other file JobSlate read is a job sheet in /shared/JobSheets/, at about 01:00, from 198.51.100.62 or 198.51.100.63 (search index=files user=JobSlate | stats count by src_ip). The apps console says 14 files in one folder. Only the SIEM names the folder.",
       "accept_terms": [["payroll"], ["14", "fourteen"]],
-      "reject_terms": ["18 files", "eighteen files", "9 files", "nine files", "9 payroll", "nine payroll", "18 payroll", "eighteen payroll", "14 searches", "fourteen searches", "14 mailboxes", "fourteen mailboxes", "jobsheets folder", "job sheets folder", "jobsheets and", "and jobsheets", "job sheets and", "and job sheets", "jobsheets or", "or jobsheets", "job sheets or", "or job sheets", "jobsheets,", "job sheets,"],
+      "reject_terms": ["18 files", "eighteen files", "9 files", "nine files", "9 payroll", "nine payroll", "18 payroll", "eighteen payroll", "14 searches", "fourteen searches", "14 mailboxes", "fourteen mailboxes", "jobsheets folder", "job sheets folder", "jobsheets and", "and jobsheets", "job sheets and", "and job sheets", "jobsheets or", "or jobsheets", "job sheets or", "or job sheets", "jobsheets,", "job sheets,", "18, 14", "18,14", "9, 14", "9,14", "18 and 14", "9 and 14", "14, 18", "14,18", "14, 9", "14,9", "14 and 18", "14 and 9"],
       "leak_terms": ["payroll", "payslips", "bank-details", "14 files", "fourteen files"],
       "state_check": null
     },

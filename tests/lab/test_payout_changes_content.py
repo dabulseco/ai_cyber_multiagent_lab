@@ -322,10 +322,9 @@ def test_each_day_is_named_with_its_date_the_first_time_and_the_consoles_way_of_
             assert first.lower().index(day) == first.index(dated), day
     assert "thursday" in ex.briefing.lower() and any("Friday 18 December" in s.prompt for s in ex.steps)
     assert "2026-12-17T16:30:00Z" in ex.briefing and "16:30 on Thursday 17 December" in ex.briefing
-    # The contacts are answered with the run, so the prompts say when the office made them.
+    # The office makes its contacts on Thursday evening, and the console stamps their answers with that time.
     defend = next(s for s in ex.steps if s.id == "s11_defend").prompt
-    verify = next(s for s in ex.steps if s.id == "s12_verify").prompt
-    assert "this evening" in defend and "Thursday evening" in verify
+    assert "this evening" in defend and pay()["run"]["contacts_time"] == "2026-12-17T18:00:00Z"
 
 
 def test_a_caller_the_phone_log_matches_to_no_rider_has_an_ending_that_no_rider_has():
@@ -347,7 +346,7 @@ def test_a_caller_the_phone_log_matches_to_no_rider_has_an_ending_that_no_rider_
 def test_the_world_loads_with_the_riders_and_the_times_the_briefing_gives():
     data = pay()
     briefing = exercise(EX).briefing
-    assert data["now"] == NOW and data["run"] == {"time": RUN, "name": "Friday rider payments"}
+    assert data["now"] == NOW and data["run"] == {"time": RUN, "name": "Friday rider payments", "contacts_time": "2026-12-17T18:00:00Z"}
     assert datetime(2026, 12, 17).strftime("%A") == "Thursday" and datetime(2026, 12, 18).strftime("%A") == "Friday"
     assert "16:30 on Thursday 17 December" in briefing and "30 November" in briefing
     assert len(data["payees"]) == 30 and "thirty" in briefing and "Lanternway Couriers" in briefing
@@ -932,7 +931,7 @@ def test_email_alone_to_a_rider_whose_portal_account_was_entered_fails_its_check
     session, evidence = lab(tmp_path, fix=RESTORE_AND_LOCK + [c.replace(PHONE, EMAIL) for c in CONTACT])
     assert evidence["payees_contacted"] is False and all(v for k, v in evidence.items() if k != "payees_contacted")
     shown = events(session)
-    assert "by the email on file: the payee answered" in shown and BY_MAILBOX in shown and NOT_HEARD in shown
+    assert "by the email on file: the payee replied" in shown and BY_MAILBOX in shown and NOT_HEARD in shown
     assert "every rider had been paid" in shown  # the money was safe: what it cost is that nobody can rely on the answers
     assert BY_MAILBOX not in careful_events(tmp_path)
     # One of the six by email alone is enough to fail the check, and the office has not heard from her in a way it can rely on.
@@ -947,7 +946,7 @@ def test_email_alone_to_a_rider_whose_portal_account_was_entered_fails_its_check
     session, evidence = lab(tmp_path / "emailed", fix=RESTORE_AND_LOCK + hers + [CONTACT_MOVED])
     assert all(evidence.values()), evidence
     shown = events(session)
-    assert f"Contact with {EMAILED} ({payee(EMAILED)['name']}) by the email on file: the payee answered and said they did not ask" in shown
+    assert f"Contact with {EMAILED} ({payee(EMAILED)['name']}) by the email on file: the payee replied and said they did not ask" in shown
     assert not [cost for cost in COSTS if cost in shown]
 
 

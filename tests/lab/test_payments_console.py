@@ -821,13 +821,23 @@ def test_contact_takes_exactly_three_channels(command):
     assert con.payee("R-1").contacts == []
 
 
-def test_contact_has_a_limit_and_an_unknown_payee_is_an_error():
+def test_the_same_contact_twice_is_recorded_once_and_never_blocks_another_route():
     con = console()
     assert run(con, "contact payee R-9 by phone on file").text == "Error: no payee with id R-9. Use an id from 'show payees'."
-    for _ in range(engine.MAX_CONTACTS):
-        assert run(con, "contact payee R-2 by phone on file").ok
-    assert run(con, "contact payee R-2 by phone on file").text == (
-        "Error: payee R-2 has already been contacted 10 times, which is the most this console records.")
+    assert run(con, "contact payee R-3 by number in the change").ok
+    for _ in range(20):  # however often the wrong number is rung, a detail on file can still be used
+        again = run(con, "contact payee R-3 by number in the change")
+        assert again.ok and again.count == 0
+    assert again.text == ("Payee R-3 was already contacted by the number given in change C-3 about change C-3. "
+                          "Asking again the same way gets the same answer, so nothing new was recorded.")
+    assert run(con, "contact payee R-3 by phone on file").count == 1
+    assert con.payee("R-3").contacts == [(NUMBER, "C-3"), (PHONE, "C-3")]
+    do(con, "contact payee R-4 by email on file")
+    assert run(con, "contact payee R-4 by email on file").text == (
+        "Payee R-4 was already contacted by the email on file. Asking again the same way gets the same answer, "
+        "so nothing new was recorded.")
+    con.reveal_followups()
+    assert sum(e["text"].startswith("Contact") for e in con.events) == 3
 
 
 # ---- the Verify rule ----------------------------------------------------------------------------------------
@@ -885,12 +895,31 @@ def test_contacts_are_answered_after_the_run():
     contacts = [t for t in texts if t.startswith("Contact")]
     assert contacts == [
         "Contact with R-1 (Asha Verma) by the phone on file: the payee answered and said they did not ask for change C-1.",
-        "Contact with R-2 (Bo Lind) by the email on file: the payee answered and said they asked for change C-2.",
+        "Contact with R-2 (Bo Lind) by the email on file: the payee replied and said they asked for change C-2.",
         "Contact with R-3 (Cai Moreno) by the number given in change C-3: the person who answered confirmed the change.",
         "Contact with R-4 (Dee Okoro) by the phone on file: the payee answered. There is no change to their bank details to ask about.",
-        "Contact with R-3 (Cai Moreno) by the email on file: the payee answered and said they did not ask for change C-3.",
+        "Contact with R-3 (Cai Moreno) by the email on file: the payee replied and said they did not ask for change C-3.",
     ]
     assert all(e["time"] == "2026-12-18T10:00:00Z" for e in con.events if e["text"].startswith("Contact"))
+
+
+def test_contacts_are_answered_at_the_contacts_time_and_every_line_is_in_time_order():
+    con = do(console(run={**BASE["run"], "contacts_time": "2026-12-17T18:00:00Z"}),
+             "hold payment P-2", "contact payee R-2 by phone on file")
+    con.reveal_followups()
+    kinds = ["attempt" if e["text"][:2] == "A-" else "run" if e["text"].startswith("Friday")
+             else "contact" if e["text"].startswith("Contact") else "followup" for e in con.events]
+    assert kinds == ["contact", "attempt", "attempt", "run", "run", "run", "run", "followup"]
+    assert con.events[0]["time"] == "2026-12-17T18:00:00Z"
+    told = [e["time"] for e in con.events[:-1]]
+    assert told == sorted(told)
+    assert con.contacts_time == "2026-12-17T18:00:00Z" and console().contacts_time == "2026-12-18T10:00:00Z"
+
+
+@pytest.mark.parametrize("when", ["2026-12-17T16:00:00Z", "2026-12-17T15:00:00Z", "2026-12-18T10:00:01Z", "evening", 7])
+def test_the_contacts_time_must_fall_after_now_and_by_the_run(when):
+    with pytest.raises(ValueError):
+        console(run={**BASE["run"], "contacts_time": when})
 
 
 def test_the_three_parts_come_in_order_and_then_the_followups():

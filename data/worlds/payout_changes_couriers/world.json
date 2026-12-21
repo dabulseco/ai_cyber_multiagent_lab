@@ -22,7 +22,8 @@
     "now": "2026-12-17T16:30:00Z",
     "run": {
       "time": "2026-12-18T10:00:00Z",
-      "name": "Friday rider payments"
+      "name": "Friday rider payments",
+      "contacts_time": "2026-12-17T18:00:00Z"
     },
     "controls": [
       "A rider can change their own bank details in the riders' portal. The change takes effect at once.",

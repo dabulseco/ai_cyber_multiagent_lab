@@ -6,7 +6,9 @@ record, links the changes that belong together, and then holds payments, puts ba
 contacts them. Nothing here models a person: what happens at Verify is a fixed rule (see PaymentsConsole.read)
 applied to the state the student left. First the later attempts the world lists, in time order: a locked payee
 refuses one, and otherwise the payee's bank details become the attempt's. Then the payment run: every pending
-payment that is not held is sent to the bank details on file at that moment. Then each contact is answered.
+payment that is not held is sent to the bank details on file at that moment. Each contact is answered at the
+time the world gives for contacts (`run.contacts_time`, the run's own time if none). These lines are told in time
+order; at an equal time, attempts come first, then the run, then the contacts.
 
 The console never says which change was the payee's own. Which bank details are really a payee's (`own`) and the
 later attempts (`verify.attempts`) are never printed before Verify. A bank detail is an invented bank's name and
@@ -34,7 +36,6 @@ MAX_TEXT = 400
 MAX_NAME = 80  # a name, a bank, a contact detail, a device
 MAX_OWN = 10  # bank details that are really one payee's
 MAX_NOTES = 30  # per change
-MAX_CONTACTS = 10  # per payee
 MAX_COMMAND_CHARS = 900
 TIME_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,39}")
@@ -230,13 +231,14 @@ class PaymentsConsole:
     def __init__(self):
         self.now = ""
         self.run_time = ""
+        self.contacts_time = ""  # when the contacts are made and answered
         self.run_name = ""
         self.controls: List[str] = []
         self.details: List[Detail] = []
         self.payees: List[Payee] = []
         self.changes: List[Change] = []  # in time order
         self.payments: List[Payment] = []
-        self.events: List[dict] = []  # in the order they are told: attempts, the run, contacts, follow-ups
+        self.events: List[dict] = []  # attempts, the run and contacts in time order, then follow-ups
         self.followups_revealed = False
         self._attempts: List[dict] = []  # never shown before Verify
         self._contacts: List[Tuple[str, str, str]] = []  # (payee, channel, the change asked about), in order
@@ -259,6 +261,9 @@ class PaymentsConsole:
         self.run_time = _time(run.get("time"), "run.time")
         if self.run_time <= self.now:
             raise ValueError("payments: run.time must be after now")
+        self.contacts_time = _time(run["contacts_time"], "run.contacts_time") if "contacts_time" in run else self.run_time
+        if not self.now < self.contacts_time <= self.run_time:
+            raise ValueError("payments: run.contacts_time must be after now and no later than run.time")
         self.run_name = _need(run, "name", "run", MAX_TEXT)
         controls = spec.get("controls", [])
         if not isinstance(controls, list) or len(controls) > MAX_CONTROLS:
@@ -568,6 +573,7 @@ class PaymentsConsole:
             return 0
         result = self._simulate()
         before = len(self.events)
+        told: List[dict] = []  # attempts, the run and contacts, put in time order below
         for attempt in self._ordered():  # 1. the later attempts, in time order
             payee, outcome = self.payee(attempt["payee"]), result["attempts"][attempt["id"]]
             text = (f"{attempt['id']}  A change to the bank details of {payee.id} ({payee.name}) was asked for from "
@@ -577,7 +583,7 @@ class PaymentsConsole:
                                            attempt["device"], "-", payee.details, attempt["to"], "", added=True))
                 payee.details = attempt["to"]
                 text += f" {payee.id} is now paid to {self.words(attempt['to'])}."
-            self.events.append({"time": attempt["time"], "text": text})
+            told.append({"time": attempt["time"], "text": text})
         for payment in self.payments:  # 2. the run
             if not payment.in_run:
                 continue
@@ -588,20 +594,22 @@ class PaymentsConsole:
             else:
                 payment.state, payment.sent, payment.to = "sent", self.run_time, result["payments"][payment.id][1]
                 text += f"sent to {self.words(payment.to)}."
-            self.events.append({"time": self.run_time, "text": text})
+            told.append({"time": self.run_time, "text": text})
         for payee_id, channel, change_id in self._contacts:  # 3. each contact is answered
             payee = self.payee(payee_id)
             if channel == NUMBER:
                 text = (f"Contact with {payee.id} ({payee.name}) by the number given in change {change_id}: "
                         "the person who answered confirmed the change.")
             else:
-                text = f"Contact with {payee.id} ({payee.name}) by the {channel}: the payee answered"
+                text = (f"Contact with {payee.id} ({payee.name}) by the {channel}: the payee "
+                        + ("replied" if channel == EMAIL else "answered"))
                 if change_id:
                     asked = self.change(change_id).to in payee.own
                     text += f" and said they {'asked' if asked else 'did not ask'} for change {change_id}."
                 else:
                     text += ". There is no change to their bank details to ask about."
-            self.events.append({"time": self.run_time, "text": text})
+            told.append({"time": self.contacts_time, "text": text})
+        self.events.extend(sorted(told, key=lambda event: event["time"]))  # a stable sort keeps attempts, run, contacts at one time
         self._outcome = result
         self.followups_revealed = True
         read = holds if holds is not None else (lambda name, value: self.check(name, value) is True)
@@ -956,12 +964,14 @@ def _contact(con: PaymentsConsole, words: List[str], parts: List[str]) -> ToolRe
     latest = con.given(p)
     if channel == NUMBER and (latest is None or not latest.contact_given):
         raise _Mistake(f"Error: the latest change for payee {p.id} gave no contact number. Use phone on file or email on file.")
-    if len(p.contacts) >= MAX_CONTACTS:
-        raise _Mistake(f"Error: payee {p.id} has already been contacted {MAX_CONTACTS} times, which is the most this console records.")
     asked_about = latest.id if latest is not None else ""
+    by = f"the number given in change {asked_about}" if channel == NUMBER else f"the {channel}"
+    if (channel, asked_about) in p.contacts:  # the same question the same way gets the same answer: once is recorded
+        return ToolResult(True, (f"Payee {p.id} was already contacted by {by}"
+                                 + (f" about change {asked_about}" if asked_about else "")
+                                 + ". Asking again the same way gets the same answer, so nothing new was recorded."), count=0)
     p.contacts.append((channel, asked_about))
     con._contacts.append((p.id, channel, asked_about))
-    by = f"the number given in change {asked_about}" if channel == NUMBER else f"the {channel}"
     return ToolResult(True, (f"Payee {p.id}: contacted by {by}. What comes of it is in 'show events' once Verify has begun. "
                              "A contact cannot be taken back."), count=1, delta={"payee": p.id, "channel": channel})
 

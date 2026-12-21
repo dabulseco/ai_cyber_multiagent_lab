@@ -30,6 +30,7 @@ DOMAIN = "lanternway.example"
 PORTAL, MAIL, PHONES, PAY = f"riders.{DOMAIN}", f"mail.{DOMAIN}", f"phones.{DOMAIN}", f"pay.{DOMAIN}"
 NOW = "2026-12-17T16:30:00Z"  # the briefing's "now": a Thursday
 RUN_TIME = "2026-12-18T10:00:00Z"
+CONTACTS_TIME = "2026-12-17T18:00:00Z"  # the office makes its calls on Thursday evening
 RUN_NAME = "Friday rider payments"
 SIEM_FROM = date(2026, 11, 30)  # a Monday
 WEDNESDAY, THURSDAY, FRIDAY = date(2026, 12, 16), date(2026, 12, 17), date(2026, 12, 18)
@@ -279,7 +280,7 @@ def payments_section():
     ]
     return {
         "now": NOW,
-        "run": {"time": RUN_TIME, "name": RUN_NAME},
+        "run": {"time": RUN_TIME, "name": RUN_NAME, "contacts_time": CONTACTS_TIME},
         "controls": [
             "A rider can change their own bank details in the riders' portal. The change takes effect at once.",
             "The portal asks for a password to sign in. A rider who is signed in can change their bank details.",

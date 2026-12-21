@@ -9,7 +9,8 @@
     "now": "2026-10-27T14:00:00Z",
     "run": {
       "time": "2026-10-30T09:00:00Z",
-      "name": "October supplier payments"
+      "name": "October supplier payments",
+      "contacts_time": "2026-10-27T16:00:00Z"
     },
     "controls": [
       "Suppliers are paid once a month, in one run, by bank transfer.",

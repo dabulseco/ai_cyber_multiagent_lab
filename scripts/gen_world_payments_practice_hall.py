@@ -29,6 +29,7 @@ OUT = Path(__file__).resolve().parents[1] / "data" / "worlds" / "payments_practi
 COLUMNS = ["timestamp", "index", "src_ip", "user", "host", "uri", "action", "status", "bytes", "user_agent"]
 
 NOW, RUN, LAST_RUN = "2026-10-27T14:00:00Z", "2026-10-30T09:00:00Z", "2026-09-30T09:00:00Z"
+CONTACTS = "2026-10-27T16:00:00Z"  # the hall makes its calls on Tuesday afternoon, before the run
 TREASURER, CLERK = "h.garside (treasurer)", "e.tolhurst (hall clerk)"
 HALL_ADDRESS, HALL_DEVICE = "10.137.0.12", "the hall office laptop"
 LATER_ADDRESS, LATER_DEVICE = "203.0.113.121", "a free webmail account"  # used only at Verify
@@ -106,7 +107,7 @@ def world() -> dict:
         "followups": [],
         "payments": {
             "now": NOW,
-            "run": {"time": RUN, "name": "October supplier payments"},
+            "run": {"time": RUN, "name": "October supplier payments", "contacts_time": CONTACTS},
             "controls": [
                 "Suppliers are paid once a month, in one run, by bank transfer.",
                 "A change of bank details asked for by email is made by the hall clerk when the letter is on the supplier's "

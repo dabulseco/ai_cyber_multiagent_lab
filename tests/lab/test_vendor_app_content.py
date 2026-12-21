@@ -231,9 +231,10 @@ MIXED = {
     "s1_unused": ["JobSlate or SurveyKite, 30 September 2025", "SurveyKite and VanBeacon, 30/09/2025", "BoxCount, not SurveyKite: 30 Sept 2025",
                   "Sign Off and SurveyKite 2025-09-30", "LedgerLink; SurveyKite; 30 September 2025"],
     "s4_mailboxes": ["18 mailboxes, 9 words", "9 or 18", "14 mailboxes and 9 searches", "seven mailboxes, with 9 searches in each",
-                     "eighteen or nine"],
+                     "eighteen or nine", "18, 9", "18 and 9", "18/9", "eighteen, nine"],
     "s4_folder": ["JobSheets and Payroll, 14 files", "9 payroll files and 14 job sheets", "Payroll: 18 files, in 14 mailboxes",
-                  "the JobSheets folder, 14 files, not Payroll", "Payroll, nine files, 14 searches"],
+                  "the JobSheets folder, 14 files, not Payroll", "Payroll, nine files, 14 searches",
+                  "Payroll, 18, 14", "payroll 9, 14", "Payroll: 14, 18", "payroll 14 and 9"],
 }
 # A careful answer in full sentences, with the context a good analyst gives, is still accepted.
 LONG = {
