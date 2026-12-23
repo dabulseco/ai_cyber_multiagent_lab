@@ -333,6 +333,10 @@ def _phase_strip(session: LabSession) -> None:
             col.markdown(f":gray[{label}]")
 
 
+# A SIEM result with more columns than this does not fit the work column on a small screen.
+WIDE_TABLE_COLUMNS = 6
+
+
 def _siem_console(session: LabSession) -> None:
     st.markdown("#### SIEM console")
     st.caption(
@@ -355,6 +359,11 @@ def _siem_console(session: LabSession) -> None:
         st.caption("No events matched.")
     else:
         st.dataframe(pd.DataFrame(result.rows, columns=result.columns), hide_index=True, use_container_width=True)
+        if len(result.columns) > WIDE_TABLE_COLUMNS:
+            st.caption(
+                f"{len(result.columns)} columns: scroll the table sideways, turn on Wide view at the top, "
+                "or keep only the fields you need with `| table field1 field2`."
+            )
         if result.truncated:
             st.caption(f"Showing {len(result.rows)} of {result.total} events. Narrow your search to see the rest.")
         else:
@@ -546,7 +555,13 @@ def hands_on_lab_page(
         st.button("Start a new session", on_click=_reset_state)
         return
 
-    work, tutor = st.columns([2, 1], gap="large")
+    # Wide tables (the SIEM's events have many columns) are cut off in the two-thirds column on a small
+    # screen. Wide view gives the work area the page's full width and puts the tutor below it.
+    if st.toggle("Wide view (tutor below)", key="lab_wide_view",
+                 help="Gives tables the full width of the page. The tutor moves below your work."):
+        work, tutor = st.container(), st.container()
+    else:
+        work, tutor = st.columns([2, 1], gap="large")
     with work:
         _model_answer()
         with st.container(border=True):

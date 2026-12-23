@@ -23,12 +23,24 @@ def _emit(on_stage: StageCallback, stage_name: str, output_text: str, detail: Op
     if on_stage is not None:
         on_stage(stage_name, output_text, detail or {})
 
+# Called as on_start(stage_name, number, total) just before each agent (and the final synthesis)
+# asks the model, so the UI can say what is running while a stage that takes minutes is under way.
+StartCallback = Optional[Callable[[str, int, int], None]]
+
+
+def _announce(on_start: StartCallback, stage_name: str) -> None:
+    if on_start is not None:
+        on_start(stage_name, STAGE_NAMES.index(stage_name) + 1, len(STAGE_NAMES))
+
 AGENT_SPECS = {
     "SOC Analyst": "Focus on evidence triage, timeline reconstruction, and separating observed facts from inference.",
     "Threat Hunter": "Focus on attacker behavior, plausible techniques, lateral movement, detection gaps, and alternative hypotheses.",
     "Incident Responder": "Focus on containment, eradication, recovery, and operational prioritization.",
     "Security Reviewer": "Focus on uncertainty, overclaiming, teaching clarity, and whether conclusions are justified by evidence.",
 }
+
+# Every stage a run goes through, in order.
+STAGE_NAMES = list(AGENT_SPECS) + ["Final Synthesis"]
 
 FINAL_SYNTHESIS_SYSTEM = (
     "You are the lead instructor synthesizing a cybersecurity incident lab. "
@@ -68,12 +80,18 @@ def build_agent_prompt(casefile: str, artifacts: str, rag_context: str, student_
     - Include 3-5 most important findings
     """
 
-def build_synthesis_prompt(scenario: dict, objective: str, rag_context: str, agent_outputs: Dict[str, str]) -> str:
+def build_synthesis_prompt(scenario: dict, objective: str, rag_context: str, agent_outputs: Dict[str, str],
+                           counted: str = "") -> str:
     joined = "\n\n".join([f"## {k}\n{v}" for k, v in agent_outputs.items()])
+    counts = f"""
+    Counts taken from the evidence files by the lab's code. Use them as given: every count, total and
+    breakdown in your report must agree with them, and the parts of a breakdown must add up to its total.
+    {counted}
+    """ if counted else ""
     return f"""
     Scenario title: {scenario['title']}
     Objective: {objective}
-
+{counts}
     Retrieved knowledge context:
     {rag_context}
 
@@ -81,15 +99,60 @@ def build_synthesis_prompt(scenario: dict, objective: str, rag_context: str, age
     {joined}
     """
 
+
+# A column with at most this many different values is counted value by value.
+COUNTED_MAX_VALUES = 12
+
+
+def csv_counts(path: Path) -> str:
+    """Counts of a CSV evidence file, made by code so that no model has to count rows: the number of
+    rows, how often each value occurs in columns with few different values, and totals of byte columns."""
+    import csv
+    from collections import Counter
+
+    with Path(path).open(encoding="utf-8", errors="ignore", newline="") as fh:
+        rows = list(csv.DictReader(fh))
+    lines = [f"[Counted by the lab: {Path(path).name}]", f"Rows: {len(rows)}"]
+    for column in (rows[0].keys() if rows else []):
+        values = [(r.get(column) or "").strip() for r in rows]
+        if "byte" in column.lower():
+            try:
+                numbers = [float(v) for v in values if v]
+            except ValueError:
+                numbers = []
+            if numbers:
+                lines.append(f"{column}: total {sum(numbers):,.0f}, smallest {min(numbers):,.0f}, largest {max(numbers):,.0f}")
+                continue
+        counts = Counter(values)
+        if 1 < len(counts) <= COUNTED_MAX_VALUES and len(counts) < len(rows):
+            parts = ", ".join(f"{value or '(blank)'} = {n}" for value, n in counts.most_common())
+            lines.append(f"{column}: {parts} (total {len(rows)})")
+    return "\n".join(lines)
+
+
+def counted_facts(project_root: Optional[Path], scenario: dict) -> str:
+    """The counts of every CSV evidence file in a scenario, or an empty string when there are none."""
+    if project_root is None:
+        return ""
+    sheets = []
+    for path in scenario_artifact_paths(Path(project_root), scenario):
+        if path.suffix.lower() == ".csv":
+            try:
+                sheets.append(csv_counts(path))
+            except (OSError, UnicodeError):
+                continue
+    return "\n\n".join(sheets)
+
 def _artifact_text(project_root: Path, scenario: dict, max_per_file: int = 2500) -> str:
     chunks = []
     for path in scenario_artifact_paths(project_root, scenario):
         try:
-            if path.suffix.lower() in {".csv"}:
-                text = path.read_text(encoding="utf-8", errors="ignore")
-            else:
-                text = path.read_text(encoding="utf-8", errors="ignore")
-            chunks.append(f"[Artifact: {path.name}]\n{text[:max_per_file]}")
+            text = path.read_text(encoding="utf-8", errors="ignore")
+            chunk = f"[Artifact: {path.name}]\n{text[:max_per_file]}"
+            if path.suffix.lower() == ".csv":
+                # Counted by code and placed after the file, so the model does not have to count rows itself.
+                chunk += "\n\n" + csv_counts(path)
+            chunks.append(chunk)
         except Exception:
             continue
     return "\n\n".join(chunks)
@@ -102,12 +165,14 @@ def _sequential_agent_run(
     student_notes: str,
     rag_context: str,
     on_stage: StageCallback = None,
+    on_start: StartCallback = None,
 ) -> Dict[str, str]:
     casefile = build_casefile(scenario, project_root)
     artifacts = _artifact_text(project_root, scenario)
     outputs = {}
     for agent_name, role in AGENT_SPECS.items():
         prompt = build_agent_prompt(casefile, artifacts, rag_context, student_notes, objective, agent_name, role)
+        _announce(on_start, agent_name)
         t0 = time.time()
         output = generate(model=model, prompt=prompt, system=AGENT_ANALYST_SYSTEM, temperature=AGENT_TEMPERATURE)
         detail = {
@@ -130,8 +195,11 @@ def _final_synthesis(
     rag_context: str,
     agent_outputs: Dict[str, str],
     on_stage: StageCallback = None,
+    on_start: StartCallback = None,
+    project_root: Optional[Path] = None,
 ) -> str:
-    prompt = build_synthesis_prompt(scenario, objective, rag_context, agent_outputs)
+    prompt = build_synthesis_prompt(scenario, objective, rag_context, agent_outputs, counted_facts(project_root, scenario))
+    _announce(on_start, "Final Synthesis")
     t0 = time.time()
     report = generate(model=model, prompt=prompt, system=FINAL_SYNTHESIS_SYSTEM, temperature=SYNTHESIS_TEMPERATURE)
     detail = {
@@ -153,6 +221,7 @@ def _try_crewai(
     student_notes: str,
     rag_context: str,
     on_stage: StageCallback = None,
+    on_start: StartCallback = None,
 ):
     try:
         from crewai import Agent, Task, Crew, Process, LLM
@@ -203,6 +272,7 @@ def _try_crewai(
             agent=agent,
         )
         crew = Crew(agents=[agent], tasks=[task], process=Process.sequential, verbose=False)
+        _announce(on_start, name)
         t0 = time.time()
         crew_result = crew.kickoff()
 
@@ -224,7 +294,8 @@ def _try_crewai(
         _emit(on_stage, name, output, detail)
 
     raw = "\n\n".join(raw_parts)
-    final_report = _final_synthesis(model, scenario, objective, rag_context, agent_outputs, on_stage=on_stage)
+    final_report = _final_synthesis(model, scenario, objective, rag_context, agent_outputs, on_stage=on_stage, on_start=on_start,
+                                    project_root=project_root)
     return {
         "execution_mode": "CrewAI",
         "raw_crewai_output": raw,
@@ -241,10 +312,12 @@ def run_multiagent_lab(
     rag_context: str = "",
     prefer_crewai: bool = True,
     on_stage: StageCallback = None,
+    on_start: StartCallback = None,
 ):
     try:
         if prefer_crewai:
-            run = _try_crewai(model, scenario, project_root, objective, student_notes, rag_context, on_stage=on_stage)
+            run = _try_crewai(model, scenario, project_root, objective, student_notes, rag_context,
+                              on_stage=on_stage, on_start=on_start)
         else:
             raise RuntimeError("CrewAI bypassed by user selection.")
     except Exception as exc:
@@ -254,8 +327,10 @@ def run_multiagent_lab(
             # failing; tell the UI to clear them so only the (complete) fallback
             # run's stages end up displayed.
             _emit(on_stage, "__reset__", "")
-        agent_outputs = _sequential_agent_run(model, scenario, project_root, objective, student_notes, rag_context, on_stage=on_stage)
-        final_report = _final_synthesis(model, scenario, objective, rag_context, agent_outputs, on_stage=on_stage)
+        agent_outputs = _sequential_agent_run(model, scenario, project_root, objective, student_notes, rag_context,
+                                              on_stage=on_stage, on_start=on_start)
+        final_report = _final_synthesis(model, scenario, objective, rag_context, agent_outputs,
+                                        on_stage=on_stage, on_start=on_start, project_root=project_root)
         run = {
             "execution_mode": f"Sequential fallback ({type(exc).__name__})",
             "raw_crewai_output": traceback.format_exc(limit=2),

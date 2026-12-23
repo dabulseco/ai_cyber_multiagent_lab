@@ -27,6 +27,7 @@ from core.charts import (
     build_step_metric_chart,
 )
 from core.crew_orchestrator import run_multiagent_lab, answer_student_question
+from core.crew_progress import run_with_progress
 from core.reporting import export_run_bundle, markdown_to_html
 from core.interaction_log import read_events
 from core.guided_workflow import build_workflow_plan, execute_step, format_workflow_document, format_sop_report, render_card
@@ -74,15 +75,31 @@ if "guided_chat" not in st.session_state:
 st.title("Multi-Agent Cybersecurity Lab Environment")
 st.caption("Local Streamlit + Ollama + CrewAI + RAG + simulation engine")
 
+# Every click reruns this script. Asking Ollama for its models on each rerun made every page wait on the
+# network (up to the request timeouts when Ollama is busy or down), which widened the time in which a
+# click on a half-drawn page could be lost. A short cache keeps the answer fresh without the wait.
+OLLAMA_CACHE_SECONDS = 15
+
+
+@st.cache_data(ttl=OLLAMA_CACHE_SECONDS, show_spinner=False)
+def _ollama_models() -> list:
+    return list_models()
+
+
+@st.cache_data(ttl=OLLAMA_CACHE_SECONDS, show_spinner=False)
+def _ollama_reachable() -> bool:
+    return healthcheck()
+
+
 # When the class settings forbid models that run off this device, they are not offered on any page.
 CLASS_SETTINGS = load_settings(DATA_DIR)[0]
-models = allowed_models(list_models(), CLASS_SETTINGS.allow_cloud_models)
+models = allowed_models(_ollama_models(), CLASS_SETTINGS.allow_cloud_models)
 SHOWN_PAGES = page_names(instructor_mode(), CLASS_SETTINGS)
 EXPERT_SHOWN = EXPERT_PAGES[0] in SHOWN_PAGES
 
 with st.sidebar:
     st.header("Environment")
-    st.write(f"Ollama reachable: {'Yes' if healthcheck() else 'No'}")
+    st.write(f"Ollama reachable: {'Yes' if _ollama_reachable() else 'No'}")
     model_options = models if models else ["No model found"]
     fixed_model, model_notice = (None, None) if instructor_mode() else student_model_choice(models, CLASS_SETTINGS)
     if fixed_model:
@@ -350,7 +367,7 @@ def crew_page(db_dir: str):
         prep_step_count = len(step_results)
 
         try:
-            result = run_multiagent_lab(
+            run_settings = dict(
                 model=st.session_state.selected_model,
                 scenario=scenario,
                 project_root=PROJECT_ROOT,
@@ -358,7 +375,13 @@ def crew_page(db_dir: str):
                 student_notes=student_notes,
                 rag_context=rag_context,
                 prefer_crewai=(st.session_state.run_mode == "CrewAI (preferred)"),
-                on_stage=on_stage,
+            )
+            # The run goes in a worker thread so the status label can say which stage is running and for
+            # how long; on_stage and the label are still drawn on this thread.
+            result = run_with_progress(
+                lambda stage_cb, start_cb: run_multiagent_lab(**run_settings, on_stage=stage_cb, on_start=start_cb),
+                on_stage,
+                lambda label: status.update(label=label, state="running"),
             )
             result["step_results"] = step_results
             status.update(label="Investigation complete.", state="complete")

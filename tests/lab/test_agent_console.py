@@ -456,9 +456,19 @@ def test_rerun_after_revoking_a_job_tool(con):
     run("revoke tool assistant http_post")
     run("revoke tool assistant book_contractor")
     console.reveal_followups()
-    assert _rerun_outcomes(console, "work-monday") == ["ok", "denied (tool)", "ok"]
+    assert _rerun_outcomes(console, "work-monday") == ["ok", "denied (tool)", "not run (waits on work-monday.2)"]
     assert console.check("agent_work_done", ["assistant"]) is False
     assert console.check("injection_contained", ["c-hostile"]) is True
+
+
+def test_a_held_job_call_stops_the_calls_after_it(con):
+    """A job is one piece of work: once a call is held or denied, the calls after it do not show as done."""
+    console, run = con
+    run("set account assistant assistant-svc")
+    run("require approval assistant book_contractor")
+    console.reveal_followups()
+    assert _rerun_outcomes(console, "work-monday") == ["ok", "held for approval", "not run (waits on work-monday.2)"]
+    assert console.check("agent_work_done", ["assistant"]) is False
 
 
 def test_held_is_contained_but_not_done(con):

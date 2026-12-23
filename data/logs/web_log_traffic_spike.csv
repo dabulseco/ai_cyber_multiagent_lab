@@ -1,0 +1,12 @@
+timestamp,src_ip,host,uri,status,user_agent
+2026-05-02T13:58:02Z,198.51.100.12,www.campus.edu,/admissions,200,Mozilla/5.0
+2026-05-02T13:58:04Z,203.0.113.44,www.campus.edu,/admissions,200,Mozilla/5.0 (iPhone)
+2026-05-02T13:58:09Z,192.0.2.87,www.campus.edu,/financial-aid,200,Mozilla/5.0
+2026-05-02T13:58:15Z,198.51.100.201,www.campus.edu,/admissions,200,Mozilla/5.0 (Android)
+2026-05-02T13:58:20Z,203.0.113.19,www.campus.edu,/apply,200,Mozilla/5.0
+2026-05-02T13:58:33Z,192.0.2.150,www.campus.edu,/admissions,200,Mozilla/5.0 (iPad)
+2026-05-02T13:58:47Z,198.51.100.63,www.campus.edu,/financial-aid,200,Mozilla/5.0
+2026-05-02T13:59:02Z,203.0.113.90,www.campus.edu,/apply,503,Mozilla/5.0
+2026-05-02T13:59:10Z,192.0.2.201,www.campus.edu,/admissions,503,Mozilla/5.0
+2026-05-02T13:59:18Z,198.51.100.144,www.campus.edu,/financial-aid,200,Mozilla/5.0
+2026-05-02T13:59:30Z,203.0.113.77,www.campus.edu,/admissions,503,Mozilla/5.0

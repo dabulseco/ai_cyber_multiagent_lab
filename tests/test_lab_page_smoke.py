@@ -185,3 +185,34 @@ def test_revealed_practice_answer_stays_on_screen_while_the_student_checks_it(tm
     at.text_input(key="lab_siem_query").set_value("search index=* | stats count by index")
     _button(at, "Run search").click().run(timeout=30)
     assert not at.exception and any("Answer:" in w.value for w in at.warning)
+
+
+def _graded_session(tmp_path):
+    at = AppTest.from_string(_src(tmp_path)).run(timeout=30)
+    at.text_input(key="lab_student_id").set_value("test-02")
+    at.selectbox(key="lab_exercise_title").set_value(GRADED)
+    _button(at, "Start session").click().run(timeout=30)
+    return at
+
+
+def test_a_wide_siem_result_says_how_to_see_all_its_columns(tmp_path):
+    at = _graded_session(tmp_path)
+    at.text_input(key="lab_siem_query").set_value("search index=vpn")
+    _button(at, "Run search").click().run(timeout=30)
+    assert not at.exception
+    assert any("Wide view" in c.value and "| table" in c.value for c in at.caption)
+
+    at.text_input(key="lab_siem_query").set_value("search index=vpn | stats count by index")
+    _button(at, "Run search").click().run(timeout=30)
+    assert not any("Wide view" in c.value for c in at.caption)
+
+
+def test_wide_view_puts_the_tutor_below_the_work_area(tmp_path):
+    at = _graded_session(tmp_path)
+    assert len(at.columns) >= 2 and not at.toggle(key="lab_wide_view").value
+    columns_before = len(at.columns)
+    at.toggle(key="lab_wide_view").set_value(True).run(timeout=30)
+    assert not at.exception
+    assert len(at.columns) == columns_before - 2
+    assert at.chat_input(key="lab_tutor_input") is not None
+    assert at.text_input(key="lab_siem_query") is not None

@@ -11,7 +11,7 @@
   "injects": [
     {
       "time": "09:00",
-      "message": "Security team confirms the public ACL was live for roughly seven hours before being reverted."
+      "message": "Security team confirms the public ACL was live for roughly three and a half hours, from shortly before the first anonymous request at 02:11 until jsmith reverted it at 05:41. Anonymous requests after that were refused."
     },
     {
       "time": "09:10",

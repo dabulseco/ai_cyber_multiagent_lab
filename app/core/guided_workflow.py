@@ -11,6 +11,7 @@ from core.crew_orchestrator import (
     _artifact_text,
     build_agent_prompt,
     build_synthesis_prompt,
+    counted_facts,
     AGENT_ANALYST_SYSTEM,
     AGENT_TEMPERATURE,
     SYNTHESIS_TEMPERATURE,
@@ -323,7 +324,8 @@ def execute_step(
         output_preview = output
 
     elif step_type == "synthesis_prompt_construct":
-        prompt = build_synthesis_prompt(scenario, objective, ctx.get("rag_context", ""), ctx.get("agent_outputs", {}))
+        prompt = build_synthesis_prompt(scenario, objective, ctx.get("rag_context", ""), ctx.get("agent_outputs", {}),
+                                        counted_facts(project_root, scenario))
         ctx["synthesis_prompt"] = prompt
         detail = {"num_agents": len(ctx.get("agent_outputs", {})), "prompt_chars": len(prompt)}
         output_preview = prompt

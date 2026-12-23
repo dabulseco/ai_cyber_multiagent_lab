@@ -1,0 +1,8 @@
+timestamp,user,src_ip,event,service,geo
+2026-04-19T23:41:02Z,t.walker,203.0.113.88,SUCCESS,vpn,US-HI
+2026-04-19T23:44:15Z,t.walker,10.5.20.14,SUCCESS,domain_admin_console,US-HI
+2026-04-19T23:46:03Z,svc-backup-temp,10.5.20.14,CREATE_ACCOUNT,ad,US-HI
+2026-04-19T23:47:40Z,svc-backup-temp,10.5.10.7,SUCCESS,backup_server,US-HI
+2026-04-19T23:51:22Z,svc-backup-temp,10.5.10.7,DELETE_JOB,backup_server,US-HI
+2026-04-20T00:02:10Z,t.walker,203.0.113.88,SUCCESS,vpn,US-HI
+2026-04-20T00:05:00Z,t.walker,10.5.20.14,LOGOFF,domain_admin_console,US-HI

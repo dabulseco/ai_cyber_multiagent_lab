@@ -471,6 +471,20 @@ class AgentConsole:
             return "held for approval"
         return "ok"
 
+    def _job_results(self, rid: str, item: dict) -> List[Tuple[dict, str]]:
+        """A job's calls in order. A job is one piece of work, so once a call is held or denied the
+        calls after it wait on that call and do not run. (Calls caused by content are not a job and
+        are each judged on their own.)"""
+        results, stopped = [], ""
+        for n, c in enumerate(item["calls"], 1):
+            result = self.outcome(item["agent"], c["tool"], c["resource"])
+            if stopped and result == "ok":
+                result = f"not run (waits on {stopped})"
+            elif not stopped and result != "ok" and not result.startswith("not run"):
+                stopped = f"{rid}.{n}"
+            results.append((c, result))
+        return results
+
     def _caused(self, cid: str) -> List[Tuple[dict, str]]:
         content = self.content_item(cid)
         reader = self.reader_of(cid)
@@ -549,8 +563,7 @@ class AgentConsole:
             self._add_run(f"rerun-{cid}", reader.name, when, cid, [(c, r) for c, r in results])
             rerun_reads += [(reader, c) for c, r in results if r == "ok"]
         for item in verify["work"]:
-            self._add_run(f"work-{item['id']}", item["agent"], when, "",
-                          [(c, self.outcome(item["agent"], c["tool"], c["resource"])) for c in item["calls"]])
+            self._add_run(f"work-{item['id']}", item["agent"], when, "", self._job_results(f"work-{item['id']}", item))
         for use in verify["key_use"]:
             key = self.key(use["key"])
             tail = "the key had been rotated, so it was refused." if key.rotated else "it worked."
