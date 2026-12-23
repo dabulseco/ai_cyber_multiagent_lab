@@ -17,11 +17,14 @@ and the web-log alert, machine-paced intrusion and alert rule tuning exercises w
 app sign-in (Ch 14), payout fraud (Ch 19) and hunt with no alert (Ch 20) exercises. No promised scenario is
 now missing.
 
+**Checked 23 December 2026:** the ratings and the summary above still match the repository at commit
+`c2b1f59`, which has 42 exercises and 12 tabletop scenarios. All 5,233 tests pass (Streamlit 1.46.0).
+
 ## How this was done
 
 - **Textbook side:** the front page, all 28 chapters and the nine back-matter pages were read. The external
   links are source citations (CISA, NIST, DOIs) and were not crawled.
-- **Lab side:** the 29 exercises in `data/exercises/` (33 since the update above), the 12 tabletop scenarios in `data/incidents/`, the
+- **Lab side:** the 29 exercises in `data/exercises/` (42 as of 23 December 2026), the 12 tabletop scenarios in `data/incidents/`, the
   five knowledge-base documents in `kb/`, and the README.
 - **Ratings are a judgment.** They compare each chapter's learning objectives and headings with the exercise
   descriptions, backed by keyword searches of the lab's data. Chapter body text was not read in full.

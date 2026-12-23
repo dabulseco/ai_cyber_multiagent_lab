@@ -1,4 +1,4 @@
-streamlit>=1.44
+streamlit>=1.46
 pandas>=2.2
 requests>=2.32
 chromadb>=1.5.8
