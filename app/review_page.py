@@ -16,6 +16,7 @@ import pandas as pd
 import streamlit as st
 
 from core.evaluation.classify import NOT_CONTENT, load_taxonomy
+from core.page_guides import page_guide
 from core.evaluation.judge import FLAG_ADDRESSES_GRADER
 from core.evaluation.llm import JudgeChat, make_judge_chat
 from core.evaluation.review import build_review, exercise_for, review_failed, review_history, write_review
@@ -190,6 +191,7 @@ def judge_review_page(
     review_dir = Path(review_dir) if review_dir else project_root / "exports" / "reviews"
 
     st.subheader("Judge Review")
+    page_guide(st, "Judge Review")
     st.info(ADVISORY_NOTE)
     if not judge_model or judge_model == NO_MODEL:
         st.error("Choose a judge model in the sidebar. No model is installed or reachable.")

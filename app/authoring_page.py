@@ -15,6 +15,7 @@ import pandas as pd
 import streamlit as st
 
 from core.lab.exercise import Exercise, list_exercises
+from core.page_guides import page_guide
 from core.package.bundle import KB_DIR, build_package, read_package
 from core.package.content_review import (
     LIMIT, fingerprint_of, load_terms, review, review_status, reviewed_by, sign_off, texts_of, unreviewed,
@@ -427,6 +428,7 @@ def authoring_page(project_root: Path, db_dir: str, export_dir: Optional[Path] =
     project_root = Path(project_root)
     export_dir = Path(export_dir) if export_dir else project_root / "exports" / "packages"
     st.subheader("Authoring")
+    page_guide(st, "Authoring")
     exercises = list_exercises(project_root / "data" / "exercises")
     settings_tab, rubric_tab, kb_tab, review_tab, package_tab = st.tabs(
         ["Class settings", "Rubrics", "Tutor knowledge base", "Content review", "Package"])

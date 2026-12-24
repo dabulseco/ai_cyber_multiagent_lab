@@ -14,6 +14,7 @@ import pandas as pd
 import streamlit as st
 
 from core.evaluation.agreement import pairs, summarise
+from core.page_guides import page_guide
 from core.evaluation.classify import NOT_CONTENT
 from core.evaluation.cohort import SessionRow, bloom_dok_totals, grades_csv, latest_review, load_cohort
 from core.evaluation.grading import current_scores, grade_matches, official_total, read_grade, record_scores
@@ -338,6 +339,7 @@ def instructor_review_page(
     grade_dir = Path(grade_dir) if grade_dir else project_root / "grades"
 
     st.subheader("Instructor Review")
+    page_guide(st, "Instructor Review")
     exercises = list_exercises(project_root / "data" / "exercises")
     rows, problems = load_cohort(inbox_dir, review_dir, grade_dir, exercises)
     if not rows and not problems:

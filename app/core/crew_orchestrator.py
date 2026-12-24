@@ -6,7 +6,7 @@ import logging
 import time
 import traceback
 
-from core.ollama_client import generate, OLLAMA_URL
+from core.ollama_client import context_window, generate, OLLAMA_URL
 from core.simulation import build_casefile, scenario_artifact_paths
 
 logger = logging.getLogger(__name__)
@@ -38,6 +38,9 @@ AGENT_SPECS = {
     "Incident Responder": "Focus on containment, eradication, recovery, and operational prioritization.",
     "Security Reviewer": "Focus on uncertainty, overclaiming, teaching clarity, and whether conclusions are justified by evidence.",
 }
+
+# What CrewAI adds around a task's prompt (role, goal, backstory, the expected output), with room to spare.
+CREWAI_WRAPPING_CHARS = 3000
 
 # Every stage a run goes through, in order.
 STAGE_NAMES = list(AGENT_SPECS) + ["Final Synthesis"]
@@ -237,7 +240,12 @@ def _try_crewai(
     # temperature is set explicitly to match AGENT_TEMPERATURE used by the
     # Sequential path and Guided Walkthrough — otherwise CrewAI/LiteLLM falls
     # back to its own default, silently diverging in sampling behavior.
-    ollama_llm = LLM(model=f"ollama/{model}", base_url=OLLAMA_URL, temperature=AGENT_TEMPERATURE)
+    # num_ctx: room for the longest agent prompt, CrewAI's own wrapping and the answer, as generate() asks for
+    # (see context_window). One size for every agent, so Ollama does not reload the model between them.
+    prompts = {name: build_agent_prompt(casefile, artifacts, rag_context, student_notes, objective, name, role)
+               for name, role in AGENT_SPECS.items()}
+    window = max(context_window(p + " " * CREWAI_WRAPPING_CHARS) for p in prompts.values())
+    ollama_llm = LLM(model=f"ollama/{model}", base_url=OLLAMA_URL, temperature=AGENT_TEMPERATURE, num_ctx=window)
 
     # Each agent runs as its own single-task Crew, one at a time, rather than one
     # multi-task Crew. This is functionally equivalent here (tasks never actually
@@ -262,7 +270,7 @@ def _try_crewai(
         # Walkthrough, so all three execution modes ask the model the same thing —
         # previously this built its own separate, shorter prompt here, which was
         # the likely cause of CrewAI-mode reports reading noticeably thinner.
-        prompt = build_agent_prompt(casefile, artifacts, rag_context, student_notes, objective, name, role)
+        prompt = prompts[name]
         task = Task(
             description=prompt,
             expected_output=(

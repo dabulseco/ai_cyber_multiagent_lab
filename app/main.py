@@ -28,6 +28,7 @@ from core.charts import (
 )
 from core.crew_orchestrator import run_multiagent_lab, answer_student_question
 from core.crew_progress import run_with_progress
+from core.page_guides import page_guide
 from core.reporting import export_run_bundle, markdown_to_html
 from core.interaction_log import read_events
 from core.guided_workflow import build_workflow_plan, execute_step, format_workflow_document, format_sop_report, render_card
@@ -165,6 +166,7 @@ def home_page(db_dir: str):
     if not EXPERT_SHOWN:
         # A student copy without the older pages: their scenarios are not part of the class and have not been reviewed for it.
         st.subheader("Welcome")
+        page_guide(st, "Home")
         st.markdown(
             """
             This is a lab for learning IT support and cybersecurity by doing the work yourself.
@@ -178,6 +180,7 @@ def home_page(db_dir: str):
         )
         return
     st.subheader("Overview")
+    page_guide(st, "Home (older pages)")
     st.markdown(
         """
         This environment is designed for **scenario-based AI + cybersecurity instruction**.
@@ -200,6 +203,7 @@ def home_page(db_dir: str):
 
 def scenario_page(db_dir: str):
     st.subheader("Scenario Lab")
+    page_guide(st, "Scenario Lab")
     scenario_ids = list_scenarios(DATA_DIR / "incidents")
     if not scenario_ids:
         st.warning("No scenarios found in data/incidents/.")
@@ -271,6 +275,7 @@ def scenario_page(db_dir: str):
 
 def crew_page(db_dir: str):
     st.subheader("Crew Run")
+    page_guide(st, "Crew Run")
     scenario_ids = list_scenarios(DATA_DIR / "incidents")
     if not scenario_ids:
         st.warning("No scenarios found in data/incidents/.")
@@ -662,10 +667,7 @@ def _render_guided_downloads(scenario, selected, completed, key_suffix):
 
 def guided_page(db_dir: str):
     st.subheader("Guided Walkthrough")
-    st.caption(
-        "A granular, pause-at-every-step view of exactly what the system does and why — for deep teaching "
-        "sessions. For a faster, still-live demo, use Crew Run instead."
-    )
+    page_guide(st, "Guided Walkthrough")
     scenario_ids = list_scenarios(DATA_DIR / "incidents")
     if not scenario_ids:
         st.warning("No scenarios found in data/incidents/.")
@@ -812,7 +814,7 @@ def guided_page(db_dir: str):
 
 def rag_page(db_dir: str):
     st.subheader("RAG Control")
-    st.markdown("Index local knowledge-base files, labs, or uploaded documents into local Chroma storage.")
+    page_guide(st, "RAG Control")
 
     tmp_dir = PROJECT_ROOT / ".tmp_uploads"
 
@@ -887,6 +889,7 @@ def rag_page(db_dir: str):
 
 def instructor_page():
     st.subheader("Instructor Dashboard")
+    page_guide(st, "Instructor Dashboard")
     st.markdown(
         """
         ### Suggested grading prompts

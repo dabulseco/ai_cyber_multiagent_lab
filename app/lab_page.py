@@ -13,6 +13,7 @@ import pandas as pd
 import streamlit as st
 
 from core.lab.exercise import CHANGE_PHASES, PHASE_LABELS, has_change_phase, list_exercises, phases_used
+from core.page_guides import page_guide
 from core.lab.privacy import FIRST_LINE, privacy_notice
 from core.lab.session import LabSession
 from core.lab.session_log import SessionLog, completed_exercise_ids, export_bundle, find_sessions
@@ -528,10 +529,7 @@ def hands_on_lab_page(
     st.subheader("Hands-On Lab")
     session: Optional[LabSession] = st.session_state.get("lab_session")
     if session is None:
-        st.markdown(
-            "Work an incident or a support problem yourself with simulated tools. You run the commands, you decide what to do, "
-            "and a tutor coaches you with questions along the way."
-        )
+        page_guide(st, "Hands-On Lab")
         _load_package(project_root, db_dir)
         _start_form(project_root, db_dir, model, log_dir, export_dir)
         _recover_earlier_sessions(log_dir, export_dir)

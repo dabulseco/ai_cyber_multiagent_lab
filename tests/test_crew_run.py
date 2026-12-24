@@ -88,3 +88,33 @@ def test_the_traffic_spike_counts_reach_the_final_synthesis():
     prompt = build_synthesis_prompt(scenario, "objective", "", {"SOC Analyst": "notes"}, facts)
     assert "must agree with them" in prompt and "/admissions = 6" in prompt
     assert "Counts taken" not in build_synthesis_prompt(scenario, "objective", "", {})
+
+
+def test_the_crewai_agents_get_a_window_that_fits_their_prompt(monkeypatch):
+    import sys
+    import types
+    from core import crew_orchestrator as orch
+    from core.ollama_client import context_window
+
+    made = {}
+
+    class LLM:
+        def __init__(self, **kw):
+            made.update(kw)
+
+    class Crew:
+        def __init__(self, agents, tasks, **kw):
+            self.task = tasks[0]
+
+        def kickoff(self):
+            return types.SimpleNamespace(tasks_output=[types.SimpleNamespace(raw="finding")])
+
+    fake = types.SimpleNamespace(LLM=LLM, Crew=Crew, Agent=lambda **kw: kw, Task=lambda **kw: kw,
+                                 Process=types.SimpleNamespace(sequential="sequential"))
+    monkeypatch.setitem(sys.modules, "crewai", fake)
+    monkeypatch.setattr(orch, "generate", lambda **kw: "report")
+    monkeypatch.setattr(orch, "build_casefile", lambda scenario, root: "casefile " * 4000)  # a long casefile
+    monkeypatch.setattr(orch, "_artifact_text", lambda root, scenario: "")
+    run = orch.run_multiagent_lab(model="m", scenario={"id": "s", "title": "T"}, project_root=None, objective="o")
+    assert run["execution_mode"] == "CrewAI"
+    assert made["num_ctx"] >= context_window("casefile " * 4000) and made["num_ctx"] > 8192
