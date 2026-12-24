@@ -48,10 +48,29 @@ This project is intentionally **local-first**. It is designed for instructional 
    ```bash
    pip install -r requirements.txt
    ```
-5. Run the app:
+5. Create the settings file: copy `.env.example` to `.env` in the project's top folder (next to `requirements.txt`). See [Instructor copy or student copy](#instructor-copy-or-student-copy) below.
+6. Run the app:
    ```bash
    streamlit run app/main.py
    ```
+
+### Instructor copy or student copy
+
+One setting in `.env` decides which kind of copy this is. On the instructor's computer `.env` holds:
+
+```
+CREWAI_TRACING_ENABLED=false
+LAB_INSTRUCTOR_MODE=1
+```
+
+On a student laptop, leave `LAB_INSTRUCTOR_MODE` out, or set it to `0`.
+
+- **What it turns on.** With `LAB_INSTRUCTOR_MODE=1` the menu adds Judge Review, Instructor Review, Authoring and the Instructor Dashboard, and always shows the older pages (Scenario Lab, Crew Run, Guided Walkthrough, RAG Control). The sidebar adds the **Judge model** choice and the **Use RAG grounding**, **Top-k** and **Run mode** controls. Any installed tutor model can be chosen, whatever the class settings name, and runs on the older pages are recorded in `logs/interactions.jsonl` for the Instructor Dashboard.
+- **What a student copy shows.** Home and the Hands-On Lab, plus the older pages only if the class settings turn them on. See **What a student copy shows** under [Using the lab with a high school class](#using-the-lab-with-a-high-school-class) further down.
+- **Accepted values.** `1`, `true`, `yes` or `on` (any letter case) make an instructor copy. Anything else, or no line at all, makes a student copy.
+- **Restart after a change.** `.env` is read once, when the app starts. After editing it, stop Streamlit (Ctrl+C in its terminal) and run `streamlit run app/main.py` again; refreshing the browser is not enough.
+- **A system setting wins.** If `LAB_INSTRUCTOR_MODE` is also set in Windows' environment variables or in the terminal, that value is used and the line in `.env` is ignored. To check in PowerShell: `echo $env:LAB_INSTRUCTOR_MODE`; in a bash or macOS terminal: `echo $LAB_INSTRUCTOR_MODE`.
+- **A switch, not a lock.** The instructor pages read the answer key and show what students typed. The setting keeps them off a student's screen, but a student with the files can change it, so do not put answer keys or other students' turn-in files on student laptops.
 
 ## Suggested teaching workflow
 
@@ -252,7 +271,7 @@ python -m pytest tests -v
 ## Setup notes
 
 - Tested against a conda env with `requirements.txt` installed (Python 3.11).
-- `.env` (not committed) should contain `CREWAI_TRACING_ENABLED=false`; `OLLAMA_URL`/`OLLAMA_TIMEOUT_S` are also read from environment if you need to point at a non-default Ollama host.
+- `.env` (not committed; copy `.env.example` to start) should contain `CREWAI_TRACING_ENABLED=false`, and `LAB_INSTRUCTOR_MODE=1` on an instructor's computer only (see [Instructor copy or student copy](#instructor-copy-or-student-copy)). `OLLAMA_URL`, `OLLAMA_TIMEOUT_S` and `OLLAMA_MAX_CTX` (the largest context window the app asks Ollama for, default 32768) are also read from it, or from the environment, if you need a non-default Ollama host or limit.
 
 ## Notes on current libraries
 
